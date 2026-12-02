@@ -5,6 +5,10 @@ import { track } from '../lib/usage.js';
 
 export { CONTACT_KINDS, kindFrom };
 
+/** The longest message and email address the form takes (the browser stops the typing there, and so does submit). */
+export const MAX_MESSAGE = 2000;
+export const MAX_EMAIL = 254;
+
 /**
  * Report a mistake, or write to the people who make the app (web build only).
  *
@@ -31,9 +35,9 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
       const body = new URLSearchParams({
         'form-name': 'report',
         kind: which,
-        where,
-        message: message.trim(),
-        email: email.trim(),
+        where: String(where).slice(0, 120),
+        message: message.trim().slice(0, MAX_MESSAGE),
+        email: email.trim().slice(0, MAX_EMAIL),
       });
       const res = await fetch('/', {
         method: 'POST',
@@ -96,6 +100,7 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
         id="report-message"
         name="message"
         rows={4}
+        maxLength={MAX_MESSAGE}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         required
@@ -109,6 +114,8 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
         id="report-email"
         name="email"
         type="email"
+        maxLength={MAX_EMAIL}
+        autoComplete="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className="mt-1 w-full rounded-xl border border-gold/30 bg-black/40 px-3 py-2 font-body text-[1.05rem] text-ivory placeholder:text-ivory/40"
@@ -132,7 +139,7 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
       <p className="mt-3 font-body text-[0.95rem] italic leading-snug text-ivory/50">
         What you write, the kind, an email if you give one, and the page it is about go to this site&rsquo;s host,
         Netlify, which also notes the sender&rsquo;s internet address and browser to keep out spam. The message is
-        deleted once it has been dealt with.
+        deleted once it has been dealt with, and within 90 days at most.
       </p>
       <p className="mt-1 font-body text-[0.95rem] italic leading-snug text-ivory/50">
         Please don&rsquo;t include private details. If you&rsquo;re under 13, ask a parent to write for you.

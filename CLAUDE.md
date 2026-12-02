@@ -469,7 +469,7 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
 - The gates, checked at every send: `USAGE_ON` (= the web build; the artifact build drops it all), the Firebase env
   keys, `trackingOff()` (Global Privacy Control or Do Not Track), `machineAddress()` (webdriver or localhost), and the
   reader's own switch (Settings, "Share anonymous usage counts", `prefs.usage === false`; turning it off also runs
-  `forgetUsage()`). `tools/build-web.mjs` strips every `VITE_USAGE_*` variable unless given `--test`, so the Netlify
+  `forgetUsage()`), and in Europe the reader's yes (`needsChoice`, next section). `tools/build-web.mjs` strips every `VITE_USAGE_*` variable unless given `--test`, so the Netlify
   build can never carry `VITE_USAGE_TEST`, which lets a test browser on localhost send.
 - `#/contact?kind=` (`Contact.jsx`, kinds in `src/lib/contact.js`: mistake, privacy, question, other) and `#/report`
   share `ReportForm.jsx`, posted to Netlify Forms (form `report`, declared in index.html). The owner must delete a
@@ -508,6 +508,33 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
   ask the owner to allow them again.
 - Check it now and then: the project's Executions page lists each daily run and its log (`{"deleted":…}`). If the
   project ever moves to Blaze, a TTL policy on `ev.exp` can replace the job; keep one of the two running.
+
+## Europe asks first, and the 1 Dec 2026 security and compliance fixes
+
+- **Consent in Europe** (the owner's choice: "ask in Europe only"). `inConsentRegion(zone)` in usage.js: the device's
+  time zone (`Intl…timeZone`, read on the device, never sent) starts with `Europe/`, is in `CONSENT_ZONES` (Cyprus,
+  the Canaries, Ceuta, Madeira, the Azores, Iceland, the Faroes, Svalbard and the French overseas regions), or has no
+  `/` or starts with `Etc/` (UTC: unknown, so ask). There, `needsChoice(prefs)` holds until `prefs.usageAsked` is
+  true, and nothing is counted, sent or kept (`amanah:firstSeen` included) before a yes. `usage: true` in DEFAULTS is
+  only a default, which is why `usageAsked` exists: European readers who had the default before 1 Dec are asked too.
+- Where it is asked: `CountsChoice` in Guide.jsx, on How Amanah works' last step (`#/guide?step=start`), once, with
+  "Yes, share counts" and "No thanks" identical in size and look (EDPB/CNIL: refusing must be as easy as accepting).
+  Settings' switch answers it too (off with "Off until you turn it on." until then). Either answer sets `usageAsked`.
+  Nothing else opens by itself (the owner's rule): the question lives inside the step a newcomer already takes.
+- The tracker reads the visit facts lazily (`visit` may be a function) so nothing is written to the device before a
+  yes, and `countFromNow()` → `tracker.restart()` drops the seconds that passed before it.
+- Elsewhere nothing changed: on by default (legitimate interests), with the switch.
+- Tests: usage.test.js ("a yes first, in Europe"), and `tests/e2e/usage.e2e.js`, whose project is pinned to
+  `America/New_York` (CI runs in UTC, which asks first) while its Europe block uses `Europe/Berlin`.
+- The same day: `firestore.rules` gained regex whitelists for `ev`, `pv` keys and `err` (kept in step with
+  usageRules.js by `src/lib/rulesSync.test.js`) and locks `users/{uid}`; the unused `firebase` package was removed;
+  the contact form caps the message at 2,000 characters and the email at 254. The rules must be published in the
+  Firebase console by the owner to take effect.
+- The privacy page now covers what GDPR Art. 13 asks (who is responsible, the basis for each use, US transfers with
+  standard contractual clauses, retention, every right including objection, restriction and a copy, and complaint to
+  a regulator), answers "within a month", and says a child's message is answered once and deleted.
+  `docs/processing-record.md` is the Art. 30 record behind it (names no person); change both together.
+  `docs/permission-saheeh-international.md` is the owner's draft asking the translation's publisher for permission.
 
 ## WebGL scenes (`"renderer": "gl"`, from Chapter 4)
 

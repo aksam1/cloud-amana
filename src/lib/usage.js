@@ -11,6 +11,8 @@
 // The rules (kept deliberately narrow):
 //   · nothing is sent when the reader's browser asks sites not to track (Global Privacy Control,
 //     Do Not Track), or when the reader's own switch is off
+//   · in Europe (the EU, the EEA, the UK and Switzerland, judged from the browser's time zone on
+//     this device, never sent) nothing is counted or kept until the reader says yes
 //   · no cookie, no identifier, no address, no picture of the reader: a document holds a day, a
 //     part number, the device, the language, the site the reader came from, and what happened
 //   · never an answer, a reflection, a note, an email address, or anything the reader typed
@@ -67,10 +69,53 @@ export function machineAddress() {
   return false;
 }
 
+// ── Where a yes must come first ────────────────────────────────────────────────
+
+/**
+ * Time zones outside Europe/ that are still in the EU, the EEA or the UK: islands and territories. Every Europe/
+ * zone already counts, which takes in a few countries outside those laws too; asking there does no harm.
+ */
+const CONSENT_ZONES = new Set([
+  'Asia/Nicosia', 'Asia/Famagusta', // Cyprus
+  'Atlantic/Canary', 'Africa/Ceuta', // Spain
+  'Atlantic/Madeira', 'Atlantic/Azores', // Portugal
+  'Atlantic/Reykjavik', // Iceland
+  'Atlantic/Faroe', // Denmark
+  'Arctic/Longyearbyen', 'Atlantic/Jan_Mayen', // Norway
+  'Indian/Reunion', 'Indian/Mayotte', 'America/Guadeloupe', 'America/Martinique', 'America/Cayenne',
+  'America/St_Barthelemy', 'America/Marigot', // France
+]);
+
+/** The browser's time zone, read on this device only (it is never sent). */
+export function timeZone() {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Is the reader where the counts need a yes before anything is counted (ePrivacy Art. 5(3) and GDPR)?
+ * Judged from the time zone alone. When the zone says nothing about a place (none, UTC, GMT, Etc/…), it asks,
+ * to be safe.
+ */
+export function inConsentRegion(zone = timeZone()) {
+  const z = String(zone || '');
+  if (!z.includes('/') || z.startsWith('Etc/')) return true;
+  return z.startsWith('Europe/') || CONSENT_ZONES.has(z);
+}
+
+/** Must the reader answer before anything is counted? Only where a yes comes first, and only until they answer. */
+export function needsChoice(prefs = {}, zone = timeZone()) {
+  return inConsentRegion(zone) && prefs?.usageAsked !== true;
+}
+
 /** Why the counts are not being sent, in plain words (or '' when they are). */
-export function offReason(prefs = {}) {
+export function offReason(prefs = {}, zone = timeZone()) {
   if (trackingOff()) return 'Your browser asks sites not to track, so nothing is sent.';
   if (prefs && prefs.usage === false) return 'You turned the counts off.';
+  if (needsChoice(prefs, zone)) return 'Off until you turn them on.';
   if (machineAddress()) return 'Nothing is counted here.';
   return '';
 }
@@ -103,7 +148,8 @@ export function forgetUsage() {
  * A tracker for one page load. The sender is injected, so the rules can be tested with no
  * network at all: `send` is handed the body that would go out, and returns nothing.
  *
- * `allowed` is asked once per send. `visit` holds the small facts about this visit.
+ * `allowed` is asked once per send. `visit` holds the small facts about this visit: an object, or a function
+ * that is called once, at the first send, so nothing about the visit is read or kept before counting may begin.
  */
 export function createTracker({ send, now = () => Date.now(), allowed = () => true, visit = {} } = {}) {
   let part = 0;
@@ -112,17 +158,20 @@ export function createTracker({ send, now = () => Date.now(), allowed = () => tr
   let routes = {};
   let seconds = 0;
   let visibleSince = 0;
+  let facts = null;
+  const visitFacts = () => (facts ??= (typeof visit === 'function' ? visit() : visit) || {});
 
   /** The document for this part, as it would be sent. */
   function summary() {
+    const v = visitFacts();
     return buildDoc({
       now: now(),
       part,
-      device: visit.device || 'desktop',
-      lang: visit.lang || 'en',
-      ref: visit.ref || '',
-      app: !!visit.app,
-      ret: returningSince(visit.firstSeen || '', now()),
+      device: v.device || 'desktop',
+      lang: v.lang || 'en',
+      ref: v.ref || '',
+      app: !!v.app,
+      ret: returningSince(v.firstSeen || '', now()),
       seconds,
       routes,
       events,
@@ -168,6 +217,12 @@ export function createTracker({ send, now = () => Date.now(), allowed = () => tr
     }
   }
 
+  /** The reader has just said yes: count the seconds from now, not from when the page opened. */
+  function restart() {
+    seconds = 0;
+    if (visibleSince) visibleSince = now();
+  }
+
   /** Send what has happened since the last send. Does nothing when there is nothing to send. */
   function flush() {
     if (!allowed()) return false;
@@ -196,6 +251,7 @@ export function createTracker({ send, now = () => Date.now(), allowed = () => tr
     summary,
     resume,
     countVisible,
+    restart,
     get part() {
       return part;
     },
@@ -270,10 +326,20 @@ export function getTracker() {
         post(url, body);
       },
       allowed: () => usageAllowed(),
-      visit: visitFacts(),
+      // read at the first send, not now: before a yes (in Europe) not even the first-seen day is kept
+      visit: () => visitFacts(),
     });
   }
   return tracker;
+}
+
+/** The reader's saved preferences, read straight from this browser ({} when there are none). */
+function storedPrefs() {
+  try {
+    return JSON.parse(localStorage.getItem('amanah:v1') || 'null')?.prefs || {};
+  } catch {
+    return {};
+  }
 }
 
 /** May the counts be sent on this visit? */
@@ -281,13 +347,17 @@ export function usageAllowed() {
   if (!USAGE_ON) return false;
   if (!import.meta.env.VITE_FIREBASE_API_KEY || !import.meta.env.VITE_FIREBASE_PROJECT_ID) return false;
   if (trackingOff() || machineAddress()) return false;
-  try {
-    const state = JSON.parse(localStorage.getItem('amanah:v1') || 'null');
-    if (state?.prefs?.usage === false) return false;
-  } catch {
-    /* no stored state: go on */
-  }
+  const prefs = storedPrefs();
+  if (prefs.usage === false) return false;
+  // in Europe, a yes comes first: with no saved answer (or storage blocked), nothing is counted
+  if (needsChoice(prefs)) return false;
   return true;
+}
+
+/** The reader has just said yes: begin counting from this moment, with nothing from before it. */
+export function countFromNow() {
+  if (!USAGE_ON) return;
+  getTracker().restart();
 }
 
 /**

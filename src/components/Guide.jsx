@@ -7,7 +7,8 @@ import { FIRST_STORY, quranLink } from '../lib/site.js';
 import { GUIDE_PLACES, newcomer } from '../lib/discover.js';
 import { storyResume } from '../lib/sceneIndex.js';
 import { guiding, nextStep, stepCopy } from '../lib/journey.js';
-import { dismissHint, markFound, setPref, useStore } from '../lib/store.js';
+import { dismissHint, markFound, setPref, update, useStore } from '../lib/store.js';
+import { countFromNow, forgetUsage, needsChoice, trackingOff, usageAvailable } from '../lib/usage.js';
 import { useMode } from '../lib/words.js';
 import { Icon } from './Ornaments.jsx';
 import { Shell, SoundChoice, whereInStory } from './Pyramid.jsx';
@@ -240,6 +241,64 @@ function Way({ title, line, onClick, main = false, autoFocus = false }) {
 }
 
 /**
+ * The one question about the anonymous counts, asked only where a yes must come first (Europe: src/lib/usage.js)
+ * and only until it is answered. Nothing is counted before a yes; "No thanks" is as easy as "Yes". The answer can be
+ * changed at any time in Settings. Everywhere else the counts are on by default, with the switch in Settings, and
+ * this card never shows.
+ */
+function CountsChoice() {
+  const prefs = useStore((s) => s.prefs);
+  const [answer, setAnswer] = useState(null);
+  const ask = usageAvailable() && !trackingOff() && needsChoice(prefs);
+  if (!ask && !answer) return null;
+  const choose = (yes) => {
+    update((s) => {
+      s.prefs.usage = yes;
+      s.prefs.usageAsked = true;
+    });
+    if (yes) countFromNow();
+    else forgetUsage();
+    setAnswer(yes ? 'yes' : 'no');
+  };
+  return (
+    <section aria-labelledby="counts-q" className="mt-4 rounded-2xl border border-gold/30 bg-[#2a1d0c]/60 p-4">
+      <h3 id="counts-q" className="font-body text-[1.1rem] text-ivory">Share anonymous counts?</h3>
+      {answer ? (
+        <p className="mt-1 font-body text-[1rem] italic text-ivory/70" role="status">
+          {answer === 'yes' ? 'Thank you.' : 'Nothing will be counted.'} You can change this in Settings.
+        </p>
+      ) : (
+        <>
+          <p className="mt-1 font-body text-[1rem] leading-snug text-ivory/70">
+            Which pages and stories are opened, never what you answer or write, and nothing about who you are. Nothing is
+            counted unless you say yes.{' '}
+            <a href="#/privacy" onClick={(e) => { e.preventDefault(); go('/privacy'); }} className="text-gold-hi underline decoration-gold/50 underline-offset-4">
+              What is counted
+            </a>
+          </p>
+          {/* the two answers look the same: saying no is as easy, and as plain, as saying yes */}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {[
+              ['Yes, share counts', true],
+              ['No thanks', false],
+            ].map(([label, yes]) => (
+              <button
+                key={label}
+                type="button"
+                className="min-h-[44px] rounded-full border border-gold/50 bg-[#3c2a12]/50 px-4 font-body text-[1.02rem] text-gold-hi hover:border-gold-hi"
+                onClick={() => choose(yes)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+/**
  * The last step of How Amanah works. With the guide on (src/lib/journey.js) it hands the reader to the guide's next step,
  * usually the first story, and says plainly that the guide can be closed at any time. With it closed, it asks where
  * to start, as Begin does.
@@ -270,6 +329,7 @@ function Start({ up }) {
       <div className="mt-4">
         <SoundChoice />
       </div>
+      <CountsChoice />
       <p className="mt-4 font-body text-[1rem] italic text-ivory/55">
         {step ? 'You can close the guide whenever you like and pick it up again from Home, Journey or Settings.' : 'The guide waits on the home page, in Journey and in Settings.'}
       </p>

@@ -8,19 +8,67 @@ rules_version = '2';
 //                person can be smuggled in), no missing fields, and every value inside its
 //                allowed range. Nobody may read them except the owner.
 //   · daily/   — the owner's daily totals. The owner alone may read or write them.
-//   · users/   — a reader's own synced progress (the sync batch). Only that reader may read it
-//                or write it, and only the four fields it is allowed to have.
+//   · users/   — closed. Syncing progress between devices (the sync batch) is not built yet, so
+//                nothing may be read or written there by anyone.
 //   · anything else is denied outright.
 //
 // The create rule on ev/ is what keeps the counts anonymous: it accepts exactly the thirteen
 // fields buildDoc() in src/lib/usageRules.js produces, and nothing else. The chosen view (Muslim
-// or curious) is not one of them, so it can never be sent.
+// or curious) is not one of them, so it can never be sent. Each text field must also match the
+// shapes the app makes (whitelisted event names, page names, cleaned errors), so nobody can post
+// free text, an email address or junk through the public endpoint.
+//
+// Keep these in step with src/lib/usageRules.js: src/lib/rulesSync.test.js reads the patterns
+// below and checks that whatever buildDoc() makes is accepted, and that junk is refused.
+// The rules cannot loop over a list, so a list is joined into one string and matched once, and
+// the numbers in a map are checked place by place.
 service cloud.firestore {
   match /databases/{db}/documents {
 
     // The owner: the one account allowed to read the counts. The supervisor fills in the uid.
     function isOwner() {
       return request.auth != null && request.auth.uid == 'OWNER_UID';
+    }
+
+    // The events: whitelisted names only (the SHAPES in src/lib/usageRules.js), joined by commas.
+    function okEvents(ev) {
+      let event = '(scene[.](start|end):[a-z0-9-]{1,40}|scene[.]leave:[a-z0-9-]{1,40}:[0-9]{1,3}|lesson[.]done:[0-9]{1,3}/[0-9]{1,3}|q:[0-9]{1,3}/[0-9]{1,3}:[0-9]{1,3}:[01]|unit[.](start|done):[a-z0-9-]{1,40}|path[.]start:[a-z0-9-]{1,40}|placement[.]done|end[.]reached|install[.](prompt|done)|offline[.]chunk|backup[.](export|restore)|signin[.]done|sync[.]error|report[.]sent)';
+      return ev.join(',').matches('(' + event + '(,' + event + ')*)?');
+    }
+
+    // One page count: a whole number from 0 to 10000. Checked place by place (the rules cannot loop).
+    function okCount(vals, i) {
+      return vals.size() <= i || (vals[i] is int && vals[i] >= 0 && vals[i] <= 10000);
+    }
+    function okCountsFrom(vals, i) {
+      return okCount(vals, i) && okCount(vals, i + 1) && okCount(vals, i + 2) && okCount(vals, i + 3)
+        && okCount(vals, i + 4) && okCount(vals, i + 5) && okCount(vals, i + 6) && okCount(vals, i + 7)
+        && okCount(vals, i + 8) && okCount(vals, i + 9);
+    }
+
+    // The pages: up to 30 page names (lower-case words), each with its count.
+    function okRoutes(pv) {
+      let route = '[a-z0-9-]{1,24}';
+      return pv.size() <= 30
+        && pv.keys().join(',').matches('(' + route + '(,' + route + ')*)?')
+        && okCountsFrom(pv.values(), 0) && okCountsFrom(pv.values(), 10) && okCountsFrom(pv.values(), 20);
+    }
+
+    // One error: text of 140 characters at most.
+    function okError(errs, i) {
+      return errs.size() <= i || (errs[i] is string && errs[i].size() <= 140);
+    }
+
+    // The errors: up to five, cleaned as scrubError() cleans them. Plain printable characters only, with
+    // no '@' (so no email address), no run of four digits (so no code or phone number), and no web address.
+    function okErrors(errs) {
+      let printable = '[ -?A-~]*';
+      let text = errs.join('|');
+      return errs.size() <= 5
+        && okError(errs, 0) && okError(errs, 1) && okError(errs, 2) && okError(errs, 3) && okError(errs, 4)
+        && text.matches(printable)
+        && !text.matches('.*[0-9]{4}.*')
+        && !text.matches('.*[hH][tT][tT][pP][sS]?://.*');
     }
 
     match /ev/{id} {
@@ -42,12 +90,12 @@ service cloud.firestore {
         request.resource.data.p >= 0 && request.resource.data.p <= 1000 &&
         // the kind of device
         request.resource.data.dev in ['phone', 'tablet', 'desktop'] &&
-        // the browser language: two letters at most
+        // the browser language: two lower-case letters, or nothing
         request.resource.data.lang is string &&
-        request.resource.data.lang.size() <= 2 &&
-        // the host name of the site the reader came from: no path, no query
+        request.resource.data.lang.matches('([a-z]{2})?') &&
+        // the host name of the site the reader came from: no path, no query, nothing but a name
         request.resource.data.ref is string &&
-        request.resource.data.ref.size() <= 64 &&
+        request.resource.data.ref.matches('([a-z0-9.-]{1,64})?') &&
         // whether the app runs installed
         request.resource.data.app is bool &&
         // how long ago this browser was first here, as a word
@@ -57,13 +105,14 @@ service cloud.firestore {
         request.resource.data.sec >= 0 && request.resource.data.sec <= 14400 &&
         // the pages that were opened, by name
         request.resource.data.pv is map &&
-        request.resource.data.pv.size() <= 30 &&
+        okRoutes(request.resource.data.pv) &&
         // the events, as whitelisted names
         request.resource.data.ev is list &&
         request.resource.data.ev.size() <= 120 &&
+        okEvents(request.resource.data.ev) &&
         // the failures, cleaned
         request.resource.data.err is list &&
-        request.resource.data.err.size() <= 5 &&
+        okErrors(request.resource.data.err) &&
         // when this document may be deleted: in the future, and no more than 100 days ahead
         request.resource.data.exp is timestamp &&
         request.resource.data.exp > request.time &&
@@ -78,13 +127,13 @@ service cloud.firestore {
       allow read, write: if isOwner();
     }
 
-    // A reader's own synced progress (the sync batch): only that reader.
+    // A reader's own synced progress: closed until the sync batch is built. Sign-in is switched on in
+    // this Firebase project, so an open rule here would let anyone who makes an account store anything
+    // at all. The sync batch reopens it for the signed-in reader alone, with a bound on the size of what
+    // is stored, and only after the reader's explicit consent (their progress says something about
+    // their faith, which GDPR Art. 9 treats as special).
     match /users/{uid} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['state', 'version', 'updatedAt', 'device'])
-        && request.resource.data.version == 1
-        && request.resource.data.state is map;
+      allow read, write: if false;
     }
 
     // Everything else: denied.

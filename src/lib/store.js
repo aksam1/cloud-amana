@@ -24,9 +24,12 @@ const DEFAULTS = {
   // pointers a reader has closed (hintId → true), so each one shows once
   // usage: the reader's own switch for the anonymous counts (off when set to false; the browser's own
   // Global Privacy Control or Do Not Track also stops them, whatever this says)
+  // usageAsked: true once the reader has answered for the counts, here or in Settings. Where a yes must come
+  // first (Europe, judged on this device from the time zone: src/lib/usage.js), nothing is counted until it is true,
+  // whatever `usage` says, because `usage: true` above is only a default and not an answer
   // unfold: places open as the story reaches them (false shows every place at once)
   // guide: how Amanah works (#/guide), 'done' or 'skipped' (null: not yet; a newcomer is taken into it, src/lib/discover.js)
-  prefs: { sound: false, auto: true, chronicle: true, mode: null, installAsked: false, taps: true, hints: {}, usage: true, unfold: true, guide: null },
+  prefs: { sound: false, auto: true, chronicle: true, mode: null, installAsked: false, taps: true, hints: {}, usage: true, usageAsked: false, unfold: true, guide: null },
 };
 
 function load() {

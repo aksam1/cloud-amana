@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { go } from '../lib/router.js';
 import { ambience } from '../lib/audio.js';
-import { countsOf, deleteAllData, exportState, mergeStates, replaceState, resetProgress, setPref, useStore, validateBackup } from '../lib/store.js';
+import { countsOf, deleteAllData, exportState, mergeStates, replaceState, resetProgress, setPref, update, useStore, validateBackup } from '../lib/store.js';
 import { IS_WEB, cacheEverything, canInstall, isCachedFully, promptInstall, standalone, storageSize, watchForInstall } from '../lib/pwa.js';
-import { forgetUsage, track, trackingOff, usageAvailable } from '../lib/usage.js';
+import { countFromNow, forgetUsage, needsChoice, track, trackingOff, usageAvailable } from '../lib/usage.js';
 import { quranLink } from '../lib/site.js';
 import { nOf } from '../lib/words.js';
 import { seenCount } from '../lib/sceneIndex.js';
@@ -168,10 +168,12 @@ export default function Settings() {
 
   // The anonymous counts (web build only, and only when there is a project to send them to).
   // The reader's own switch is off only when their browser asks sites not to track: in that case
-  // the switch shows off and cannot be turned on (and the line says why).
+  // the switch shows off and cannot be turned on (and the line says why). In Europe it shows off until the reader
+  // turns it on, here or in the guide (src/lib/usage.js: needsChoice).
   const counting = usageAvailable();
   const blocked = trackingOff();
-  const usageOn = counting && prefs.usage !== false && !blocked;
+  const unanswered = needsChoice(prefs);
+  const usageOn = counting && prefs.usage !== false && !blocked && !unanswered;
 
   return (
     <Shell here="about" back="/">
@@ -389,12 +391,20 @@ export default function Settings() {
               on={usageOn}
               disabled={blocked}
               onChange={(v) => {
-                setPref('usage', v);
-                if (!v) forgetUsage();
+                update((s) => {
+                  s.prefs.usage = v;
+                  s.prefs.usageAsked = true;
+                });
+                if (v) countFromNow();
+                else forgetUsage();
               }}
             />
             <p className="mt-2 font-body text-[1rem] italic leading-snug text-ivory/55">
-              {blocked ? 'Your browser asks sites not to track, so nothing is sent.' : 'Counts of what is used, never what you answer or write.'}
+              {blocked
+                ? 'Your browser asks sites not to track, so nothing is sent.'
+                : unanswered
+                  ? 'Off until you turn it on. Counts of what is used, never what you answer or write.'
+                  : 'Counts of what is used, never what you answer or write.'}
             </p>
           </>
         )}

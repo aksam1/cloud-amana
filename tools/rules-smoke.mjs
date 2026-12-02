@@ -20,8 +20,11 @@
 //     · an `ev` document with one extra field
 //     · an `ev` document carrying the reader's chosen view
 //     · an `ev` document with 121 events
+//     · an `ev` document with an event name that is not whitelisted, or free text in an error
+//       (an '@', a web address, a run of four digits), a bad page name, a page count that is not a
+//       number, or a referrer with a path
 //     · a read of an `ev` document (only the owner may read)
-//     · a read of `users/x` without signing in
+//     · a read of `users/x` without signing in, and a write to `users/` (closed until the sync batch)
 //     · a write to `daily`
 import { buildDoc, toFirestore } from '../src/lib/usageRules.js';
 
@@ -118,6 +121,25 @@ const manyEvents = {
 };
 const withMany = await create('ev', manyEvents);
 check('an ev document with 121 events is refused', !withMany.ok, `status ${withMany.status}`);
+
+/** A valid document with one field replaced by hand: each of these the rules must refuse. */
+const tampered = [
+  ['an event name that is not whitelisted', { ev: { arrayValue: { values: [{ stringValue: 'hello world' }] } } }],
+  ['an email address in an error', { err: { arrayValue: { values: [{ stringValue: 'write to a@b.com' }] } } }],
+  ['a web address in an error', { err: { arrayValue: { values: [{ stringValue: 'see https://x.y/z' }] } } }],
+  ['a run of four digits in an error', { err: { arrayValue: { values: [{ stringValue: 'code 5551234' }] } } }],
+  ['a page name with odd characters', { pv: { mapValue: { fields: { 'Bad Key': { integerValue: '1' } } } } }],
+  ['a page count that is text', { pv: { mapValue: { fields: { scene: { stringValue: '1' } } } } }],
+  ['a page count over 10000', { pv: { mapValue: { fields: { scene: { integerValue: '20000' } } } } }],
+  ['a referrer with a path', { ref: { stringValue: 'evil.com/path' } }],
+];
+for (const [what, change] of tampered) {
+  const res = await create('ev', { ...validFields(), ...change });
+  check(`an ev document with ${what} is refused`, !res.ok, `status ${res.status}`);
+}
+
+const userWrite = await create('users', { state: { mapValue: { fields: {} } }, version: { integerValue: '1' } });
+check('a user document cannot be written', !userWrite.ok, `status ${userWrite.status}`);
 
 const evRead = await read(`ev/${newId()}`);
 check('an ev document cannot be read without signing in', !evRead.ok, `status ${evRead.status}`);

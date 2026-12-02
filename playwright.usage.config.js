@@ -20,7 +20,9 @@ export default defineConfig({
   retries: 0,
   reporter: 'list',
   use: { baseURL, trace: 'retain-on-failure', launchOptions },
-  projects: [{ name: 'usage', use: { ...devices['Pixel 7'], launchOptions } }],
+  // A US time zone, so the counts are on by default whatever machine runs this (CI runs in UTC, which is asked
+  // first, like Europe). The Europe tests set their own zone.
+  projects: [{ name: 'usage', use: { ...devices['Pixel 7'], timezoneId: 'America/New_York', launchOptions } }],
   // The web build first (into its own folder), then the built app is served. The build must
   // finish before the server starts, so the two are chained in one command.
   webServer: {

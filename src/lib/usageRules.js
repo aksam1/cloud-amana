@@ -108,6 +108,11 @@ export function deviceKind(width = 0, coarse = false) {
   return 'desktop';
 }
 
+/** What a host name and a page name may hold, and the largest page count (the Firestore rules check the same). */
+const HOST = /^[a-z0-9.-]{1,64}$/;
+const ROUTE = /^[a-z0-9-]{1,24}$/;
+export const MAX_COUNT = 10000;
+
 /**
  * The site the reader came from, as a host name only, and only when it is another site.
  * The path, the query and the reader's address are never kept.
@@ -117,17 +122,39 @@ export function referrerHost(referrer, here) {
   try {
     const u = new URL(referrer);
     if (!u.hostname || u.hostname === here) return '';
-    return u.hostname.replace(/^www\./, '');
+    const host = u.hostname.replace(/^www\./, '').slice(0, 64);
+    // a plain host name only (the Firestore rules refuse anything else): no address like [::1], no odd characters
+    return HOST.test(host) ? host : '';
   } catch {
     return '';
   }
 }
 
-/** The route the reader is on, as its name only: the first part of the address, never the whole thing. */
+/**
+ * The route the reader is on, as its name only: the first part of the address, never the whole thing.
+ * Only a plain lower-case name is kept, so an address someone typed (#/my@email) is never counted.
+ */
 export function routeName(hash = '') {
   const path = String(hash).replace(/^#/, '').split('?')[0];
   const first = path.split('/').filter(Boolean)[0];
-  return first ? first.slice(0, 24) : '';
+  const name = first ? first.slice(0, 24) : '';
+  return ROUTE.test(name) ? name : '';
+}
+
+/**
+ * The last pass over an error's text: no web address, no email address, no run of four digits, and
+ * nothing but plain printable characters (no '@', no line breaks, no letters a reader's own language
+ * might carry a name in). The Firestore rules refuse a document whose errors break any of these.
+ */
+export function plainText(text) {
+  return String(text ?? '')
+    .replace(/https?:\/\/\S*/gi, 'url')
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, 'email')
+    .replace(/\d[\d-]{3,}/g, 'n')
+    .replace(/\s+/g, ' ')
+    .replace(/[^\x20-\x3F\x41-\x7E]/gu, '?') // printable ASCII, leaving out '@' (0x40)
+    .trim()
+    .slice(0, MAX_ERROR_LEN);
 }
 
 // The view the reader chose (Muslim or curious) is never counted: it says something about a person's faith,
@@ -139,18 +166,14 @@ export function routeName(hash = '') {
  */
 export function scrubError(error) {
   const raw = typeof error === 'string' ? error : `${error?.name || 'Error'}: ${error?.message || ''}`;
-  return raw
-    // a browser's own message quotes what it choked on ("Unexpected token 'I', "I prayed f"... is not valid
-    // JSON"): that could be a reader's note, so quoted text goes, except a short single-quoted name ('size')
-    .replace(/"[^"]*"?/g, '"…"')
-    .replace(/`[^`]*`?/g, '`…`')
-    .replace(/'[^']*'/g, (m) => (m.length <= 26 && !/\s/.test(m) ? m : "'…'"))
-    .replace(/https?:\/\/\S+/g, 'url')
-    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, 'email')
-    .replace(/\d[\d-]{3,}/g, 'n')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, MAX_ERROR_LEN);
+  // a browser's own message quotes what it choked on ("Unexpected token 'I', "I prayed f"... is not valid
+  // JSON"): that could be a reader's note, so quoted text goes, except a short single-quoted name ('size').
+  // plainText() then takes out addresses, codes and anything that is not plain printable text.
+  const unquoted = raw
+    .replace(/"[^"]*"?/g, '"..."')
+    .replace(/`[^`]*`?/g, '`...`')
+    .replace(/'[^']*'/g, (m) => (m.length <= 26 && !/\s/.test(m) ? m : "'...'"));
+  return plainText(unquoted);
 }
 
 /**
@@ -159,23 +182,25 @@ export function scrubError(error) {
  */
 export function buildDoc({ now = Date.now(), part = 0, device = 'desktop', lang = 'en', ref = '', app = false, ret = 'new', seconds = 0, routes = {}, events = [], errors = [], ttlDays = TTL_DAYS } = {}) {
   const sec = Math.max(0, Math.min(MAX_SECONDS, Math.round(Number(seconds) / 10) * 10));
-  const ev = (events || []).filter((e) => typeof e === 'string' && e.length > 0 && e.length <= MAX_EVENT_LEN).slice(0, MAX_EVENTS);
-  const err = (errors || []).filter((e) => typeof e === 'string' && e.length > 0).map((e) => e.slice(0, MAX_ERROR_LEN)).slice(0, MAX_ERRORS);
+  // Every field is held to what the Firestore rules accept, so a document the app makes is never refused.
+  const ev = (events || []).filter(isAllowedEvent).slice(0, MAX_EVENTS);
+  const err = (errors || []).filter((e) => typeof e === 'string' && e.length > 0).map(plainText).filter(Boolean).slice(0, MAX_ERRORS);
   const pv = {};
   let n = 0;
   for (const [k, v] of Object.entries(routes || {})) {
     if (n >= MAX_ROUTES) break;
-    if (!k || k.length > 24) continue;
-    pv[k] = Math.max(0, Number(v) || 0);
+    if (!ROUTE.test(k)) continue;
+    pv[k] = Math.min(MAX_COUNT, Math.max(0, Math.round(Number(v)) || 0));
     n += 1;
   }
+  const host = String(ref || '').toLowerCase().slice(0, 64);
   return {
     v: USAGE_VERSION,
     d: today(now),
-    p: Math.max(0, Math.round(Number(part) || 0)),
+    p: Math.min(1000, Math.max(0, Math.round(Number(part) || 0))),
     dev: ['phone', 'tablet', 'desktop'].includes(device) ? device : 'desktop',
     lang: /^[a-z]{2}$/.test(String(lang || '').slice(0, 2)) ? String(lang).slice(0, 2) : '',
-    ref: String(ref || '').slice(0, 64),
+    ref: HOST.test(host) ? host : '',
     app: !!app,
     ret: RETURNS.includes(ret) ? ret : 'new',
     sec,

@@ -5,6 +5,7 @@
 //   · one record per page-part, holding exactly the thirteen fields the Firestore rules accept
 //   · never the chosen view, never anything typed, never an email address
 //   · nothing at all when the reader turns the counts off, or the browser sends Global Privacy Control
+//   · in Europe (judged by the time zone, on the device), nothing at all until the reader says yes
 import { expect, test } from '@playwright/test';
 import { skipOpening } from './opening.js';
 
@@ -118,6 +119,10 @@ test('turning the counts off in Settings sends nothing, and forgets the first da
   await page.goto('/#/settings');
   const share = page.getByRole('switch', { name: 'Share anonymous usage counts' });
   await expect(share).toHaveAttribute('aria-checked', 'true');
+  // the first day is kept only once a record is made (src/lib/usage.js reads the visit lazily)
+  expect(await page.evaluate(() => localStorage.getItem('amanah:firstSeen'))).toBeNull();
+  await flush(page);
+  expect(await sent(page)).toHaveLength(1);
   expect(await page.evaluate(() => localStorage.getItem('amanah:firstSeen'))).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 
   await share.click();
@@ -126,7 +131,7 @@ test('turning the counts off in Settings sends nothing, and forgets the first da
 
   await goHash(page, '#/about');
   await flush(page);
-  expect(await sent(page)).toHaveLength(0);
+  expect(await sent(page)).toHaveLength(1);
 
   // it stays off on the next visit
   await page.reload();
@@ -148,4 +153,78 @@ test('a browser that sends Global Privacy Control sends nothing, and Settings sa
   await goHash(page, '#/about');
   await flush(page);
   expect(await sent(page)).toHaveLength(0);
+});
+
+test.describe('in Europe, a yes comes first', () => {
+  test.use({ timezoneId: 'Europe/Berlin' });
+
+  test('nothing is sent or kept until the reader turns the counts on in Settings', async ({ page }) => {
+    await page.goto('/#/settings');
+    const share = page.getByRole('switch', { name: 'Share anonymous usage counts' });
+    await expect(share).toHaveAttribute('aria-checked', 'false');
+    await expect(share).toBeEnabled();
+    await expect(page.getByText(/^Off until you turn it on\./)).toBeVisible();
+
+    await goHash(page, '#/about');
+    await flush(page);
+    expect(await sent(page)).toHaveLength(0);
+    expect(await page.evaluate(() => localStorage.getItem('amanah:firstSeen'))).toBeNull();
+
+    await goHash(page, '#/settings');
+    await share.click();
+    await expect(share).toHaveAttribute('aria-checked', 'true');
+    await goHash(page, '#/privacy');
+    await flush(page);
+    const out = await sent(page);
+    expect(out).toHaveLength(1);
+    // only what came after the yes is counted, and the time zone itself never leaves
+    const pages = Object.keys(out[0].fields.pv.mapValue.fields);
+    expect(pages).toContain('privacy');
+    expect(pages).not.toContain('about');
+    expect(out[0].text).not.toMatch(/Europe|Berlin/);
+    expect(await page.evaluate(() => localStorage.getItem('amanah:firstSeen'))).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  test('How Amanah works asks once; "No thanks" sends nothing and is remembered', async ({ page }) => {
+    await page.goto('/#/guide?step=start');
+    const ask = page.getByRole('region', { name: 'Share anonymous counts?' });
+    await expect(ask).toBeVisible();
+    const yes = ask.getByRole('button', { name: 'Yes, share counts' });
+    const no = ask.getByRole('button', { name: 'No thanks' });
+    // saying no is as plain as saying yes: the same size and the same look
+    const [y, n] = await Promise.all([yes, no].map((b) => b.evaluate((el) => [el.className, el.offsetHeight])));
+    expect(n[0]).toBe(y[0]);
+    expect(n[1]).toBe(y[1]);
+    expect(y[1]).toBeGreaterThanOrEqual(44);
+
+    await no.click();
+    await expect(ask.getByRole('status')).toHaveText('Nothing will be counted. You can change this in Settings.');
+    await goHash(page, '#/about');
+    await flush(page);
+    expect(await sent(page)).toHaveLength(0);
+
+    // answered: the question is not asked again, and Settings shows the plain switch, off
+    await page.reload();
+    await goHash(page, '#/guide?step=start');
+    await expect(page.getByRole('region', { name: 'Share anonymous counts?' })).toHaveCount(0);
+    await goHash(page, '#/settings');
+    await expect(page.getByRole('switch', { name: 'Share anonymous usage counts' })).toHaveAttribute('aria-checked', 'false');
+    await expect(page.getByText(/^Off until you turn it on\./)).toHaveCount(0);
+  });
+
+  test('a yes in How Amanah works starts the counts from that moment', async ({ page }) => {
+    await page.goto('/#/about');
+    await goHash(page, '#/guide?step=start');
+    const ask = page.getByRole('region', { name: 'Share anonymous counts?' });
+    await ask.getByRole('button', { name: 'Yes, share counts' }).click();
+    await expect(ask.getByRole('status')).toHaveText('Thank you. You can change this in Settings.');
+    await goHash(page, '#/privacy');
+    await flush(page);
+    const out = await sent(page);
+    expect(out).toHaveLength(1);
+    const pages = Object.keys(out[0].fields.pv.mapValue.fields);
+    expect(pages).toContain('privacy');
+    expect(pages).not.toContain('about');
+    expect(out[0].fields.ret.stringValue).toBe('new');
+  });
 });

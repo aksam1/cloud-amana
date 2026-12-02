@@ -12,7 +12,7 @@ import {
   scrubError,
   toFirestore,
 } from './usageRules.js';
-import { createTracker, machineAddress, offReason, trackingOff, USAGE_TEST, usageAvailable } from './usage.js';
+import { createTracker, inConsentRegion, machineAddress, needsChoice, offReason, trackingOff, USAGE_TEST, usageAvailable } from './usage.js';
 
 /** A tracker that keeps what it would have sent, so a test can look at it. */
 function trackerWith({ allowed = () => true, visit = {} } = {}) {
@@ -197,8 +197,10 @@ describe('the tracker', () => {
   });
 
   it("says why it is not counting", () => {
-    expect(offReason({ usage: false })).toMatch(/turned the counts off/i);
-    expect(offReason({ usage: true })).toBe('');
+    expect(offReason({ usage: false }, 'America/New_York')).toMatch(/turned the counts off/i);
+    expect(offReason({ usage: true }, 'America/New_York')).toBe('');
+    expect(offReason({ usage: true }, 'Europe/Paris')).toMatch(/until you turn them on/i);
+    expect(offReason({ usage: true, usageAsked: true }, 'Europe/Paris')).toBe('');
   });
 
   it("knows a test browser from a reader", () => {
@@ -219,13 +221,75 @@ describe('the tracker', () => {
 describe('the gates', () => {
   it("sends nothing when the browser asks sites not to track", () => {
     // Global Privacy Control and Do Not Track are honoured: offReason() says why.
-    expect(offReason({ usage: true })).toBe('');
-    expect(offReason({ usage: false })).toMatch(/turned the counts off/i);
+    expect(offReason({ usage: true }, 'America/Chicago')).toBe('');
+    expect(offReason({ usage: false }, 'America/Chicago')).toMatch(/turned the counts off/i);
   });
 
   it("has a test flag that skips only the machine and the test browser", () => {
     // the flag is read from the build; in a test run it is off, so the machine check still applies
     expect(typeof USAGE_TEST).toBe('boolean');
     expect(typeof usageAvailable()).toBe('boolean');
+  });
+});
+
+describe('a yes first, in Europe', () => {
+  it("knows where a yes must come first, from the time zone alone", () => {
+    const asks = [
+      'Europe/Berlin', 'Europe/London', 'Europe/Dublin', 'Europe/Zurich', 'Europe/Oslo', 'Asia/Nicosia', 'Atlantic/Canary',
+      'Atlantic/Azores', 'Atlantic/Reykjavik', 'Indian/Reunion', 'America/Martinique', 'Arctic/Longyearbyen',
+      // a zone that says nothing about a place: ask, to be safe
+      '', 'UTC', 'GMT', 'Etc/UTC', 'Etc/GMT+1', null,
+    ];
+    const free = ['America/New_York', 'America/Los_Angeles', 'Asia/Karachi', 'Asia/Jakarta', 'Africa/Cairo', 'Australia/Sydney', 'America/Toronto'];
+    for (const z of asks) expect([z, inConsentRegion(z)]).toEqual([z, true]);
+    for (const z of free) expect([z, inConsentRegion(z)]).toEqual([z, false]);
+  });
+
+  it("asks until the reader answers, and only there", () => {
+    expect(needsChoice({ usage: true }, 'Europe/Madrid')).toBe(true); // `usage: true` is only the default
+    expect(needsChoice({}, 'Europe/Madrid')).toBe(true);
+    expect(needsChoice({ usage: true, usageAsked: true }, 'Europe/Madrid')).toBe(false);
+    expect(needsChoice({ usage: false, usageAsked: true }, 'Europe/Madrid')).toBe(false);
+    expect(needsChoice({ usage: true }, 'America/Denver')).toBe(false);
+  });
+
+  it("reads nothing about the visit until the first send", () => {
+    let reads = 0;
+    let allowed = false;
+    const sent = [];
+    const t = createTracker({
+      send: (b) => sent.push(b),
+      allowed: () => allowed,
+      visit: () => {
+        reads += 1;
+        return { device: 'tablet', firstSeen: '2026-11-01' };
+      },
+      now: () => Date.parse('2026-11-19T12:00:00Z'),
+    });
+    t.track('scene.start', 'heavens');
+    t.trackRoute('#/scene/heavens');
+    expect(t.flush()).toBe(false);
+    expect(reads).toBe(0); // before a yes, not even the first-seen day is read (or written)
+    allowed = true;
+    t.track('scene.start', 'heavens');
+    expect(t.flush()).toBe(true);
+    t.track('scene.end', 'heavens');
+    t.flush();
+    expect(reads).toBe(1); // read once, at the first send
+    expect(sent).toHaveLength(2);
+    expect(sent[0].fields.dev.stringValue).toBe('tablet');
+    expect(sent[0].fields.ev.arrayValue.values.map((v) => v.stringValue)).toEqual(['scene.start:heavens']); // nothing from before
+  });
+
+  it("counts the seconds from the yes, not from when the page opened", () => {
+    let time = Date.parse('2026-11-19T12:00:00Z');
+    const sent = [];
+    const t = createTracker({ send: (b) => sent.push(b), now: () => time });
+    t.resume();
+    time += 300_000; // five minutes on the page before the yes
+    t.restart();
+    time += 60_000; // one minute after it
+    expect(t.flush()).toBe(true);
+    expect(sent[0].fields.sec.integerValue).toBe('60');
   });
 });
