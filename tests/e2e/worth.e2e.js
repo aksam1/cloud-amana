@@ -17,6 +17,16 @@ test('a reader is appraised, reads why, changes an answer and can erase it all',
   await page.getByRole('button', { name: 'Begin the appraisal' }).click();
 
   await expect(page.getByText('Part 1 of 4')).toBeVisible();
+  const score = page.getByTestId('worth-score');
+  await expect(score).toHaveText('1,000');
+  await question(page, 'sincerity').getByRole('button', { name: /even if no one/ }).click();
+  // every tap answers back: the score moves, and the reason opens under the answer
+  await expect(score).toHaveText('1,100');
+  await expect(question(page, 'sincerity').getByRole('button', { name: /Allah loves this/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(question(page, 'sincerity').getByText(/weighed by who it was for/)).toBeVisible();
+  // tapping the answer again takes it back, and the score with it
+  await question(page, 'sincerity').getByRole('button', { name: /even if no one/ }).click();
+  await expect(score).toHaveText('1,000');
   await question(page, 'sincerity').getByRole('button', { name: /even if no one/ }).click();
   await page.getByRole('button', { name: 'Save and continue' }).click();
   await expect(page.getByText('Part 2 of 4')).toBeVisible();
@@ -33,6 +43,9 @@ test('a reader is appraised, reads why, changes an answer and can erase it all',
   // 1,000 to start, +100, +100, −100
   await expect(page.getByRole('heading', { name: /You are worth\s*1,100/ })).toBeVisible();
   await expect(page.getByText('Not for sale')).toBeVisible();
+  // the four counts open to show what is in them
+  await page.getByRole('button', { name: /He hates/ }).click();
+  await expect(page.getByRole('link', { name: 'Quarrelling', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Share on X' })).toHaveAttribute('href', /twitter\.com\/intent/);
   const receipt = page.getByRole('region', { name: 'Every point accounted for' });
   await receipt.getByText('Character', { exact: true }).click();

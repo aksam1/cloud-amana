@@ -437,7 +437,7 @@ function Check({ data, say, firsts, setFirsts, onNext }) {
               onClick={() => pick(k)}
               disabled={picked !== null}
               className={`flex min-h-[50px] items-center justify-between gap-3 rounded-lg border px-4 py-2 text-left font-body text-[1.05rem] text-ink ${
-                state === 'right' ? 'border-[#3f6b2a] bg-[#3f6b2a]/12' : state === 'wrong' ? 'border-blood/60 bg-blood/8' : 'border-[#8a6a4e]/45 enabled:hover:bg-black/5'
+                state === 'right' ? 'answer-right border-[#3f6b2a] bg-[#3f6b2a]/12' : state === 'wrong' ? 'answer-wrong border-blood/60 bg-blood/8' : 'border-[#8a6a4e]/45 enabled:hover:bg-black/5'
               }`}
             >
               {say(o)}

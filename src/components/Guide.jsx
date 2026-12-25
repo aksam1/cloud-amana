@@ -201,7 +201,7 @@ function Question({ picked, onPick }) {
               data-tap="on"
               onClick={() => onPick(k)}
               className={`flex min-h-[48px] items-center justify-between gap-3 rounded-lg border px-4 py-2 text-left font-body text-[1.08rem] transition-colors ${
-                state === 'right' ? 'border-[#7fae5a] bg-[#3f6b2a]/30 text-ivory' : state === 'wrong' ? 'border-blood/70 bg-blood/15 text-ivory/80' : 'border-gold/35 text-ivory/90 hover:border-gold-hi disabled:opacity-60'
+                state === 'right' ? 'answer-right border-[#7fae5a] bg-[#3f6b2a]/30 text-ivory' : state === 'wrong' ? 'answer-wrong border-blood/70 bg-blood/15 text-ivory/80' : 'border-gold/35 text-ivory/90 hover:border-gold-hi disabled:opacity-60'
               }`}
             >
               {o}

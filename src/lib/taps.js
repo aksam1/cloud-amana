@@ -9,7 +9,7 @@
 import { ambience } from './audio.js';
 import { getState } from './store.js';
 
-const SEL = 'button, a[href], [role="button"], [role="switch"], [role="radio"], [role="tab"], summary, [data-tap]';
+export const SEL = 'button, a[href], [role="button"], [role="switch"], [role="radio"], [role="tab"], summary, [data-tap]';
 
 /** Which click a pressed element makes, or null for none. Pure, so it can be tested without audio. */
 export function tapKind(el) {

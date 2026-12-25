@@ -8,7 +8,7 @@ import { inMode, useMode } from '../lib/words.js';
 import { go } from '../lib/router.js';
 import { download, FIRST_STORY, quranLink, share, shareMessage } from '../lib/site.js';
 import { SCENES, seenCount, storyResume } from '../lib/sceneIndex.js';
-import { CHAPTERS, climb, completed, DISCLAIMER, HISTORY_PARTS, lessonsWaiting, levelById, LEVELS, partName, pathOf, placementQuestions, placementResult, playable, PLAYABLE, SCALE, SCENE_COUNT, STORY_PARTS, unitById, UNITS, unitStatus } from '../lib/pyramid.js';
+import { CHAPTERS, climb, completed, DISCLAIMER, HISTORY_PARTS, lessonsWaiting, levelById, LEVELS, maxPoints, partName, pathOf, placementQuestions, placementResult, playable, PLAYABLE, SCALE, SCENE_COUNT, STORY_PARTS, unitById, UNITS, unitStatus } from '../lib/pyramid.js';
 import { GeoField, Icon, Rule } from './Ornaments.jsx';
 import { ModePicker } from './ModePicker.jsx';
 import InstallInvite from './InstallInvite.jsx';
@@ -1171,8 +1171,9 @@ function Placement() {
           <span key={x.id} className={`h-1 flex-1 rounded-full ${k < i ? 'bg-gold' : k === i ? 'bg-gold-hi' : 'bg-ivory/15'}`} />
         ))}
       </div>
+      <Filling questions={questions} answers={answers} />
       <AnimatePresence mode="wait">
-        <motion.section key={q.id} className="mt-6 flex flex-1 flex-col" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.28 }}>
+        <motion.section key={q.id} className="mt-4 flex flex-1 flex-col" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.28 }}>
           <p className="font-body text-[1.08rem] italic text-gold/85">
             Question {i + 1} of {questions.length}
           </p>
@@ -1211,6 +1212,25 @@ function Placement() {
         </motion.section>
       </AnimatePresence>
     </Shell>
+  );
+}
+
+/** A small pyramid that fills as the reflection is answered. It only grows, and it is not a grade: decoration. */
+function Filling({ questions, answers }) {
+  return (
+    <div className="mt-3 flex flex-col items-center gap-1" aria-hidden="true">
+      {[...LEVELS].reverse().map((l, k) => {
+        const mine = questions.filter((x) => x.level === l.id);
+        const got = mine.reduce((n, x) => n + (answers[x.id] || 0), 0);
+        const most = mine.reduce((n, x) => n + maxPoints(x), 0);
+        return (
+          <div key={l.id} className="relative h-7 overflow-hidden rounded-md border border-gold/35 bg-black/30" style={{ width: `${44 + k * 24}%` }}>
+            <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 bg-gradient-to-t from-[#8a6425] to-[#c8913e]/80 transition-[width] duration-500" style={{ width: `${most ? (got / most) * 100 : 0}%` }} />
+            <span className="relative block text-center font-body text-[0.98rem] font-semibold leading-[1.7rem] text-ivory">{l.title}</span>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

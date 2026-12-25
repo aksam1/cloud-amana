@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { animate, motion, useReducedMotion } from 'motion/react';
 import ayahs from '../data/ayahs.json';
 import hadithData from '../data/hadith.json';
 import { clearWorth, saveWorthAnswer, useStore } from '../lib/store.js';
@@ -7,7 +8,7 @@ import { go } from '../lib/router.js';
 import { arabicWords } from '../lib/story.js';
 import { useTitle } from '../lib/title.js';
 import { WEB_SITE } from '../lib/site.js';
-import { FACTORS, SECTIONS, START, VERDICTS, answeredCount, appraise, asked, factorById, lineFor, signed } from '../lib/worth.js';
+import { FACTORS, SECTIONS, START, VERDICTS, answeredCount, appraise, asked, factorById, factorsIn, lineFor, signed } from '../lib/worth.js';
 import { storyPicture } from '../lib/worthPicture.js';
 import { Icon } from './Ornaments.jsx';
 import { Disclaimer, Shell } from './Pyramid.jsx';
@@ -19,6 +20,30 @@ const QUIET = 'font-body text-[1.02rem] italic leading-snug text-ivory/65';
 const CARD = 'rounded-2xl border border-gold/30 bg-black/30 p-4';
 const LINK = 'inline-flex min-h-[44px] min-w-[44px] items-center font-body text-[1rem] font-semibold text-gold-hi underline decoration-gold/40 underline-offset-4';
 const tone = (n) => (n > 0 ? 'text-[#9fd89a]' : n < 0 ? 'text-[#ff9a85]' : 'text-ivory/55');
+
+/** A number that runs to its new value (at once with reduced motion). `from` is where it starts when first shown. */
+function useCount(target, from = target) {
+  const still = useReducedMotion();
+  const [shown, setShown] = useState(from);
+  const at = useRef(from);
+  useEffect(() => {
+    if (still) {
+      at.current = target;
+      setShown(target);
+      return undefined;
+    }
+    const run = animate(at.current, target, {
+      duration: 0.7,
+      ease: 'easeOut',
+      onUpdate: (v) => {
+        at.current = v;
+        setShown(Math.round(v));
+      },
+    });
+    return () => run.stop();
+  }, [target, still]);
+  return still ? target : shown;
+}
 
 /**
  * #/worth: "What are you worth to your Creator?" Four parts of optional questions, then a total with its whole
@@ -86,6 +111,11 @@ function Landing({ say, mode, answers }) {
               <span className="block font-body text-[0.98rem] italic text-gold/80">{`0${k + 1}`}</span>
               <span className="block font-display text-[1.2rem] font-semibold text-gold-hi">{s.name}</span>
               <span className="block font-body text-[1rem] leading-snug text-ivory/70">{say(s.line)}</span>
+              {done > 0 && (
+                <span className={`block font-body text-[0.98rem] ${answeredCount(answers, s.id) === factorsIn(s.id).length ? 'text-[#9fd89a]' : 'text-gold-hi'}`}>
+                  {answeredCount(answers, s.id)} of {factorsIn(s.id).length} answered
+                </span>
+              )}
             </button>
           </li>
         ))}
@@ -108,6 +138,27 @@ function Quiz({ say, mode, answers, section, focus }) {
   useEffect(() => {
     if (focus) document.getElementById(`q-${focus}`)?.scrollIntoView({ block: 'center' });
   }, [focus]);
+  const [pop, setPop] = useState(null); // the points rising off the answer just tapped
+  const [open, setOpen] = useState(focus || null); // the question whose reason is shown
+  const here = factorsIn(section);
+  const partDone = answeredCount(answers, section) === here.length;
+  const partPoints = here.reduce((n, f) => n + lineFor(f, answers).points, 0);
+
+  const choose = (f, i, on) => {
+    const value = on ? null : i;
+    const diff = lineFor(f, { ...answers, [f.id]: value }).points - lineFor(f, answers).points;
+    setPop({ id: f.id, i, diff, key: Date.now() });
+    setOpen(on ? null : f.id);
+    saveWorthAnswer(f.id, value);
+  };
+  // the next question in this part still waiting for an answer, or else the way on at the foot
+  const onward = (from) => {
+    const at = here.findIndex((f) => f.id === from);
+    const waiting = [...here.slice(at + 1), ...here.slice(0, at)].find((f) => lineFor(f, answers).index === null);
+    const to = document.getElementById(waiting ? `q-${waiting.id}` : 'worth-onward');
+    to?.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
   return (
     <>
       <p className="mt-2 font-body text-[1.02rem] italic text-gold/85">
@@ -115,24 +166,35 @@ function Quiz({ say, mode, answers, section, focus }) {
       </p>
       <h1 className={H1}>{part.name}</h1>
       <nav className="mt-3 grid grid-cols-4 gap-1" aria-label="Parts">
-        {SECTIONS.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            aria-current={s.id === section ? 'step' : undefined}
-            className={`min-h-[44px] rounded-lg border-b-2 px-1 font-body text-[1rem] font-semibold ${s.id === section ? 'border-gold-hi bg-gold/10 text-gold-hi' : 'border-gold/25 text-ivory/65'}`}
-            onClick={() => go(`/worth/quiz/${s.id}`)}
-          >
-            {s.name}
-          </button>
-        ))}
+        {SECTIONS.map((s) => {
+          const got = answeredCount(answers, s.id);
+          const all = factorsIn(s.id).length;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              aria-current={s.id === section ? 'step' : undefined}
+              className={`min-h-[48px] rounded-lg border-b-2 px-1 font-body text-[1rem] font-semibold leading-tight ${s.id === section ? 'border-gold-hi bg-gold/10 text-gold-hi' : 'border-gold/25 text-ivory/70'}`}
+              onClick={() => go(`/worth/quiz/${s.id}`)}
+            >
+              <span className="block">{s.name}</span>
+              <span className={`block text-[0.9rem] font-normal ${got === all ? 'text-[#9fd89a]' : 'text-ivory/65'}`}>
+                {got === all ? '✓ done' : `${got}/${all}`}
+              </span>
+            </button>
+          );
+        })}
       </nav>
-      <p className={`mt-3 ${QUIET}`}>Every answer is optional. A blank adds nothing. Tap again to clear.</p>
 
-      {FACTORS.filter((f) => f.section === section).map((f) => {
+      <Score say={say} answers={answers} />
+      <p className={`mt-2 ${QUIET}`}>Every answer is optional. A blank adds nothing. Tap again to clear.</p>
+
+      {here.map((f) => {
         const q = asked(f, mode);
+        const line = lineFor(f, answers);
+        const done = line.index !== null;
         return (
-          <fieldset key={f.id} id={`q-${f.id}`} className={`mt-3 ${CARD}`}>
+          <fieldset key={f.id} id={`q-${f.id}`} className={`mt-3 ${CARD} transition-colors ${done ? '!border-gold/70 !bg-black/45' : ''}`}>
             <legend className="sr-only">{say(q.ask)}</legend>
             <p className="font-body text-[1.2rem] font-semibold leading-snug text-ivory" aria-hidden="true">
               {say(q.ask)}
@@ -140,39 +202,119 @@ function Quiz({ say, mode, answers, section, focus }) {
             <div className="mt-3 grid gap-2">
               {q.options.map((o, i) => {
                 const on = answers[f.id] === i;
+                const points = VERDICTS[f.options[i].verdict].points;
+                const risen = pop && pop.id === f.id && pop.i === i ? pop : null;
                 return (
-                  <button key={i} type="button" aria-pressed={on} className={chip(on)} onClick={() => saveWorthAnswer(f.id, on ? null : i)}>
+                  <button
+                    key={i}
+                    type="button"
+                    aria-pressed={on}
+                    data-tap={on || points <= 0 ? 'off' : 'on'}
+                    className={`relative ${answer(on, points, done)}`}
+                    onClick={() => choose(f, i, on)}
+                  >
                     {say(o.text)}
+                    {risen && (
+                      <span key={risen.key} aria-hidden="true" className={`worth-pop pointer-events-none absolute top-1 right-3 rounded-full border border-current bg-[#120d0a] px-3 py-0.5 font-display text-[1.15rem] font-semibold ${tone(risen.diff)}`}>
+                        {signed(risen.diff)}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
+            {done && (
+              <Reason say={say} factor={f} line={line} shown={open === f.id} onToggle={() => setOpen(open === f.id ? null : f.id)} onNext={partDone ? null : () => onward(f.id)} />
+            )}
           </fieldset>
         );
       })}
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-        <button type="button" className="hud-btn" onClick={() => go(prev ? `/worth/quiz/${prev.id}` : '/worth')}>
-          <Icon name="back" className="h-4 w-4" />
-          Previous
-        </button>
-        <button type="button" className="btn-gold" onClick={() => go(next ? `/worth/quiz/${next.id}` : '/worth/result')} disabled={!next && !answeredCount(answers)}>
-          {next ? 'Save and continue' : 'Calculate my worth'}
-        </button>
+      <div id="worth-onward">
+        {partDone && (
+          <motion.p initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} className="mt-4 text-center font-display text-[1.2rem] font-semibold text-gold-hi" role="status">
+            {part.name} done: <span className={tone(partPoints)}>{signed(partPoints)}</span>
+          </motion.p>
+        )}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" className="hud-btn" onClick={() => go(prev ? `/worth/quiz/${prev.id}` : '/worth')}>
+            <Icon name="back" className="h-4 w-4" />
+            Previous
+          </button>
+          <button type="button" className={`btn-gold ${partDone ? 'worth-ready' : ''}`} onClick={() => go(next ? `/worth/quiz/${next.id}` : '/worth/result')} disabled={!next && !answeredCount(answers)}>
+            {next ? 'Save and continue' : 'Calculate my worth'}
+          </button>
+        </div>
       </div>
     </>
   );
 }
 
+/** The count so far, held at the top of the screen while the questions scroll under it. */
+function Score({ say, answers }) {
+  const { total, counts } = appraise(answers);
+  const shown = useCount(total);
+  return (
+    <div className="sticky top-1 z-30 mt-3 rounded-2xl border border-gold/60 bg-[#1b130b]/95 px-4 py-2 shadow-[0_10px_30px_-12px_#000] backdrop-blur">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="font-body text-[1.08rem] italic text-ivory/80">Your worth so far</span>
+        <span className="font-display text-[1.9rem] font-semibold leading-none text-gold-hi" aria-hidden="true" data-testid="worth-score">
+          {shown.toLocaleString('en-US')}
+        </span>
+      </div>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ivory/15" aria-hidden="true">
+        <div className="h-full rounded-full bg-gradient-to-r from-[#c8913e] to-[#f7e0a3] transition-[width] duration-500" style={{ width: `${(counts.answered / FACTORS.length) * 100}%` }} />
+      </div>
+      <p className="mt-0.5 font-body text-[0.95rem] text-ivory/65">
+        {counts.answered} of {FACTORS.length} answered
+      </p>
+      <p className="sr-only" role="status">
+        {say(`${total.toLocaleString('en-US')} points so far`)}
+      </p>
+    </div>
+  );
+}
+
+/** Why the answer counts as it does: one line always, the reason and its source when opened. */
+function Reason({ say, factor, line, shown, onToggle, onNext }) {
+  return (
+    <div className="mt-3 border-t border-gold/20 pt-1">
+      <button type="button" className={`flex min-h-[44px] w-full items-center justify-between gap-3 text-left font-body text-[1.12rem] font-semibold ${tone(line.points)}`} aria-expanded={shown} onClick={onToggle}>
+        <span>
+          {signed(line.points)}, {say(line.say)}
+        </span>
+        <span className="shrink-0 text-[1rem] text-gold-hi underline decoration-gold/40 underline-offset-4">{shown ? 'Hide' : 'Why?'}</span>
+      </button>
+      {shown && (
+        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} transition={{ duration: 0.3 }} className="overflow-hidden">
+          <p className={BODY}>{say(factor.why)}</p>
+          {line.points < 0 && <p className={`mt-1 ${QUIET}`}>This is today. You can turn it around.</p>}
+          <Source say={say} source={factor.sources[0]} />
+          {onNext && (
+            <button type="button" className="hud-btn mt-1" onClick={onNext}>
+              Next question
+              <Icon name="next" className="h-4 w-4" />
+            </button>
+          )}
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
 function Result({ say, mode, answers }) {
   const { total, sections, counts } = appraise(answers);
+  const shown = useCount(total, START.points);
+  const [kind, setKind] = useState(null); // which of the four counts is opened
   useTitle('Your result, what are you worth?');
   const tally = [
-    ['God loves', counts.loved, 1],
-    ['Pleases Him', counts.pleased, 1],
-    ['He dislikes', counts.disliked, -1],
-    ['He hates', counts.hated, -1],
+    ['God loves', counts.loved, 1, ['dearest', 'loves']],
+    ['Pleases Him', counts.pleased, 1, ['pleases']],
+    ['He dislikes', counts.disliked, -1, ['dislikes', 'forbids']],
+    ['He hates', counts.hated, -1, ['hates']],
   ];
+  const opened = tally.find(([label]) => label === kind);
+  const among = opened ? sections.flatMap((s) => s.lines).filter((l) => opened[3].includes(l.verdict)) : [];
   const showAll = () => {
     document.querySelectorAll('.worth-receipt details').forEach((d) => (d.open = true));
     window.print();
@@ -183,18 +325,34 @@ function Result({ say, mode, answers }) {
         <p className={QUIET}>Appraisal complete</p>
         <h1 className="mt-1 font-display text-gold-hi">
           <span className="block text-[1.35rem] font-semibold">You are worth</span>
-          <span className="block text-[3.6rem] font-semibold leading-none tracking-wide">{total.toLocaleString('en-US')}</span>
+          <span className="block text-[3.6rem] font-semibold leading-none tracking-wide" aria-hidden="true">{shown.toLocaleString('en-US')}</span>
+          <span className="sr-only">{total.toLocaleString('en-US')}</span>
           <span className="block font-body text-[1.05rem] font-normal italic text-ivory/75">points, today, by your own answers</span>
         </h1>
-        <p className="mx-auto mt-3 inline-block -rotate-3 rounded-md border-2 border-[#ff9a85] px-4 py-1 font-display text-[1.15rem] font-semibold text-[#ff9a85]">Not for sale</p>
-        <ul className="mt-4 grid grid-cols-4 gap-1">
+        <p className="worth-stamp mx-auto mt-3 inline-block -rotate-3 rounded-md border-2 border-[#ff9a85] px-4 py-1 font-display text-[1.15rem] font-semibold text-[#ff9a85]">Not for sale</p>
+        <ul className="worth-tally mt-4 grid grid-cols-4 gap-1">
           {tally.map(([label, n, sign]) => (
-            <li key={label} className="rounded-lg bg-black/35 px-1 py-2">
-              <span className={`block font-display text-[1.5rem] font-semibold leading-none ${n ? tone(sign) : 'text-ivory/55'}`}>{n}</span>
-              <span className="block font-body text-[0.95rem] leading-tight text-ivory/75">{say(label)}</span>
+            <li key={label}>
+              <button type="button" aria-expanded={kind === label} className={`h-full w-full rounded-lg border bg-black/35 px-1 py-2 transition-colors ${kind === label ? 'border-gold-hi' : 'border-gold/25 hover:border-gold-hi'}`} onClick={() => setKind(kind === label ? null : label)}>
+                <span className={`block font-display text-[1.5rem] font-semibold leading-none ${n ? tone(sign) : 'text-ivory/55'}`}>{n}</span>
+                <span className="block font-body text-[0.95rem] leading-tight text-ivory/75">{say(label)}</span>
+              </button>
             </li>
           ))}
         </ul>
+        {opened && (
+          <motion.ul key={kind} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="no-print mt-2 flex flex-wrap justify-center gap-x-4">
+            {among.length ? (
+              among.map((l) => (
+                <li key={l.factor.id}>
+                  <Link to={`/worth/why/${l.factor.id}`}>{say(l.factor.label)}</Link>
+                </li>
+              ))
+            ) : (
+              <li className={QUIET}>None this time.</li>
+            )}
+          </motion.ul>
+        )}
         <p className={`mt-3 ${QUIET}`}>{say('The count is from your words. Only God knows your heart.')}</p>
         <div className="text-left">
           <Source say={say} source={{ ref: '53:32', ar: [27, 34], en: 'So do not claim yourselves to be pure; He is most knowing of who fears Him.' }} />
@@ -404,6 +562,18 @@ function How({ say }) {
     </>
   );
 }
+
+/** An answer's button: once chosen it takes the colour of what it counts, and the others step back. */
+const answer = (on, points, done) =>
+  `min-h-[48px] rounded-xl border px-4 py-2 text-left font-body text-[1.12rem] leading-snug transition-colors ${
+    on
+      ? points > 0
+        ? 'border-[#9fd89a] bg-[#3f6b2a]/35 text-ivory'
+        : points < 0
+          ? 'border-[#ff9a85] bg-blood/35 text-ivory'
+          : 'border-gold-hi bg-gold/20 text-ivory'
+      : `bg-black/30 hover:border-gold-hi ${done ? 'border-gold/20 text-ivory/65' : 'border-gold/30 text-ivory/85'}`
+  }`;
 
 const chip = (on) =>
   `min-h-[48px] rounded-xl border px-4 py-2 text-left font-body text-[1.12rem] leading-snug transition-colors ${on ? 'border-gold-hi bg-gold/20 text-ivory' : 'border-gold/30 bg-black/30 text-ivory/85 hover:border-gold-hi'}`;
