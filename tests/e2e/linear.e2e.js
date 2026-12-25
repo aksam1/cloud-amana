@@ -109,9 +109,11 @@ test('at the end of a part the guide offers its next step, to take, skip or clos
 
   // close it: the reader stays where they are, with the scene's own buttons
   await atTheEnd();
+  // the notice stays only a few seconds, so watch for it from before the press: a slow machine can miss it
+  const told = page.getByText(CLOSED).waitFor({ timeout: 60_000 });
   await button(guide(page), 'Close the guide').click();
+  await told;
   await expect(guide(page)).toHaveCount(0);
-  await expect(page.getByText(CLOSED)).toBeVisible();
   await expect(button(page, 'Take the short lesson')).toBeVisible();
   await expect(page).toHaveURL(/#\/scene\/descent/);
   expect((await saved(page)).journey.off).toBe(true);

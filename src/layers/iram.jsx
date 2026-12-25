@@ -876,7 +876,7 @@ export function Works({ cfg }) {
 }
 Works.bounds = (c) => {
   const { x = 1000, y = 720, w = 520, h = 520 } = c;
-  return [x - w * 2, y - h - 40, x + w * 1.2, y + 40];
+  return [x - w * 2, y - h - 40, x + w * 1.45, y + 40];
 };
 
 /** One great block of dressed stone at (`x`, `y`) (its base), ropes running out to `ropes` [[dx, dy]…]. */

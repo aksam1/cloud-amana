@@ -8,6 +8,7 @@ import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter } from 'three';
 import { LAYERS } from '../layers/index.js';
 import { StageCtx } from '../components/stageKit.jsx';
 import { AREA } from './space.js';
+import { isAppleTouch, isShortOfMemory, screenPpu, widestPainting } from './quality.js';
 
 const MAX = 4096;
 /** Texture pixels per design unit a painting is made at when its layer asks for nothing else. */
@@ -35,39 +36,53 @@ export const artOf = (cfg) => Object.fromEntries(Object.entries(cfg).filter(([k,
 /** The design area a card captures: its own `area`, the painter's `bounds` for what it draws, or three frames. */
 export const areaOf = (layer) => layer.area ?? LAYERS[layer.type]?.bounds?.(layer) ?? AREA;
 
-// How big the paintings may be on this device: a weak machine keeps the small ones; otherwise they are made to
-// match the screen's own pixels, as far as a phone or a computer has room for. `most` is how many times finer
-// than BASE_PPU, `pixels` the largest single painting, `scene` what one scene's paintings should hold, and
-// `budget` what all the paintings kept may hold (four bytes a pixel, a third again for the smaller copies).
+// How big the paintings may be on this device. A machine short of memory keeps the sizes the scenes ask for;
+// otherwise each painting is made to match the screen pixels it will cover. `pixels` is the largest single
+// painting, `scene` what one scene's paintings should hold, and `budget` what all the paintings kept may hold
+// (four bytes a pixel, a third again for the smaller copies).
 function device() {
-  const cores = navigator.hardwareConcurrency ?? 8;
-  const memory = navigator.deviceMemory ?? 8;
-  if (cores <= 4 || memory <= 4) return { most: 1, pixels: MAX * MAX, scene: 0, budget: 600e6 };
+  if (isShortOfMemory()) return { pixels: MAX * MAX, scene: 0, budget: 600e6 };
+  // iPhones and iPads limit the memory a page's canvases may hold, so they keep less
+  if (isAppleTouch()) return { pixels: 4e6, scene: 220e6, budget: 320e6, fine: 1 };
   // a touch screen is a phone or tablet; a narrow window on a computer still has the computer's memory
   const touch = window.matchMedia('(pointer: coarse)').matches;
-  return touch ? { most: 1.6, pixels: 4e6, scene: 260e6, budget: 600e6 } : { most: 2, pixels: 7e6, scene: 720e6, budget: 1200e6 };
+  // `fine`: a phone paints to its screen pixels and no finer, as every pixel is time it waits; a computer paints a
+  // little finer, for the drift of the camera and lines that run at a slant
+  if (touch) return { pixels: 4e6, scene: 260e6, budget: 600e6, fine: 1 };
+  // `wide`: a computer's backdrops, three frames across, may be painted past the usual widest, where the chip allows
+  return { pixels: 10e6, wide: { pixels: 16e6, side: Math.min(8192, widestPainting()) }, scene: 900e6, budget: 1400e6, fine: 1.15 };
 }
 
 const pixelsOf = ([x0, y0, x1, y1]) => (x1 - x0) * (y1 - y0);
-
-/** How many times finer than usual a scene's cards (their areas) may be painted and still fit the device. */
-export function roomFor(areas) {
-  const usual = areas.reduce((sum, a) => sum + pixelsOf(a), 0) * BASE_PPU * BASE_PPU * 5.33;
-  return Math.max(1, Math.sqrt(device().scene / Math.max(usual, 1)));
-}
+const BYTES = 5.33;
 
 /**
- * The resolution to paint a card at. The stage shows 900 design units from top to bottom, so a painting made at
- * BASE_PPU on a tall or dense screen is stretched and looks soft. `own` (a layer's `ppu`) keeps its share of it,
- * and `room` (from `roomFor`) holds a crowded scene back.
+ * The resolution to paint each of a scene's cards at, in texture pixels per design unit. A painting with fewer
+ * pixels than the screen shows it with is stretched and looks soft, so each gets as many as it is shown with
+ * (`zoom`: how much closer than usual the camera comes to it), within what the device can hold, and never fewer
+ * than its layer asks for (`own`). A crowded scene is held back evenly.
  */
-export function paintScale(area, own = BASE_PPU, room = Infinity) {
-  const { most, pixels } = device();
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-  const screen = (Math.max(window.innerHeight, 1) * dpr) / 900;
-  const sharper = own * Math.min(Math.max(screen / BASE_PPU, 1), most, room);
-  // never smaller than the layer asked for, however large its area
-  return Math.max(own, Math.min(sharper, Math.sqrt(pixels / pixelsOf(area))));
+export function paintPlan(cards) {
+  const d = device();
+  const own = cards.map((c) => c.own ?? BASE_PPU);
+  if (!d.scene) return own;
+  const screen = screenPpu();
+  const wanted = (pixels, side) =>
+    cards.map(({ area, zoom = 1 }, i) => {
+      const [x0, y0, x1, y1] = area;
+      const most = Math.min(Math.sqrt(pixels / pixelsOf(area)), side / (x1 - x0), side / (y1 - y0));
+      return Math.max(own[i], Math.min(screen * zoom * d.fine, most));
+    });
+  const bytes = (ppu) => cards.reduce((sum, c, i) => sum + pixelsOf(c.area) * ppu[i] * ppu[i] * BYTES, 0);
+  const want = wanted(d.pixels, MAX);
+  const share = Math.min(1, Math.sqrt(d.scene / Math.max(bytes(want), 1)));
+  const plan = want.map((w, i) => Math.max(own[i], w * share));
+  if (!d.wide) return plan;
+  // the backdrops then grow only into room the scene has left, so nothing else is painted smaller for them
+  const most = wanted(d.wide.pixels, d.wide.side).map((w, i) => Math.max(w, plan[i]));
+  const room = Math.max(0, d.scene - bytes(plan));
+  const t = Math.min(1, room / Math.max(bytes(most) - bytes(plan), 1));
+  return plan.map((p, i) => Math.sqrt(p * p + t * (most[i] * most[i] - p * p)));
 }
 
 // Finished paintings are kept so a shot can be shown again at once, the longest unused going first once they
@@ -88,7 +103,7 @@ function keep(key, bytes) {
 }
 
 /** Paint `cfg` (a 2D layer) over the design `area` [x0, y0, x1, y1] at `ppu` texture pixels per design unit. */
-export function captureLayer(cfg, area, ppu = paintScale(area)) {
+export function captureLayer(cfg, area, ppu = BASE_PPU) {
   const art = artOf(cfg);
   const key = JSON.stringify([art, area, ppu]);
   if (!cache.has(key)) {
@@ -111,7 +126,8 @@ async function paint(cfg, area, ppu) {
   // begin outside whatever React work asked for the painting, so the synchronous render below is allowed
   await null;
   const [x0, y0, x1, y1] = area;
-  const k = Math.min(ppu, MAX / (x1 - x0), MAX / (y1 - y0));
+  const side = device().wide?.side ?? MAX;
+  const k = Math.min(ppu, side / (x1 - x0), side / (y1 - y0));
   const w = Math.round((x1 - x0) * k);
   const h = Math.round((y1 - y0) * k);
   const host = document.createElement('div');

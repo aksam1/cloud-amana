@@ -56,7 +56,7 @@
     { "type": "set", "show": [2, 3], "dx": 6000, "layers": [
       { "type": "sky", "depth": 0.03, "fog": 0, "stops": [[0, "#1e1e2a"], [0.3, "#3a3a50"], [0.55, "#c8a070"], [0.7, "#f4d090"], [1, "#e8b060"]] },
       { "type": "dunes", "depth": 0.06, "y": 590, "amp": 8, "count": 14, "seed": 93, "lit": "#f2c088", "body": "#d09a64", "shade": "#6a5070", "haze": 0.4, "hazeColor": "#f0d0a0" },
-      { "type": "iram", "depth": 0.15, "seed": 94, "x0": 300, "x1": 1300, "area": [200, 350, 1400, 650], "haze": "#f0d0a0",
+      { "type": "iram", "depth": 0.15, "seed": 94, "x0": 300, "x1": 1300, "area": [200, 280, 1400, 650], "haze": "#f0d0a0",
         "rows": [{ "y": 600, "h": 110, "n": 30, "w": 6 }, { "y": 612, "h": 150, "n": 20, "w": 9 }] },
       { "type": "crowd", "area": [420, 1180, -6200, -5400], "y": 612, "count": 220, "size": 7, "color": "#ffd090", "dim": 0.15, "glow": 0.9, "flicker": 0.5, "mill": 3, "speed": 0 },
       { "type": "cloudbank", "depth": 0.3, "y": 130, "h": 520, "colors": ["#1e1e28", "#2a3040", "#3a3048"], "edge": "#5a5468", "area": [-800, -500, 2400, 260] },

@@ -58,11 +58,18 @@ export function ridgeFn({ seed = 1, y = 600, amp = 120, sharp = 0.4, freq = 1 / 
   };
 }
 
+/** How far a short patch of land sinks near its two ends, so that it slopes away instead of standing square. */
+export function shoulder(x, x0, x1, taper = 0, fall = 90) {
+  if (!taper) return 0;
+  const t = Math.max(0, 1 - Math.min(x - x0, x1 - x) / taper);
+  return t * t * fall;
+}
+
 /** `tilt` slopes the whole ridge (positive: higher on the left), for a hillside that falls away. */
-export function ridgePath({ x0 = -700, x1 = 2300, bottom = 2600, tilt = 0, ...opts }) {
+export function ridgePath({ x0 = -700, x1 = 2300, bottom = 2600, tilt = 0, taper = 0, fall, ...opts }) {
   const fy = ridgeFn(opts);
   const pts = [];
-  for (let x = x0; x <= x1; x += 8) pts.push(`${x},${(fy(x) + (x - 800) * tilt).toFixed(1)}`);
+  for (let x = x0; x <= x1; x += 8) pts.push(`${x},${(fy(x) + (x - 800) * tilt + shoulder(x, x0, x1, taper, fall)).toFixed(1)}`);
   return `M${x0},${bottom} L${pts.join(' L')} L${x1},${bottom} Z`;
 }
 

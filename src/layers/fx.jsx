@@ -1,12 +1,61 @@
 // Effects: calligraphy, the names, the whisper, the fall, beams, lightning, the ink drop,
 // and the scroll of light.
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useTime, useTransform } from 'motion/react';
 import { Svg, useStage, useUid } from '../components/stageKit.jsx';
 import { arabicWords } from '../lib/story.js';
 import { FLAME_PATH, branches, mixColor, rng, sampleCurve, smoothPath } from '../lib/geo.js';
 
 const FONTS = { quran: '"Amiri Quran", Amiri, serif', ruqaa: '"Aref Ruqaa", Amiri, serif' };
+
+/**
+ * Keeps a line of lettering readable on any screen: where the screen is narrower than the line it is drawn
+ * smaller and slid in from the edge, and where the verse card stands over its place it is set just clear of
+ * the card (`fixed` lettering, cut into something in the picture, keeps its height). Gives the ref for the
+ * lettering's group and the CSS transform that seats it.
+ */
+function useSeat(y, size, fixed = false) {
+  const { vb } = useStage();
+  const ref = useRef(null);
+  const [seat, setSeat] = useState(null);
+  useLayoutEffect(() => {
+    const place = () => {
+      const g = ref.current;
+      const text = g?.querySelector('text');
+      const svg = g?.ownerSVGElement;
+      if (!text?.getBBox || !svg) return;
+      const b = text.getBBox();
+      if (!b.width) return;
+      const pad = vb[2] * 0.025;
+      const [lo, hi] = [vb[0] + pad, vb[0] + vb[2] - pad];
+      const s = Math.min(1, (hi - lo) / b.width);
+      const cx = b.x + b.width / 2;
+      const half = (b.width * s) / 2;
+      const nx = Math.min(Math.max(cx, lo + half), hi - half);
+      let ny = y;
+      const card = !fixed && [...document.querySelectorAll('figure[data-verse]')].at(-1);
+      if (card) {
+        const r = svg.getBoundingClientRect();
+        const c = card.getBoundingClientRect();
+        const k = r.width / vb[2];
+        const [top, bottom] = [vb[1] + (c.top - r.top) / k, vb[1] + (c.bottom - r.top) / k];
+        const [left, right] = [vb[0] + (c.left - r.left) / k, vb[0] + (c.right - r.left) / k];
+        const [rise, fall] = [size * 0.95 * s, size * 0.5 * s];
+        if (ny - rise < bottom && ny + fall > top && nx - half < right && nx + half > left) {
+          ny = (top + bottom) / 2 < vb[1] + vb[3] / 2 ? bottom + rise + size * 0.15 : top - fall - size * 0.15;
+        }
+      }
+      const next = s === 1 && Math.abs(nx - cx) < 1 && Math.abs(ny - y) < 1 ? null : `translate(${(nx - s * cx).toFixed(0)}px, ${(ny - s * y).toFixed(0)}px) scale(${s.toFixed(3)})`;
+      setSeat(next);
+    };
+    place();
+    document.fonts?.ready.then(place);
+    // the card arrives, resizes and leaves on its own time
+    const again = setInterval(place, 400);
+    return () => clearInterval(again);
+  }, [vb, y, size, fixed]);
+  return [ref, seat ? { transform: seat, transition: 'transform .5s ease' } : undefined];
+}
 
 /**
  * Arabic written into the scene. The reveal travels right-to-left like a pen; Quran text always
@@ -20,6 +69,7 @@ export function Calligraphy({ cfg }) {
   const { x = 800, y = 250, size = 64, color = '#f3d28a', font = 'quran', write = true, dur = 3400, delay = 0, w = 900, arc, rise, glow = true, drip = false, waver = false, pen = false, carve = false } = cfg;
   const text = cfg.text || arabicWords(cfg.ref, cfg.ar);
   const family = FONTS[font] || FONTS.quran;
+  const [seatRef, seated] = useSeat(y, size);
   const drips = useMemo(() => {
     if (!drip) return [];
     const r = rng(Math.round(x + y));
@@ -80,6 +130,7 @@ export function Calligraphy({ cfg }) {
           </filter>
         )}
       </defs>
+      <g ref={seatRef} style={seated}>
       <g mask={`url(#${uid}m)`}>
         <g filter={waver ? `url(#${uid}w)` : undefined} className={waver ? 'flicker' : undefined} opacity={waver ? 0.62 : 1}>
           {glow && (
@@ -96,6 +147,7 @@ export function Calligraphy({ cfg }) {
           </g>
         ))}
       </g>
+      </g>
     </Svg>
   );
 }
@@ -111,6 +163,7 @@ function InkWords({ cfg, text, family, uid }) {
   const { x = 800, y = 250, size = 64, color = '#f3d28a', dur = 3400, delay = 0, w = 900, glow = true, carve = false, crack, recede } = cfg;
   const words = text.split(/\s+/).filter(Boolean);
   const per = dur / 1000 / Math.max(1, words.length);
+  const [seatRef, seated] = useSeat(y, size, carve);
   const trace = size * 14;
   const cracks = useMemo(() => {
     if (!crack) return [];
@@ -160,6 +213,7 @@ function InkWords({ cfg, text, family, uid }) {
           </mask>
         )}
       </defs>
+      <g ref={seatRef} style={seated}>
       <motion.g initial={{ scale: 1, opacity: 1 }} animate={recede ? { scale: recede.to ?? 0.5, opacity: recede.fade ?? 0.6 } : { scale: 1, opacity: 1 }} transition={{ duration: (recede?.dur ?? 8000) / 1000, delay: (recede?.delay ?? 0) / 1000, ease: [0.4, 0, 0.2, 1] }}>
         {carve ? (
           <>
@@ -197,6 +251,7 @@ function InkWords({ cfg, text, family, uid }) {
           </g>
         )}
       </motion.g>
+      </g>
     </Svg>
   );
 }

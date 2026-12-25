@@ -30,14 +30,18 @@ const alpha = (hex, a) => {
  * A person of light, no face or detail: a soft body and head, the feet at the bottom centre of a 128×256
  * texture. `pose`: "stand", "raise" (an arm lifted, calling), "reach" (an arm held out), "kneel", "bow"
  * (kneeling with the forehead to the ground) or "babe" (an infant lying swaddled; give it `w` about 1).
+ * `fine` paints it twice as large, for a figure that stands tall on the screen.
  */
-export function figureTexture(color = '#fff4d6', pose = 'stand') {
+export function figureTexture(color = '#fff4d6', pose = 'stand', fine = false) {
   if (pose === 'bow' || pose === 'babe') return lowTexture(color, pose);
-  return once(`fig:${color}:${pose}`, () => {
-    const [c, g] = canvasOf(128, 256);
+  const n = fine ? 2 : 1;
+  return once(`fig:${color}:${pose}:${n}`, () => {
+    const [c, g] = canvasOf(128 * n, 256 * n);
+    g.scale(n, n);
     g.translate(64, 250);
     g.scale(2.2, 2.2 * (pose === 'kneel' ? 0.6 : 1));
-    g.filter = 'blur(1.3px)';
+    // (a blur is measured in canvas pixels, whatever the scale: the finer painting keeps a crisper edge)
+    g.filter = `blur(${fine ? 1.8 : 1.3}px)`;
     const grad = g.createLinearGradient(0, -67, 0, 0);
     grad.addColorStop(0, '#ffffff');
     grad.addColorStop(0.42, color);
@@ -214,11 +218,18 @@ export function windTexture(seed = 5, tone = 'pale') {
       g.strokeStyle = `rgba(${shade},${shade - 10},${shade - 24},${0.05 + r() * 0.16})`;
       g.lineWidth = w;
       g.lineCap = 'round';
-      g.beginPath();
       const x0 = r() * 1024;
-      g.moveTo(x0 - 600, y + (r() - 0.5) * 60);
-      g.bezierCurveTo(x0 - 200, y - 40 + r() * 80, x0 + 200, y - 40 + r() * 80, x0 + 600, y + (r() - 0.5) * 60);
-      g.stroke();
+      const [y0, y1, y2, y3] = [y + (r() - 0.5) * 60, y - 40 + r() * 80, y - 40 + r() * 80, y + (r() - 0.5) * 60];
+      // the sheet repeats across the sky, so a stroke that leaves one side comes back in at the other: cut off
+      // at the edge, it showed as a hard straight line
+      for (const dx of [-1024, 0, 1024]) {
+        for (const dy of [-512, 0, 512]) {
+          g.beginPath();
+          g.moveTo(x0 - 600 + dx, y0 + dy);
+          g.bezierCurveTo(x0 - 200 + dx, y1 + dy, x0 + 200 + dx, y2 + dy, x0 + 600 + dx, y3 + dy);
+          g.stroke();
+        }
+      }
     }
     return toTexture(c, true);
   });

@@ -217,7 +217,7 @@ export function Heavens({ layer, beat, env, dissolve, lite }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n]);
   const starMat = useMemo(
-    () => new ShaderMaterial({ uniforms: { time: { value: 0 }, pr: { value: Math.min(window.devicePixelRatio || 1, 2) }, night: { value: 0 }, opacity: { value: 0 } }, vertexShader: starVertex, fragmentShader: starFragment, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+    () => new ShaderMaterial({ uniforms: { time: { value: 0 }, pr: { value: 1 }, night: { value: 0 }, opacity: { value: 0 } }, vertexShader: starVertex, fragmentShader: starFragment, transparent: true, depthWrite: false, blending: AdditiveBlending }),
     [],
   );
   const moonMat = useMemo(() => new ShaderMaterial({ uniforms: { opacity: { value: 0 }, eclipse: { value: 0 }, tint: { value: new Color('#f2f0e6') } }, vertexShader: roundVertex, fragmentShader: moonFragment, transparent: true, depthWrite: false }), []);
@@ -232,7 +232,8 @@ export function Heavens({ layer, beat, env, dissolve, lite }) {
     },
     [env, layer.key],
   );
-  useFrame(({ clock: c }) => {
+  useFrame(({ clock: c, gl }) => {
+    starMat.uniforms.pr.value = gl.getPixelRatio();
     const e = env.current;
     const o = pres.current.o;
     // the hour: this beat's [from, to, ms], run on the beat's own clock (held part way in still mode)

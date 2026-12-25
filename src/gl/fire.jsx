@@ -61,7 +61,11 @@ void main() {
   float sway = fbm(vec2(uv.x * 2.5 + seed, t * 0.35));
   float x = uv.x * 6.0 + sway * 2.6 + seed;
   float tri = 1.0 - abs(2.0 * fract(x) - 1.0);
-  float tip = 0.35 + 0.65 * fbm(vec2(floor(x) * 1.3 + seed, t * 0.5));
+  // near the valley between two tongues the height passes from one to the next, so no hard upright edge shows
+  float cell = floor(x);
+  float next = fract(x) < 0.5 ? cell - 1.0 : cell + 1.0;
+  float pass = 0.5 * (1.0 - smoothstep(0.0, 0.3, min(fract(x), 1.0 - fract(x))));
+  float tip = 0.35 + 0.65 * mix(fbm(vec2(cell * 1.3 + seed, t * 0.5)), fbm(vec2(next * 1.3 + seed, t * 0.5)), pass);
   float shape = mix(pow(tri, 0.95), 0.72, cool * 0.7);
   float crest = height * side * mix(0.42, 1.0, shape) * mix(tip, 0.8, cool * 0.6);
   // turbulence stretched upward, licking at the edges

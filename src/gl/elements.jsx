@@ -5,9 +5,10 @@
 import { forwardRef, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, NormalBlending, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
-import { BASE_PPU, areaOf, artOf, captureLayer, paintScale } from './capture.jsx';
+import { BASE_PPU, areaOf, artOf, captureLayer } from './capture.jsx';
 import { brushMask } from './brush.js';
 import { birdTexture, columnTexture, figureTexture, glowTexture, soldierTexture, windTexture } from './textures.js';
+import { screenPpu } from './quality.js';
 import { place, scaleAt, shift, world, zOf } from './space.js';
 import { resolveLayer, visibleAt } from '../lib/story.js';
 import { rng } from '../lib/geo.js';
@@ -172,6 +173,7 @@ uniform float tintAmt;
 uniform float sat;
 uniform vec2 texel;
 uniform float res;
+uniform float pr;
 uniform float rough;
 uniform float feather;
 uniform vec2 cutY;
@@ -186,7 +188,10 @@ float vn(vec2 p) {
 }
 void main() {
   // depth of field: cards away from the focal distance sample blurrier mip levels
-  float bias = dof * clamp(abs(vDepth - focus) / max(focus, 1.0), 0.0, 1.0) * 5.0;
+  float out_ = dof * clamp(abs(vDepth - focus) / max(focus, 1.0), 0.0, 1.0) * 5.0;
+  // the mip bias counts from the screen's own pixel, so a denser screen (pr pixels to a CSS pixel) needs more
+  // of it to look as far out of focus. A finer painting needs none: its mip level already follows its size
+  float bias = log2(1.0 + (exp2(out_) - 1.0) * pr);
   // a hand holds the brush: the picture is read through a gentle wobble fixed to the painting, so ruled
   // edges waver a little and stay that way as the camera moves
   // (res is how many times finer this painting is than the base size: the brush's own marks keep their size)
@@ -197,7 +202,7 @@ void main() {
   // dry brush: where the paint thins out at the edge of a shape, the paper shows through in flecks. An
   // edge is where the painting's cover changes sharply (it differs from its blurred self); a soft wash that
   // is evenly half-clear, like a cloud, has no edge inside it and stays whole
-  float blurred = bias + 2.0 + log2(res);
+  float blurred = out_ + 2.0 + log2(1.6 * pr);
   float soft = mix(texture2D(map, uv, blurred).a, texture2D(map2, uv, blurred).a, swap);
   float edgeBand = smoothstep(0.06, 0.3, abs(c.a - soft));
   c.a *= 1.0 - edgeBand * rough * 0.35 * smoothstep(0.4, 0.8, vn(px / 3.5));
@@ -207,7 +212,9 @@ void main() {
   // inside its card (the far edge of a floor) keeps the edge it was painted with.
   if (feather > 0.0) {
     vec2 tex = 1.0 / texel / res;
-    float dx = min(vUv.x, 1.0 - vUv.x) * tex.x / feather;
+    // a narrow painting, such as a pillar, gives its sides' edge no more than a fifth of its width, or the
+    // edge reaches right across and fades the whole of it
+    float dx = min(vUv.x, 1.0 - vUv.x) * tex.x / min(feather, tex.x * 0.2);
     float dy = min(mix(1e3, vUv.y, cutY.x), mix(1e3, 1.0 - vUv.y, cutY.y)) * tex.y / feather;
     float sx = dx + (vn(vec2(px.y / 37.0, vUv.x < 0.5 ? 5.3 : 9.1)) - 0.5) * 0.9 + (vn(vec2(px.y / 5.0, px.x / 19.0)) - 0.5) * 0.35;
     float sy = dy + (vn(vec2(px.x / 37.0, vUv.y < 0.5 ? 2.7 : 7.7)) - 0.5) * 0.9 + (vn(vec2(px.x / 5.0, px.y / 19.0)) - 0.5) * 0.35;
@@ -236,12 +243,11 @@ void main() {
  * paint gives out raggedly over `feather` texture pixels.
  * Every element stands where its montage `set` puts it (`dx` across, `dz` along the camera's flight).
  */
-export function Card({ layer, beat, env, dissolve, room }) {
+export function Card({ layer, beat, env, dissolve, ppu }) {
   const cfg = resolveLayer(layer, beat);
   const z = zOf(layer);
   const k = scaleAt(z);
   const area = useMemo(() => areaOf(layer), [layer]);
-  const ppu = useMemo(() => paintScale(area, layer.ppu, room), [area, layer, room]);
   const pres = usePresence(layer, beat, dissolve, env);
   const mesh = useRef(null);
   // a card that breaks in some beat (`shatter`) is cut into shards from the start, edge to edge until then
@@ -274,6 +280,7 @@ export function Card({ layer, beat, env, dissolve, room }) {
           sat: { value: 1 },
           texel: { value: [1 / 1024, 1 / 1024] },
           res: { value: 1 },
+          pr: { value: 1 },
           rough: { value: layer.rough ?? 1 },
           feather: { value: layer.feather ?? 36 },
           cutY: { value: [0, 0] },
@@ -298,7 +305,7 @@ export function Card({ layer, beat, env, dissolve, room }) {
       gl.initTexture(texture);
       const u = material.uniforms;
       u.texel.value = [1 / w, 1 / h];
-      u.res.value = Math.max(1, w / (area[2] - area[0]) / (layer.ppu ?? BASE_PPU));
+      u.res.value = w / (area[2] - area[0]) / (layer.ppu ?? BASE_PPU);
       u.cutY.value = [cut[3], cut[2]];
       // a shot reached through the dissolve (or held still) stands complete: its art is not crossfaded
       const e = env.current;
@@ -315,9 +322,9 @@ export function Card({ layer, beat, env, dissolve, room }) {
     return () => {
       live = false;
     };
-    // the art key stands for cfg, area and ppu
+    // the art key stands for cfg and area
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [artKey, material]);
+  }, [artKey, material, ppu]);
   const move = useMemo(() => (cfg.move ? { at: track([[0, 0, 0], ...cfg.move.path]), rot: cfg.move.rot, dur: cfg.move.dur ?? 6000, delay: cfg.move.delay ?? 0, key: JSON.stringify(cfg.move) } : null), [cfg.move]);
   const moveStart = useRef(null);
   useEffect(() => {
@@ -365,6 +372,7 @@ export function Card({ layer, beat, env, dissolve, room }) {
     u.haze.value = cfg.fog ?? 1;
     u.focus.value = e.focus;
     u.dof.value = cfg.focus === false ? 0 : e.dof;
+    u.pr.value = gl.getPixelRatio();
     u.light.value = e.light * (typeof cfg.light === 'number' ? cfg.light : 1);
     u.sat.value = cfg.sat ?? 1;
     if (cfg.tint) {
@@ -445,7 +453,9 @@ export function Light({ layer, beat, env, dissolve }) {
     started.current = null;
   }, [routeKey]);
   const tint = useMemo(() => new Color(color), [color]);
-  const body = bird ? birdTexture(color, 'rest') : figureTexture(color, pose === 'walk' || pose === 'gone' ? 'stand' : pose);
+  // a figure taller on the screen than its usual painting gets the finer one
+  const fine = hd * screenPpu() > 190;
+  const body = bird ? birdTexture(color, 'rest') : figureTexture(color, pose === 'walk' || pose === 'gone' ? 'stand' : pose, fine);
   const wings = bird ? [birdTexture(color, 'up'), birdTexture(color, 'down'), body] : null;
   const face = useRef(1);
   const halo = glowTexture();
@@ -813,7 +823,7 @@ export function Dust({ layer, beat, env, dissolve, lite }) {
           time: { value: 0 },
           size: { value: size },
           swirl: { value: swirl },
-          pr: { value: Math.min(window.devicePixelRatio || 1, 2) },
+          pr: { value: 1 },
           wind: { value: new Vector3() },
           boxMin: { value: new Vector3(x0 - 800, 450 - y1, z0) },
           boxSize: { value: new Vector3(x1 - x0, y1 - y0, z1 - z0) },
@@ -831,8 +841,9 @@ export function Dust({ layer, beat, env, dissolve, lite }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
-  useFrame(({ clock }) => {
+  useFrame(({ clock, gl }) => {
     const u = material.uniforms;
+    u.pr.value = gl.getPixelRatio();
     u.time.value = clock.elapsedTime;
     u.wind.value.set(wind[0], -wind[1], wind[2] ?? 0);
     u.size.value = size;
@@ -907,7 +918,7 @@ export function Ribbons({ layer, beat, env, dissolve, lite }) {
   const material = useMemo(
     () =>
       new ShaderMaterial({
-        uniforms: { time: { value: 0 }, rate: { value: rate }, len: { value: len }, lift: { value: lift }, size: { value: size }, pr: { value: Math.min(window.devicePixelRatio || 1, 2) }, wind: { value: new Vector3() }, sunDir: { value: new Vector3(0, 0, -1) }, color: { value: new Color(color) }, opacity: { value: 0 } },
+        uniforms: { time: { value: 0 }, rate: { value: rate }, len: { value: len }, lift: { value: lift }, size: { value: size }, pr: { value: 1 }, wind: { value: new Vector3() }, sunDir: { value: new Vector3(0, 0, -1) }, color: { value: new Color(color) }, opacity: { value: 0 } },
         vertexShader: ribbonVertex,
         fragmentShader: ribbonFragment,
         transparent: true,
@@ -919,8 +930,9 @@ export function Ribbons({ layer, beat, env, dissolve, lite }) {
     [],
   );
   const zFront = Math.max(...lines.flat().map((q) => q[2] ?? zOf(layer))) + (layer.dz ?? 0);
-  useFrame(({ clock }) => {
+  useFrame(({ clock, gl }) => {
     const u = material.uniforms;
+    u.pr.value = gl.getPixelRatio();
     u.time.value = clock.elapsedTime;
     u.wind.value.set(wind[0], -wind[1], wind[2] ?? 0).normalize();
     u.len.value = len;

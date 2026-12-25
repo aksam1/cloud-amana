@@ -409,7 +409,8 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
 
       {!(titleCard && !bridge) && <h1 className="sr-only">{scene.title}</h1>}
 
-      {/* Top bar */}
+      {/* Top bar. The shade behind it keeps the scene's number and the buttons readable over a bright sky. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[calc(6rem+env(safe-area-inset-top))] bg-gradient-to-b from-black/70 via-black/45 to-transparent short:h-16" />
       <div className="pointer-events-none absolute left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] top-[env(safe-area-inset-top)] z-30 flex items-start justify-between gap-3 p-3 sm:p-5 short:p-2">
         <div className="pointer-events-auto flex items-center gap-3">
           <button type="button" className="hud-btn" onClick={() => go(out.to)} aria-label={`${out.name} (Esc)`}>

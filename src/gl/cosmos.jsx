@@ -18,7 +18,11 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }`;
 
+// how many frames high the backdrop stands (1.9 wide): a tall phone sees about 2.2 frames from top to bottom
+const TALL = 2.6;
+
 const fragment = /* glsl */ `
+#define TALL ${TALL.toFixed(2)}
 uniform float time;
 uniform float point;
 uniform float thread;
@@ -58,7 +62,8 @@ float fbm(vec2 p) {
 mat2 rot(float a) { float c = cos(a); float s = sin(a); return mat2(c, -s, s, c); }
 void main() {
   // frame-centred coordinates, x widened to the frame's shape (the visible frame is about ±0.94 × ±0.53)
-  vec2 p = (vUv - 0.5) * vec2(aspect, 1.0) * 2.0;
+  // (the plane is taller than the frame's shape, for a phone held upright: the same picture, carried further)
+  vec2 p = (vUv - 0.5) * vec2(aspect, TALL / 1.9) * 2.0;
   vec3 col = base;
   float r0 = length(p);
   // the halves draw apart, up and down, as the joined thing is split
@@ -242,11 +247,11 @@ export function Cosmos({ layer, beat, env, dissolve }) {
     u.gold.value.set(gold);
     u.base.value.set(base);
   });
-  // wide enough for any camera that stays near the reference (three frames by two)
+  // wide enough for any camera that stays near the reference, and tall enough for a phone held upright
   const [X, Y, Z] = shift([0, 0, z], layer);
   return (
     <mesh position={[X, Y, Z]} material={material} renderOrder={Math.round(Z)} frustumCulled={false}>
-      <planeGeometry args={[1600 * 1.9 * k, 900 * 1.9 * k]} />
+      <planeGeometry args={[1600 * 1.9 * k, 900 * TALL * k]} />
     </mesh>
   );
 }

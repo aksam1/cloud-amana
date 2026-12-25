@@ -49,6 +49,12 @@ export function Sky({ cfg }) {
   );
 }
 
+// The sky stands behind everything, and a tall phone or a camera tilted up sees far above the frame: it is
+// painted tall enough that its top edge never comes into the picture.
+Sky.bounds = () => [-800, -1400, 2400, 1800];
+// A wash with no line in it looks the same painted coarsely (texture pixels per design unit).
+Sky.smooth = 0.3;
+
 export function Stars({ cfg }) {
   const { count = 180, seed = 7, maxY = 640, color = '#fff6df', size = 1 } = cfg;
   const stars = useMemo(() => {

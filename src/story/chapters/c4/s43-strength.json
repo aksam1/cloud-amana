@@ -48,7 +48,7 @@
       { "type": "dunes", "depth": 0.08, "y": 205, "amp": 6, "count": 16, "seed": 61, "lit": "#e8905a", "body": "#b8643e", "shade": "#4a2a4a", "haze": 0.45, "hazeColor": "#c8705a" },
       { "type": "dunes", "depth": 0.15, "y": 240, "amp": 10, "count": 12, "seed": 62, "lit": "#e8905a", "body": "#b8643e", "shade": "#4a2a4a", "haze": 0.3, "hazeColor": "#c8705a" },
       { "type": "dunes", "depth": 0.3, "y": 330, "amp": 18, "count": 9, "seed": 63, "lit": "#e8905a", "body": "#b8643e", "shade": "#4a2a4a", "haze": 0.15, "hazeColor": "#c8705a" },
-      { "type": "iram", "depth": 0.45, "seed": 64, "red": 1, "palaces": 2, "x0": 650, "x1": 950, "area": [560, 300, 1040, 480], "haze": "#d88060",
+      { "type": "iram", "depth": 0.45, "seed": 64, "red": 1, "palaces": 2, "x0": 650, "x1": 950, "area": [560, 110, 1040, 480], "haze": "#d88060",
         "rows": [{ "y": 420, "h": 40, "n": 16, "w": 4 }, { "y": 430, "h": 60, "n": 12, "w": 6 }] },
       { "type": "dunes", "depth": 0.6, "y": 520, "amp": 30, "count": 7, "seed": 65, "lit": "#e8905a", "body": "#b8643e", "shade": "#4a2a4a" },
       { "type": "dunes", "depth": 1.1, "y": 760, "amp": 50, "count": 5, "seed": 66, "lit": "#e8905a", "body": "#b8643e", "shade": "#4a2a4a" }

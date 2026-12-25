@@ -7,8 +7,10 @@ import { Bloom, EffectComposer, GodRays } from '@react-three/postprocessing';
 import { Color, ColorManagement, Vector3 } from 'three';
 import { Stage, useCamera } from '../components/Stage.jsx';
 import { expandLayers, resolveLayer, visibleAt } from '../lib/story.js';
-import { areaOf, captureLayer, paintScale, roomFor } from './capture.jsx';
-import { CameraRig, changesSet } from './CameraRig.jsx';
+import { LAYERS } from '../layers/index.js';
+import { areaOf, captureLayer, paintPlan } from './capture.jsx';
+import { canvasDpr, isSmall, stepDown } from './quality.js';
+import { CameraRig, changesSet, zoomOf } from './CameraRig.jsx';
 import { Card, Cloth, Crowd, Dust, Light, Ribbons, Storm, Sun } from './elements.jsx';
 import { Heavens } from './heavens.jsx';
 import { Fire } from './fire.jsx';
@@ -181,6 +183,22 @@ function StillDriver({ ready, painted, onShot }) {
   return null;
 }
 
+// If this device cannot keep a scene moving smoothly, the scenes after it are drawn a step less finely.
+function FrameWatch() {
+  const dpr = useThree((s) => s.viewport.dpr);
+  const frames = useRef([]);
+  useFrame((_, dt) => {
+    if (dt > 0.25) return; // a tab coming back, or a painting being made
+    const f = frames.current;
+    f.push(dt);
+    if (f.length < 90) return;
+    // under about 28 frames a second (a phone saving its battery gives 30, which is left alone)
+    if (f.sort((a, b) => a - b)[45] > 0.036) stepDown(dpr);
+    frames.current = [];
+  });
+  return null;
+}
+
 // The finishing passes. A scene that has god-rays in any beat keeps them all through (at no strength where a
 // beat has none), so changing beats never rebuilds the passes: a rebuild compiles every shader again, which
 // stalls the frame (a visible hitch at a cut). The composer is only rebuilt when the light source first
@@ -223,22 +241,29 @@ function Composer({ rays, sun, target, env }) {
  * can appear the moment it is reached instead of waiting on a blank stage.
  */
 const cardsOf = (layers) => layers.filter((l) => !onScreen(l) && !GL_TYPES.includes(l.type));
-const paintCard = (l, beat, room) => {
-  const area = areaOf(l);
-  return captureLayer(resolveLayer(l, beat), area, paintScale(area, l.ppu, room));
+const planOf = (scene, cards) => {
+  const ppu = paintPlan(
+    cards.map((l) => {
+      // (a painter marked `smooth` has nothing a finer painting would show, so it is made at that size)
+      const smooth = LAYERS[l.type]?.smooth;
+      return { area: areaOf(l), own: l.ppu ?? smooth, zoom: smooth ? 0 : zoomOf(scene, l) };
+    }),
+  );
+  return new Map(cards.map((l, i) => [l.key, ppu[i]]));
 };
+const paintCard = (l, beat, plan) => captureLayer(resolveLayer(l, beat), areaOf(l), plan.get(l.key));
 
 export function prepaint(scene, beat = 0) {
   const all = cardsOf(expandLayers(scene.layers));
-  const room = roomFor(all.map(areaOf));
-  return Promise.all(all.filter((l) => visibleAt(l, beat)).map((l) => paintCard(l, beat, room)));
+  const plan = planOf(scene, all);
+  return Promise.all(all.filter((l) => visibleAt(l, beat)).map((l) => paintCard(l, beat, plan)));
 }
 
 export default function GLStage({ scene, beat, start = beat, still = false, moment = 1, reduced = false, durations }) {
   const layers = useMemo(() => expandLayers(scene.layers), [scene]);
   const cards = useMemo(() => cardsOf(layers), [layers]);
-  // how much finer than usual this scene's paintings can be made (a crowded scene has less room for each)
-  const room = useMemo(() => roomFor(cards.map(areaOf)), [cards]);
+  // how finely each of this scene's paintings is made
+  const plan = useMemo(() => planOf(scene, cards), [scene, cards]);
   const native = useMemo(() => layers.filter((l) => GL_TYPES.includes(l.type)), [layers]);
   const overlay = useMemo(() => ({ ...scene, base: 'transparent', layers: layers.filter(onScreen) }), [scene, layers]);
   // one light source streams god-rays at a time: the sun of the shot on screen
@@ -254,15 +279,15 @@ export default function GLStage({ scene, beat, start = beat, still = false, mome
   const anyRays = useMemo(() => scene.beats.some((_, b) => worldAt(scene, b).rays > 0), [scene]);
   const env = useRef(null);
   if (env.current === null) env.current = { fogColor: new Color(target.fog), fogNear: target.fogNear, fogFar: target.fogFar, focus: R, dof: target.dof, light: target.light, sunDir: new Vector3(0, 0, -1), still, moment };
-  // phones and small GPUs: fewer particles, no god-rays, a lower resolution
-  const lite = useMemo(() => window.matchMedia('(max-width: 820px)').matches || (navigator.hardwareConcurrency ?? 8) <= 4, []);
-  // A capable phone is "lite" only for its narrow screen: drawing it at one pixel per CSS pixel left it soft on a
-  // dense display, so it gets up to 1.5. A weak machine stays at 1.
-  const sharpness = useMemo(() => ((navigator.hardwareConcurrency ?? 8) <= 4 ? 1 : lite ? [1, 1.5] : [1, 1.75]), [lite]);
+  // phones and small GPUs: fewer particles, no god-rays
+  const lite = useMemo(() => window.matchMedia('(max-width: 820px)').matches || isSmall(), []);
+  // drawn as finely as the screen allows; settled when a scene opens, never in the middle of one
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const dpr = useMemo(() => canvasDpr(), [scene]);
   const overlayCam = useCamera();
   const dissolve = scene.dissolve ?? 1800;
   // the paintings of a beat's cards (shared with the cards themselves, so asking twice paints once)
-  const paint = useCallback((b) => cards.filter((l) => visibleAt(l, b)).map((l) => paintCard(l, b, room)), [cards, room]);
+  const paint = useCallback((b) => cards.filter((l) => visibleAt(l, b)).map((l) => paintCard(l, b, plan)), [cards, plan]);
   // Moving to another set: keep showing the last shot until every painting of the new one is in, take a
   // picture of the last frame, then show the new shot complete beneath that picture as it fades. Nothing
   // between the two shots, and no half-painted shot, is ever on screen.
@@ -303,13 +328,15 @@ export default function GLStage({ scene, beat, start = beat, still = false, mome
 
   return (
     <div className="absolute inset-0" style={{ background: target.fog || scene.base || '#07060a' }}>
-      <Canvas frameloop={still ? 'never' : 'always'} flat linear legacy dpr={sharpness} gl={{ antialias: !lite, powerPreference: 'high-performance', preserveDrawingBuffer: still }} onCreated={(state) => import.meta.env.DEV && (window.__gl = state)} camera={{ fov: FOV, near: 1, far: 40000, position: [0, 0, R] }} style={{ opacity: ready ? 1 : 0, transition: 'opacity 1.2s ease' }}>
+      <Canvas frameloop={still ? 'never' : 'always'} flat linear legacy dpr={dpr} gl={{ antialias: !lite, powerPreference: 'high-performance', preserveDrawingBuffer: still }} onCreated={(state) => import.meta.env.DEV && (window.__gl = state)} camera={{ fov: FOV, near: 1, far: 40000, position: [0, 0, R] }} style={{ opacity: ready ? 1 : 0, transition: 'opacity 1.2s ease' }}>
         <color attach="background" args={[scene.base || '#07060a']} />
         <Env target={target} env={env} sun={sunLayer && resolveLayer(sunLayer, shown)} beat={shown} />
         <CameraRig scene={scene} beat={shown} start={start} still={still} reduced={reduced} durations={durations} env={env} shake={target.shake} />
-        {painted && cards.map((l) => <Card key={l.key} layer={l} beat={shown} env={env} dissolve={dissolve} room={room} />)}
+        {painted && cards.map((l) => <Card key={l.key} layer={l} beat={shown} env={env} dissolve={dissolve} ppu={plan.get(l.key)} />)}
         {native.map((l) => (l.type === 'sun' ? <Sun key={l.key} ref={l === sunLayer ? setSunMesh : undefined} layer={l} beat={shown} env={env} dissolve={dissolve} /> : createElement(NATIVE[l.type], { key: l.key, layer: l, beat: shown, env, dissolve, lite: lite || reduced })))}
-        <Effects target={target} sun={sunMesh} lite={lite} env={env} anyRays={anyRays} />
+        {/* the finishing passes keep buffers of their own, so they are rebuilt when the resolution changes */}
+        <Effects key={dpr} target={target} sun={sunMesh} lite={lite} env={env} anyRays={anyRays} />
+        {!still && <FrameWatch />}
         {still && <StillDriver ready={ready} painted={painted} onShot={setShot} />}
         {!still && <Dissolve pending={pending} onShot={onShot} box={veilBox} dur={dissolve} shown={shown} />}
         <ReadyGate painted={painted} onReady={() => setReady(true)} />

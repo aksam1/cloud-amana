@@ -37,7 +37,7 @@ export function Chronicle({ scene, lines, open, onToggle, ayahOpen, onAyah, onTo
   return (
     // `lift` (px): how far up a phone held upright sets it, clear of the transport below (from sm up they sit side by side).
     // `hidden`: the scene's title card is showing; it goes at once and fades back in, keeping its size (so `onTop` holds).
-    <div ref={box} style={{ '--lift': `${lift}px` }} aria-hidden={hidden || undefined} className={`${hidden ? 'invisible opacity-0' : 'opacity-100'} pointer-events-auto absolute bottom-[var(--lift)] left-3 right-3 z-30 transition-[bottom,opacity] duration-300 sm:bottom-6 sm:left-[max(24px,env(safe-area-inset-left))] sm:right-auto sm:w-[400px] short:bottom-2 short:left-[max(8px,env(safe-area-inset-left))] short:w-[min(50vw,430px)]`}>
+    <div ref={box} data-chronicle style={{ '--lift': `${lift}px` }} aria-hidden={hidden || undefined} className={`${hidden ? 'invisible opacity-0' : 'opacity-100'} pointer-events-auto absolute bottom-[var(--lift)] left-3 right-3 z-30 transition-[bottom,opacity] duration-300 sm:bottom-6 sm:left-[max(24px,env(safe-area-inset-left))] sm:right-auto sm:w-[400px] short:bottom-2 short:left-[max(8px,env(safe-area-inset-left))] short:w-[min(50vw,430px)]`}>
       <AnimatePresence initial={false} mode="wait">
         {open ? (
           <motion.section

@@ -47,25 +47,39 @@ export function VerseCaption({ verse, tone, dock, pen = false, onCrowded }) {
   const enWords = verse.en.split(' ');
   const enStart = (revealMs / 1000) * 0.55;
 
-  // On a phone the verse sits above the chronicle. A long verse is set smaller, step by step, until all of it
-  // shows in that room: no part of a verse may hide behind the chronicle.
+  // On a phone the verse sits above the chronicle, on a larger screen above it or beside it. A long verse is set
+  // smaller, step by step, until all of it shows clear of the chronicle: no part of a verse may hide behind it.
   const box = useRef(null);
   const [fit, setFit] = useState(1);
   const asked = useRef(false);
   const seen = useRef(dock || 0);
   useLayoutEffect(() => {
     const el = box.current;
-    if (!el || window.innerWidth >= 640) return;
+    if (!el) return;
     // the chronicle has stepped aside (see below): set the verse afresh in the room it now has
-    if ((dock || 0) < seen.current - 40) {
+    // (on a wide screen any settling back counts: the story box can stand taller for a moment as its line changes)
+    if ((dock || 0) < seen.current - (window.innerWidth >= 640 ? 4 : 40)) {
       seen.current = dock || 0;
       setFit(1);
       return;
     }
     seen.current = dock || 0;
-    const room = window.innerHeight - (dock || 0) - 10 - el.offsetTop;
-    if (el.offsetHeight <= room) return;
-    if (fit > FIT_MIN) setFit((f) => Math.max(FIT_MIN, f * Math.min(0.94, Math.max(0.8, Math.sqrt(room / el.offsetHeight)))));
+    let room = window.innerHeight - (dock || 0) - 10 - el.offsetTop;
+    let height = el.offsetHeight;
+    // a larger screen has width to spare: only a card that really runs into the chronicle is set smaller
+    if (window.innerWidth >= 640) {
+      const panel = document.querySelector('[data-chronicle]')?.getBoundingClientRect();
+      const card = el.firstElementChild?.getBoundingClientRect();
+      if (!panel?.width || !card || card.left >= panel.right || card.top >= panel.bottom) return;
+      // where the card will rest: it may still be rising into place
+      const rising = new DOMMatrix(getComputedStyle(el).transform).m42;
+      room = panel.top - 2 - (card.top - rising);
+      height = card.height;
+    }
+    if (height <= room) return;
+    // (on a wide screen a little smaller often saves a whole line, so it goes down in small steps and keeps what it can)
+    const step = window.innerWidth >= 640 ? 0.93 : Math.min(0.94, Math.max(0.8, Math.sqrt(Math.max(room, 1) / height)));
+    if (fit > FIT_MIN) setFit((f) => Math.max(FIT_MIN, f * step));
     // still too tall at its smallest (a small phone): ask the chronicle to fold away for this moment
     else if (!asked.current && onCrowded) {
       asked.current = true;
@@ -77,6 +91,7 @@ export function VerseCaption({ verse, tone, dock, pen = false, onCrowded }) {
   return (
     <motion.figure
       ref={box}
+      data-verse
       className={`pointer-events-none absolute inset-x-0 z-20 mx-auto w-[min(92vw,880px)] px-4 text-center ${PLACE[place] || PLACE.sky}`}
       style={dock ? { '--dock': `${dock}px` } : undefined}
       initial={{ opacity: 0, y: 10 }}
@@ -115,8 +130,9 @@ export function VerseCaption({ verse, tone, dock, pen = false, onCrowded }) {
           </div>
         )}
         <motion.blockquote
-          className={`mx-auto mt-1 max-w-[60ch] font-body text-[clamp(17px,1.55vw,24px)] leading-snug ${lower ? 'text-ink' : v.en}`}
-          style={{ textShadow: lower ? 'none' : '0 1px 10px rgb(0 0 0 / .85)', ...(fit < 1 ? { fontSize: `calc(clamp(17px,1.55vw,24px) * ${Math.max(fit, 0.84)})` } : null) }}
+          // (on a wide screen a long verse's translation spreads wider before it shrinks much)
+          className={`mx-auto mt-1 font-body text-[clamp(17px,1.55vw,24px)] leading-snug ${fit < 1 ? 'max-w-[60ch] sm:max-w-[84ch]' : 'max-w-[60ch]'} ${lower ? 'text-ink' : v.en}`}
+          style={{ textShadow: lower ? 'none' : '0 1px 10px rgb(0 0 0 / .85)', ...(fit < 1 ? { fontSize: `calc(clamp(17px,1.55vw,24px) * ${Math.max(fit, window.innerWidth >= 640 ? 0.92 : 0.84)})` } : null) }}
           initial={pen ? false : { opacity: 0, y: 6 }}
           animate={pen ? undefined : { opacity: 1, y: 0 }}
           transition={{ delay: enStart, duration: 1.1 }}

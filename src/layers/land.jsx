@@ -2,7 +2,7 @@
 import { useMemo, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Svg, useStage, useUid } from '../components/stageKit.jsx';
-import { branches, lerp, mixColor, ridgeFn, ridgePath, rng, sampleCurve, smoothPath, FLAME_PATH } from '../lib/geo.js';
+import { branches, lerp, mixColor, ridgeFn, ridgePath, rng, sampleCurve, smoothPath, FLAME_PATH, shoulder } from '../lib/geo.js';
 
 const EARTH = {
   molten: ['#3a160b', '#120806'],
@@ -53,8 +53,8 @@ export function Earth({ cfg }) {
 export function Ridge({ cfg }) {
   const uid = useUid('rg');
   // `x0`/`x1` widen the ridge for long pans across a landscape
-  const { y = 600, amp = 120, seed = 1, sharp = 0.45, color = '#2c2a2e', haze = 0.15, rise, risen = true, delay = 0, edge = true, x0, x1 } = cfg;
-  const d = useMemo(() => ridgePath({ seed, y, amp, sharp, x0, x1 }), [seed, y, amp, sharp, x0, x1]);
+  const { y = 600, amp = 120, seed = 1, sharp = 0.45, color = '#2c2a2e', haze = 0.15, rise, risen = true, delay = 0, edge = true, x0, x1, taper, fall } = cfg;
+  const d = useMemo(() => ridgePath({ seed, y, amp, sharp, x0, x1, taper, fall }), [seed, y, amp, sharp, x0, x1, taper, fall]);
   return (
     <Svg>
       <defs>
@@ -178,25 +178,27 @@ const CROPS = { dry: '#7b5a35', shoots: '#6d6a33', wheat: '#b08a3c' };
  */
 export function Ground({ cfg }) {
   const uid = useUid('gd');
-  const { y = 700, amp = 14, seed = 5, color = '#3b2f22', color2 = '#1a140e', grass, grassColor = '#6c7a3a', wind = 0, cracks, rocks, crop, field, tilt = 0, x0 = -700, x1 = 2300 } = cfg;
+  const { y = 700, amp = 14, seed = 5, color = '#3b2f22', color2 = '#1a140e', grass, grassColor = '#6c7a3a', wind = 0, cracks, rocks, crop, field, tilt = 0, x0 = -700, x1 = 2300, taper, fall } = cfg;
   const fy = useMemo(() => {
     const f = ridgeFn({ seed, y, amp, sharp: 0.1, freq: 1 / 520 });
     return (x) => f(x) + (x - 800) * tilt;
   }, [seed, y, amp, tilt]);
-  const d = useMemo(() => ridgePath({ seed, y, amp, sharp: 0.1, freq: 1 / 520, tilt, x0, x1 }), [seed, y, amp, tilt, x0, x1]);
+  const d = useMemo(() => ridgePath({ seed, y, amp, sharp: 0.1, freq: 1 / 520, tilt, x0, x1, taper, fall }), [seed, y, amp, tilt, x0, x1, taper, fall]);
   const extras = useMemo(() => {
     const r = rng(seed + 100);
     const n = grass === true ? 70 : grass;
     const tufts = grass
       ? Array.from({ length: n }, (_, i) => {
           const x = x0 + 450 + (i + r()) * ((x1 - x0 - 900) / n);
-          return { x, y: fy(x) + 2, h: 10 + r() * 20, n: 3 + Math.floor(r() * 3), t: 2 + r() * 2.2, d: r() * 2 };
+          return { x, y: fy(x) + 2 + shoulder(x, x0, x1, taper, fall), h: 10 + r() * 20, n: 3 + Math.floor(r() * 3), t: 2 + r() * 2.2, d: r() * 2 };
         })
       : [];
+    // a short patch keeps its grass on itself
+    const own = taper ? tufts.filter((t) => t.x > x0 + 6 && t.x < x1 - 6) : tufts;
     const crackList = cracks ? Array.from({ length: 14 }, (_, i) => branches({ x: -100 + i * 140 + r() * 80, y: y + 40 + r() * 220, angle: r() * 360, len: 30 + r() * 50, depth: 3, seed: seed + i * 7, spread: 50, width: 2.2 })).flat() : [];
     const rockList = rocks ? Array.from({ length: rocks === true ? 18 : rocks }, () => ({ x: -100 + r() * 1800, y: y + 20 + r() * 260, rx: 8 + r() * 26, ry: 5 + r() * 12 })) : [];
-    return { tufts, crackList, rockList };
-  }, [grass, cracks, rocks, seed, y, fy, x0, x1]);
+    return { tufts: own, crackList, rockList };
+  }, [grass, cracks, rocks, seed, y, fy, x0, x1, taper, fall]);
   const rows = useMemo(() => {
     if (!field) return [];
     const { x0, x1, y0, y1, inset = 120, rows: n = 9 } = field;

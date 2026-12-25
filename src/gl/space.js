@@ -6,6 +6,12 @@
 export const R = 1000;
 export const FOV = (2 * Math.atan(450 / R) * 180) / Math.PI;
 
+/**
+ * How many design units the screen shows from top to bottom at the usual camera, for a screen of this shape:
+ * the central 900×900 square stays on screen whatever the shape.
+ */
+export const visibleHeight = (aspect) => (aspect >= 16 / 9 ? 1600 / aspect : aspect >= 1 ? 900 : 900 / aspect);
+
 /** Design [x, y, z] → world [X, Y, Z] (Y up, the frame's centre on the axis). */
 export const world = ([x, y, z = 0]) => [x - 800, 450 - y, z];
 

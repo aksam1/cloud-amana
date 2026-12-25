@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { CatmullRomCurve3, Vector3 } from 'three';
-import { FOV, R, ease, world } from './space.js';
+import { visibleAt } from '../lib/story.js';
+import { FOV, R, ease, visibleHeight, world, zOf } from './space.js';
 
 const DEFAULT = { pos: [800, 450, R], look: [800, 450, 0], fov: FOV, focus: R };
 
@@ -45,10 +46,26 @@ function openingOf(scene, n) {
 const vec = (p) => new Vector3(...world(p));
 
 // The 2D stage keeps the central 900×900 square on screen at any shape; the 3D camera frames the same way.
-const fitFov = (aspect) => {
-  const visible = aspect >= 16 / 9 ? 1600 / aspect : aspect >= 1 ? 900 : 900 / aspect;
-  return (2 * Math.atan(visible / 2 / R) * 180) / Math.PI;
-};
+const fitFov = (aspect) => (2 * Math.atan(visibleHeight(aspect) / 2 / R) * 180) / Math.PI;
+
+const half = (fov) => Math.tan((fov * Math.PI) / 360);
+
+/**
+ * How many times larger than from the usual camera a layer is shown at its closest, over the beats that show it
+ * (1 when the camera never comes closer). Its painting is made that much finer.
+ */
+export function zoomOf(scene, layer) {
+  const z = zOf(layer) + (layer.dz ?? 0);
+  let most = 1;
+  scene.beats.forEach((_, b) => {
+    if (!visibleAt(layer, b)) return;
+    const c = glCameraAt(scene, b + 1);
+    const away = (c.pos[2] ?? 0) - z;
+    // (nearer than this the camera is passing through the card, not looking at it)
+    if (away > 60) most = Math.max(most, ((R - zOf(layer)) / away) * (half(FOV) / half(c.fov)));
+  });
+  return Math.min(most, 6);
+}
 
 /**
  * The camera of a WebGL scene. Each beat's `cam` {pos, look, path, fov, focus, ease, dur, cut, dx, dz} glides to
