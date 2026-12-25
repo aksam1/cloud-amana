@@ -71,7 +71,7 @@ export default function Lesson({ chapter, part, then }) {
           <ol className="mt-2 flex gap-1.5" aria-label="Lesson steps">
             {steps.map((s, i) => (
               <li key={s} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-[#a5772f]' : 'bg-[#a5772f]/25'}`} aria-current={i === step ? 'step' : undefined}>
-                <span className="sr-only">{LABELS[s]}</span>
+                <span className="sr-only">{labelOf(s, mode)}</span>
               </li>
             ))}
           </ol>
@@ -96,6 +96,8 @@ export default function Lesson({ chapter, part, then }) {
 }
 
 const LABELS = { remember: 'Remember', lesson: 'The lesson', carry: 'Carry it', reflect: 'Reflect' };
+/** An exploring reader is not remembering their own faith: that step is named for what it is. */
+const labelOf = (id, mode) => (mode === 'curious' && id === 'remember' ? 'The story' : LABELS[id]);
 
 function Shell({ children }) {
   return (
@@ -146,9 +148,10 @@ function Remember({ data, mode, lessonKey: key, chapter, part, here, onDone }) {
   };
   return (
     <section aria-labelledby="q">
-      <Heading>Remember</Heading>
+      <Heading>{mode === 'curious' ? 'As Muslims tell it' : 'Remember'}</Heading>
       <p className="mt-1 font-body text-[0.98rem] italic text-ink-soft">
         Question {i + 1} of {data.questions.length}
+        {mode === 'curious' && ', about the story you just saw'}
       </p>
       <p id="q" className="mt-2 font-body text-[1.2rem] leading-snug text-ink">
         {inMode(q.q, mode)}
@@ -173,6 +176,7 @@ function Remember({ data, mode, lessonKey: key, chapter, part, here, onDone }) {
         })}
       </div>
       <div aria-live="polite">
+        {right && <p className="mt-3 font-body text-[1.04rem] font-semibold text-ink">{mode === 'curious' ? 'Yes, that is how Muslims tell it.' : 'Yes, you remembered it.'}</p>}
         {picked !== null && !right && (
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <p className="font-body text-[1rem] italic text-ink-soft">Not quite. Try again, or watch that moment once more.</p>

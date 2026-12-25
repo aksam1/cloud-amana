@@ -140,7 +140,7 @@ export default function Unit({ id, step: startStep }) {
           {step === 'story' && <Story id={id} data={data} v={v} onNext={nextStep} />}
           {step === 'choice' && <Choice ch={ch} say={say} choice={choice} setChoice={setChoice} onNext={nextStep} />}
           {step === 'teaching' && <Teaching data={data} v={v} say={say} onNext={nextStep} />}
-          {step === 'check' && <Check data={data} say={say} firsts={firsts} setFirsts={setFirsts} onNext={nextStep} />}
+          {step === 'check' && <Check data={data} mode={mode} say={say} firsts={firsts} setFirsts={setFirsts} onNext={nextStep} />}
           {step === 'reflection' && <Reflection id={id} data={data} v={v} say={say} reflected={reflected} setReflected={setReflected} onFinish={finish} />}
         </motion.div>
       </AnimatePresence>
@@ -405,7 +405,8 @@ function HadithCard({ id, about, open: start = false }) {
 }
 
 // 4 · Understanding: one question at a time. The first answer counts; the explanation shows either way.
-function Check({ data, say, firsts, setFirsts, onNext }) {
+function Check({ data, mode, say, firsts, setFirsts, onNext }) {
+  const curious = mode === 'curious';
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState(null);
   const q = data.check[i];
@@ -425,8 +426,9 @@ function Check({ data, say, firsts, setFirsts, onNext }) {
       <H>Check your understanding</H>
       <div className="mt-1 font-body text-[0.98rem] italic text-ink-soft">
         {i + 1} of {data.check.length}
+        {curious && ', as Islam teaches it'}
       </div>
-      <p className="mt-2 font-body text-[1.2rem] leading-snug text-ink">{say(q.q)}</p>
+      <p className="mt-2 font-body text-[1.2rem] leading-snug text-ink">{say((curious && q.curious) || q.q)}</p>
       <div className="mt-3 grid gap-2">
         {q.options.map((o, k) => {
           const state = picked === null ? '' : k === q.answer ? 'right' : k === picked ? 'wrong' : '';
@@ -449,7 +451,7 @@ function Check({ data, say, firsts, setFirsts, onNext }) {
       <div aria-live="polite">
         {picked !== null && (
           <p className="mt-3 font-body text-[1.04rem] leading-snug text-ink">
-            <span className="font-semibold">{right ? 'Yes. ' : 'Not quite, and that is how learning works. '}</span>
+            <span className="font-semibold">{right ? (curious ? 'Yes, that is what Islam teaches. ' : 'Yes. ') : 'Not quite, and that is how learning works. '}</span>
             {say(q.why)}
           </p>
         )}

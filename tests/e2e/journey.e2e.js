@@ -387,7 +387,9 @@ test('story first: a new visitor chooses a view, may skip how Amanah works, then
   await expect(page.getByRole('heading', { name: 'That is all you need' })).toBeVisible();
   await expect(page.getByRole('switch', { name: /Sound for the stories/ })).toBeVisible();
   await expect(page.getByText(/close the guide whenever you like/)).toBeVisible();
-  await page.getByRole('button', { name: /^Watch the story/ }).click();
+  // an exploring reader meets the three basics first (tests/e2e/paths.e2e.js), and may go straight on from them
+  await page.getByRole('button', { name: /^Start with the basics/ }).click();
+  await page.getByRole('button', { name: 'Go to the stories' }).click();
   await expect(page).toHaveURL(/#\/scene\/heavens/);
   await expect(page.getByRole('radio')).toHaveCount(0);
   // the reflection questions wait on the pyramid, reached from Explore, never asked first

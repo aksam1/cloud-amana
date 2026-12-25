@@ -7,6 +7,7 @@
 // · #/begin (choose a view; a new visitor then sees how Amanah works, and with the guide closed: where to start)
 //   and #/begin/next (an old address: goes on to #/next)
 // · #/guide?step=<id> (how Amanah works: try each thing once; ?step=all is every place on one page)
+// · #/basics (three things Muslims believe, before the stories, for a reader who is exploring)
 // · #/next (the guide's next step, src/lib/journey.js: passes the reader straight on to it)
 // · #/paths and #/path/:id (paths through the stories)
 // · #/sheet/:chapter or #/sheet/:sceneId (contact sheet of every beat, for reviewing compositions)
@@ -27,6 +28,8 @@ function parse(hash) {
   if (parts[0] === 'unit' && parts[1]) return { name: 'unit', id: parts[1], query, key: `unit:${parts[1]}:${query.step ?? ''}:${query.again ?? ''}` };
   if (parts[0] === 'lesson' && parts[1]) return { name: 'lesson', id: parts[1], part: parts[2] ?? '0', query, key: `lesson:${parts[1]}:${parts[2] ?? 0}` };
   if (parts[0] === 'sheet' && parts[1]) return { name: 'sheet', id: parts[1], query, key: `sheet:${parts[1]}:${query.device ?? ''}` };
+  // three things Muslims believe, for a reader who is exploring (a step on their path, src/lib/journey.js)
+  if (parts[0] === 'basics') return { name: 'basics', query, key: 'basics' };
   if (parts[0] === 'about') return { name: 'about', query, key: 'about' };
   if (parts[0] === 'privacy') return { name: 'privacy', query, key: 'privacy' };
   if (parts[0] === 'settings') return { name: 'settings', query, key: 'settings' };

@@ -215,6 +215,51 @@ function UnitChip({ id }) {
   );
 }
 
+// ── A Muslim's one thing to do ────────────────────────────
+
+/**
+ * From the furthest lesson a Muslim reader has finished: its one action and the verse to carry, behind a tap. Nothing is
+ * counted, dated or ticked off. The lessons are fetched only when there is one to show, never with the page.
+ */
+function ThisWeek({ learned }) {
+  const part = STORY_PARTS.findLast((p) => learned?.[p.key]);
+  const [found, setFound] = useState(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!part) return undefined;
+    let here = true;
+    import('../lib/lessons.js').then(({ lessonFor }) => {
+      const lesson = lessonFor(part.chapter, Number(part.key.split(':')[1]));
+      if (here && lesson?.act) setFound({ key: part.key, act: lesson.act, dua: lesson.carry });
+    });
+    return () => {
+      here = false;
+    };
+  }, [part]);
+  if (!part || found?.key !== part.key) return null;
+  return (
+    <div className="max-w-[30rem] [text-shadow:0_1px_10px_rgba(0,0,0,0.9)]">
+      <button type="button" className={`-ml-3 font-body text-[1rem] ${QUIET}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+        This week: one thing to do
+      </button>
+      {open && (
+        <div className="rounded-xl border border-gold/35 bg-black/70 px-4 py-3 font-body text-[1.08rem] leading-snug text-ivory/90">
+          <p>{inMode(found.act, 'muslim')}</p>
+          {found.dua && (
+            <p className="mt-2 text-ivory/70">
+              To carry with you:{' '}
+              <a href={quranLink(found.dua.ref)} target="_blank" rel="noopener noreferrer" className="inline-block py-1 underline decoration-gold/40 underline-offset-4">
+                {inMode(found.dua.title, 'muslim')}, Quran {found.dua.ref}
+              </a>
+            </p>
+          )}
+          <p className="mt-1 text-[0.98rem] italic text-ivory/60">From the lesson of {part.title}.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ── Landing ───────────────────────────────────────────────
 
 /*
@@ -245,14 +290,14 @@ function Home() {
   const cta =
     unitCta ||
     storyCta ||
-    (placed ? { label: 'Continue your climb', href: unitHref(next), note: unitStatus(next) === 'history' ? 'Next: the stories of the prophets.' : `Next: ${inMode(unitById[next].english, mode).toLowerCase()}.` } : begin);
+    (placed ? { label: mode === 'curious' ? 'Keep exploring' : 'Continue your climb', href: unitHref(next), note: unitStatus(next) === 'history' ? 'Next: the stories of the prophets.' : `Next: ${inMode(unitById[next].english, mode).toLowerCase()}.` } : begin);
   // The guide, while it is on, chooses the one button: its next step, in the journey's order (src/lib/journey.js).
   // Where that step is the very thing the reader left half done, the button keeps saying so ("Continue …").
   const step = guiding(c.state) ? nextStep(c.state) : null;
   const guided = step && fromGuide(step, c.state, { begin, unitCta, storyCta, resume, mode });
   const button = guided || (allWatched && !resumeUnit ? done : cta);
   // past the first two steps, the guide can be put away from here (and, closed, picked up here again)
-  const settled = step && step.kind !== 'view' && step.kind !== 'tour';
+  const settled = step && step.kind !== 'view' && step.kind !== 'tour' && step.kind !== 'basics';
   const ahead = settled ? aheadOfGuide(c.state) : null;
   // a first visit (nothing watched, answered or begun) opens on the Trust; a returning reader gets the calm title
   const first = !placed && !resume && !Object.keys(c.state.seen || {}).length && !any(c.state.learned) && !any(c.state.units) && !any(c.state.drafts);
@@ -338,7 +383,7 @@ function Home() {
                 Amanah
               </h1>
               <p className="mt-3 max-w-[24ch] text-pretty font-body text-[clamp(1.25rem,4.6vw,1.6rem)] leading-snug text-ivory/80 sm:max-w-none short:mt-1 short:text-[1.12rem] tiny:mt-2 tiny:max-w-none tiny:text-[1.08rem]">
-                The stories of the prophets, told in light.
+                {mode === 'curious' ? 'The prophets Muslims follow, told in light.' : mode === 'muslim' ? 'The stories of your prophets, told in light.' : 'The stories of the prophets, told in light.'}
               </p>
 
               <div className="mt-7 flex flex-col items-start gap-x-6 gap-y-4 sm:flex-row sm:items-center short:mt-3 short:flex-row short:items-center short:gap-y-2 tiny:mt-5">
@@ -387,6 +432,12 @@ function Home() {
                   <EveryStep />
                 </div>
               )}
+              {mode === 'curious' && button.href !== '/basics' && (
+                <button type="button" className={`-ml-3 font-body text-[1rem] ${QUIET}`} onClick={() => go('/basics')}>
+                  New to Islam? The three basics
+                </button>
+              )}
+              {mode === 'muslim' && <ThisWeek learned={c.state.learned} />}
               {!first && <InstallInvite where="home" />}
             </div>
           </motion.main>
@@ -625,7 +676,7 @@ function Begin() {
     return (
       <Shell back="/" title="Begin">
         <h1 className="mt-6 font-body text-[1.75rem] font-semibold leading-tight text-gold-hi">First, how would you like to explore?</h1>
-        <p className="mt-1 font-body text-[1.1rem] text-ivory/70">The stories are the same in both. You can switch at any time.</p>
+        <p className="mt-1 font-body text-[1.1rem] text-ivory/70">Same stories, different path. You can switch at any time.</p>
         <div className="mt-5">
           <ModePicker full />
         </div>
@@ -832,7 +883,7 @@ function Landing() {
       ? {
           label: unitStatus(next) === 'history' ? 'Continue the stories' : mode === 'curious' ? `Explore ${unitById[next].title}` : `Begin ${unitById[next].title}`,
           href: unitHref(next),
-          note: unitStatus(next) === 'history' ? 'Next on your climb: the stories of the prophets.' : `Next on your climb: ${inMode(unitById[next].english, mode).toLowerCase()}.`,
+          note: `${mode === 'curious' ? 'Next to explore' : 'Next on your climb'}: ${unitStatus(next) === 'history' ? 'the stories of the prophets' : inMode(unitById[next].english, mode).toLowerCase()}.`,
         }
       : { label: 'Find where to begin', href: '/pyramid/placement', note: 'A few private questions. About 3 minutes, and never a grade.' };
   const secondary = placed ? { label: 'Your progress', href: '/pyramid/progress' } : { label: 'Or follow the story in order', href: '/story' };
@@ -1016,7 +1067,7 @@ function ClimbCard({ c, stale }) {
     <section className="mt-6 rounded-xl border border-gold/20 bg-black/25 p-4" aria-label="Your climb">
       <div className="flex items-baseline justify-between gap-3">
         <div>
-          <div className="font-body text-[1.05rem] italic text-ivory/65">{c.peak ? 'Every stone is lit' : 'You are climbing'}</div>
+          <div className="font-body text-[1.05rem] italic text-ivory/65">{c.peak ? 'Every stone is lit' : c.state.prefs.mode === 'curious' ? 'You are exploring' : 'You are climbing'}</div>
           <div className="font-display text-[1.45rem] font-semibold text-gold-hi">{level.title}</div>
         </div>
       </div>
@@ -1400,7 +1451,7 @@ function Progress() {
         <section className="rounded-2xl border border-gold/25 bg-black/30 p-5" aria-label="The pyramid">
           {c.peak || placed ? (
             <>
-              <div className="font-body text-[1.05rem] italic text-ivory/60">{c.peak ? 'Every stone is lit' : 'You are climbing'}</div>
+              <div className="font-body text-[1.05rem] italic text-ivory/60">{c.peak ? 'Every stone is lit' : c.state.prefs.mode === 'curious' ? 'You are exploring' : 'You are climbing'}</div>
               <div className="font-display text-[1.7rem] font-semibold leading-tight text-gold-hi">{here.title}</div>
               <p className="font-body text-[1.02rem] leading-snug text-ivory/65">{say(here.meaning.split(':')[0])}</p>
             </>

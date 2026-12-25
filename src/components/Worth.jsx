@@ -8,7 +8,7 @@ import { go } from '../lib/router.js';
 import { arabicWords } from '../lib/story.js';
 import { useTitle } from '../lib/title.js';
 import { WEB_SITE } from '../lib/site.js';
-import { FACTORS, SECTIONS, START, VERDICTS, answeredCount, appraise, asked, factorById, factorsIn, lineFor, signed } from '../lib/worth.js';
+import { FACTORS, SECTIONS, START, VERDICTS, answeredCount, appraise, asked, factorById, factorsIn, lineFor, signed, verdictText } from '../lib/worth.js';
 import { storyPicture } from '../lib/worthPicture.js';
 import { Icon } from './Ornaments.jsx';
 import { Disclaimer, Shell } from './Pyramid.jsx';
@@ -19,6 +19,38 @@ const BODY = 'font-body text-[1.12rem] leading-snug text-ivory/85';
 const QUIET = 'font-body text-[1.02rem] italic leading-snug text-ivory/65';
 const CARD = 'rounded-2xl border border-gold/30 bg-black/30 p-4';
 const LINK = 'inline-flex min-h-[44px] min-w-[44px] items-center font-body text-[1rem] font-semibold text-gold-hi underline decoration-gold/40 underline-offset-4';
+// The same count in two voices: a believer is spoken to about their own worth; an exploring reader is shown what
+// Islam values and where their own answers fall. Only words differ: never a point, a verse or a saying.
+const VOICE = {
+  muslim: {
+    title: 'What are you worth to your Creator?',
+    intro: 'Not your money or your looks. Count what God loves in you, and what He dislikes, each with its verse or saying.',
+    estimate: 'An estimate from your own answers, never God’s verdict. Your answers stay on this device.',
+    soFar: 'Your worth so far',
+    finish: 'Calculate my worth',
+    worth: 'You are worth',
+    tally: ['God loves', 'Pleases Him', 'He dislikes', 'He hates'],
+    heart: 'The count is from your words. Only God knows your heart.',
+    raise: 'Change an answer, raise your worth',
+    turn: 'This is today. God loves the one who turns back and starts again.',
+    share: (total) => `By my own answers I counted ${total} points of what God loves. Only He truly knows. What are you worth?`,
+  },
+  curious: {
+    title: 'What does the Quran value in a person?',
+    intro: 'Not money or looks. See what the Quran and the Prophet’s sayings say God loves and dislikes, and where you stand.',
+    estimate: 'A look through Islam’s eyes, from your own answers. Not a verdict on you. Your answers stay on this device.',
+    soFar: 'Your count so far',
+    finish: 'See my count',
+    worth: 'By Islam’s measure',
+    tally: ['Loved', 'Pleasing', 'Disliked', 'Hated'],
+    heart: 'The count is from your words. Muslims hold that only God knows the heart.',
+    raise: 'Change an answer and watch the count move',
+    turn: 'The Quran says God loves the one who turns back and starts again.',
+    share: (total) => `By my own answers I counted ${total} points of what the Quran says God loves. What would you count?`,
+  },
+};
+const voice = (mode) => VOICE[mode] || VOICE.muslim;
+
 const tone = (n) => (n > 0 ? 'text-[#9fd89a]' : n < 0 ? 'text-[#ff9a85]' : 'text-ivory/55');
 
 /** A number that runs to its new value (at once with reduced motion). `from` is where it starts when first shown. */
@@ -67,7 +99,7 @@ export default function Worth({ route }) {
       ) : sub === 'why' && factorById(id) ? (
         <Why {...props} factor={factorById(id)} />
       ) : sub === 'how' ? (
-        <How say={say} />
+        <How say={say} mode={mode} />
       ) : (
         <Landing {...props} />
       )}
@@ -78,10 +110,11 @@ export default function Worth({ route }) {
 function Landing({ say, mode, answers }) {
   const done = answeredCount(answers);
   const resume = SECTIONS.find((s) => answeredCount(answers, s.id) === 0) || SECTIONS[0];
+  const v = voice(mode);
   return (
     <>
-      <h1 className={`mt-3 ${H1}`}>What are you worth to your Creator?</h1>
-      <p className={`mt-2 ${BODY}`}>{say('Not your money or your looks. Count what God loves in you, and what He dislikes, each with its verse or saying.')}</p>
+      <h1 className={`mt-3 ${H1}`}>{v.title}</h1>
+      <p className={`mt-2 ${BODY}`}>{say(v.intro)}</p>
 
       <p className="mt-4 font-body text-[1.08rem] font-semibold text-ivory" id="track">
         Choose your track
@@ -121,7 +154,7 @@ function Landing({ say, mode, answers }) {
         ))}
       </ul>
 
-      <p className={`mt-4 ${QUIET}`}>{say('An estimate from your own answers, never God’s verdict. Your answers stay on this device.')}</p>
+      <p className={`mt-4 ${QUIET}`}>{say(v.estimate)}</p>
       <Link to="/worth/how">How it is counted</Link>
       <Disclaimer />
     </>
@@ -188,7 +221,7 @@ function Quiz({ say, mode, answers, section, focus }) {
         })}
       </nav>
 
-      <Score say={say} answers={answers} />
+      <Score say={say} mode={mode} answers={answers} />
       <p className={`mt-2 ${QUIET}`}>Every answer is optional. A blank adds nothing. Tap again to clear.</p>
 
       {here.map((f) => {
@@ -226,7 +259,7 @@ function Quiz({ say, mode, answers, section, focus }) {
               })}
             </div>
             {done && (
-              <Reason say={say} factor={f} line={line} shown={open === f.id} onToggle={() => setOpen(open === f.id ? null : f.id)} onNext={partDone ? null : () => onward(f.id)} />
+              <Reason say={say} mode={mode} factor={f} line={line} shown={open === f.id} onToggle={() => setOpen(open === f.id ? null : f.id)} onNext={partDone ? null : () => onward(f.id)} />
             )}
           </fieldset>
         );
@@ -244,7 +277,7 @@ function Quiz({ say, mode, answers, section, focus }) {
             Previous
           </button>
           <button type="button" className={`btn-gold ${partDone ? 'worth-ready' : ''}`} onClick={() => go(next ? `/worth/quiz/${next.id}` : '/worth/result')} disabled={!next && !answeredCount(answers)}>
-            {next ? 'Save and continue' : 'Calculate my worth'}
+            {next ? 'Save and continue' : voice(mode).finish}
           </button>
         </div>
       </div>
@@ -253,13 +286,13 @@ function Quiz({ say, mode, answers, section, focus }) {
 }
 
 /** The count so far, held at the top of the screen while the questions scroll under it. */
-function Score({ say, answers }) {
+function Score({ say, mode, answers }) {
   const { total, counts } = appraise(answers);
   const shown = useCount(total);
   return (
     <div className="sticky top-1 z-30 mt-3 rounded-2xl border border-gold/60 bg-[#1b130b]/95 px-4 py-2 shadow-[0_10px_30px_-12px_#000] backdrop-blur">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-body text-[1.08rem] italic text-ivory/80">Your worth so far</span>
+        <span className="font-body text-[1.08rem] italic text-ivory/80">{voice(mode).soFar}</span>
         <span className="font-display text-[1.9rem] font-semibold leading-none text-gold-hi" aria-hidden="true" data-testid="worth-score">
           {shown.toLocaleString('en-US')}
         </span>
@@ -278,17 +311,18 @@ function Score({ say, answers }) {
 }
 
 /** Why the answer counts as it does: one line always, the reason and its source when opened. */
-function Reason({ say, factor, line, shown, onToggle, onNext }) {
+function Reason({ say, mode, factor, line, shown, onToggle, onNext }) {
   return (
     <div className="mt-3 border-t border-gold/20 pt-1">
       <button type="button" className={`flex min-h-[44px] w-full items-center justify-between gap-3 text-left font-body text-[1.12rem] font-semibold ${tone(line.points)}`} aria-expanded={shown} onClick={onToggle}>
         <span>
-          {signed(line.points)}, {say(line.say)}
+          {signed(line.points)}, {say(verdictText(line.say, mode))}
         </span>
         <span className="shrink-0 text-[1rem] text-gold-hi underline decoration-gold/40 underline-offset-4">{shown ? 'Hide' : 'Why?'}</span>
       </button>
       {shown && (
         <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} transition={{ duration: 0.3 }} className="overflow-hidden">
+          {mode === 'curious' && <p className={QUIET}>Why, in Islam:</p>}
           <p className={BODY}>{say(factor.why)}</p>
           {line.points < 0 && <p className={`mt-1 ${QUIET}`}>This is today. You can turn it around.</p>}
           <Source say={say} source={factor.sources[0]} />
@@ -309,11 +343,12 @@ function Result({ say, mode, answers }) {
   const shown = useCount(total, START.points);
   const [kind, setKind] = useState(null); // which of the four counts is opened
   useTitle('Your result, what are you worth?');
+  const v = voice(mode);
   const tally = [
-    ['God loves', counts.loved, 1, ['dearest', 'loves']],
-    ['Pleases Him', counts.pleased, 1, ['pleases']],
-    ['He dislikes', counts.disliked, -1, ['dislikes', 'forbids']],
-    ['He hates', counts.hated, -1, ['hates']],
+    [v.tally[0], counts.loved, 1, ['dearest', 'loves']],
+    [v.tally[1], counts.pleased, 1, ['pleases']],
+    [v.tally[2], counts.disliked, -1, ['dislikes', 'forbids']],
+    [v.tally[3], counts.hated, -1, ['hates']],
   ];
   const opened = tally.find(([label]) => label === kind);
   const among = opened ? sections.flatMap((s) => s.lines).filter((l) => opened[3].includes(l.verdict)) : [];
@@ -326,7 +361,7 @@ function Result({ say, mode, answers }) {
       <section className="mt-3 rounded-3xl border border-gold/60 bg-[radial-gradient(circle_at_50%_0%,#4a3414_0%,#120d0a_75%)] px-5 pb-5 pt-4 text-center">
         <p className={QUIET}>Appraisal complete</p>
         <h1 className="mt-1 font-display text-gold-hi">
-          <span className="block text-[1.35rem] font-semibold">You are worth</span>
+          <span className="block text-[1.35rem] font-semibold">{v.worth}</span>
           <span className="block text-[3.6rem] font-semibold leading-none tracking-wide" aria-hidden="true">{shown.toLocaleString('en-US')}</span>
           <span className="sr-only">{total.toLocaleString('en-US')}</span>
           <span className="block font-body text-[1.05rem] font-normal italic text-ivory/75">points, today, by your own answers</span>
@@ -355,13 +390,13 @@ function Result({ say, mode, answers }) {
             )}
           </motion.ul>
         )}
-        <p className={`mt-3 ${QUIET}`}>{say('The count is from your words. Only God knows your heart.')}</p>
+        <p className={`mt-3 ${QUIET}`}>{say(v.heart)}</p>
         <div className="text-left">
           <Source say={say} source={{ ref: '53:32', ar: [27, 34], en: 'So do not claim yourselves to be pure; He is most knowing of who fears Him.' }} />
         </div>
       </section>
 
-      <Share say={say} total={total} counts={counts} />
+      <Share say={say} mode={mode} total={total} counts={counts} />
 
       <section className="worth-receipt mt-6" aria-labelledby="receipt">
         <h2 id="receipt" className={H2}>
@@ -391,7 +426,7 @@ function Result({ say, mode, answers }) {
                     </p>
                     <p className="font-body text-[1.02rem] italic leading-snug text-ivory/65">{l.index === null ? 'Not answered' : say(q.options[l.index].text)}</p>
                     <div className="flex items-center justify-between gap-3">
-                      <span className={`font-body text-[1rem] ${tone(l.points)}`}>{l.index === null ? '' : say(l.say)}</span>
+                      <span className={`font-body text-[1rem] ${tone(l.points)}`}>{l.index === null ? '' : say(verdictText(l.say, mode))}</span>
                       <Link to={`/worth/why/${l.factor.id}`} label={`Why? ${l.factor.label}`}>
                         Why?
                       </Link>
@@ -406,9 +441,9 @@ function Result({ say, mode, answers }) {
 
       <section className={`mt-5 ${CARD}`} aria-labelledby="raise">
         <h2 id="raise" className={H2}>
-          Change an answer, raise your worth
+          {v.raise}
         </h2>
-        <p className={`mt-1 ${BODY}`}>{say('This is today. God loves the one who turns back and starts again.')}</p>
+        <p className={`mt-1 ${BODY}`}>{say(v.turn)}</p>
         <Source say={say} source={{ ref: '2:222', ar: [25, 28], en: 'Indeed, Allah loves those who are constantly repentant' }} />
         <Source say={say} source={{ hadith: 'shamail-238' }} more="Read the story" />
       </section>
@@ -444,10 +479,10 @@ function StartOver() {
   );
 }
 
-function Share({ say, total, counts }) {
+function Share({ say, mode, total, counts }) {
   const [note, setNote] = useState('');
   const url = `${WEB_SITE}/#/worth`;
-  const text = say(`By my own answers I counted ${total.toLocaleString('en-US')} points of what God loves. Only He truly knows. What are you worth?`);
+  const text = say(voice(mode).share(total.toLocaleString('en-US')));
   const share = (data) => navigator.share(data).catch(() => {});
   const copy = () =>
     navigator.clipboard?.writeText(url).then(
@@ -455,7 +490,7 @@ function Share({ say, total, counts }) {
       () => setNote(url),
     ) ?? setNote(url);
   const picture = async () => {
-    const blob = await storyPicture({ total, counts, say });
+    const blob = await storyPicture({ total, counts, say, mode });
     if (!blob) return setNote('This browser could not make the picture.');
     const file = new File([blob], 'my-worth.png', { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] })) return share({ files: [file] });
@@ -503,6 +538,7 @@ function Why({ say, mode, answers, factor }) {
         Back
       </button>
       <h1 className={`mt-3 ${H1}`}>{say(factor.label)}</h1>
+      {mode === 'curious' && <p className={`mt-2 ${QUIET}`}>Why, in Islam:</p>}
       <p className={`mt-2 ${BODY}`}>{say(factor.why)}</p>
 
       <section className={`mt-3 ${CARD}`} aria-label="How it is scored">
@@ -515,7 +551,7 @@ function Why({ say, mode, answers, factor }) {
                 <span>
                   <span className="block font-body text-[1.1rem] leading-snug text-ivory">{say(o.text)}</span>
                   <span className={`block font-body text-[0.98rem] italic ${tone(v.points)}`}>
-                    {say(o.say || v.say)}
+                    {say(verdictText(o.say || v.say, mode))}
                     {line.index === i ? ' (your answer)' : ''}
                   </span>
                 </span>
@@ -539,7 +575,7 @@ function Why({ say, mode, answers, factor }) {
   );
 }
 
-function How({ say }) {
+function How({ say, mode }) {
   useTitle('How it is counted');
   return (
     <>
@@ -549,12 +585,12 @@ function How({ say }) {
       </button>
       <h1 className={`mt-3 ${H1}`}>How it is counted</h1>
       <p className={`mt-2 ${BODY}`}>
-        {say(`Everyone starts with ${START.points.toLocaleString('en-US')}, as a child of Adam God honoured. An answer adds where a source says He loves or is pleased with it. It takes away only where one says He dislikes, hates, does not like or forbids it.`)}
+        {say(`Everyone starts with ${START.points.toLocaleString('en-US')}, ${mode === 'curious' ? 'because the Quran says God honoured the children of Adam' : 'as a child of Adam God honoured'}. An answer adds where a source says He loves or is pleased with it. It takes away only where one says He dislikes, hates, does not like or forbids it.`)}
       </p>
       <ul className={`mt-3 divide-y divide-gold/15 ${CARD}`}>
         {Object.entries(VERDICTS).map(([id, v]) => (
           <li key={id} className="flex justify-between gap-3 py-2 font-body text-[1.1rem] text-ivory">
-            <span>{say(v.say)}</span>
+            <span>{say(verdictText(v.say, mode))}</span>
             <span className={tone(v.points)}>{signed(v.points)}</span>
           </li>
         ))}

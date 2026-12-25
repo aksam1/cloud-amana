@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import ayahs from '../data/ayahs.json';
 import hadith from '../data/hadith.json';
-import { FACTORS, SECTIONS, START, VERDICTS, answeredCount, appraise, asked, factorById, lineFor, signed } from './worth.js';
+import { FACTORS, SECTIONS, START, VERDICTS, answeredCount, appraise, asked, factorById, lineFor, signed, verdictText } from './worth.js';
 
 const pick = (chooser) => Object.fromEntries(FACTORS.map((f) => [f.id, f.options.findIndex((o) => o.verdict === chooser(f.options.map((x) => x.verdict)))]));
 const best = pick((v) => [...v].sort((a, b) => VERDICTS[b].points - VERDICTS[a].points)[0]);
@@ -60,5 +60,24 @@ describe('worth', () => {
 
   it('writes the adjustment with its sign', () => {
     expect([signed(1000), signed(-60), signed(0)]).toEqual(['+1,000', '−60', '0']);
+  });
+});
+
+describe('the exploring voice', () => {
+  it('tells a ruling about God as what Islam says, and leaves the Muslim wording alone', () => {
+    expect(verdictText('God loves this', 'curious')).toBe('Islam says: God loves this');
+    expect(verdictText('Pleases Him', 'curious')).toBe('Islam says: God is pleased');
+    expect(verdictText('He does not accept it', 'curious')).toBe('Islam says: God does not accept it');
+    for (const plain of ['Nothing added', 'Nothing taken', 'On the way', 'Not answered']) expect(verdictText(plain, 'curious')).toBe(plain);
+    expect(verdictText('God loves this', 'muslim')).toBe('God loves this');
+  });
+
+  it('rewords every question that speaks of the reader\'s own faith, without changing what an answer counts', () => {
+    const assumes = /For God|thank God|with God|of Him|God's sake|back to God|pray for them/;
+    for (const f of ['sincerity', 'gratitude', 'trust', 'love', 'return', 'parents'].map(factorById)) {
+      const q = asked(f, 'curious');
+      expect(`${q.ask} ${q.options.map((o) => o.text).join(' ')}`, f.id).not.toMatch(assumes);
+      expect(q.options.map((o) => o.verdict), f.id).toEqual(f.options.map((o) => o.verdict));
+    }
   });
 });

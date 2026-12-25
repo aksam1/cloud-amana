@@ -1,7 +1,7 @@
 // The guide: the whole of Amanah as one path, in order.
 //
-// Every step a reader can take, in one list: choose a view, how Amanah works, then for each part of the story its
-// scenes, its lesson and the pyramid lessons that replay it. Each place (the pyramid, the two abodes, the map,
+// Every step a reader can take, in one list: choose a view, how Amanah works, (exploring view only) three basics,
+// then for each part of the story its scenes, its lesson and the pyramid lessons that replay it. Each place (the pyramid, the two abodes, the map,
 // Paths) is shown once, at the point where the story makes sense of it.
 //
 // A step is done by the reader's own progress, however they reached it: a part watched from the map is done in the
@@ -42,6 +42,7 @@ const unitsOf = (n, i) =>
 export const STEPS = [
   { id: 'view', kind: 'view' },
   { id: 'tour', kind: 'tour' },
+  { id: 'basics', kind: 'basics' },
   ...STORY_PARTS.flatMap(({ key, chapter }) => {
     const i = Number(key.split(':')[1]);
     const c = chapterOf[chapter];
@@ -68,6 +69,15 @@ export const partOfScene = (id) => partStepOf[id];
 /** Is the guide on? (It is, until the reader closes it.) */
 export const guiding = (state) => !state?.journey?.off;
 
+/** Is this step part of this reader's path? The three basics are for someone exploring, not for a Muslim. */
+export const applies = (step, state) => step.kind !== 'basics' || state?.prefs?.mode === 'curious';
+
+/**
+ * May this step be shown to the reader as done? Only if it is on their path, and the three basics only once read:
+ * a reader who went straight into the stories is not sent back to them, but is not told they did them either.
+ */
+export const shownDone = (step, state) => applies(step, state) && isDone(step, state) && (step.kind !== 'basics' || !!state?.found?.basics);
+
 /** Has the reader done this step, by any route? */
 export function isDone(step, state) {
   switch (step.kind) {
@@ -77,6 +87,9 @@ export function isDone(step, state) {
     case 'tour':
       // taken, skipped, or never needed: someone who has already begun is not sent back to it (Begin's own rule)
       return !newcomer(state);
+    case 'basics':
+      // never asked of a Muslim, nor of someone who is already into the stories
+      return !applies(step, state) || !!state?.found?.basics || begun(state);
     case 'part':
       return step.scenes.every((id) => state?.seen?.[id]);
     case 'lesson':
@@ -116,6 +129,8 @@ export function stepHref(step, state) {
       return '/begin';
     case 'tour':
       return '/guide';
+    case 'basics':
+      return '/basics';
     case 'part':
       return `/scene/${step.scenes.find((id) => !state?.seen?.[id]) || step.scenes[0]}`;
     case 'lesson':
@@ -139,6 +154,8 @@ export function stepCopy(step, state, say = (t) => t) {
       return { action: 'Begin your journey', title: 'How you would like to explore', line: 'Choose a view first. You can change it later.' };
     case 'tour':
       return { action: 'See how it works', title: 'How Amanah works', line: 'Four short things to try.' };
+    case 'basics':
+      return { action: 'Start with the basics', title: 'Three things Muslims believe', line: 'One God, His messengers and His book. Then the stories.' };
     case 'part': {
       const started = step.scenes.some((id) => state?.seen?.[id]);
       const chapter = step.title === step.chapterTitle ? `Chapter ${step.chapter}` : `Chapter ${step.chapter}, ${step.chapterTitle}`;
@@ -164,6 +181,8 @@ export function stepName(step) {
       return 'Choose your view';
     case 'tour':
       return 'How Amanah works';
+    case 'basics':
+      return 'Three basics';
     case 'lesson':
       return 'Its lesson'; // it always follows the part it belongs to
     case 'unit':
@@ -181,7 +200,7 @@ export function stepsAround(state, n = 3) {
   const now = nextStep(state);
   if (!now) return [];
   let i = indexOf[now.id] - 1;
-  while (i >= 0 && !isDone(STEPS[i], state)) i--;
+  while (i >= 0 && !shownDone(STEPS[i], state)) i--;
   const out = i >= 0 ? [{ step: STEPS[i], is: 'done' }] : [];
   out.push({ step: now, is: 'now' });
   for (let s = stepAfter(state, now); s && out.length < n; s = stepAfter(state, s)) out.push({ step: s, is: 'next' });

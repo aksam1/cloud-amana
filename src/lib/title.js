@@ -9,6 +9,7 @@ export const HOME = 'Amanah: the stories of the prophets';
 const NAMES = {
   story: 'Your journey',
   explore: 'Explore',
+  basics: 'Three basics',
   stories: 'Back to the story',
   map: 'The map of time',
   scene: 'A scene',

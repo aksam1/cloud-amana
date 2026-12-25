@@ -9,9 +9,9 @@ import { Icon } from './Ornaments.jsx';
 import { Shell, whereInStory } from './Pyramid.jsx';
 import Unveiled from './Unveiled.jsx';
 import { ResumeGuide } from './GuideBar.jsx';
-import { guiding, isDone, nextStep, stepHref, stepName, STEPS, stepsAfterLesson } from '../lib/journey.js';
+import { applies, guiding, isDone, shownDone, nextStep, stepHref, stepName, STEPS, stepsAfterLesson } from '../lib/journey.js';
 
-const FIRST_STEPS = STEPS.filter((s) => s.kind === 'view' || s.kind === 'tour');
+const FIRST_STEPS = STEPS.filter((s) => s.kind === 'view' || s.kind === 'tour' || s.kind === 'basics');
 const doorIcon = Object.fromEntries(DOORS.map((d) => [d.id, d.icon]));
 /** Which group of the page a step is in: 'start', or its chapter's number. */
 const groupOf = (step) => step.chapter ?? 'start';
@@ -206,13 +206,13 @@ function Part({ c, p, i, titled, scenes, state, marks }) {
 /** A step that is one thing to do: the two first steps, a place to see, a pyramid lesson. */
 function StepRow({ step, state, marks }) {
   const { say } = useMode();
-  const done = isDone(step, state);
-  const icon = { view: 'target', tour: 'help', unit: 'pyramid' }[step.kind] || doorIcon[step.place];
+  const done = step.kind === 'basics' ? shownDone(step, state) : isDone(step, state);
+  const icon = { view: 'target', tour: 'help', basics: 'book', unit: 'pyramid' }[step.kind] || doorIcon[step.place];
   return (
     <Row
       id={step.id}
       href={`#${step.kind === 'view' && done ? '/settings' : stepHref(step, state)}`}
-      square={step.kind !== 'view' && step.kind !== 'tour'}
+      square={step.kind !== 'view' && step.kind !== 'tour' && step.kind !== 'basics'}
       mark={<StepIcon name={icon} />}
       done={done}
       note={step.kind === 'unit' ? say(unitById[step.unit].english) : null}

@@ -14,6 +14,15 @@ export const factorsIn = (section) => FACTORS.filter((f) => f.section === sectio
 export const asked = (f, mode) =>
   mode === 'curious' && f.curious ? { ...f, ask: f.curious.ask, options: f.options.map((o, i) => ({ ...o, text: f.curious.options[i] })) } : f;
 
+/**
+ * What a line counts, in this view's voice. To an exploring reader a ruling about God is told as Islam's, never as
+ * the site speaking to them as a believer: "Islam says: God loves this".
+ */
+export function verdictText(text, mode) {
+  if (mode !== 'curious' || /^(Not answered|Nothing|On the way)/.test(text)) return text;
+  return `Islam says: ${text === 'Pleases Him' ? 'God is pleased' : text.replace(/^He\b/, 'God')}`;
+}
+
 const picked = (f, answers) => {
   const i = answers?.[f.id];
   return Number.isInteger(i) && i >= 0 && i < f.options.length ? i : null;

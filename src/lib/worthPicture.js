@@ -2,7 +2,8 @@
 const W = 1080;
 const H = 1920;
 
-export async function storyPicture({ total, counts, say }) {
+export async function storyPicture({ total, counts, say, mode }) {
+  const curious = mode === 'curious';
   await document.fonts?.ready;
   const canvas = document.createElement('canvas');
   canvas.width = W;
@@ -29,7 +30,7 @@ export async function storyPicture({ total, counts, say }) {
     g.textAlign = 'center';
     g.fillText(text, W / 2, y, W - 160);
   };
-  write('What are you worth?', 330, 84, '#f7e0a3', display, 600);
+  write(curious ? 'What does the Quran value?' : 'What are you worth?', 330, curious ? 68 : 84, '#f7e0a3', display, 600);
   write(total.toLocaleString('en-US'), 760, 300, '#f7e0a3', display, 600);
   write('points, by my own answers', 860, 52, '#d8ccb2');
 
@@ -46,9 +47,9 @@ export async function storyPicture({ total, counts, say }) {
   g.fillText('Not for sale', 0, 22);
   g.restore();
 
-  write(say(`God loves ${counts.loved}. Pleases Him ${counts.pleased}.`), 1260, 58, '#9fd89a');
-  write(`He dislikes ${counts.disliked}. He hates ${counts.hated}.`, 1345, 58, '#ff9a85');
-  write(say('Only God truly knows my worth.'), 1600, 52, '#d8ccb2');
+  write(say(curious ? `Loved ${counts.loved}. Pleasing ${counts.pleased}.` : `God loves ${counts.loved}. Pleases Him ${counts.pleased}.`), 1260, 58, '#9fd89a');
+  write(curious ? `Disliked ${counts.disliked}. Hated ${counts.hated}.` : `He dislikes ${counts.disliked}. He hates ${counts.hated}.`, 1345, 58, '#ff9a85');
+  write(say(curious ? 'By Islam’s measure, from my own answers.' : 'Only God truly knows my worth.'), 1600, 52, '#d8ccb2');
   write('Amanah', 1760, 60, '#e2bb68', display, 600);
   return new Promise((done) => canvas.toBlob(done, 'image/png'));
 }

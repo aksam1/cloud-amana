@@ -1,6 +1,6 @@
 // The guide through everything, in order (src/lib/journey.js), checked on every run of `npm test`.
 import { describe, expect, it } from 'vitest';
-import { aheadOfGuide, closeGuide, guiding, isDone, nextHref, nextStep, resumeGuide, skipStep, stepAfter, stepCopy, stepHref, stepName, STEPS, stepsAfterLesson, stepsAround, stopAfter } from './journey.js';
+import { aheadOfGuide, applies, closeGuide, guiding, isDone, nextHref, nextStep, resumeGuide, skipStep, stepAfter, stepCopy, stepHref, stepName, STEPS, stepsAfterLesson, stepsAround, stopAfter } from './journey.js';
 import { playable, STORY_PARTS, unitById } from './pyramid.js';
 import { SCENES, sceneAt, storyResume } from './sceneIndex.js';
 import { getState, mergeStates, replaceState, resetProgress, validateBackup } from './store.js';
@@ -8,11 +8,12 @@ import { getState, mergeStates, replaceState, resetProgress, validateBackup } fr
 const seen = (...ids) => Object.fromEntries(ids.map((id) => [id, true]));
 const step = (id) => STEPS.find((s) => s.id === id);
 const at = (id) => STEPS.findIndex((s) => s.id === id);
-const begun = { prefs: { mode: 'curious', guide: 'done' } };
+const begun = { prefs: { mode: 'muslim', guide: 'done' } };
+const exploring = { prefs: { mode: 'curious', guide: 'done' } };
 
 describe('the steps', () => {
   it('start with the view and how Amanah works, then the first part of the story', () => {
-    expect(STEPS.slice(0, 3).map((s) => s.id)).toEqual(['view', 'tour', `part:${STORY_PARTS[0].key}`]);
+    expect(STEPS.slice(0, 4).map((s) => s.id)).toEqual(['view', 'tour', 'basics', `part:${STORY_PARTS[0].key}`]);
   });
 
   it('have one id each', () => {
@@ -128,6 +129,30 @@ describe('the next step', () => {
   });
 });
 
+describe('the two paths', () => {
+  const basics = step('basics');
+
+  it('give an exploring reader the three basics before the first story', () => {
+    expect(nextStep(exploring).id).toBe('basics');
+    expect(nextHref(exploring)).toBe('/basics');
+    expect(nextHref({ ...exploring, found: { basics: true } })).toBe(`/scene/${SCENES[0].id}`);
+    expect(stepsAround(exploring).map(({ step: s }) => s.id)).toEqual(['tour', 'basics', `part:${STORY_PARTS[0].key}`]);
+  });
+
+  it('take a Muslim straight to the story, with no sign of the basics', () => {
+    expect(nextStep(begun).kind).toBe('part');
+    expect(applies(basics, begun)).toBe(false);
+    for (const s of [begun, { ...begun, seen: seen(SCENES[0].id) }]) expect(stepsAround(s).map(({ step: x }) => x.id)).not.toContain('basics');
+  });
+
+  it('never send an explorer who is already into the stories back to the basics, nor call them done', () => {
+    const into = { ...exploring, seen: seen(SCENES[0].id), last: SCENES[0].id };
+    expect(nextStep(into).kind).toBe('part');
+    expect(stepsAround(into)[0].step.id).toBe('tour');
+    expect(stepsAround({ ...into, found: { basics: true } })[0].step.id).toBe('basics');
+  });
+});
+
 describe('the line of steps', () => {
   const ids = (state, n) => stepsAround(state, n).map(({ step: s, is }) => `${is} ${s.id}`);
   const first = STEPS.find((s) => s.kind === 'part');
@@ -164,7 +189,7 @@ describe('the line of steps', () => {
   });
 
   it('leaves no step off the Journey page: the first two, each part, its lesson, and all that follows it', () => {
-    const page = [...STEPS.slice(0, 2), ...STORY_PARTS.flatMap((p) => [step(`part:${p.key}`), step(`lesson:${p.key}`), ...stepsAfterLesson(p.key)])];
+    const page = [...STEPS.slice(0, 3), ...STORY_PARTS.flatMap((p) => [step(`part:${p.key}`), step(`lesson:${p.key}`), ...stepsAfterLesson(p.key)])];
     expect(page.map((s) => s.id)).toEqual(STEPS.map((s) => s.id));
   });
 });

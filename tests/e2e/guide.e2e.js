@@ -75,7 +75,7 @@ test('a newcomer is shown how Amanah works, tries each thing once, and then goes
   // the last step hands over to the guide's one path; nothing opens by itself
   await expect(page.getByRole('heading', { name: 'That is all you need' })).toBeVisible();
   await expect(page.getByText('Ready to begin')).toBeVisible();
-  for (const w of [/^Watch the story/, /^Every place, on one page/]) await expect(page.getByRole('button', { name: w })).toBeVisible();
+  for (const w of [/^Start with the basics/, /^Every place, on one page/]) await expect(page.getByRole('button', { name: w })).toBeVisible();
   await expect(page.getByRole('button', { name: /^See every chapter/ })).toHaveCount(0); // one path, not a menu
   await page.waitForTimeout(2000);
   await expect(page).toHaveURL(/step=start$/);
@@ -90,7 +90,7 @@ test('a newcomer is shown how Amanah works, tries each thing once, and then goes
 
   // finished: Begin now goes on to the guide's next step, and how Amanah works stays one tap away on Home
   await page.goto('/#/begin');
-  await expect(page).toHaveURL(/#\/scene\/heavens/);
+  await expect(page).toHaveURL(/#\/basics$/); // an exploring reader's next step
   await page.goto('/#/');
   await page.getByRole('button', { name: 'Guide', exact: true }).click();
   await expect(page.getByText('Step 1 of 4')).toBeVisible();

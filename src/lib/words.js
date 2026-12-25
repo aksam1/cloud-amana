@@ -1,5 +1,6 @@
-// The two ways to walk through the story. Everyone sees the same scenes and verses; the mode only changes
-// the words around them (Allah or God in narration) and which lesson steps appear.
+// The two ways to walk through the story. Everyone sees the same scenes and verses (never altered); the view
+// decides what surrounds them: the path (an exploring reader meets three basics first), how quizzes are framed,
+// the wording of the worth count and the pyramid, Allah or God in narration, and which lesson steps appear.
 //
 // To rename the modes, change the labels here: every screen reads them from this one place.
 import { setPref, useStore } from './store.js';
@@ -8,12 +9,12 @@ export const MODES = {
   muslim: {
     pick: "I'm Muslim",
     short: 'Muslim view',
-    blurb: 'Says Allah, and adds a dua to learn and a private reflection after each part.',
+    blurb: 'Says Allah. Straight into the stories, with a verse to carry and one thing to do.',
   },
   curious: {
     pick: "I'm exploring Islam",
     short: 'Exploring view',
-    blurb: 'Says God, and explains what Muslims take from each story.',
+    blurb: 'Says God. Three basics first, and questions asked as Muslims tell the stories.',
   },
 };
 

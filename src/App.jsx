@@ -13,6 +13,7 @@ import { titleFor } from './lib/title.js';
 const Stories = lazy(() => import('./components/Stories.jsx'));
 const StoryPage = lazy(() => import('./components/StoryPage.jsx'));
 const Explore = lazy(() => import('./components/Explore.jsx'));
+const Basics = lazy(() => import('./components/Basics.jsx'));
 const ScenePlayer = lazy(() => import('./components/ScenePlayer.jsx'));
 const CampaignMap = lazy(() => import('./components/CampaignMap.jsx'));
 const Sheet = lazy(() => import('./components/Sheet.jsx'));
@@ -246,6 +247,8 @@ export default function App() {
             <StoryPage />
           ) : route.name === 'explore' ? (
             <Explore />
+          ) : route.name === 'basics' ? (
+            <Basics />
           ) : route.name === 'pyramid' ? (
             <Pyramid view={route.view} />
           ) : route.name === 'unit' ? (
