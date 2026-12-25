@@ -1,0 +1,434 @@
+{
+  "note": "The questions of #/worth. Verses by ref (with a word range `ar` and the matching English `en` for part of one), sayings by id in hadith.json. The points are this site's own counting, not the sources': every verdict follows the wording of its source, and something is taken away only where the source says God dislikes, hates, does not like or forbids it. Write God, never Allah.",
+  "start": {
+    "points": 1000,
+    "label": "A child of Adam, honoured",
+    "source": { "ref": "17:70", "ar": [1, 4], "en": "And We have certainly honored the children of Adam" }
+  },
+  "verdicts": {
+    "dearest": { "points": 100, "say": "Among the dearest deeds to God" },
+    "loves": { "points": 100, "say": "God loves this" },
+    "pleases": { "points": 60, "say": "Pleases Him" },
+    "part": { "points": 30, "say": "On the way" },
+    "none": { "points": 0, "say": "Nothing added" },
+    "dislikes": { "points": -60, "say": "God dislikes this" },
+    "forbids": { "points": -60, "say": "God forbids this" },
+    "hates": { "points": -100, "say": "God hates this" }
+  },
+  "sections": [
+    { "id": "heart", "name": "Heart", "line": "What you are like inside." },
+    { "id": "worship", "name": "Worship", "line": "Between you and God." },
+    { "id": "character", "name": "Character", "line": "Your tongue and your temper." },
+    { "id": "people", "name": "People", "line": "How others find you." }
+  ],
+  "factors": [
+    {
+      "id": "sincerity",
+      "section": "heart",
+      "label": "Who it is for",
+      "ask": "When you do a good thing, who is it for?",
+      "options": [
+        { "text": "For God, even if no one ever knows", "verdict": "loves" },
+        { "text": "A bit of both", "verdict": "part" },
+        { "text": "Mostly so that people see", "verdict": "dislikes", "say": "He does not accept it" }
+      ],
+      "why": "A deed is weighed by who it was for. What was done for people's eyes is left to them.",
+      "sources": [{ "hadith": "muslim-2965" }, { "hadith": "muslim-2985" }]
+    },
+    {
+      "id": "humility",
+      "section": "heart",
+      "label": "Being corrected",
+      "ask": "Someone corrects you, and they are right. What happens?",
+      "options": [
+        { "text": "I accept it", "verdict": "pleases", "say": "He raises the humble" },
+        { "text": "I accept it, after a fight", "verdict": "part" },
+        { "text": "I stick to my view anyway", "verdict": "dislikes", "say": "God does not like the arrogant" }
+      ],
+      "why": "Taking the truth from someone else is humility. Refusing it because of who you are is pride.",
+      "sources": [{ "hadith": "muslim-2588" }, { "ref": "16:23", "ar": [10, 13], "en": "Indeed, He does not like the arrogant." }]
+    },
+    {
+      "id": "gratitude",
+      "section": "heart",
+      "label": "Thanking Him",
+      "ask": "After food, or good news, do you thank God?",
+      "options": [
+        { "text": "Usually", "verdict": "pleases" },
+        { "text": "Sometimes", "verdict": "part" },
+        { "text": "Rarely", "verdict": "none" }
+      ],
+      "why": "Even a word of thanks over a meal is noticed.",
+      "sources": [{ "hadith": "muslim-2734" }, { "ref": "39:7", "ar": [12, 15], "en": "And if you are grateful, He approves it for you" }]
+    },
+    {
+      "id": "patience",
+      "section": "heart",
+      "label": "Patience",
+      "ask": "Something hard is dragging on. Where are you?",
+      "options": [
+        { "text": "Holding on and still going", "verdict": "loves" },
+        { "text": "Struggling, some days badly", "verdict": "part" },
+        { "text": "I have mostly given up", "verdict": "none" }
+      ],
+      "why": "Holding firm when it is long and heavy is something God says He loves.",
+      "sources": [{ "ref": "3:146", "ar": [19, 21], "en": "And Allah loves the steadfast." }]
+    },
+    {
+      "id": "trust",
+      "section": "heart",
+      "label": "Trusting Him",
+      "ask": "You have decided, and done your part. Then?",
+      "options": [
+        { "text": "I leave the result with God", "verdict": "loves" },
+        { "text": "I try, but worry takes over", "verdict": "part" },
+        { "text": "I do not think of Him in it", "verdict": "none" }
+      ],
+      "why": "Trust comes after the effort: decide, act, then leave the end with Him.",
+      "sources": [{ "ref": "3:159", "ar": [26, 33], "en": "then rely upon Allah. Indeed, Allah loves those who rely [upon Him]." }]
+    },
+    {
+      "id": "love",
+      "section": "heart",
+      "label": "Love for His sake",
+      "ask": "Is there someone you love for God's sake, not for what you get?",
+      "options": [
+        { "text": "Yes, and I show it", "verdict": "loves" },
+        { "text": "Yes, but from far off", "verdict": "part" },
+        { "text": "Not really", "verdict": "none" }
+      ],
+      "why": "Loving someone for Him, with nothing to gain, draws His love to you.",
+      "sources": [{ "hadith": "muslim-2567" }]
+    },
+    {
+      "id": "prayer",
+      "section": "worship",
+      "label": "Prayer on time",
+      "ask": "How are the five daily prayers going?",
+      "options": [
+        { "text": "All five, on time", "verdict": "dearest" },
+        { "text": "All five, some late", "verdict": "pleases" },
+        { "text": "Some of them", "verdict": "part" },
+        { "text": "Not at the moment", "verdict": "none" }
+      ],
+      "curious": {
+        "ask": "Do you set aside time to speak with God?",
+        "options": ["At set times, every day", "Most days", "Now and then", "Not yet"]
+      },
+      "why": "Nothing brings a servant closer than what God asked of him, and prayer on time was named first.",
+      "sources": [{ "hadith": "bukhari-527" }, { "hadith": "bukhari-6502" }]
+    },
+    {
+      "id": "extra",
+      "section": "worship",
+      "label": "Doing more than asked",
+      "ask": "Do you add any voluntary prayer or fasting?",
+      "options": [
+        { "text": "Yes, regularly", "verdict": "loves" },
+        { "text": "Now and then", "verdict": "part" },
+        { "text": "Not yet", "verdict": "none" }
+      ],
+      "curious": {
+        "ask": "Do you ever pray or fast just to feel near to God?",
+        "options": ["Yes, regularly", "Now and then", "Not yet"]
+      },
+      "why": "Extra deeds, on top of what is asked, keep drawing a person nearer until God loves them.",
+      "sources": [{ "hadith": "bukhari-6502" }]
+    },
+    {
+      "id": "steady",
+      "section": "worship",
+      "label": "One steady deed",
+      "ask": "Is there a good deed you do every day or week, even a small one?",
+      "options": [
+        { "text": "Yes, for months now", "verdict": "loves" },
+        { "text": "I start, then stop", "verdict": "part" },
+        { "text": "Not yet", "verdict": "none" }
+      ],
+      "why": "Small and steady is loved more than big and once.",
+      "sources": [{ "hadith": "bukhari-6464" }]
+    },
+    {
+      "id": "return",
+      "section": "worship",
+      "label": "Turning back",
+      "ask": "You know you have done wrong. What next?",
+      "options": [
+        { "text": "I turn back to God quickly", "verdict": "loves" },
+        { "text": "I get there after a while", "verdict": "pleases" },
+        { "text": "I usually leave it", "verdict": "none" }
+      ],
+      "why": "God does not only accept the one who comes back. He is pleased, and He loves those who keep coming back.",
+      "sources": [{ "ref": "2:222", "ar": [25, 28], "en": "Indeed, Allah loves those who are constantly repentant" }, { "hadith": "bukhari-6309" }]
+    },
+    {
+      "id": "remember",
+      "section": "worship",
+      "label": "Remembering Him",
+      "ask": "Do words of praise, like SubhanAllah, come to your tongue in the day?",
+      "options": [
+        { "text": "Often", "verdict": "loves" },
+        { "text": "Sometimes", "verdict": "part" },
+        { "text": "Rarely", "verdict": "none" }
+      ],
+      "curious": {
+        "ask": "Do you pause in your day to praise or thank God?",
+        "options": ["Often", "Sometimes", "Rarely"]
+      },
+      "why": "Two short phrases are named as dear to Him and heavy on the scale.",
+      "sources": [{ "hadith": "bukhari-6406" }]
+    },
+    {
+      "id": "sunnah",
+      "section": "worship",
+      "label": "Following the Prophet ﷺ",
+      "ask": "Do you try to do things the way the Prophet ﷺ did?",
+      "options": [
+        { "text": "Yes, I learn it and follow it", "verdict": "loves" },
+        { "text": "In some things", "verdict": "part" },
+        { "text": "Not yet", "verdict": "none" }
+      ],
+      "curious": {
+        "ask": "Are you learning how the Prophet ﷺ lived?",
+        "options": ["Yes, and I try what he taught", "A little", "Not yet"]
+      },
+      "why": "Following him is given as the way to be loved by God.",
+      "sources": [{ "ref": "3:31" }]
+    },
+    {
+      "id": "clean",
+      "section": "worship",
+      "label": "Cleanliness",
+      "ask": "Washing and clean clothes: are they part of your day?",
+      "options": [
+        { "text": "Yes, every day", "verdict": "loves" },
+        { "text": "When I need to", "verdict": "part" },
+        { "text": "Not much", "verdict": "none" }
+      ],
+      "why": "In the same breath as those who repent, God says He loves those who keep themselves pure.",
+      "sources": [{ "ref": "2:222", "ar": [29, 30], "en": "loves those who purify themselves." }]
+    },
+    {
+      "id": "quran",
+      "section": "worship",
+      "label": "The Quran",
+      "ask": "How close are you to the Quran?",
+      "options": [
+        { "text": "I am learning it or teaching it", "verdict": "pleases", "say": "Among the best of people" },
+        { "text": "I read it now and then", "verdict": "part" },
+        { "text": "Not yet", "verdict": "none" }
+      ],
+      "curious": {
+        "ask": "Have you read any of the Quran?",
+        "options": ["Yes, I am reading it", "A few verses", "Not yet"]
+      },
+      "why": "The Prophet ﷺ called those who learn it and teach it the best.",
+      "sources": [{ "hadith": "bukhari-5027" }]
+    },
+    {
+      "id": "truth",
+      "section": "character",
+      "label": "Honesty",
+      "ask": "The truth is going to cost you something. What do you say?",
+      "options": [
+        { "text": "The truth", "verdict": "pleases" },
+        { "text": "I bend it sometimes", "verdict": "none" },
+        { "text": "I lie when it helps me", "verdict": "dislikes", "say": "Written with God as a liar" }
+      ],
+      "why": "Each time adds up. A person becomes truthful, or is written as a liar.",
+      "sources": [{ "hadith": "bukhari-6094" }, { "ref": "9:119" }]
+    },
+    {
+      "id": "promises",
+      "section": "character",
+      "label": "Keeping your word",
+      "ask": "When you give your word, or hold someone's trust?",
+      "options": [
+        { "text": "I keep it, even when it is hard", "verdict": "loves" },
+        { "text": "I sometimes let it slip", "verdict": "none" },
+        { "text": "I have betrayed a trust lately", "verdict": "dislikes", "say": "God does not like traitors" }
+      ],
+      "why": "Keeping a promise is loved. Betraying a trust is not.",
+      "sources": [{ "ref": "3:76" }, { "ref": "8:58", "ar": [10, 14], "en": "Indeed, Allah does not like traitors." }]
+    },
+    {
+      "id": "anger",
+      "section": "character",
+      "label": "Anger",
+      "ask": "Someone makes you angry. Then?",
+      "options": [
+        { "text": "I hold it in and forgive", "verdict": "loves" },
+        { "text": "I hold it in, but keep the grudge", "verdict": "part" },
+        { "text": "I let them have it", "verdict": "none" }
+      ],
+      "why": "Holding anger and pardoning people is counted among the good that God loves.",
+      "sources": [{ "ref": "3:134" }]
+    },
+    {
+      "id": "gentle",
+      "section": "character",
+      "label": "Gentleness",
+      "ask": "At home, or with people under you, how do you speak?",
+      "options": [
+        { "text": "Gently, even when correcting", "verdict": "loves" },
+        { "text": "Gently, when things are calm", "verdict": "part" },
+        { "text": "Often harshly", "verdict": "none" }
+      ],
+      "why": "God loves gentleness in all matters, even toward someone who was rude first.",
+      "sources": [{ "hadith": "bukhari-6024" }]
+    },
+    {
+      "id": "quarrel",
+      "section": "character",
+      "label": "Quarrelling",
+      "ask": "In a disagreement, do you keep fighting until you win?",
+      "options": [
+        { "text": "No, I can let it go", "verdict": "none", "say": "Nothing taken" },
+        { "text": "Sometimes", "verdict": "none" },
+        { "text": "Yes, every time", "verdict": "hates" }
+      ],
+      "why": "The one who will never stop arguing is named as the most hated.",
+      "sources": [{ "hadith": "bukhari-2457" }]
+    },
+    {
+      "id": "tongue",
+      "section": "character",
+      "label": "Talking about others",
+      "ask": "People who are not in the room: what do you say about them?",
+      "options": [
+        { "text": "Something good, or nothing", "verdict": "pleases" },
+        { "text": "I try, and I slip", "verdict": "none" },
+        { "text": "It is often gossip", "verdict": "dislikes" }
+      ],
+      "why": "Say what is good or stay quiet. Idle talk about others is disliked, and backbiting is forbidden.",
+      "sources": [{ "hadith": "bukhari-6018" }, { "hadith": "bukhari-1477" }, { "ref": "49:12", "ar": [12, 17], "en": "And do not spy or backbite each other." }]
+    },
+    {
+      "id": "mocking",
+      "section": "character",
+      "label": "Mocking",
+      "ask": "Do you call people names they dislike, or insult them for a laugh?",
+      "options": [
+        { "text": "No", "verdict": "none", "say": "Nothing taken" },
+        { "text": "Yes", "verdict": "forbids" }
+      ],
+      "why": "A joke that puts someone down is not small.",
+      "sources": [{ "ref": "49:11", "ar": [23, 28], "en": "And do not insult one another and do not call each other by [offensive] nicknames." }]
+    },
+    {
+      "id": "boasting",
+      "section": "character",
+      "label": "Showing off",
+      "ask": "What you have, or have done: do you like people to know?",
+      "options": [
+        { "text": "I keep it quiet", "verdict": "none", "say": "Nothing taken" },
+        { "text": "Now and then", "verdict": "none" },
+        { "text": "I like it known", "verdict": "dislikes", "say": "God does not like the boastful" }
+      ],
+      "why": "Turning your face from people and walking proud is named and refused.",
+      "sources": [{ "ref": "31:18", "ar": [10, 16], "en": "Indeed, Allah does not like everyone self-deluded and boastful." }]
+    },
+    {
+      "id": "saydo",
+      "section": "character",
+      "label": "Saying and doing",
+      "ask": "Do you tell others to do what you do not do yourself?",
+      "options": [
+        { "text": "I try to do it first", "verdict": "none", "say": "Nothing taken" },
+        { "text": "Now and then", "verdict": "none" },
+        { "text": "Often", "verdict": "hates" }
+      ],
+      "why": "Words with nothing behind them are spoken of in the strongest terms.",
+      "sources": [{ "ref": "61:3" }]
+    },
+    {
+      "id": "parents",
+      "section": "people",
+      "label": "Your parents",
+      "ask": "How are you with your parents? If they have passed, do you pray for them?",
+      "options": [
+        { "text": "I am good to them", "verdict": "dearest" },
+        { "text": "I could do much better", "verdict": "part" },
+        { "text": "It is broken right now", "verdict": "none" }
+      ],
+      "why": "After prayer on time, being good to parents was named next.",
+      "sources": [{ "hadith": "bukhari-527" }, { "ref": "17:23", "ar": [7, 8], "en": "and to parents, good treatment." }]
+    },
+    {
+      "id": "neighbours",
+      "section": "people",
+      "label": "Neighbours",
+      "ask": "What do your neighbours get from you?",
+      "options": [
+        { "text": "Good, when I can", "verdict": "pleases" },
+        { "text": "We leave each other alone", "verdict": "none" },
+        { "text": "I have made life hard for them", "verdict": "forbids" }
+      ],
+      "why": "Faith in God and the Last Day is tied to not harming the neighbour.",
+      "sources": [{ "hadith": "bukhari-6018" }, { "ref": "4:36", "ar": [8, 18], "en": "and to parents do good, and to relatives, orphans, the needy, the near neighbor, the neighbor farther away" }]
+    },
+    {
+      "id": "giving",
+      "section": "people",
+      "label": "Giving",
+      "ask": "Do you give, even when money is tight?",
+      "options": [
+        { "text": "Yes, in easy times and hard", "verdict": "loves" },
+        { "text": "When I have extra", "verdict": "part" },
+        { "text": "Not lately", "verdict": "none" }
+      ],
+      "why": "Those who give in ease and in hardship are named among the ones God loves.",
+      "sources": [{ "ref": "3:134" }, { "ref": "2:195", "ar": [12, 15], "en": "indeed, Allah loves the doers of good." }]
+    },
+    {
+      "id": "waste",
+      "section": "people",
+      "label": "Waste",
+      "ask": "Food and money: are you careful with them?",
+      "options": [
+        { "text": "Yes, mostly", "verdict": "none", "say": "Nothing taken" },
+        { "text": "No, I waste a lot", "verdict": "dislikes", "say": "God does not like excess" }
+      ],
+      "why": "Enjoy what you have, without throwing it away.",
+      "sources": [{ "ref": "7:31", "ar": [8, 16], "en": "eat and drink, but be not excessive. Indeed, He likes not those who commit excess." }, { "hadith": "bukhari-1477" }]
+    },
+    {
+      "id": "fairness",
+      "section": "people",
+      "label": "Fairness",
+      "ask": "Your own side is in the wrong. What do you do?",
+      "options": [
+        { "text": "I am still fair to the other", "verdict": "loves" },
+        { "text": "I stay out of it", "verdict": "none" },
+        { "text": "I back my own, right or wrong", "verdict": "dislikes", "say": "God does not like wrongdoers" }
+      ],
+      "why": "Fairness is owed even between two sides of your own people.",
+      "sources": [{ "ref": "49:9", "ar": [27, 32], "en": "act justly. Indeed, Allah loves those who act justly." }, { "ref": "3:57", "ar": [8, 11], "en": "and Allah does not like the wrongdoers." }]
+    },
+    {
+      "id": "helping",
+      "section": "people",
+      "label": "Helping",
+      "ask": "Someone near you needs help. Then?",
+      "options": [
+        { "text": "I step in", "verdict": "pleases", "say": "He helps you as you help" },
+        { "text": "If it is easy", "verdict": "part" },
+        { "text": "It is not my business", "verdict": "none" }
+      ],
+      "why": "While you are helping someone, you are being helped.",
+      "sources": [{ "hadith": "muslim-2699" }]
+    },
+    {
+      "id": "animals",
+      "section": "people",
+      "label": "Animals",
+      "ask": "A thirsty or hungry animal is in front of you. Then?",
+      "options": [
+        { "text": "I give it something", "verdict": "pleases", "say": "He thanked a man for this" },
+        { "text": "I walk on", "verdict": "none" }
+      ],
+      "why": "A drink of water for a dog was enough to be thanked and forgiven.",
+      "sources": [{ "hadith": "bukhari-2363" }]
+    }
+  ]
+}

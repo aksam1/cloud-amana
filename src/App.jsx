@@ -27,6 +27,7 @@ const End = lazy(() => import('./components/End.jsx'));
 const Report = lazy(() => import('./components/Report.jsx'));
 const Contact = lazy(() => import('./components/Contact.jsx'));
 const Abodes = lazy(() => import('./components/Abodes.jsx'));
+const Worth = lazy(() => import('./components/Worth.jsx'));
 const Guide = lazy(() => import('./components/Guide.jsx'));
 const Next = lazy(() => import('./components/Next.jsx'));
 
@@ -263,6 +264,8 @@ export default function App() {
             <Contact kind={route.query.kind || ''} />
           ) : route.name === 'abodes' ? (
             <Abodes at={route.query.at} />
+          ) : route.name === 'worth' ? (
+            <Worth route={route} />
           ) : route.name === 'guide' ? (
             <Guide step={route.query.step} />
           ) : route.name === 'next' ? (

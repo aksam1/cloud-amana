@@ -207,6 +207,38 @@ for (const f of readdirSync(pyUnitDir).filter((f) => f.endsWith('.json'))) {
   if (/\bAllah\b/.test(text)) errors.push(`${at}: write "God"; the Muslim view shows Allah automatically`);
   if (NEVER.test(text)) errors.push(`${at}: never call any part of it a test or exam`);
 }
+// #/worth: every line of the count stands on verses and sayings that are on file, and a part of a verse is shown with
+// words and English that are really in it.
+const worth = JSON.parse(readFileSync(join(root, 'src/data/worth.json'), 'utf8'));
+const worthSource = (at, x) => {
+  if (!!x.ref === !!x.hadith) return errors.push(`${at}: a source is one verse ref or one hadith id`);
+  if (x.hadith) return hadith[x.hadith] ? null : errors.push(`${at}: hadith "${x.hadith}" is not in src/data/hadith.json`);
+  const v = ayahs[x.ref];
+  if (!v) return errors.push(`${at}: ayah ${x.ref} not fetched (run npm run ayahs)`);
+  if (!!x.ar !== !!x.en) errors.push(`${at}: part of ${x.ref} needs both its word range and its English`);
+  if (x.en && !v.en.includes(x.en)) errors.push(`${at}: the English is not in ${x.ref}`);
+  if (x.ar && !(x.ar[0] >= 0 && x.ar[0] <= x.ar[1] && x.ar[1] < v.ar.split(/\s+/).length)) errors.push(`${at}: word range outside ${x.ref}`);
+  return null;
+};
+worthSource('src/data/worth.json start', worth.start.source);
+for (const f of worth.factors) {
+  const at = `src/data/worth.json ${f.id}`;
+  if (worth.factors.filter((x) => x.id === f.id).length > 1) errors.push(`${at}: id used twice`);
+  if (!worth.sections.some((s) => s.id === f.section)) errors.push(`${at}: unknown section "${f.section}"`);
+  if (!f.label || !f.ask || !f.why) errors.push(`${at}: needs label, ask and why`);
+  if (!(f.options?.length >= 2)) errors.push(`${at}: needs at least 2 answers`);
+  for (const o of f.options || []) if (!o.text || !worth.verdicts[o.verdict]) errors.push(`${at}: each answer needs text and a known verdict`);
+  if (f.curious && f.curious.options?.length !== f.options.length) errors.push(`${at}: the exploring view needs as many answers as the other`);
+  if (!f.sources?.length) errors.push(`${at}: needs a source`);
+  (f.sources || []).forEach((x) => worthSource(at, x));
+}
+{
+  // our own words only: a verse's English is quoted as it is, and is checked against ayahs.json above
+  const text = JSON.stringify(worth, (k, v) => (k === 'en' || k === 'note' ? undefined : v));
+  // (the Prophet's salawat sign is the one Arabic character allowed)
+  if (/[؀-ۿ]/.test(text)) errors.push('src/data/worth.json: Arabic typed in; give a verse ref or a hadith id instead');
+  if (/\bAllah\b/.test(text)) errors.push('src/data/worth.json: write "God"; the Muslim view shows Allah automatically');
+}
 for (const [id, h] of Object.entries(hadith)) {
   if (id.startsWith('_')) continue;
   if (!h.collection || !h.number || !h.en) errors.push(`src/data/hadith.json ${id}: needs collection, number and en`);

@@ -5,7 +5,7 @@ GDPR Art. 30 and UK GDPR Art. 30 ask for. Keep the two in step: when one changes
 commit. This file is in the repository, so it names no person and no address: the controller is reached through
 the site's contact form.
 
-Last reviewed: 1 December 2026 (privacy page effective the same day).
+Last reviewed: 24 December 2026 (privacy page effective the same day).
 
 ## Controller
 
@@ -54,8 +54,10 @@ Last reviewed: 1 December 2026 (privacy page effective the same day).
 
 ## 3. Data that stays on the device
 
-Progress, settings, reflections, placement answers and the guide's place are kept in the browser's
-`localStorage` (`amanah:v1`) and never sent. This is not processing by the controller, but storing it is
+Progress, settings, reflections, placement answers, the answers to "What are you worth?" and the guide's
+place are kept in the browser's
+`localStorage` (`amanah:v1`) and never sent (a reader may choose to share their "What are you worth?" number,
+link or picture through an app of their own). This is not processing by the controller, but storing it is
 "storage on the user's device" under ePrivacy Art. 5(3): it is strictly necessary for the service the reader asks
 for (remembering their place), so it needs no consent. The one exception is `amanah:firstSeen`, kept only to make the
 first-visit/returning bucket: in Europe it is written only after the reader says yes to the counts, and it is

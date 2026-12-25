@@ -5,7 +5,7 @@
 import { forwardRef, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, NormalBlending, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
-import { areaOf, artOf, captureLayer } from './capture.jsx';
+import { BASE_PPU, areaOf, artOf, captureLayer, paintScale } from './capture.jsx';
 import { brushMask } from './brush.js';
 import { birdTexture, columnTexture, figureTexture, glowTexture, soldierTexture, windTexture } from './textures.js';
 import { place, scaleAt, shift, world, zOf } from './space.js';
@@ -171,6 +171,7 @@ uniform vec3 tint;
 uniform float tintAmt;
 uniform float sat;
 uniform vec2 texel;
+uniform float res;
 uniform float rough;
 uniform float feather;
 uniform vec2 cutY;
@@ -188,14 +189,16 @@ void main() {
   float bias = dof * clamp(abs(vDepth - focus) / max(focus, 1.0), 0.0, 1.0) * 5.0;
   // a hand holds the brush: the picture is read through a gentle wobble fixed to the painting, so ruled
   // edges waver a little and stay that way as the camera moves
-  vec2 px = vUv / texel;
+  // (res is how many times finer this painting is than the base size: the brush's own marks keep their size)
+  vec2 px = vUv / texel / res;
   vec2 w = vec2(vn(px / 90.0), vn(px / 90.0 + 31.7)) - 0.5 + (vec2(vn(px / 26.0 + 3.1), vn(px / 26.0 + 8.9)) - 0.5) * 0.45;
-  vec2 uv = vUv + w * texel * 6.0 * rough;
+  vec2 uv = vUv + w * texel * res * 6.0 * rough;
   vec4 c = mix(texture2D(map, uv, bias), texture2D(map2, uv, bias), swap);
   // dry brush: where the paint thins out at the edge of a shape, the paper shows through in flecks. An
   // edge is where the painting's cover changes sharply (it differs from its blurred self); a soft wash that
   // is evenly half-clear, like a cloud, has no edge inside it and stays whole
-  float soft = mix(texture2D(map, uv, bias + 2.0).a, texture2D(map2, uv, bias + 2.0).a, swap);
+  float blurred = bias + 2.0 + log2(res);
+  float soft = mix(texture2D(map, uv, blurred).a, texture2D(map2, uv, blurred).a, swap);
   float edgeBand = smoothstep(0.06, 0.3, abs(c.a - soft));
   c.a *= 1.0 - edgeBand * rough * 0.35 * smoothstep(0.4, 0.8, vn(px / 3.5));
   // where a card cuts its painting off, the paint gives out the way a dry brush does: a ragged edge that
@@ -203,7 +206,7 @@ void main() {
   // top and bottom only where the painting runs off them (cutY: bottom, top), so a painting that ends
   // inside its card (the far edge of a floor) keeps the edge it was painted with.
   if (feather > 0.0) {
-    vec2 tex = 1.0 / texel;
+    vec2 tex = 1.0 / texel / res;
     float dx = min(vUv.x, 1.0 - vUv.x) * tex.x / feather;
     float dy = min(mix(1e3, vUv.y, cutY.x), mix(1e3, 1.0 - vUv.y, cutY.y)) * tex.y / feather;
     float sx = dx + (vn(vec2(px.y / 37.0, vUv.x < 0.5 ? 5.3 : 9.1)) - 0.5) * 0.9 + (vn(vec2(px.y / 5.0, px.x / 19.0)) - 0.5) * 0.35;
@@ -233,12 +236,12 @@ void main() {
  * paint gives out raggedly over `feather` texture pixels.
  * Every element stands where its montage `set` puts it (`dx` across, `dz` along the camera's flight).
  */
-export function Card({ layer, beat, env, dissolve }) {
+export function Card({ layer, beat, env, dissolve, room }) {
   const cfg = resolveLayer(layer, beat);
   const z = zOf(layer);
   const k = scaleAt(z);
   const area = useMemo(() => areaOf(layer), [layer]);
-  const ppu = layer.ppu ?? 0.7;
+  const ppu = useMemo(() => paintScale(area, layer.ppu, room), [area, layer, room]);
   const pres = usePresence(layer, beat, dissolve, env);
   const mesh = useRef(null);
   // a card that breaks in some beat (`shatter`) is cut into shards from the start, edge to edge until then
@@ -270,6 +273,7 @@ export function Card({ layer, beat, env, dissolve }) {
           tintAmt: { value: 0 },
           sat: { value: 1 },
           texel: { value: [1 / 1024, 1 / 1024] },
+          res: { value: 1 },
           rough: { value: layer.rough ?? 1 },
           feather: { value: layer.feather ?? 36 },
           cutY: { value: [0, 0] },
@@ -294,6 +298,7 @@ export function Card({ layer, beat, env, dissolve }) {
       gl.initTexture(texture);
       const u = material.uniforms;
       u.texel.value = [1 / w, 1 / h];
+      u.res.value = Math.max(1, w / (area[2] - area[0]) / (layer.ppu ?? BASE_PPU));
       u.cutY.value = [cut[3], cut[2]];
       // a shot reached through the dissolve (or held still) stands complete: its art is not crossfaded
       const e = env.current;

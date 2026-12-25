@@ -10,6 +10,8 @@ import { StageCtx } from '../components/stageKit.jsx';
 import { AREA } from './space.js';
 
 const MAX = 4096;
+/** Texture pixels per design unit a painting is made at when its layer asks for nothing else. */
+export const BASE_PPU = 0.7;
 const cache = new Map();
 const STILL = { x: motionValue(0), y: motionValue(0), z: motionValue(1), r: motionValue(0), s: motionValue(1) };
 // A frame (so motion has applied its final values), or a longer wait where frames are not being drawn
@@ -33,15 +35,74 @@ export const artOf = (cfg) => Object.fromEntries(Object.entries(cfg).filter(([k,
 /** The design area a card captures: its own `area`, the painter's `bounds` for what it draws, or three frames. */
 export const areaOf = (layer) => layer.area ?? LAYERS[layer.type]?.bounds?.(layer) ?? AREA;
 
+// How big the paintings may be on this device: a weak machine keeps the small ones; otherwise they are made to
+// match the screen's own pixels, as far as a phone or a computer has room for. `most` is how many times finer
+// than BASE_PPU, `pixels` the largest single painting, `scene` what one scene's paintings should hold, and
+// `budget` what all the paintings kept may hold (four bytes a pixel, a third again for the smaller copies).
+function device() {
+  const cores = navigator.hardwareConcurrency ?? 8;
+  const memory = navigator.deviceMemory ?? 8;
+  if (cores <= 4 || memory <= 4) return { most: 1, pixels: MAX * MAX, scene: 0, budget: 600e6 };
+  // a touch screen is a phone or tablet; a narrow window on a computer still has the computer's memory
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  return touch ? { most: 1.6, pixels: 4e6, scene: 260e6, budget: 600e6 } : { most: 2, pixels: 7e6, scene: 720e6, budget: 1200e6 };
+}
+
+const pixelsOf = ([x0, y0, x1, y1]) => (x1 - x0) * (y1 - y0);
+
+/** How many times finer than usual a scene's cards (their areas) may be painted and still fit the device. */
+export function roomFor(areas) {
+  const usual = areas.reduce((sum, a) => sum + pixelsOf(a), 0) * BASE_PPU * BASE_PPU * 5.33;
+  return Math.max(1, Math.sqrt(device().scene / Math.max(usual, 1)));
+}
+
+/**
+ * The resolution to paint a card at. The stage shows 900 design units from top to bottom, so a painting made at
+ * BASE_PPU on a tall or dense screen is stretched and looks soft. `own` (a layer's `ppu`) keeps its share of it,
+ * and `room` (from `roomFor`) holds a crowded scene back.
+ */
+export function paintScale(area, own = BASE_PPU, room = Infinity) {
+  const { most, pixels } = device();
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  const screen = (Math.max(window.innerHeight, 1) * dpr) / 900;
+  const sharper = own * Math.min(Math.max(screen / BASE_PPU, 1), most, room);
+  // never smaller than the layer asked for, however large its area
+  return Math.max(own, Math.min(sharper, Math.sqrt(pixels / pixelsOf(area))));
+}
+
+// Finished paintings are kept so a shot can be shown again at once, the longest unused going first once they
+// hold more memory than the device should give them. A card still on screen keeps its own painting.
+const sizes = new Map();
+function keep(key, bytes) {
+  sizes.set(key, bytes);
+  let held = 0;
+  for (const n of sizes.values()) held += n;
+  const { budget } = device();
+  for (const [old, n] of sizes) {
+    if (held <= budget || old === key) break;
+    held -= n;
+    sizes.delete(old);
+    cache.get(old)?.then((r) => r.texture.dispose());
+    cache.delete(old);
+  }
+}
+
 /** Paint `cfg` (a 2D layer) over the design `area` [x0, y0, x1, y1] at `ppu` texture pixels per design unit. */
-export function captureLayer(cfg, area, ppu = 0.7) {
+export function captureLayer(cfg, area, ppu = paintScale(area)) {
   const art = artOf(cfg);
   const key = JSON.stringify([art, area, ppu]);
   if (!cache.has(key)) {
     const job = paint(art, area, ppu);
     // a painting that came out empty is not kept, so the next request paints it again
-    job.then((r) => r.empty && cache.delete(key));
+    job.then((r) => {
+      if (r.empty) cache.delete(key);
+      else keep(key, r.w * r.h * 5.33);
+    });
     cache.set(key, job);
+  } else if (sizes.has(key)) {
+    const bytes = sizes.get(key);
+    sizes.delete(key);
+    sizes.set(key, bytes);
   }
   return cache.get(key);
 }

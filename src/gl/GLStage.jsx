@@ -7,7 +7,7 @@ import { Bloom, EffectComposer, GodRays } from '@react-three/postprocessing';
 import { Color, ColorManagement, Vector3 } from 'three';
 import { Stage, useCamera } from '../components/Stage.jsx';
 import { expandLayers, resolveLayer, visibleAt } from '../lib/story.js';
-import { areaOf, captureLayer } from './capture.jsx';
+import { areaOf, captureLayer, paintScale, roomFor } from './capture.jsx';
 import { CameraRig, changesSet } from './CameraRig.jsx';
 import { Card, Cloth, Crowd, Dust, Light, Ribbons, Storm, Sun } from './elements.jsx';
 import { Heavens } from './heavens.jsx';
@@ -222,14 +222,23 @@ function Composer({ rays, sun, target, env }) {
  * Paints the cards of a scene's opening beat ahead of time (the paintings are shared), so the next scene
  * can appear the moment it is reached instead of waiting on a blank stage.
  */
+const cardsOf = (layers) => layers.filter((l) => !onScreen(l) && !GL_TYPES.includes(l.type));
+const paintCard = (l, beat, room) => {
+  const area = areaOf(l);
+  return captureLayer(resolveLayer(l, beat), area, paintScale(area, l.ppu, room));
+};
+
 export function prepaint(scene, beat = 0) {
-  const cards = expandLayers(scene.layers).filter((l) => !onScreen(l) && !GL_TYPES.includes(l.type) && visibleAt(l, beat));
-  return Promise.all(cards.map((l) => captureLayer(resolveLayer(l, beat), areaOf(l), l.ppu ?? 0.7)));
+  const all = cardsOf(expandLayers(scene.layers));
+  const room = roomFor(all.map(areaOf));
+  return Promise.all(all.filter((l) => visibleAt(l, beat)).map((l) => paintCard(l, beat, room)));
 }
 
 export default function GLStage({ scene, beat, start = beat, still = false, moment = 1, reduced = false, durations }) {
   const layers = useMemo(() => expandLayers(scene.layers), [scene]);
-  const cards = useMemo(() => layers.filter((l) => !onScreen(l) && !GL_TYPES.includes(l.type)), [layers]);
+  const cards = useMemo(() => cardsOf(layers), [layers]);
+  // how much finer than usual this scene's paintings can be made (a crowded scene has less room for each)
+  const room = useMemo(() => roomFor(cards.map(areaOf)), [cards]);
   const native = useMemo(() => layers.filter((l) => GL_TYPES.includes(l.type)), [layers]);
   const overlay = useMemo(() => ({ ...scene, base: 'transparent', layers: layers.filter(onScreen) }), [scene, layers]);
   // one light source streams god-rays at a time: the sun of the shot on screen
@@ -247,10 +256,13 @@ export default function GLStage({ scene, beat, start = beat, still = false, mome
   if (env.current === null) env.current = { fogColor: new Color(target.fog), fogNear: target.fogNear, fogFar: target.fogFar, focus: R, dof: target.dof, light: target.light, sunDir: new Vector3(0, 0, -1), still, moment };
   // phones and small GPUs: fewer particles, no god-rays, a lower resolution
   const lite = useMemo(() => window.matchMedia('(max-width: 820px)').matches || (navigator.hardwareConcurrency ?? 8) <= 4, []);
+  // A capable phone is "lite" only for its narrow screen: drawing it at one pixel per CSS pixel left it soft on a
+  // dense display, so it gets up to 1.5. A weak machine stays at 1.
+  const sharpness = useMemo(() => ((navigator.hardwareConcurrency ?? 8) <= 4 ? 1 : lite ? [1, 1.5] : [1, 1.75]), [lite]);
   const overlayCam = useCamera();
   const dissolve = scene.dissolve ?? 1800;
   // the paintings of a beat's cards (shared with the cards themselves, so asking twice paints once)
-  const paint = useCallback((b) => cards.filter((l) => visibleAt(l, b)).map((l) => captureLayer(resolveLayer(l, b), areaOf(l), l.ppu ?? 0.7)), [cards]);
+  const paint = useCallback((b) => cards.filter((l) => visibleAt(l, b)).map((l) => paintCard(l, b, room)), [cards, room]);
   // Moving to another set: keep showing the last shot until every painting of the new one is in, take a
   // picture of the last frame, then show the new shot complete beneath that picture as it fades. Nothing
   // between the two shots, and no half-painted shot, is ever on screen.
@@ -291,11 +303,11 @@ export default function GLStage({ scene, beat, start = beat, still = false, mome
 
   return (
     <div className="absolute inset-0" style={{ background: target.fog || scene.base || '#07060a' }}>
-      <Canvas frameloop={still ? 'never' : 'always'} flat linear legacy dpr={lite ? 1 : [1, 1.75]} gl={{ antialias: !lite, powerPreference: 'high-performance', preserveDrawingBuffer: still }} onCreated={(state) => import.meta.env.DEV && (window.__gl = state)} camera={{ fov: FOV, near: 1, far: 40000, position: [0, 0, R] }} style={{ opacity: ready ? 1 : 0, transition: 'opacity 1.2s ease' }}>
+      <Canvas frameloop={still ? 'never' : 'always'} flat linear legacy dpr={sharpness} gl={{ antialias: !lite, powerPreference: 'high-performance', preserveDrawingBuffer: still }} onCreated={(state) => import.meta.env.DEV && (window.__gl = state)} camera={{ fov: FOV, near: 1, far: 40000, position: [0, 0, R] }} style={{ opacity: ready ? 1 : 0, transition: 'opacity 1.2s ease' }}>
         <color attach="background" args={[scene.base || '#07060a']} />
         <Env target={target} env={env} sun={sunLayer && resolveLayer(sunLayer, shown)} beat={shown} />
         <CameraRig scene={scene} beat={shown} start={start} still={still} reduced={reduced} durations={durations} env={env} shake={target.shake} />
-        {painted && cards.map((l) => <Card key={l.key} layer={l} beat={shown} env={env} dissolve={dissolve} />)}
+        {painted && cards.map((l) => <Card key={l.key} layer={l} beat={shown} env={env} dissolve={dissolve} room={room} />)}
         {native.map((l) => (l.type === 'sun' ? <Sun key={l.key} ref={l === sunLayer ? setSunMesh : undefined} layer={l} beat={shown} env={env} dissolve={dissolve} /> : createElement(NATIVE[l.type], { key: l.key, layer: l, beat: shown, env, dissolve, lite: lite || reduced })))}
         <Effects target={target} sun={sunMesh} lite={lite} env={env} anyRays={anyRays} />
         {still && <StillDriver ready={ready} painted={painted} onShot={setShot} />}

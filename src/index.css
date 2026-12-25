@@ -71,10 +71,8 @@ body {
 
 .parchment-night {
   background-color: #15110d;
-  background-image:
-    radial-gradient(120% 90% at 50% 40%, rgb(60 42 22 / 0.35), transparent 70%),
-    var(--fibers),
-    var(--noise);
+  /* a smooth lamp-lit dark: paper grain spread over a whole screen read as smeared, blurry noise */
+  background-image: radial-gradient(120% 90% at 50% 45%, rgb(96 66 30 / 0.42), transparent 72%);
 }
 
 /* double ink rule just inside a parchment edge, like a scribe's margin */
@@ -512,6 +510,20 @@ body {
   }
 }
 
+/* Arabic letters and their marks reach well past the line box, and both the reveal (a mask) and the gold
+   fill stop at the box's edge, which cut the lower strokes off. The box is given that room and gives it back. */
+p.quran.ink-reveal,
+p.quran.gold-text,
+.pen-word {
+  padding-block: 0.5em;
+  margin-block: -0.5em;
+}
+/* and the low marks must not sit on the translation under the verse */
+p.quran.ink-reveal,
+p.quran.gold-text {
+  margin-bottom: -0.2em;
+}
+
 /* One word of a verse written by a pen: swept in right to left, the ink thick and wet at first, settling thin. */
 .pen-word {
   display: inline-block;
@@ -706,5 +718,31 @@ body {
   .pen-word {
     animation-duration: 0.4s !important;
     animation-delay: 0s !important;
+  }
+}
+
+/* The result of #/worth on paper: the whole receipt, dark ink, no menus. */
+@media print {
+  html,
+  body,
+  #root,
+  #root div {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  .worth-result,
+  .worth-result * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+  .worth-result ~ *,
+  .worth-result a,
+  .worth-result button,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
   }
 }

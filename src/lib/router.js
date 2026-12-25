@@ -1,7 +1,7 @@
 // Hash routes: #/ (the start screen) · #/pyramid (the pyramid: #/pyramid/placement|result|progress, #/unit/:id?step=)
 // · #/stories (back into the story where the reader left it) · #/story (the story in order; #/chronicle, the old
 // title page's address, opens it too)
-// · #/explore (the other ways in) · #/map?arrive=&from= · #/scene/:id (?beat=n opens at a moment, &still holds it,
+// · #/explore (the other ways in) · #/worth[/quiz/:part | /result | /why/:question | /how] (what are you worth?) · #/map?arrive=&from= · #/scene/:id (?beat=n opens at a moment, &still holds it,
 // &t=0.5 holds it halfway through its timed motions)
 // · #/lesson/:chapter/:part?then=<route> (the lesson after a part; ?then is where it continues)
 // · #/begin (choose a view; a new visitor then sees how Amanah works, and with the guide closed: where to start)
@@ -34,6 +34,7 @@ function parse(hash) {
   if (parts[0] === 'report') return { name: 'report', query, key: 'report' };
   if (parts[0] === 'contact') return { name: 'contact', query, key: `contact:${parts[1] || ''}` };
   if (parts[0] === 'abodes') return { name: 'abodes', query, key: 'abodes' };
+  if (parts[0] === 'worth') return { name: 'worth', sub: parts[1] || null, id: parts[2] || null, query, key: `worth:${parts[1] || ''}:${parts[2] || ''}` };
   // how Amanah works, #/guide?step=<id>: one key for every step, so moving between steps never fades the page
   if (parts[0] === 'guide') return { name: 'guide', query, key: 'guide' };
   // story first: #/begin (choose a view, then the way on) and #/begin/next (an old address, passed on to #/next)

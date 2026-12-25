@@ -47,6 +47,7 @@ export default function Privacy() {
           </L>
           <L>If you took the placement questions: your path, your answers, the day, and the level they suggested.</L>
           <L>Your private reflections, in your own words, and when you wrote each one.</L>
+          <L>If you answered What are you worth?: your answers and the day. They are sent nowhere. If you choose to share your result, the app you pick gets the number, link or picture you send.</L>
           <L>Where your guide stands, whether you closed it, and which places in the app you have found.</L>
           <L>
             Your settings: the view you chose, ambient and tap sounds, whether scenes play on their own, whether the

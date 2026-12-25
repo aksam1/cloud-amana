@@ -92,13 +92,15 @@ export function Shell({ children, back, title, stars = false, here, wide = false
 // The same night as the home page's sky, without the dusk: the pages after it feel like one place.
 const NIGHT = 'linear-gradient(180deg, #070a1a 0%, #0e1530 34%, #171427 70%, #0b0a0e 100%) fixed';
 
-// A sparse field of stars over the night sky (fixed positions, so it never shifts between renders).
-const STARS = Array.from({ length: 46 }, (_, i) => ({ x: (i * 37.7) % 100, y: (i * 23.3) % 46, r: i % 7 === 0 ? 1.4 : 0.8, o: 0.25 + ((i * 13) % 50) / 100 }));
+// A sparse field of stars over the night sky (fixed positions, so it never shifts between renders). Each is a
+// zero-length stroke that does not scale with the picture, so a star stays a round dot on any shape of screen.
+const scatter = (n) => Math.abs(Math.sin(n) * 43758.5453) % 1;
+const STARS = Array.from({ length: 46 }, (_, i) => ({ x: scatter(i * 12.9898 + 1) * 100, y: scatter(i * 78.233 + 2) * 46, size: i % 7 === 0 ? 2.4 : 1.5, o: 0.25 + ((i * 13) % 50) / 100 }));
 function Stars() {
   return (
     <svg className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full" preserveAspectRatio="none" viewBox="0 0 100 50" aria-hidden="true">
       {STARS.map((s, i) => (
-        <circle key={i} cx={s.x} cy={s.y} r={s.r * 0.12} fill="#f3e7cc" opacity={s.o} />
+        <path key={i} d={`M${s.x.toFixed(2)} ${s.y.toFixed(2)}h0`} stroke="#f3e7cc" strokeWidth={s.size} strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity={s.o} />
       ))}
     </svg>
   );
@@ -396,14 +398,15 @@ function Home() {
             className={`flex flex-col items-start gap-1 border-t border-ivory/10 pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-8 short:flex-row short:items-center short:justify-between short:gap-6 short:pt-1 ${late.className || ''}`}
             style={late.style}
           >
-            <div className="-ml-3 flex flex-wrap gap-x-1 font-body text-[1.02rem] sm:shrink-0 sm:order-2 short:order-2 tiny:text-[0.98rem]">
+            <div className="-ml-1.5 flex flex-wrap font-body text-[1.02rem] sm:-ml-3 sm:gap-x-1 sm:shrink-0 sm:order-2 short:order-2 tiny:text-[0.98rem]">
               {[
+                ['Your worth', '/worth'],
                 ['Guide', '/guide'],
                 ['Settings', '/settings'],
                 ['About', '/about'],
                 ['Privacy', '/privacy'],
               ].map(([name, to]) => (
-                <button key={name} type="button" className="inline-flex min-h-[44px] items-center rounded-full px-3 text-ivory/65 transition-colors hover:bg-ivory/5 hover:text-ivory" onClick={() => go(to)}>
+                <button key={name} type="button" className="inline-flex min-h-[44px] items-center rounded-full px-1.5 sm:px-3 text-ivory/65 transition-colors hover:bg-ivory/5 hover:text-ivory" onClick={() => go(to)}>
                   {name}
                 </button>
               ))}

@@ -5,6 +5,9 @@ import { getState, markFound, useStore } from '../lib/store.js';
 import { Icon } from './Ornaments.jsx';
 import { Shell } from './Pyramid.jsx';
 
+// Open to everyone from the start: it asks about the reader's own life, so nothing in the story has to come first.
+const WORTH_DOOR = { id: 'worth', title: 'What are you worth?', line: 'Count what your Creator loves in you, each line with its verse or saying.', icon: 'target', to: '/worth' };
+
 /**
  * #/explore: the other ways into the same stories. None of them is a step on the path: the path is Journey.
  *
@@ -27,7 +30,7 @@ export default function Explore() {
       <h1 className="mt-4 font-display text-[1.8rem] font-semibold leading-tight text-gold-hi">Explore</h1>
       <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/80">Other ways into the same stories. Nothing here is required.</p>
       <ul className="mt-5 grid gap-3">
-        {[...ready, GUIDE_DOOR].map((d) => (
+        {[...ready, WORTH_DOOR, GUIDE_DOOR].map((d) => (
           <li key={d.id}>
             <button type="button" onClick={() => go(d.to)} className="flex w-full items-start gap-3 rounded-xl border border-gold/35 bg-black/30 px-4 py-3 text-left transition-colors hover:border-gold-hi">
               <Mark icon={d.icon} />

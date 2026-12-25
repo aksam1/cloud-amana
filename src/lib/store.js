@@ -15,6 +15,7 @@ const DEFAULTS = {
   placement: null, // { path, answers: {questionId: points}, at: ISO date, start: levelId }
   units: {}, // unitId → { meter, check, choice, reflection, attempts, at }
   drafts: {}, // unitId → an unfinished attempt { step, choice, firsts, at }, so leaving never loses a place
+  worth: null, // #/worth: { v: 2, answers: { questionId: answer's index }, at: ISO date }; private, stays on this device
   recent: null, // the last thing opened, for "Continue where you left off": { kind: 'unit'|'scene', id, title, at }
   found: {}, // places the reader has come across (src/lib/discover.js): placeId → true; a place found stays open
   // The guide through everything, in order (src/lib/journey.js): `at`, the step it stands at (null: the first);
@@ -103,6 +104,15 @@ export const saveJournal = (key, text) =>
     s.journalAt[key] = new Date().toISOString();
   });
 export const savePlacement = (p) => update((s) => void (s.placement = p));
+// #/worth is saved one answer at a time, so leaving halfway keeps what was said.
+export const saveWorthAnswer = (id, index) =>
+  update((s) => {
+    const answers = s.worth?.v === 2 ? { ...s.worth.answers } : {};
+    if (index === null) delete answers[id];
+    else answers[id] = index;
+    s.worth = { v: 2, answers, at: new Date().toISOString() };
+  });
+export const clearWorth = () => update((s) => void (s.worth = null));
 // A retaken unit only ever raises its meter: the best attempt is kept, and attempts are counted.
 export const saveUnit = (id, r) =>
   update((s) => {
@@ -125,7 +135,7 @@ export function deleteAllData() {
 // found stay open: the reader knows their way around.)
 // The guide goes back to its first step with the story, but stays closed if the reader had closed it.
 export const resetProgress = () =>
-  update((s) => ({ ...structuredClone(DEFAULTS), prefs: s.prefs, journal: s.journal, journalAt: s.journalAt, placement: s.placement, units: s.units, drafts: s.drafts, found: s.found || {}, journey: { at: null, off: !!s.journey?.off } }));
+  update((s) => ({ ...structuredClone(DEFAULTS), prefs: s.prefs, journal: s.journal, journalAt: s.journalAt, placement: s.placement, worth: s.worth, units: s.units, drafts: s.drafts, found: s.found || {}, journey: { at: null, off: !!s.journey?.off } }));
 
 // ── Backup, restore and merge ─────────────────────────────────────────────────
 //
@@ -181,7 +191,7 @@ export function validateBackup(obj) {
 //  · seen, lit, learned, answers, found: a union (true wins)
 //  · units: the higher meter wins; a tie goes to the newer one; attempts: the larger count
 //  · journal: the newer text wins; without timestamps the local one is kept and the other follows it
-//  · placement, recent: the newer one wins
+//  · placement, worth, recent: the newer one wins
 //  · drafts: the newer one wins, unless the unit is already finished in the merged units
 //  · last: follows the winning recent, when that is a scene
 //  · prefs: the device's own wins, except the view (mode), which the device's own takes if it has one
@@ -283,6 +293,7 @@ export function mergeStates(local, incoming) {
   // placement and recent: the newer one wins
   out.placement = newer(l.placement, i.placement) ? (l.placement ?? i.placement ?? null) : (i.placement ?? l.placement ?? null);
   if (!l.placement && !i.placement) out.placement = null;
+  if (l.worth || i.worth) out.worth = newer(l.worth, i.worth) ? (l.worth ?? i.worth) : (i.worth ?? l.worth);
   if (!l.recent && !i.recent) out.recent = null;
   else out.recent = newer(l.recent, i.recent) ? l.recent : i.recent;
 
@@ -316,6 +327,8 @@ export function replaceState(next) {
   for (const k of ['seen', 'lit', 'learned', 'answers', 'journal', 'journalAt', 'units', 'drafts', 'found', 'journey']) {
     if (!clean[k] || typeof clean[k] !== 'object' || Array.isArray(clean[k])) clean[k] = {};
   }
+  // no answers is null, not {}; a damaged one is dropped rather than breaking the page
+  if (clean.worth?.v !== 2 || !clean.worth.answers || typeof clean.worth.answers !== 'object') clean.worth = null;
   update(() => clean);
   return clean;
 }

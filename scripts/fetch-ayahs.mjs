@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'src/data/ayahs.json');
 
 // Refs used outside scene files (title screen, map teasers).
-const EXTRA = ['12:3', '33:72', '19:56', '19:57'];
+const EXTRA = ['12:3', '33:72', '19:56', '19:57', '53:32'];
 
 function walk(dir) {
   return readdirSync(dir).flatMap((f) => {
@@ -44,6 +44,12 @@ function collectRefs() {
       const u = JSON.parse(readFileSync(file, 'utf8'));
       (u.teaching?.quran || []).forEach((q) => expandRef(q.ref).forEach((x) => refs.add(x)));
     }
+  }
+  // the worth page gives verses for its questions, and a few of its own
+  const worth = join(root, 'src/data/worth.json');
+  if (existsSync(worth)) {
+    const { start, factors } = JSON.parse(readFileSync(worth, 'utf8'));
+    [start.source, ...factors.flatMap((f) => f.sources)].forEach((s) => s.ref && expandRef(s.ref).forEach((x) => refs.add(x)));
   }
   return [...refs].sort((a, b) => {
     const [s1, a1] = a.split(':').map(Number);

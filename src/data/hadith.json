@@ -463,5 +463,267 @@
       "against": "the English on sunnah.com (M. Muhsin Khan), and the hadith-api dataset that reproduces it",
       "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
     }
+  },
+  "shamail-238": {
+    "collection": "Al-Shama'il al-Muhammadiyyah",
+    "number": "238",
+    "also": "Musnad Ahmad and Sahih Ibn Hibban",
+    "narrator": "Anas ibn Malik",
+    "context": "Zahir was a man from the desert whom the Prophet ﷺ loved. In the market the Prophet ﷺ held him from behind and joked, “Who will buy this servant?” Zahir said, “Then you will find me unsellable.” The Prophet ﷺ answered:",
+    "en": "But with Allah you are not unsellable. With Allah you are precious.",
+    "gradedBy": "al-Albani and Shu'ayb al-Arna'ut",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English on sunnah.com (shamail:238); grades as listed for Ibn Hibban 5790 on en.tohed.com",
+      "result": "Meaning matches. The narrator was unsure which of the two sentences was said; both are kept here as one."
+    },
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih"
+  },
+  "muslim-223": {
+    "collection": "Sahih Muslim",
+    "number": "223",
+    "narrator": "Abu Malik al-Ash'ari",
+    "en": "Every person goes out in the morning and sells their soul, either freeing it or ruining it.",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English on sunnah.com (muslim:223)",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    },
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih"
+  },
+  "bukhari-5999": {
+    "collection": "Sahih al-Bukhari",
+    "number": "5999",
+    "narrator": "Umar ibn al-Khattab",
+    "context": "A mother who had been searching for her child took up a baby, held it close and nursed it. The Prophet ﷺ said:",
+    "en": "Allah is more merciful to His servants than this woman is to her child.",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English on sunnah.com (bukhari:5999)",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    },
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih"
+  },
+  "bukhari-5027": {
+    "collection": "Sahih al-Bukhari",
+    "number": "5027",
+    "narrator": "Uthman ibn Affan",
+    "en": "The best of you are those who learn the Quran and teach it.",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English on sunnah.com (bukhari:5027)",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    },
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih"
+  },
+  "bukhari-527": {
+    "collection": "Sahih al-Bukhari",
+    "number": "527",
+    "narrator": "Abdullah ibn Mas'ud",
+    "context": "The Prophet ﷺ was asked which deed is most beloved to Allah, and then what comes next. He answered:",
+    "en": "Prayer at its proper time. Then being good to your parents.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Meaning matches. The narration goes on to a third deed, striving in the way of Allah, which is not used here."
+    }
+  },
+  "bukhari-6502": {
+    "collection": "Sahih al-Bukhari",
+    "number": "6502",
+    "narrator": "Abu Huraira",
+    "context": "The Prophet ﷺ said that Allah said:",
+    "en": "My servant comes near to Me with nothing more beloved to Me than what I have made his duty, and he keeps coming near to Me with extra deeds until I love him.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Meaning matches the part used here; the narration is longer."
+    }
+  },
+  "bukhari-6406": {
+    "collection": "Sahih al-Bukhari",
+    "number": "6406",
+    "narrator": "Abu Huraira",
+    "en": "Two phrases are light on the tongue, heavy on the scale, and beloved to the Most Merciful: Subhan Allahil-Azim, and Subhan Allahi wa bihamdih.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "bukhari-6309": {
+    "collection": "Sahih al-Bukhari",
+    "number": "6309",
+    "narrator": "Anas ibn Malik",
+    "en": "Allah is more pleased when His servant turns back to Him than one of you who finds the camel he had lost in the desert.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "bukhari-6094": {
+    "collection": "Sahih al-Bukhari",
+    "number": "6094",
+    "narrator": "Abdullah ibn Mas'ud",
+    "en": "Truthfulness leads to goodness… A person keeps telling the truth until he becomes truly truthful. Lying leads to wickedness… and a person may keep on lying until he is written before Allah as a liar.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "bukhari-6024": {
+    "collection": "Sahih al-Bukhari",
+    "number": "6024",
+    "narrator": "Aisha",
+    "context": "When Aisha answered an insult sharply, the Prophet ﷺ said:",
+    "en": "Be calm, Aisha. Allah loves gentleness in all matters.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "bukhari-2457": {
+    "collection": "Sahih al-Bukhari",
+    "number": "2457",
+    "narrator": "Aisha",
+    "en": "The most hated person to Allah is the one who is most quarrelsome.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "bukhari-1477": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1477",
+    "narrator": "al-Mughira ibn Shu'ba",
+    "en": "Allah has hated three things for you: idle talk, wasting wealth, and asking too many questions.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "muslim-2965": {
+    "collection": "Sahih Muslim",
+    "number": "2965",
+    "narrator": "Sa'd ibn Abi Waqqas",
+    "en": "Allah loves the servant who is mindful of Him, content with what he has, and unnoticed.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "muslim-2985": {
+    "collection": "Sahih Muslim",
+    "number": "2985",
+    "narrator": "Abu Huraira",
+    "context": "The Prophet ﷺ said that Allah said:",
+    "en": "I have no need at all of a partner. Whoever does a deed and shares it with someone besides Me, I leave him with what he shared it with.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "muslim-2734": {
+    "collection": "Sahih Muslim",
+    "number": "2734",
+    "narrator": "Anas ibn Malik",
+    "en": "Allah is pleased with a servant who eats a meal and praises Him for it, or takes a drink and praises Him for it.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "muslim-2567": {
+    "collection": "Sahih Muslim",
+    "number": "2567",
+    "narrator": "Abu Huraira",
+    "context": "A man set out to visit his brother in another town. An angel met him on the road and asked whether he was owed some favour there. He said no, only that he loved him for the sake of Allah. The angel said:",
+    "en": "I am a messenger from Allah to you: Allah loves you as you love him for His sake.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "muslim-2699": {
+    "collection": "Sahih Muslim",
+    "number": "2699",
+    "narrator": "Abu Huraira",
+    "en": "Allah helps a servant as long as that servant is helping his brother.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Meaning matches the sentence used here; the narration is longer."
+    }
+  },
+  "bukhari-2363": {
+    "collection": "Sahih al-Bukhari",
+    "number": "2363",
+    "narrator": "Abu Huraira",
+    "context": "A thirsty man climbed down a well to drink, came out, and saw a dog panting with thirst. He went back down, filled his shoe with water and gave the dog a drink. The Prophet ﷺ said:",
+    "en": "Allah thanked him for it and forgave him.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-24",
+      "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
   }
 }

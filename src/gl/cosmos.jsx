@@ -149,12 +149,21 @@ void main() {
   if (stars > 0.0) {
     vec2 g = p * 46.0;
     vec2 cell = floor(g);
-    vec2 pt = cell + 0.5 + (h22(cell) - 0.5) * 0.7;
-    float d = length(g - pt);
-    float h = h21(cell + 7.3);
-    float lit = step(h, stars * 0.32) * step(0.0, p.y - 0.03 * lava);
-    float tw = 0.7 + 0.3 * sin(time * (1.5 + h * 3.0) + h * 40.0);
-    col += vec3(0.95, 0.97, 1.0) * exp(-d * d * 12.0) * lit * tw * (0.6 + h * 1.4);
+    // a lamp's glow reaches past its own square of the grid, so the squares around are looked at too
+    // (looking at one square only cut every glow at its edges and drew the stars as little blocks)
+    for (int i = -1; i <= 1; i++) {
+      for (int j = -1; j <= 1; j++) {
+        vec2 c = cell + vec2(float(i), float(j));
+        float h = h21(c + 7.3);
+        if (h > stars * 0.32) continue;
+        vec2 pt = c + 0.5 + (h22(c) - 0.5) * 0.7;
+        float d2 = dot(g - pt, g - pt);
+        float tw = 0.7 + 0.3 * sin(time * (1.5 + h * 3.0) + h * 40.0);
+        // a sharp point of light inside a faint halo
+        float glow = exp(-d2 * 40.0) + 0.22 * exp(-d2 * 9.0);
+        col += vec3(0.95, 0.97, 1.0) * glow * step(0.0, p.y - 0.03 * lava) * tw * (0.6 + h * 1.4);
+      }
+    }
   }
   gl_FragColor = vec4(col, opacity);
 }`;
