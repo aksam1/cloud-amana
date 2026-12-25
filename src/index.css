@@ -54,6 +54,44 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ── Phones ──────────────────────────────────────────── */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* two quick taps are two taps, never a zoom */
+button,
+summary,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+@layer components {
+  @media (max-width: 639px) {
+    /* a page with a way back keeps it, and its name, on one bar at the top while the page scrolls under it */
+    .app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin-inline: -1.25rem;
+      padding: max(6px, env(safe-area-inset-top)) 0.75rem 6px;
+      border-bottom: 1px solid rgb(226 187 104 / 0.14);
+      background: rgb(7 10 26 / 0.92);
+      backdrop-filter: blur(10px);
+    }
+    .has-app-bar {
+      scroll-padding-top: 4.25rem;
+    }
+    /* a card's one main button: the whole width, under either thumb */
+    button.phone-wide {
+      width: 100%;
+      min-height: 52px;
+    }
+  }
+}
+
 /* Component classes live in the components layer so Tailwind utilities (absolute, left-*, …) can
    override them; unlayered CSS would beat every utility. */
 @layer components {

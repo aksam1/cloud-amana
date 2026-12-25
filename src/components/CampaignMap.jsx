@@ -736,7 +736,7 @@ export default function CampaignMap({ query = {} }) {
       <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 160px 40px rgb(20 13 7 / .75)' }} />
 
       {/* Top bar */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-3 sm:p-5">
+      <div className="pointer-events-none absolute left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] top-[env(safe-area-inset-top)] z-20 flex items-start justify-between gap-3 p-3 sm:p-5">
         {/* the way out leads back along the line, to the journey (Escape too), never sideways */}
         <button type="button" className="hud-btn pointer-events-auto" onClick={() => go('/story')} aria-label="Your journey (Esc)">
           <Icon name="book" className="h-5 w-5" />
@@ -764,7 +764,7 @@ export default function CampaignMap({ query = {} }) {
       </div>
 
       {/* Zoom + the rail of time */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-3 p-3 sm:p-5">
+      <div className="pointer-events-none absolute bottom-0 left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] z-20 flex items-end justify-between gap-3 p-3 max-sm:bottom-[calc(62px+env(safe-area-inset-bottom))] max-sm:justify-end sm:p-5">
         <div className="pointer-events-auto flex flex-col gap-2">
           <button type="button" className="hud-btn icon" onClick={() => zoomBy(1.25)} aria-label="Zoom in (+)">
             <Icon name="plus" className="h-4 w-4" />
@@ -778,10 +778,10 @@ export default function CampaignMap({ query = {} }) {
         </div>
       </div>
 
-      {/* The rail of time: the five eras, top to bottom, tappable. It reads downward
-          like the thread itself, where the compass used to point. */}
+      {/* The rail of time: the five eras, tappable. On a wide screen it reads downward like the thread itself; on a
+          phone it is one row along the foot, under the thumb and off the map's seals */}
       <nav
-        className={`pointer-events-auto absolute right-2 top-1/2 z-20 flex -translate-y-1/2 flex-col items-end gap-1.5 transition-opacity sm:right-4 ${sel ? 'opacity-0 sm:opacity-0' : 'opacity-100'}`}
+        className={`absolute right-[max(8px,env(safe-area-inset-right))] top-1/2 z-20 flex -translate-y-1/2 flex-col items-end gap-1.5 transition-opacity max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:translate-y-0 max-sm:flex-row max-sm:items-stretch max-sm:gap-0.5 max-[359px]:!gap-0 max-sm:overflow-x-auto max-sm:bg-gradient-to-t max-sm:from-[#0b0a0e]/90 max-sm:to-transparent max-sm:px-1.5 max-[359px]:!px-0.5 max-sm:pb-[max(10px,env(safe-area-inset-bottom))] max-sm:pt-2 sm:right-[max(16px,env(safe-area-inset-right))] ${sel ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'}`}
         aria-label="Eras"
       >
         {world.regions.map((g) => {
@@ -791,7 +791,7 @@ export default function CampaignMap({ query = {} }) {
             <button
               key={g.id}
               type="button"
-              className="hud-btn !px-3 !text-[0.95rem]"
+              className="hud-btn !px-3 !text-[0.95rem] max-sm:flex-auto max-sm:!min-w-max max-sm:!px-1.5 max-sm:!text-[0.9rem] max-[359px]:!px-1 max-[359px]:!text-[0.8rem]"
               aria-current={active ? 'true' : undefined}
               aria-label={g.title}
               onClick={() => flyTo(g.first, { zoom: k.get() })}
@@ -807,7 +807,7 @@ export default function CampaignMap({ query = {} }) {
       {/* The guide's next step (src/lib/journey.js), small and at the foot of the map, so the map stays the reader's own;
           it steps aside while a seal or the list is open, and during an arrival, whose own way on is the guide's too. */}
       {guideStep && !sel && !listOpen && !query.arrive && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex gap-1 pl-[4.25rem] pr-3 sm:bottom-5 sm:justify-center sm:px-16" role="region" aria-label="Your guide">
+        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex gap-1 pl-[4.25rem] pr-3 max-sm:bottom-[calc(70px+env(safe-area-inset-bottom))] max-sm:pl-3 max-sm:pr-[4.25rem] sm:bottom-5 sm:justify-center sm:px-16" role="region" aria-label="Your guide">
           <button type="button" className="hud-btn pointer-events-auto min-w-0 max-w-full border-gold text-gold-hi" onClick={() => go(stepHref(guideStep, getState()))}>
             {/* a phone has room for the action only; the hidden span drops out of the button's name, so it reads as seen */}
             <span className="truncate sm:hidden">{guideCopy.action}</span>

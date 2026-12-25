@@ -49,12 +49,18 @@ export default function Abodes({ at }) {
   // The page stays mounted when only its address changes (#/abodes?at=…, or Back): follow it.
   useEffect(() => setFocus(at && stopById[at] ? at : null), [at]);
   const wrap = useRef(null);
+  const row = useRef(null); // the phone's list row a level was opened from, to hand the reader back to it
   const shut = focus && narrow; // a phone or tablet held upright: the pop-up takes the lower part of the screen
 
   const back = () => {
     const was = focus;
+    const from = row.current;
+    row.current = null;
     setFocus(null);
-    requestAnimationFrame(() => document.querySelector(`[data-level="${was}"]`)?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      if (from?.isConnected) from.focus();
+      else document.querySelector(`[data-level="${was}"]`)?.focus({ preventScroll: true });
+    });
   };
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && focus && back();
@@ -117,6 +123,31 @@ export default function Abodes({ at }) {
             Read them in order, from the top
           </button>
         </div>
+        {/* A course of the picture is about 22 px tall on a phone, too small for a thumb and its name too small to
+            read: the same levels stand here as full-size rows, each side in the picture's order. */}
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:hidden">
+          {['paradise', 'fire'].map((half) => (
+            <section key={half}>
+              <h2 className={`mb-1 text-center font-body text-[1.05rem] italic ${half === 'paradise' ? 'text-gold-hi' : 'text-[#c9b8c4]'}`}>{ABODES[half].title}</h2>
+              <ul className="space-y-1.5">
+                {STOPS.filter((s) => s.side === half).map((s) => (
+                  <li key={s.id}>
+                    <button
+                      type="button"
+                      className={`min-h-[48px] w-full rounded-xl border px-2 py-1 font-body text-[1rem] font-semibold leading-tight ${half === 'paradise' ? 'border-gold/35 bg-gold/[0.08] text-ivory' : 'border-[#7d5a66]/50 bg-[#2a1620]/60 text-ivory/85'}`}
+                      onClick={(e) => {
+                        row.current = e.currentTarget;
+                        setFocus(s.id);
+                      }}
+                    >
+                      {stopName(s, mode)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
         <footer className="mx-auto mt-8 max-w-[46ch] text-center">
           <p className="font-body text-[1rem] italic leading-snug text-ivory/60">{ABODES.orderNote}</p>
           <p className="mt-3 font-body text-[1.08rem] leading-snug text-ivory/85">{say(ABODES.closing)}</p>
@@ -156,7 +187,7 @@ function Brief({ stop, say, mode, still, onGo, onClose }) {
       tabIndex={-1}
       role="dialog"
       aria-label={stop.side === 'paradise' || stop.side === 'fire' ? `${e.name}: ${e.en}` : stop.name}
-      className="thin-scroll fixed inset-x-3 bottom-[92px] z-50 max-h-[calc(100svh-92px-240px)] overflow-y-auto rounded-2xl border border-gold/35 bg-[#120f1c]/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] outline-none backdrop-blur-md sm:inset-x-auto sm:bottom-8 sm:left-1/2 sm:max-h-[calc(100svh-32px-300px)] sm:w-[460px] sm:-translate-x-1/2 lg:bottom-auto lg:left-auto lg:right-[max(24px,calc(50vw-620px))] lg:top-1/2 lg:max-h-[80svh] lg:w-[400px] lg:translate-x-0 lg:-translate-y-1/2 short:!inset-x-auto short:!bottom-3 short:!left-auto short:!right-3 short:!top-3 short:!max-h-none short:!w-[min(400px,55vw)] short:!translate-x-0 short:!translate-y-0"
+      className="thin-scroll fixed inset-x-3 bottom-[calc(72px+env(safe-area-inset-bottom))] z-50 max-h-[calc(100svh-312px-env(safe-area-inset-bottom))] overflow-y-auto rounded-2xl border border-gold/35 bg-[#120f1c]/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] outline-none backdrop-blur-md sm:inset-x-auto sm:bottom-8 sm:left-1/2 sm:max-h-[calc(100svh-32px-300px)] sm:w-[460px] sm:-translate-x-1/2 lg:bottom-auto lg:left-auto lg:right-[max(24px,calc(50vw-620px))] lg:top-1/2 lg:max-h-[80svh] lg:w-[400px] lg:translate-x-0 lg:-translate-y-1/2 short:!inset-x-auto short:!bottom-3 short:!left-auto short:!right-3 short:!top-3 short:!max-h-none short:!w-[min(400px,55vw)] short:!translate-x-0 short:!translate-y-0"
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 16 }}

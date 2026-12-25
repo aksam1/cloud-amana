@@ -57,11 +57,12 @@ export default function Pyramid({ view = 'landing' }) {
 
 export function Shell({ children, back, title, stars = false, here, wide = false, spot = null, onSpot = null, guide = false }) {
   return (
-    <div className="thin-scroll relative h-full w-full overflow-y-auto" style={{ background: NIGHT }}>
+    <div className={`thin-scroll relative h-full w-full overflow-y-auto ${back ? 'has-app-bar' : ''}`} style={{ background: NIGHT }}>
       {stars && <Stars />}
-      {/* the same header as the pyramid page: the name home, the menu (a tab bar on phones) */}
-      <header className="relative z-20 mx-auto flex w-full max-w-[1100px] items-center justify-between gap-6 px-5 pt-5 sm:px-10">
-        <a href="#/" onClick={(e) => { e.preventDefault(); go('/'); }} aria-label="Amanah, home" className="inline-flex min-h-[44px] items-center font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi">
+      {/* the same header as the pyramid page: the name home, the menu (a tab bar on phones). A phone page with a way
+          back shows one bar instead (.app-bar below), so the name steps aside: Home is on the tab bar */}
+      <header className={`relative z-20 mx-auto flex w-full max-w-[1100px] items-center justify-between gap-6 px-5 sm:px-10 sm:pt-5 ${back ? '' : 'pt-[max(8px,env(safe-area-inset-top))]'}`}>
+        <a href="#/" onClick={(e) => { e.preventDefault(); go('/'); }} aria-label="Amanah, home" className={`min-h-[44px] items-center font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi ${back ? 'hidden sm:inline-flex' : 'inline-flex'}`}>
           Amanah
         </a>
         {here && (
@@ -70,9 +71,9 @@ export function Shell({ children, back, title, stars = false, here, wide = false
           </div>
         )}
       </header>
-      <main className={`relative z-10 mx-auto flex min-h-full ${wide ? 'max-w-[860px]' : 'max-w-[600px]'} flex-col px-5 pb-28 pt-3 sm:pb-10`}>
+      <main className={`relative z-10 mx-auto flex min-h-full ${wide ? 'max-w-[860px]' : 'max-w-[600px]'} flex-col px-5 pb-28 sm:pb-10 sm:pt-3 ${back ? '' : 'pt-1'}`}>
         {(back || title) && (
-          <div className="mb-2 flex min-h-[48px] items-center gap-3">
+          <div className={`mb-2 flex min-h-[48px] items-center gap-3 ${back ? 'app-bar' : ''}`}>
             {back && (
               <button type="button" className="hud-btn icon" onClick={() => go(back)} aria-label="Back">
                 <Icon name="back" className="h-5 w-5" />
@@ -398,7 +399,7 @@ function Home() {
             className={`flex flex-col items-start gap-1 border-t border-ivory/10 pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-8 short:flex-row short:items-center short:justify-between short:gap-6 short:pt-1 ${late.className || ''}`}
             style={late.style}
           >
-            <div className="-ml-1.5 flex flex-wrap font-body text-[1.02rem] sm:-ml-3 sm:gap-x-1 sm:shrink-0 sm:order-2 short:order-2 tiny:text-[0.98rem]">
+            <div className="-ml-1.5 flex flex-wrap font-body text-[1.02rem] max-sm:w-[calc(100%+0.75rem)] max-sm:justify-between sm:-ml-3 sm:gap-x-1 sm:shrink-0 sm:order-2 short:order-2 tiny:text-[0.98rem]">
               {[
                 ['Your worth', '/worth'],
                 ['Guide', '/guide'],
@@ -411,7 +412,7 @@ function Home() {
                 </button>
               ))}
             </div>
-            <p className="max-w-[52ch] text-pretty font-body text-[0.9rem] italic leading-snug text-ivory/45 sm:max-w-[60ch] tiny:text-[0.84rem] short:text-[0.82rem]">{inMode(DISCLAIMER, mode)}</p>
+            <p className="max-w-[52ch] text-pretty font-body text-[0.9rem] italic leading-snug text-ivory/60 sm:max-w-[60ch] sm:text-ivory/45 tiny:text-[0.84rem] short:text-[0.82rem]">{inMode(DISCLAIMER, mode)}</p>
           </div>
         </motion.footer>
       </div>
@@ -1152,7 +1153,7 @@ function Placement() {
           </p>
           <p className="mt-2 font-body text-[1.05rem] text-ink-soft">Not a grade. Only you see your answers.</p>
           <div className="mt-5 flex justify-end">
-            <button type="button" className="btn-gold" onClick={() => setI(0)} autoFocus>
+            <button type="button" className="btn-gold phone-wide" onClick={() => setI(0)} autoFocus>
               Begin
             </button>
           </div>

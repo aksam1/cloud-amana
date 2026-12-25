@@ -161,10 +161,12 @@ function Quiz({ say, mode, answers, section, focus }) {
 
   return (
     <>
-      <p className="mt-2 font-body text-[1.02rem] italic text-gold/85">
-        Part {k + 1} of {SECTIONS.length}
-      </p>
-      <h1 className={H1}>{part.name}</h1>
+      <div className="max-sm:flex max-sm:flex-row-reverse max-sm:items-baseline max-sm:justify-between max-sm:gap-3">
+        <p className="mt-2 font-body text-[1.02rem] italic text-gold/85">
+          Part {k + 1} of {SECTIONS.length}
+        </p>
+        <h1 className={H1}>{part.name}</h1>
+      </div>
       <nav className="mt-3 grid grid-cols-4 gap-1" aria-label="Parts">
         {SECTIONS.map((s) => {
           const got = answeredCount(answers, s.id);

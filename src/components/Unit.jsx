@@ -158,7 +158,7 @@ function Frame({ children }) {
   return (
     <div className="thin-scroll relative h-full w-full overflow-y-auto pb-28 sm:pb-10" style={{ background: 'linear-gradient(180deg, #070a1a 0%, #0e1530 34%, #171427 70%, #0b0a0e 100%) fixed' }}>
       {/* the same header as every pyramid page: the name home, the menu (a tab bar on phones) */}
-      <header className="relative z-20 mx-auto flex w-full max-w-[1100px] items-center justify-between gap-6 px-5 pt-5 sm:px-10">
+      <header className="relative z-20 mx-auto flex w-full max-w-[1100px] items-center justify-between gap-6 px-5 pt-[max(8px,env(safe-area-inset-top))] sm:px-10 sm:pt-5">
         <a href="#/" onClick={(e) => { e.preventDefault(); go('/'); }} aria-label="Amanah, home" className="inline-flex min-h-[44px] items-center font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi">
           Amanah
         </a>
@@ -166,8 +166,8 @@ function Frame({ children }) {
           <Nav here="pyramid" />
         </div>
       </header>
-      <div className="relative z-10 mx-auto mt-4 w-full max-w-[620px] px-4">
-        <article className="parchment ruled cartouche relative px-5 pb-5 pt-5 shadow-[0_30px_70px_-20px_rgba(0,0,0,.9)] sm:px-8">{children}</article>
+      <div className="relative z-10 mx-auto mt-1 w-full max-w-[620px] px-2.5 sm:mt-4 sm:px-4">
+        <article className="parchment ruled cartouche relative px-4 pb-5 pt-5 shadow-[0_30px_70px_-20px_rgba(0,0,0,.9)] sm:px-8">{children}</article>
       </div>
     </div>
   );
@@ -191,7 +191,7 @@ const H = ({ children }) => <h2 className="mt-4 font-display text-[1.2rem] font-
 function Next({ onClick, children = 'Next', disabled }) {
   return (
     <div className="mt-5 flex justify-end">
-      <button type="button" className="btn-gold" onClick={onClick} disabled={disabled} autoFocus>
+      <button type="button" className="btn-gold phone-wide" onClick={onClick} disabled={disabled} autoFocus>
         {children}
       </button>
     </div>
@@ -211,7 +211,7 @@ function Story({ id, data, v, onNext }) {
       <p className="mt-2 font-body text-[1.15rem] leading-snug text-ink">{inMode(data.story.intro[v], v)}</p>
       {first && (
         <div className="mt-4 flex flex-col items-start gap-2">
-          <button type="button" className="btn-gold" onClick={() => go(`/scene/${s.from}?back=${encodeURIComponent(back)}${s.until ? `&until=${s.until}` : ''}`)} autoFocus>
+          <button type="button" className="btn-gold phone-wide" onClick={() => go(`/scene/${s.from}?back=${encodeURIComponent(back)}${s.until ? `&until=${s.until}` : ''}`)} autoFocus>
             <Icon name="play" className="h-4 w-4" />
             {watched ? 'Watch it again' : `Watch: ${first.title}`}
           </button>
@@ -221,7 +221,7 @@ function Story({ id, data, v, onNext }) {
         </div>
       )}
       <div className="mt-5 flex justify-end">
-        <button type="button" className={watched ? 'btn-gold' : 'btn-ink'} onClick={onNext}>
+        <button type="button" className={`phone-wide ${watched ? 'btn-gold' : 'btn-ink'}`} onClick={onNext}>
           {watched ? 'Next' : "I know this story, continue"}
         </button>
       </div>
@@ -318,7 +318,7 @@ function Teaching({ data, v, say, onNext }) {
         ) : (
           <span />
         )}
-        <button type="button" className="btn-gold" ref={onward} onClick={() => (p + 1 < pages.length ? setP(p + 1) : onNext())}>
+        <button type="button" className="btn-gold phone-wide" ref={onward} onClick={() => (p + 1 < pages.length ? setP(p + 1) : onNext())}>
           {p + 1 < pages.length ? 'Next' : 'Check your understanding'}
         </button>
       </div>

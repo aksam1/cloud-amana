@@ -357,7 +357,7 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
 
       {/* Tap / swipe / wheel surface: the whole picture is a "next" button, with visible buttons as the alternative. */}
       <div
-        className="absolute inset-0 z-10 cursor-pointer"
+        className="absolute inset-0 z-10 cursor-pointer touch-pan-y touch-pinch-zoom select-none"
         onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })}
         onPointerUp={(e) => {
           const s = swipe.current;
@@ -410,7 +410,7 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
       {!(titleCard && !bridge) && <h1 className="sr-only">{scene.title}</h1>}
 
       {/* Top bar */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-3 sm:p-5 short:p-2">
+      <div className="pointer-events-none absolute left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] top-[env(safe-area-inset-top)] z-30 flex items-start justify-between gap-3 p-3 sm:p-5 short:p-2">
         <div className="pointer-events-auto flex items-center gap-3">
           <button type="button" className="hud-btn" onClick={() => go(out.to)} aria-label={`${out.name} (Esc)`}>
             <Icon name={back ? 'back' : 'book'} className="h-4 w-4" />
@@ -448,7 +448,7 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
       <Chronicle scene={scene} hidden={titleCard || bridge} lines={ended ? lines : lines.slice(-1)} open={prefs.chronicle && !crowded} onToggle={() => (crowded ? setCrowded(false) : setPref('chronicle', !prefs.chronicle))} ayahOpen={ayahOpen} onAyah={() => setAyahOpen((o) => !o)} onTop={setDock} lift={lift} />
 
       {/* Transport */}
-      <div ref={transport} className="pointer-events-none absolute bottom-0 right-0 z-30 flex w-full flex-col items-stretch gap-2 p-3 sm:w-auto sm:items-end sm:p-6 short:max-w-[46vw] short:p-2">
+      <div ref={transport} className="pointer-events-none absolute bottom-0 right-[env(safe-area-inset-right)] z-30 flex w-full flex-col items-stretch gap-2 p-3 max-sm:pb-[max(12px,env(safe-area-inset-bottom))] sm:w-auto sm:items-end sm:p-6 short:max-w-[46vw] short:p-2">
         <AnimatePresence>
           {stop && (
             <motion.section

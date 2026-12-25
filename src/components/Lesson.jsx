@@ -99,9 +99,9 @@ const LABELS = { remember: 'Remember', lesson: 'The lesson', carry: 'Carry it', 
 
 function Shell({ children }) {
   return (
-    <main className="parchment-night thin-scroll relative grid h-full w-full place-items-center overflow-y-auto px-4 py-8">
+    <main className="parchment-night thin-scroll relative grid h-full w-full place-items-center overflow-y-auto px-2.5 py-3 sm:px-4 sm:py-8">
       <GeoField opacity={0.06} size={140} />
-      <article className="parchment ruled cartouche relative z-10 w-full max-w-[600px] px-6 pb-5 pt-5 shadow-[0_30px_70px_-20px_rgba(0,0,0,.9)] sm:px-8">{children}</article>
+      <article className="parchment ruled cartouche relative z-10 w-full max-w-[600px] px-4 pb-5 pt-5 shadow-[0_30px_70px_-20px_rgba(0,0,0,.9)] sm:px-8">{children}</article>
     </main>
   );
 }
@@ -113,7 +113,7 @@ function Heading({ children }) {
 function Next({ onClick, children = 'Next' }) {
   return (
     <div className="mt-5 flex justify-end">
-      <button type="button" className="btn-gold" onClick={onClick} autoFocus>
+      <button type="button" className="btn-gold phone-wide" onClick={onClick} autoFocus>
         {children}
       </button>
     </div>
