@@ -411,10 +411,13 @@ function Home() {
                   <p className="max-w-[30ch] text-pretty font-body text-[1.02rem] italic leading-snug text-ivory/60">{button.note}</p>
                 )}
               </div>
-              {/* the second door, the worth quiz: the site's quickest thing to try, a tap from the start screen */}
+              {/* the second door, the worth quiz: the site's quickest thing to try. A first visit, whose Trust lines fill the
+                  screen, has it as the gold link in the footer instead, so the footer (and Privacy) stays in view. */}
+              {!first && (
               <button type="button" className="hud-btn mt-4 short:mt-2" onClick={() => go('/worth')}>
                 {mode === 'curious' ? 'What does the Quran value in you?' : 'What are you worth to your Creator?'}
               </button>
+              )}
               {/* the journey as one line: the step just done, this one, the next (the Journey page holds them all) */}
               {step && <Rail className="mt-7 max-w-[30rem] [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] short:hidden tiny:mt-5" />}
               {(step || c.state.journey?.off) && (
@@ -464,7 +467,12 @@ function Home() {
                 ['About', '/about'],
                 ['Privacy', '/privacy'],
               ].map(([name, to]) => (
-                <button key={name} type="button" className="inline-flex min-h-[44px] items-center rounded-full px-1.5 sm:px-3 text-ivory/65 transition-colors hover:bg-ivory/5 hover:text-ivory" onClick={() => go(to)}>
+                <button
+                  key={name}
+                  type="button"
+                  className={`inline-flex min-h-[44px] items-center rounded-full px-1.5 sm:px-3 transition-colors hover:bg-ivory/5 hover:text-ivory ${to === '/worth' ? 'font-semibold text-gold-hi' : 'text-ivory/65'}`}
+                  onClick={() => go(to)}
+                >
                   {name}
                 </button>
               ))}
