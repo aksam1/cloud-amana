@@ -27,7 +27,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const r1 = (n) => Math.round(n * 10) / 10;
 const G_TOP = 96; // half the width at the highest garden
 const WIDE = 190; // half the width at the waist
-const F_FOOT = 74; // half the width at the lowest depth
+const F_FOOT = 88; // half the width at the lowest depth
 const halfAt = (y) => (y <= PB ? lerp(G_TOP, WIDE, (y - PT) / (PB - PT)) : y < FT ? WIDE : lerp(WIDE, F_FOOT, (y - FT) / (FB - FT)));
 const quad = (y0, y1) => {
   const a = halfAt(y0);

@@ -3,7 +3,7 @@ import { useReducedMotion } from 'motion/react';
 import { inMode, useMode } from '../lib/words.js';
 import { go } from '../lib/router.js';
 import { quranLink } from '../lib/site.js';
-import { ABODES, ayat, FIRE, hadithById, PARADISE, stopById, stopName, wayBackOf } from '../lib/abodes.js';
+import { ABODES, ayat, expandRef, FIRE, hadithById, PARADISE, stopById, stopName, wayBackOf } from '../lib/abodes.js';
 import { Shell } from './Pyramid.jsx';
 import GuideBar from './GuideBar.jsx';
 import AbodesDiagram from './AbodesDiagram.jsx';
@@ -258,7 +258,9 @@ function Level({ l, n, i, side, mode, say }) {
 
 function Sources({ parts }) {
   const [open, setOpen] = useState(false);
-  const refs = [...new Set(parts.flatMap((p) => p.refs || []))];
+  // a verse that a longer passage on the same level already holds is shown once, in the passage
+  const all = [...new Set(parts.flatMap((p) => p.refs || []))];
+  const refs = all.filter((r) => !all.some((o) => o !== r && expandRef(r).every((a) => expandRef(o).includes(a))));
   const hs = [...new Set(parts.flatMap((p) => p.hadith || []))];
   const n = refs.length + hs.length;
   if (!n) return null;
