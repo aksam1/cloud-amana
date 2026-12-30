@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test("the tour lists the four pieces and leads from one to the next", async ({ page }) => {
   await page.goto('/#/tour');
-  await expect(page.getByRole('heading', { name: "What's new" })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^What.s new$/ })).toBeVisible();
   const cards = page.locator('.tour-card');
   await expect(cards).toHaveCount(4);
   await expect(cards.nth(0)).toContainText('The story of time');
