@@ -8,7 +8,7 @@
 <style>
 /* One descent, like a dive: from the light under the Throne, down through the seven gardens, across what lies
    between, and down through the Fire. The sky's colour follows the reader (--top/--bottom set from the scroll). */
-:root{color-scheme:dark;--ivory:#f3ead6;--soft:rgba(243,234,214,.74);--gold:#f0cd86;--bronze:#b0823e;--top:#2b3a2a;--bottom:#14201a;--accent:#f0cd86}
+:root{color-scheme:dark;--ivory:#f3ead6;--soft:rgba(243,234,214,.74);--gold:#f0cd86;--bronze:#b0823e;--top:#55704a;--bottom:#2a4430;--accent:#f0cd86}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ivory);font:19px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;background:#0b0b0d}
@@ -42,12 +42,13 @@ main{max-width:640px;margin:0 auto;padding:0 26px 0 22px}
 @keyframes fall{0%{transform:scaleY(.2)}60%,100%{transform:scaleY(1)}}
 
 /* a band that opens each part of the way down */
-.band{padding:22vh 0 10vh}
+.band{padding:14vh 0 4vh}
 .band h2{font-size:clamp(34px,10vw,60px);line-height:1;color:#fffbe9}
 .band p{margin:10px 0 0;color:var(--soft);font-style:italic}
 
 /* a level: its number on the way down, its name, who it is for, and what the Quran says of it */
-.lv{position:relative;padding:16vh 0 8vh}
+.lv{position:relative;padding:9vh 0 5vh}
+.strip{display:block;width:100%;height:auto;aspect-ratio:40/17;border-radius:14px;margin-bottom:16px;box-shadow:0 20px 40px -18px #000c,0 0 0 1px rgba(243,234,214,.12) inset}
 .lv .n{font-size:16px;font-style:italic;color:var(--accent)}
 .lv h3{font-size:clamp(32px,9vw,48px);line-height:1.02;color:#fffbe9;margin-top:4px}
 .lv .en{margin:4px 0 0;font-style:italic;color:var(--soft)}
@@ -77,7 +78,7 @@ main{max-width:640px;margin:0 auto;padding:0 26px 0 22px}
 .end .closing{font-style:italic;font-size:17px}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.lv,.band,.throne,.end{opacity:1;transform:none}canvas#motes{display:none}}
-@media(min-width:820px){main{padding:0 40px}.lv{padding:20vh 0 10vh}}
+@media(min-width:820px){main{padding:0 40px}.lv{padding:12vh 0 6vh}}
 </style>
 </head>
 <body>
