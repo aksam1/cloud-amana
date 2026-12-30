@@ -27,7 +27,7 @@ export const H = FB + 36;
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const rnd = (n) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
-const G_HALF = (i) => 96 + (i * (188 - 96)) / 6; // a garden's half width at its foot
+const G_HALF = (i) => 80 + (i * (188 - 80)) / 6; // a garden's half width at its foot: the higher, the smaller
 const F_HALF = (i) => 190 - (i * (190 - 92)) / 6; // a Fire level's half width at its top
 
 export const LEVELS = [
@@ -59,7 +59,7 @@ function act(fn) {
 function Garden({ l, name, onPick }) {
   const { i, y0, y1 } = l;
   // one smooth body widening downward, the mirror of the Fire: each garden starts where the one above it ends
-  const top = i === 0 ? G_HALF(0) - 10 : G_HALF(i - 1);
+  const top = i === 0 ? G_HALF(0) - 14 : G_HALF(i - 1);
   const foot = G_HALF(i);
   const face = `${r1(C - top)},${y0} ${r1(C + top)},${y0} ${r1(C + foot)},${y1} ${r1(C - foot)},${y1}`;
   // a soft hedge along the brow: one wavy band of leaves, not separate shapes
@@ -72,8 +72,8 @@ function Garden({ l, name, onPick }) {
   hedge += ` L${r1(C + top - 1)} ${y0 + 6} Q${C} ${y0 + 8} ${r1(C - top + 1)} ${y0 + 6} Z`;
   // rivers of light running down from al-Firdaus, the mirror of the Fire's ember cracks
   const rivers = [-1, 1].map((s) => {
-    const xt = C + s * top * 0.6;
-    const xb = C + s * foot * 0.6;
+    const xt = C + s * top * 0.74;
+    const xb = C + s * foot * 0.74;
     const mid = (y0 + y1) / 2;
     const d = `M${r1(xt)} ${y0 + 2} Q${r1((xt + xb) / 2 + s * 4)} ${r1(mid)} ${r1(xb)} ${y1}`;
     return (
@@ -83,13 +83,16 @@ function Garden({ l, name, onPick }) {
       </g>
     );
   });
-  const w = 2 * top * 0.6 - 16; // the room between the two rivers
+  const w = 2 * top * 0.74 - 12; // the room between the two rivers
   return (
     <g className="ab-hit ab-dlv" style={{ '--d': `${i * 55}ms` }} data-level={l.id} role="button" tabIndex={0} aria-label={`${name}, garden ${i + 1} of 7`} {...act(() => onPick(l.id))}>
+      {i < 4 && <polygon points={face} fill="#fff3c8" opacity={r1(0.7 - i * 0.16)} filter="url(#ab-bloom)" />}
       <polygon points={face} fill="url(#ab-paradise)" className="ab-course" />
       <polygon points={face} fill={`url(#ab-gglow${i})`} />
       <polygon points={face} fill="url(#ab-pat-leaf)" opacity=".5" />
       <polygon points={face} fill="url(#ab-plight)" />
+      {/* the higher the garden, the brighter its light */}
+      <polygon points={face} fill="#fffdf2" opacity={r1(Math.max(0, 0.42 - i * 0.07))} />
       <polygon points={face} fill="url(#ab-gold-side)" opacity=".45" />
       {rivers}
       <path d={hedge} fill="#5f8a45" opacity=".6" filter="url(#ab-soft)" />
@@ -206,22 +209,20 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
 
       {/* clouds of light at the canopy's sides */}
       {[
-        [C - 150, TB - 4, 46, 12],
-        [C + 150, TB - 4, 46, 12],
-        [C - 118, TB + 6, 54, 9],
-        [C + 118, TB + 6, 54, 9],
-        [C, TB + 10, 120, 8],
+        [C - 112, TB - 2, 34, 9],
+        [C + 112, TB - 2, 34, 9],
+        [C, TB + 8, 90, 7],
       ].map(([x, y, rx, ry], k) => (
         <ellipse key={k} cx={x} cy={y} rx={rx} ry={ry} fill="#fff4d6" opacity=".35" filter="url(#ab-mist)" />
       ))}
 
       {/* the Throne: a vast canopy of layered arches, a created thing, with its label inside it */}
       <g className="ab-hit ab-throne" data-level="throne" role="button" tabIndex={0} aria-label={say('The Throne, which God created')} {...act(() => onPick('throne'))}>
-        <ThroneArt p="abt" cx={C} top={TT} base={TB} half={184} fall={PT - TB + 18} fallTo={G_HALF(0) - 4} />
-        <text x={C} y={TT + 38} textAnchor="middle" className="ab-t-throne">
+        <ThroneArt p="abt" cx={C} top={TT + 8} base={TB} half={128} bright fall={PT - TB + 18} fallTo={G_HALF(0) - 8} />
+        <text x={C} y={TT + 42} textAnchor="middle" className="ab-t-throne">
           The Throne
         </text>
-        <text x={C} y={TT + 54} textAnchor="middle" className="ab-t-sub">
+        <text x={C} y={TT + 57} textAnchor="middle" className="ab-t-sub">
           {say('which God created')}
         </text>
       </g>

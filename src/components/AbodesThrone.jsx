@@ -15,7 +15,7 @@ const arch = (cx, base, top, h) => `M${r1(cx - h)} ${r1(base)} C${r1(cx - h * 0.
  * cx: the centre; top and base: the crown's height and the base line; half: half the width at the base;
  * fall: how far its light falls below the base (0 for none); fallTo: half the width of what the light falls on.
  */
-export default function ThroneArt({ p, cx, top, base, half, fall = 0, fallTo = half * 0.5 }) {
+export default function ThroneArt({ p, cx, top, base, half, fall = 0, fallTo = half * 0.5, bright = false }) {
   const outer = arch(cx, base, top, half);
   const fringe = [];
   for (let x = cx - half + 8; x < cx + half - 12; x += 14) {
@@ -68,7 +68,8 @@ export default function ThroneArt({ p, cx, top, base, half, fall = 0, fallTo = h
       </defs>
 
       {/* its halo: wide, like the canopy itself, never a point of light */}
-      <ellipse cx={cx} cy={base - (base - top) * 0.3} rx={half + 26} ry={(base - top) * 0.95} fill="#ffe6a8" opacity=".32" filter={`url(#${p}-bloom)`} />
+      <ellipse cx={cx} cy={base - (base - top) * 0.3} rx={half + 30} ry={(base - top) * 1.05} fill="#ffe6a8" opacity={bright ? 0.6 : 0.32} filter={`url(#${p}-bloom)`} />
+      {bright && <ellipse cx={cx} cy={base - (base - top) * 0.25} rx={half + 8} ry={(base - top) * 0.7} fill="#fff6dc" opacity=".55" filter={`url(#${p}-soft)`} />}
       {/* the light falling from it onto the highest garden */}
       {fall > 0 && (
         <polygon points={`${r1(cx - half * 0.9)},${base} ${r1(cx + half * 0.9)},${base} ${r1(cx + fallTo)},${r1(base + fall)} ${r1(cx - fallTo)},${r1(base + fall)}`} fill={`url(#${p}-fall)`} filter={`url(#${p}-soft)`} />
@@ -84,7 +85,7 @@ export default function ThroneArt({ p, cx, top, base, half, fall = 0, fallTo = h
         <ellipse cx={cx} cy={base - 4} rx={half * 0.62} ry={(base - top) * 0.45} fill="#fffdf4" opacity=".55" filter={`url(#${p}-soft)`} />
         <rect x={cx - half} y={top - 30} width={half * 2} height={base - top + 30} fill={`url(#${p}-side)`} />
       </g>
-      <path d={outer} fill="none" stroke="#fff3c8" strokeWidth="1.3" filter={`url(#${p}-glow)`} />
+      <path d={outer} fill="none" stroke="#fff3c8" strokeWidth={bright ? 2 : 1.3} filter={`url(#${p}-glow)`} />
       <path d={`M${r1(cx - half)} ${base} H${r1(cx + half)}`} stroke="#c9974a" strokeWidth="1.4" />
       <path d={`M${r1(cx - half)} ${base - 0.8} H${r1(cx + half)}`} stroke="#fff6d6" strokeWidth=".7" />
       {fringe}
