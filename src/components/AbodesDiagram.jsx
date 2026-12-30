@@ -103,7 +103,7 @@ function Garden({ l, name, onPick }) {
   return (
     <g className="ab-hit ab-dlv" style={{ '--d': `${i * 55}ms` }} data-level={l.id} role="button" tabIndex={0} aria-label={`${name}, garden ${i + 1} of 7`} {...act(() => onPick(l.id))}>
       <polygon points={face} fill={`url(#ab-gs${i})`} className="ab-course" />
-      <polygon points={face} fill="url(#ab-wall)" opacity=".55" />
+      <polygon points={face} fill="url(#ab-pat-wall)" opacity=".55" />
       <polygon points={face} fill="url(#ab-gold-side)" opacity=".5" />
       {rivers}
       {crowns}
@@ -147,7 +147,7 @@ function Stratum({ l, name, onPick }) {
   return (
     <g className="ab-hit ab-dlv ab-dlv-f" style={{ '--d': `${(7 + i) * 55}ms` }} data-level={l.id} role="button" tabIndex={0} aria-label={`${name}, level ${i + 1} of 7`} {...act(() => onPick(l.id))}>
       <polygon points={ledge} fill={`url(#ab-fs${i})`} className="ab-course" />
-      <polygon points={ledge} fill="url(#ab-rock)" opacity=".5" />
+      <polygon points={ledge} fill="url(#ab-pat-rock)" opacity=".5" />
       {/* the seam of ember light along the top of each level */}
       <path d={`M${r1(C - top + 3)} ${y0 + 0.8} H${r1(C + top - 3)}`} stroke="#ff8a45" strokeWidth="2.2" opacity={0.5 + i * 0.06} filter="url(#ab-ember)" />
       <path d={`M${r1(C - top + 3)} ${y0 + 0.8} H${r1(C + top - 3)}`} stroke="#ffd2a0" strokeWidth=".6" opacity={0.3 + i * 0.05} />
@@ -207,14 +207,14 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
           <feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="2" seed="4" />
           <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .55 0" />
         </filter>
-        <pattern id="ab-wall" width="400" height="760" patternUnits="userSpaceOnUse">
+        <pattern id="ab-pat-wall" width="400" height="760" patternUnits="userSpaceOnUse">
           <rect width="400" height="760" filter="url(#ab-grain-f)" />
         </pattern>
         <filter id="ab-rock-f" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="turbulence" baseFrequency=".035 .09" numOctaves="3" seed="9" />
           <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.55" />
         </filter>
-        <pattern id="ab-rock" width="400" height="760" patternUnits="userSpaceOnUse">
+        <pattern id="ab-pat-rock" width="400" height="760" patternUnits="userSpaceOnUse">
           <rect width="400" height="760" filter="url(#ab-rock-f)" />
         </pattern>
         <filter id="ab-ember" x="-20%" y="-200%" width="140%" height="500%">
