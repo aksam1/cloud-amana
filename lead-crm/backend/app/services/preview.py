@@ -70,7 +70,8 @@ def build_preview(lead: Lead, photo_count: int = 3) -> str:
     return lead.preview_url
 
 
-def render_preview(lead: Lead) -> str:
+def render_preview(lead: Lead, final: bool = False) -> str:
+    """The preview page. final=True leaves out the "free preview" notice, for the site you hand over."""
     theme = pick_theme(lead.category)
     hours = []
     for line in lead.hours:
@@ -83,4 +84,6 @@ def render_preview(lead: Lead) -> str:
         hours=hours,
         phone_link=re.sub(r"[^\d+]", "", lead.phone or ""),
         initial=(lead.name or "?").strip()[:1].upper(),
+        final=final,
+        from_osm=(lead.google_place_id or "").startswith("osm:"),
     )

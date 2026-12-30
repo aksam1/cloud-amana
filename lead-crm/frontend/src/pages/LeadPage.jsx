@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, formatDate, statusClass } from "../api.js";
-
-const STATUSES = ["New", "No Email", "Good Site", "Preview Built", "Contacted", "Replied", "Yes", "No", "Unsubscribed"];
+import { CLIENT, REACHED, STATUSES, api, classifierName, formatDate, statusClass, telLink } from "../api.js";
+import ClientCard from "./ClientCard.jsx";
 const FIELDS = ["name", "category", "borough", "address", "phone", "website", "email", "notes"];
 
 export default function LeadPage() {
@@ -14,6 +13,7 @@ export default function LeadPage() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
   const [replyText, setReplyText] = useState("");
+  const [callNote, setCallNote] = useState("");
 
   const load = useCallback(async () => {
     try {
@@ -51,7 +51,9 @@ export default function LeadPage() {
   const locked = lead.status === "Unsubscribed";
   const dirty = FIELDS.some((f) => form[f] !== (lead[f] ?? ""));
   const set = (name) => (e) => setForm({ ...form, [name]: e.target.value });
-  const alreadySent = ["Contacted", "Replied", "Yes", "No"].includes(lead.status);
+  const alreadySent = REACHED.includes(lead.status);
+  const isClient = CLIENT.includes(lead.status);
+  const canCall = !!lead.phone && !locked && !alreadySent;
 
   return (
     <>
@@ -131,12 +133,15 @@ export default function LeadPage() {
           </div>
           <dl className="facts">
             {lead.rating != null && (<><dt>Google rating</dt><dd>{lead.rating}{lead.rating_count ? ` (${lead.rating_count} reviews)` : ""}</dd></>)}
-            {lead.maps_url && (<><dt>Google Maps</dt><dd><a href={lead.maps_url} target="_blank" rel="noreferrer">Open listing</a></dd></>)}
+            {lead.maps_url && (<><dt>{lead.source === "openstreetmap" ? "OpenStreetMap" : "Google Maps"}</dt><dd><a href={lead.maps_url} target="_blank" rel="noreferrer">Open listing</a></dd></>)}
+            {lead.called_at && (<><dt>Last called</dt><dd>{formatDate(lead.called_at, true)}</dd></>)}
             {lead.email_source && (<><dt>Email found by</dt><dd>{lead.email_source}</dd></>)}
           </dl>
         </form>
 
         <div className="stack">
+          {isClient && <ClientCard lead={lead} run={run} busy={busy} />}
+
           <section className="card">
             <h2>Website and preview</h2>
             <p>
@@ -174,6 +179,35 @@ export default function LeadPage() {
               </button>
             </div>
           </section>
+
+          {canCall && (
+            <section className="card">
+              <h2>Phone call</h2>
+              <p>
+                <a className="button primary" href={telLink(lead.phone)}>Call {lead.phone}</a>
+              </p>
+              <p className="muted">
+                {lead.preview_url ? "Tell them you made a free preview of a new website for them, and offer to text or email them the link." : "Build a preview first, so you have something to show them."}
+              </p>
+              <label>Note about the call (optional)<input value={callNote} onChange={(e) => setCallNote(e.target.value)} placeholder="For example: talk to the owner after 3 PM" /></label>
+              <div className="row wrap">
+                <button disabled={!!busy} onClick={() => run("call", () => api.callResult(id, "interested", callNote), () => { setCallNote(""); return "Marked as Yes. The next steps are at the top."; })}>Interested</button>
+                <button disabled={!!busy} onClick={() => run("call", () => api.callResult(id, "no_answer", callNote), () => { setCallNote(""); return "Noted. They stay on your call list."; })}>No answer</button>
+                <button disabled={!!busy} onClick={() => run("call", () => api.callResult(id, "not_interested", callNote), () => { setCallNote(""); return "Marked as No."; })}>Not interested</button>
+                <button
+                  className="danger ghost"
+                  disabled={!!busy}
+                  onClick={() => {
+                    if (window.confirm("They asked not to be contacted? This is permanent: they are never called or emailed again.")) {
+                      run("call", () => api.callResult(id, "never_contact", callNote), () => "Marked as never contact.");
+                    }
+                  }}
+                >
+                  Never contact again
+                </button>
+              </div>
+            </section>
+          )}
 
           <section className="card">
             <h2>Outreach</h2>
@@ -225,7 +259,7 @@ export default function LeadPage() {
               <div key={reply.id} className="reply">
                 <div className="row wrap">
                   <span className={statusClass(reply.category === "Question" || reply.category === "Other" ? "Replied" : reply.category === "Unsubscribe" ? "Unsubscribed" : reply.category)}>{reply.category}</span>
-                  <span className="muted">{reply.reason} · sorted by {reply.classifier === "claude" ? "Claude" : "keyword rules"} · {formatDate(reply.received_at, true)}</span>
+                  <span className="muted">{reply.reason} · sorted by {classifierName(reply.classifier)} · {formatDate(reply.received_at, true)}</span>
                 </div>
                 <pre>{reply.body}</pre>
               </div>

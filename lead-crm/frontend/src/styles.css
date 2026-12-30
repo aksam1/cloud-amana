@@ -96,7 +96,7 @@ p.banner { display: block; }
 .tick { color: var(--good); font-weight: 600; font-size: 13px; }
 
 /* Numbers at the top of the Leads page */
-.funnel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.funnel { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 14px; }
 .figure { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .figure-value { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
 .figure-label { color: var(--muted); font-size: 13px; font-weight: 600; }
@@ -134,6 +134,11 @@ tbody tr:last-child td { border-bottom: 0; }
 .s-replied { background: #dff3fb; color: #0b647f; }
 .s-yes { background: #dcf3e6; color: #0e6a3c; }
 .s-no { background: #fde4e1; color: #a02a20; }
+.s-to-call { background: #fdebd9; color: #9a4a00; }
+.s-building { background: #d9f0ee; color: #0b6b62; }
+.s-site-live { background: #cdeedd; color: #0a5a33; }
+.s-paid { background: #1e9e5a; color: #fff; }
+.dot.s-to-call { background: #e07a1c; } .dot.s-building { background: #16a394; } .dot.s-site-live { background: #12804a; } .dot.s-paid { background: #0b5c34; }
 .s-unsubscribed { background: #2b3342; color: #fff; }
 .dot.s-new { background: #2f6ae0; } .dot.s-no-email { background: #98a1b0; } .dot.s-good-site { background: #5b8f9b; }
 .dot.s-preview-built { background: #8250df; } .dot.s-contacted { background: #e0a100; } .dot.s-replied { background: #1c9bc2; }
@@ -177,7 +182,7 @@ dialog::backdrop { background: rgba(20, 26, 38, 0.45); }
 
 @media (max-width: 860px) {
   .columns, .columns.wide-left, .two, .three { grid-template-columns: 1fr; }
-  .funnel { grid-template-columns: repeat(2, 1fr); }
+  .funnel { grid-template-columns: repeat(3, 1fr); }
   .toolbar { grid-template-columns: 1fr 1fr; }
   .toolbar input[type="search"] { grid-column: 1 / -1; }
   .topbar-inner { gap: 8px; padding: 0 12px; }
@@ -187,3 +192,16 @@ dialog::backdrop { background: rgba(20, 26, 38, 0.45); }
   .step { flex-direction: column; align-items: stretch; }
   .step-actions { justify-items: start; grid-auto-flow: column; justify-content: start; align-items: center; }
 }
+
+/* After a yes */
+.client { border-color: #9fd8b8; background: #f6fcf8; }
+.client-steps { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: #7a8394; }
+.client-steps .done { color: #0e6a3c; }
+.client-steps .done::before { content: "✓ "; }
+.client-steps .now { color: #1c2330; font-weight: 700; }
+.client label { display: grid; gap: 4px; margin: 10px 0; }
+
+/* Call list */
+.call-row { display: grid; gap: 10px; }
+.call-row h2 { margin: 0 0 2px; }
+.call-row p { margin: 0; }

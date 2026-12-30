@@ -46,7 +46,20 @@ export const api = {
   jobs: () => request("GET", "/jobs"),
   runJob: (name) => request("POST", `/jobs/${name}/run`),
   addSamples: () => request("POST", "/sample-leads"),
+  callResult: (id, result, note = "") => request("POST", `/leads/${id}/call-result`, { result, note }),
+  siteFilesUrl: (id) => `/api/leads/${id}/site-files`,
 };
+
+export const STATUSES = [
+  "New", "No Email", "Good Site", "Preview Built", "To Call", "Contacted", "Replied",
+  "Yes", "Building", "Site Live", "Paid", "No", "Unsubscribed",
+];
+// Statuses that mean the business has already heard from you.
+export const REACHED = ["Contacted", "Replied", "Yes", "Building", "Site Live", "Paid", "No"];
+export const CLIENT = ["Yes", "Building", "Site Live", "Paid"];
+
+export const telLink = (phone) => `tel:${(phone || "").replace(/[^\d+]/g, "")}`;
+export const classifierName = (c) => ({ claude: "Claude", gemini: "Gemini" })[c] ?? "keyword rules";
 
 export function formatDate(iso, withTime = false) {
   if (!iso) return "";

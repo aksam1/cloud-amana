@@ -1,7 +1,8 @@
 """Phase 3: find an email address for a business.
 
 Order: read the business's own homepage and contact page first (free),
-then ask Hunter.io, then check the address with NeverBounce.
+then ask Hunter.io, then check the address (NeverBounce, or Hunter's free
+checks, or a free mail-server check).
 """
 import html as html_lib
 import re
@@ -138,14 +139,28 @@ def hunter_emails(website: str) -> list[str]:
 
 
 def verify_email(email: str) -> str:
-    """Returns 'valid', 'invalid', 'unknown', or 'unchecked' (no NeverBounce key)."""
-    key = env().neverbounce_api_key
-    if not key:
-        return "unchecked"
+    """Returns 'valid', 'invalid', 'unknown', or 'unchecked'.
+
+    Order: NeverBounce if its key is set (paid), otherwise Hunter's email
+    verifier if HUNTER_API_KEY is set (its free plan includes some checks each
+    month). With neither, a free check of the domain's mail server (MX record)
+    can still rule out dead addresses, but can't prove an address works, so it
+    never marks one as verified.
+    """
+    if env().neverbounce_api_key:
+        return _neverbounce(email)
+    if env().hunter_api_key:
+        result = _hunter_verify(email)
+        if result != "unknown":
+            return result
+    return "invalid" if has_mail_server(email) is False else "unchecked"
+
+
+def _neverbounce(email: str) -> str:
     with http.client(timeout=30) as client:
         response = client.get(
             "https://api.neverbounce.com/v4/single/check",
-            params={"key": key, "email": email},
+            params={"key": env().neverbounce_api_key, "email": email},
         )
     if response.status_code != 200 or response.json().get("status") != "success":
         return "unknown"
@@ -155,6 +170,51 @@ def verify_email(email: str) -> str:
     if result in ("invalid", "disposable"):
         return "invalid"
     return "unknown"  # catch-all or unknown: keep the address but do not call it verified
+
+
+def _hunter_verify(email: str) -> str:
+    try:
+        with http.client(timeout=40) as client:
+            response = client.get(
+                "https://api.hunter.io/v2/email-verifier",
+                params={"email": email, "api_key": env().hunter_api_key},
+            )
+    except Exception:
+        return "unknown"
+    if response.status_code != 200:
+        return "unknown"  # out of free checks, or still working: try again another day
+    data = response.json().get("data") or {}
+    if data.get("status") == "valid" or data.get("result") == "deliverable":
+        return "valid"
+    if data.get("status") in ("invalid", "disposable") or data.get("result") == "undeliverable":
+        return "invalid"
+    return "unknown"  # accept_all, webmail or unknown: keep it but don't call it verified
+
+
+def has_mail_server(email: str) -> bool | None:
+    """Free check: does the address's domain accept email at all?
+
+    Uses Cloudflare's free public DNS lookup over the web. Returns None when the
+    lookup itself fails, so a network problem never throws an address away.
+    """
+    domain = email.rpartition("@")[2].strip().lower()
+    if not domain:
+        return False
+    try:
+        with http.client(timeout=15) as client:
+            response = client.get(
+                "https://cloudflare-dns.com/dns-query",
+                params={"name": domain, "type": "MX"},
+                headers={"accept": "application/dns-json"},
+            )
+        data = response.json()
+    except Exception:
+        return None
+    if data.get("Status") == 3:  # the domain does not exist
+        return False
+    if data.get("Status") != 0:
+        return None
+    return any(answer.get("type") == 15 for answer in data.get("Answer") or [])
 
 
 def find_email(website: str) -> dict:

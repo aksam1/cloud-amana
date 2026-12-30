@@ -1,6 +1,6 @@
 """Phase 4 (part 1): give a business's current website a score from 0 to 10.
 
-Claude does the scoring when ANTHROPIC_API_KEY is set. Without a key, a simple
+An AI (Claude, or free Gemini) does the scoring when its key is set. Without a key, a simple
 checklist is used instead, and the reason says so.
 """
 import re
@@ -99,6 +99,6 @@ def score_website(website: str) -> dict:
         SCHEMA,
     )
     if answer is not None:
-        return {"score": int(answer["score"]), "reason": answer["reason"].strip(), "method": "claude"}
+        return {"score": int(answer["score"]), "reason": answer["reason"].strip(), "method": ai.provider()}
     score, reason = checklist_score(facts)
     return {"score": score, "reason": reason, "method": "checklist"}

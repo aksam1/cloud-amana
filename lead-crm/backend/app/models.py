@@ -13,12 +13,20 @@ STATUSES = [
     "No Email",
     "Good Site",
     "Preview Built",
+    "To Call",  # has a preview but no email address: phone them yourself
     "Contacted",
     "Replied",
     "Yes",
+    "Building",  # they said yes and you are finishing their site
+    "Site Live",  # their site is online
+    "Paid",  # paid in full: done
     "No",
     "Unsubscribed",
 ]
+
+# Statuses that mean the business has already heard from you.
+REACHED = ("Contacted", "Replied", "Yes", "Building", "Site Live", "Paid", "No")  # Unsubscribed is refused separately
+CLIENT_STATUSES = ("Yes", "Building", "Site Live", "Paid")
 
 
 def now() -> datetime:
@@ -68,6 +76,12 @@ class Lead(Base):
     yes_seen: Mapped[bool] = mapped_column(Boolean, default=False)
     external_id: Mapped[str] = mapped_column(String(120), default="")  # id in the sending tool
 
+    # After a yes
+    called_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    live_url: Mapped[str] = mapped_column(String(500), default="")
+    price_agreed: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    amount_paid: Mapped[int] = mapped_column(Integer, default=0)
+
     @property
     def hours(self) -> list:
         return json.loads(self.hours_json or "[]")
@@ -106,6 +120,11 @@ class Lead(Base):
             "last_contacted": self.last_contacted.isoformat() if self.last_contacted else None,
             "followup_sent": self.followup_sent,
             "hours": self.hours,
+            "source": "openstreetmap" if (self.google_place_id or "").startswith("osm:") else ("google" if self.google_place_id else "manual"),
+            "called_at": self.called_at.isoformat() if self.called_at else None,
+            "live_url": self.live_url,
+            "price_agreed": self.price_agreed,
+            "amount_paid": self.amount_paid,
         }
 
 

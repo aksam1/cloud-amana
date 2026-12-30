@@ -197,6 +197,7 @@ def test_pasted_reply_sorted_by_claude_updates_the_lead_and_alerts(api, db, web,
         seen["user"] = user
         return {"category": "Yes", "reason": "They want to go ahead."}
 
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     monkeypatch.setattr(ai, "ask_json", fake_claude)
     lead = ready_lead(db, status="Contacted")
     result = api.post(f"/api/leads/{lead.id}/replies", json={"body": "Love it. Let's go ahead!"}).json()

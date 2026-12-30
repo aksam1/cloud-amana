@@ -27,7 +27,15 @@ class Env:
     neverbounce_api_key: str
     anthropic_api_key: str
     claude_model: str
-    outreach_provider: str  # "dry_run" or "instantly"
+    gemini_api_key: str
+    gemini_model: str
+    outreach_provider: str  # "dry_run", "smtp" or "instantly"
+    smtp_host: str
+    smtp_port: int
+    smtp_user: str
+    smtp_password: str
+    smtp_from: str
+    imap_host: str
     instantly_api_key: str
     instantly_campaign_id: str
     alert_webhook_url: str
@@ -46,7 +54,15 @@ def env() -> Env:
         neverbounce_api_key=_get("NEVERBOUNCE_API_KEY"),
         anthropic_api_key=_get("ANTHROPIC_API_KEY"),
         claude_model=_get("CLAUDE_MODEL", "claude-opus-5-5"),
+        gemini_api_key=_get("GEMINI_API_KEY"),
+        gemini_model=_get("GEMINI_MODEL", "gemini-flash-latest"),
         outreach_provider=_get("OUTREACH_PROVIDER", "dry_run").lower(),
+        smtp_host=_get("SMTP_HOST", "smtp.gmail.com"),
+        smtp_port=int(_get("SMTP_PORT", "587") or 587),
+        smtp_user=_get("SMTP_USER"),
+        smtp_password=_get("SMTP_PASSWORD"),
+        smtp_from=_get("SMTP_FROM"),
+        imap_host=_get("IMAP_HOST", "imap.gmail.com"),
         instantly_api_key=_get("INSTANTLY_API_KEY"),
         instantly_campaign_id=_get("INSTANTLY_CAMPAIGN_ID"),
         alert_webhook_url=_get("ALERT_WEBHOOK_URL"),

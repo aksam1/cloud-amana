@@ -1,7 +1,7 @@
 """Phase 6: read replies and sort them into Yes, No, Question, Unsubscribe (or Other)."""
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -71,7 +71,7 @@ def classify(text: str) -> dict:
     body = strip_quoted(text)
     answer = ai.ask_json(SYSTEM, f"<reply>\n{body[:4000]}\n</reply>", SCHEMA)
     if answer is not None and answer.get("category") in CATEGORIES:
-        return {"category": answer["category"], "reason": answer["reason"].strip(), "classifier": "claude"}
+        return {"category": answer["category"], "reason": answer["reason"].strip(), "classifier": ai.provider()}
     category, reason = keyword_classify(body)
     return {"category": category, "reason": reason, "classifier": "keywords"}
 
@@ -112,7 +112,9 @@ def record_reply(
     db.add(reply)
     category = result["category"]
     # Unsubscribed is permanent: no later reply can undo it.
-    if lead.status != "Unsubscribed":
+    # A client further along (Building, Site Live, Paid) keeps its place unless they unsubscribe.
+    further = lead.status in ("Building", "Site Live", "Paid") and category != "Unsubscribe"
+    if lead.status != "Unsubscribed" and not further:
         lead.status = STATUS_FOR[category]
         if category == "Yes":
             lead.yes_seen = False
@@ -140,9 +142,62 @@ def _instantly_received() -> list[dict]:
     return response.json().get("items") or []
 
 
+def _imap_received(days: int = 14, most: int = 300) -> list[dict]:
+    """Recent emails in your own mailbox's inbox (OUTREACH_PROVIDER=smtp).
+
+    Reads with BODY.PEEK, so nothing is marked as read and nothing is changed.
+    """
+    import email
+    import imaplib
+    from email.utils import parseaddr
+
+    e = env()
+    since = (datetime.now() - timedelta(days=days)).strftime("%d-%b-%Y")
+    items = []
+    try:
+        with imaplib.IMAP4_SSL(e.imap_host, timeout=30) as box:
+            box.login(e.smtp_user, e.smtp_password)
+            box.select("INBOX", readonly=True)
+            status, data = box.search(None, "SINCE", since)
+            if status != "OK":
+                return []
+            for number in (data[0].split() or [])[-most:]:
+                status, parts = box.fetch(number, "(BODY.PEEK[])")
+                if status != "OK" or not parts or not isinstance(parts[0], tuple):
+                    continue
+                message = email.message_from_bytes(parts[0][1])
+                text = ""
+                for part in message.walk() if message.is_multipart() else [message]:
+                    if part.get_content_type() == "text/plain" and not part.get_filename():
+                        text = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", errors="replace")
+                        break
+                items.append({
+                    "id": (message.get("Message-ID") or "").strip() or f"imap-{number.decode()}",
+                    "from": parseaddr(message.get("From") or "")[1].lower(),
+                    "subject": str(message.get("Subject") or ""),
+                    "text": text,
+                })
+    except (imaplib.IMAP4.error, OSError) as error:
+        raise outreach.OutreachError(f"Could not read the inbox at {e.imap_host}: {error}")
+    return items
+
+
 def pull_replies(db: Session) -> dict:
-    """Fetch new replies from the sending tool and sort each one."""
-    if env().outreach_provider != "instantly" or not env().instantly_api_key:
+    """Fetch new replies (from Instantly, or your own inbox with smtp) and sort each one."""
+    provider = env().outreach_provider
+    if provider == "smtp" and env().smtp_user and env().smtp_password:
+        counts = {"new": 0, "unmatched": 0}
+        for item in _imap_received():
+            if not item["from"] or db.scalar(select(Reply).where(Reply.external_id == item["id"])):
+                continue
+            lead = db.scalar(select(Lead).where(func.lower(Lead.email) == item["from"], Lead.last_contacted.is_not(None)))
+            if lead is None:
+                counts["unmatched"] += 1  # ordinary mail from someone who isn't a lead: left alone
+                continue
+            record_reply(db, lead, item["text"] or item["subject"], subject=item["subject"], from_email=item["from"], external_id=item["id"])
+            counts["new"] += 1
+        return counts
+    if provider != "instantly" or not env().instantly_api_key:
         return {"new": 0, "note": "No sending tool connected. Paste replies on a lead's page instead."}
     counts = {"new": 0, "unmatched": 0}
     for item in _instantly_received():

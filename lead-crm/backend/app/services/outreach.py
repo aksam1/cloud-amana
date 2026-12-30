@@ -1,18 +1,26 @@
 """Phase 5: email outreach.
 
-Two ways to send, chosen by OUTREACH_PROVIDER in .env:
+Three ways to send, chosen by OUTREACH_PROVIDER in .env:
 
 - "dry_run" (the default): nothing is sent. Each email is written to the Outbox
   so you can read exactly what would go out.
-- "instantly": the lead is added to your Instantly campaign, and Instantly
-  sends the emails from your warmed-up inboxes.
+- "smtp" (free): the app sends each email itself from your own mailbox, for
+  example a Gmail or Zoho Mail account with an app password. Keep the daily
+  cap low (20 to 30), because a mailbox that sends many cold emails can be
+  flagged as spam or suspended.
+- "instantly" (paid): the lead is added to your Instantly campaign, and
+  Instantly sends the emails from your warmed-up inboxes.
 
 NOTE: the Instantly calls below follow Instantly's API v2 as best known when
 this was written, but they have NOT been run against a real Instantly account.
 Test with one lead (your own email address) before turning automation on.
 """
 import re
+import smtplib
+import ssl
 from datetime import datetime, timedelta
+from email.message import EmailMessage
+from email.utils import make_msgid
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -20,6 +28,8 @@ from sqlalchemy.orm import Session
 from .. import http
 from ..config import base_url_is_local, env, public_url
 from ..models import Lead, OutboxEmail, now
+
+PROVIDERS = ("dry_run", "smtp", "instantly")
 
 INSTANTLY_API = "https://api.instantly.ai/api/v2"
 
@@ -58,16 +68,18 @@ def setup_problems(settings: dict) -> list[str]:
         if "{{business_address}}" not in body.replace(" ", ""):
             problems.append(f"The {name.replace('_', ' ')} must include {{{{business_address}}}}.")
     provider = env().outreach_provider
-    if provider == "instantly":
-        if not env().instantly_api_key or not env().instantly_campaign_id:
-            problems.append("Set INSTANTLY_API_KEY and INSTANTLY_CAMPAIGN_ID in .env.")
+    if provider == "smtp" and (not env().smtp_user or not env().smtp_password):
+        problems.append("Set SMTP_USER and SMTP_PASSWORD in .env (for Gmail, an app password).")
+    if provider == "instantly" and (not env().instantly_api_key or not env().instantly_campaign_id):
+        problems.append("Set INSTANTLY_API_KEY and INSTANTLY_CAMPAIGN_ID in .env.")
+    if provider in ("smtp", "instantly"):
         if base_url_is_local():
             problems.append(
                 "PUBLIC_BASE_URL points at this computer, so people could not open the preview or unsubscribe links. "
                 "Put the app online and set PUBLIC_BASE_URL first."
             )
-    elif provider != "dry_run":
-        problems.append(f"OUTREACH_PROVIDER is '{provider}'. Use 'dry_run' or 'instantly'.")
+    if provider not in PROVIDERS:
+        problems.append(f"OUTREACH_PROVIDER is '{provider}'. Use 'dry_run', 'smtp' or 'instantly'.")
     return problems
 
 
@@ -129,6 +141,33 @@ def instantly_block(email: str) -> bool:
         return False
 
 
+def smtp_send(to_email: str, subject: str, body: str, unsubscribe_url: str) -> None:
+    """Send one plain-text email from your own mailbox (OUTREACH_PROVIDER=smtp)."""
+    e = env()
+    message = EmailMessage()
+    message["From"] = e.smtp_from or e.smtp_user
+    message["To"] = to_email
+    message["Subject"] = subject
+    message["Message-ID"] = make_msgid(domain=(e.smtp_from or e.smtp_user).rpartition("@")[2] or None)
+    # Lets mail apps show their own "Unsubscribe" button.
+    message["List-Unsubscribe"] = f"<{unsubscribe_url}>"
+    message.set_content(body)
+    try:
+        if e.smtp_port == 465:
+            with smtplib.SMTP_SSL(e.smtp_host, e.smtp_port, context=ssl.create_default_context(), timeout=30) as server:
+                server.login(e.smtp_user, e.smtp_password)
+                server.send_message(message)
+        else:
+            with smtplib.SMTP(e.smtp_host, e.smtp_port, timeout=30) as server:
+                server.starttls(context=ssl.create_default_context())
+                server.login(e.smtp_user, e.smtp_password)
+                server.send_message(message)
+    except smtplib.SMTPAuthenticationError:
+        raise OutreachError("The mailbox refused the login. Check SMTP_USER and SMTP_PASSWORD (an app password for Gmail).")
+    except (smtplib.SMTPException, OSError) as error:
+        raise OutreachError(f"Could not send through {e.smtp_host}: {error}")
+
+
 def send_initial(db: Session, lead: Lead, settings: dict) -> OutboxEmail:
     """Send (or dry-run) the first email to one lead and mark it Contacted."""
     problem = lead_problem(db, lead)
@@ -136,16 +175,13 @@ def send_initial(db: Session, lead: Lead, settings: dict) -> OutboxEmail:
         raise OutreachError(problem)
     values = template_values(lead, settings)
     provider = env().outreach_provider
+    subject = fill(settings["email_subject"], values)
+    body = fill(settings["email_body"], values)
     if provider == "instantly":
         lead.external_id = _instantly_add_lead(lead, values)
-    record = OutboxEmail(
-        lead_id=lead.id,
-        kind="initial",
-        provider=provider,
-        to_email=lead.email,
-        subject=fill(settings["email_subject"], values),
-        body=fill(settings["email_body"], values),
-    )
+    elif provider == "smtp":
+        smtp_send(lead.email, subject, body, values["unsubscribe_url"])
+    record = OutboxEmail(lead_id=lead.id, kind="initial", provider=provider, to_email=lead.email, subject=subject, body=body)
     db.add(record)
     lead.status = "Contacted"
     lead.last_contacted = now()
@@ -182,7 +218,8 @@ def run_followups(db: Session, settings: dict) -> int:
     """One follow-up, a few days after the first email, then stop for good.
 
     With Instantly, the follow-up itself is step 2 of your campaign there
-    (see docs/instantly-setup.md); here it is only recorded.
+    (see docs/instantly-setup.md); here it is only recorded. With smtp, the
+    app sends it itself.
     """
     cutoff = datetime.now() - timedelta(days=settings["followup_days"])
     leads = db.scalars(
@@ -193,14 +230,21 @@ def run_followups(db: Session, settings: dict) -> int:
         if lead_problem(db, lead):
             continue
         values = template_values(lead, settings)
+        subject = fill(settings["followup_subject"], values)
+        body = fill(settings["followup_body"], values)
+        if env().outreach_provider == "smtp":
+            try:
+                smtp_send(lead.email, subject, body, values["unsubscribe_url"])
+            except OutreachError:
+                continue  # try again on the next run
         db.add(
             OutboxEmail(
                 lead_id=lead.id,
                 kind="followup",
                 provider=env().outreach_provider,
                 to_email=lead.email,
-                subject=fill(settings["followup_subject"], values),
-                body=fill(settings["followup_body"], values),
+                subject=subject,
+                body=body,
             )
         )
         lead.followup_sent = True

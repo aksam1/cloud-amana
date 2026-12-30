@@ -91,7 +91,9 @@ export default function LeadsPage() {
             <Figure label="Leads" value={stats.total} />
             <Figure label="Contacted" value={stats.contacted} />
             <Figure label="Replied" value={stats.replied} />
-            <Figure label="Said yes" value={stats.yes} good />
+            <Figure label="To call" value={stats.to_call} />
+            <Figure label="Clients" value={stats.clients} good />
+            <Figure label="Paid" value={"$" + stats.paid_total} good />
           </div>
           <div className="statusbar" role="group" aria-label="Filter by status">
             <button className={!filters.status ? "chip on" : "chip"} onClick={() => setFilter("status", "")}>

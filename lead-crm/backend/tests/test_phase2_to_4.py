@@ -72,6 +72,7 @@ def test_search_follows_extra_pages(api, db, web, monkeypatch):
 
 
 def test_search_is_skipped_without_a_key_and_reports_google_errors(api, web, monkeypatch):
+    api.put("/api/settings", json={"map_source": "google"})
     assert "Skipped" in pipeline.run_job("search")["summary"]
     monkeypatch.setenv("GOOGLE_PLACES_API_KEY", "bad")
     web.add(places.SEARCH_URL, status=403, json={"error": {"message": "API key not valid"}})
@@ -151,7 +152,7 @@ def test_weak_site_scored_by_claude_gets_a_preview(api, db, web, monkeypatch):
     monkeypatch.setattr(ai, "ask_json", fake_claude)
     lead = api.post("/api/leads", json={"name": "Joe's <b>Pizza</b>", "website": "https://joes.test", "email": "info@joes.test",
                                         "category": "restaurant", "phone": "(718) 555-0001"}).json()
-    assert "previews built" in pipeline.run_job("score")["summary"]
+    assert "1 ready to email" in pipeline.run_job("score")["summary"]
 
     lead = api.get(f"/api/leads/{lead['id']}").json()
     assert lead["site_score"] == 3

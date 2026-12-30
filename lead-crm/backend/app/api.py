@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from . import ai, pipeline
 from .config import base_url_is_local, env
 from .db import get_db
-from .models import STATUSES, JobRun, Lead, OutboxEmail, Reply
+from .models import CLIENT_STATUSES, REACHED, STATUSES, JobRun, Lead, OutboxEmail, Reply, now
 from .services import outreach, preview, replies
 from .settings_store import get_settings, save_settings
 
@@ -59,6 +59,9 @@ class LeadPatch(LeadIn):
     name: str | None = Field(default=None, min_length=1, max_length=300)
     status: str | None = None
     last_contacted: datetime | None = None
+    live_url: str = Field(default="", max_length=500)
+    price_agreed: int | None = Field(default=None, ge=0, le=1_000_000)
+    amount_paid: int = Field(default=0, ge=0, le=1_000_000)
 
     @field_validator("status")
     @classmethod
@@ -194,8 +197,8 @@ def lead_send(lead_id: int, db: Session = Depends(get_db)):
         raise HTTPException(400, " ".join(problems))
     if not lead.preview_url:
         raise HTTPException(400, "Build a preview for this lead first.")
-    if lead.status in ("Contacted", "Replied", "Yes", "No"):
-        raise HTTPException(409, "This lead was already emailed.")
+    if lead.status in REACHED:
+        raise HTTPException(409, "This lead was already contacted.")
     if outreach.sent_today(db) >= settings["daily_email_cap"]:
         raise HTTPException(409, "Today's email limit is reached.")
     try:
@@ -225,6 +228,68 @@ def lead_seen(lead_id: int, db: Session = Depends(get_db)):
     return {"ok": True}
 
 
+CALL_RESULTS = {
+    "interested": ("Yes", "Said yes on the phone."),
+    "not_interested": ("No", "Not interested (phone)."),
+    "no_answer": (None, "No answer (phone)."),
+    "never_contact": ("Unsubscribed", "Asked not to be contacted again (phone)."),
+}
+
+
+class CallResultIn(BaseModel):
+    result: str
+    note: str = Field(default="", max_length=2000)
+
+    @field_validator("result")
+    @classmethod
+    def known(cls, value: str) -> str:
+        if value not in CALL_RESULTS:
+            raise ValueError(f"result must be one of: {', '.join(CALL_RESULTS)}")
+        return value
+
+
+@router.post("/leads/{lead_id}/call-result")
+def lead_call_result(lead_id: int, data: CallResultIn, db: Session = Depends(get_db)):
+    """You phoned a business on your call list: record how it went."""
+    lead = _lead_or_404(db, lead_id)
+    if lead.status == "Unsubscribed":
+        raise HTTPException(409, "This business asked not to be contacted.")
+    status, line = CALL_RESULTS[data.result]
+    stamp = now().strftime("%Y-%m-%d %H:%M")
+    entry = f"[{stamp}] {line}" + (f" {data.note.strip()}" if data.note.strip() else "")
+    lead.notes = f"{lead.notes.rstrip()}\n{entry}".strip() if lead.notes else entry
+    lead.called_at = now()
+    if status:
+        lead.status = status
+        if status == "Yes":
+            lead.yes_seen = False
+    db.commit()
+    return lead.to_dict()
+
+
+@router.get("/leads/{lead_id}/site-files")
+def lead_site_files(lead_id: int, db: Session = Depends(get_db)):
+    """The finished one-page site as a zip with index.html, ready to drag onto Netlify Drop."""
+    import io
+    import re
+    import zipfile
+
+    from fastapi.responses import Response
+
+    lead = _lead_or_404(db, lead_id)
+    if not lead.preview_url:
+        raise HTTPException(400, "Build a preview for this lead first.")
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("index.html", preview.render_preview(lead, final=True))
+    slug = re.sub(r"[^a-z0-9]+", "-", lead.name.lower()).strip("-")[:40] or f"lead-{lead.id}"
+    return Response(
+        buffer.getvalue(),
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{slug}-site.zip"'},
+    )
+
+
 # ---------- numbers for the dashboard ----------
 
 
@@ -238,6 +303,7 @@ def stats(db: Session = Depends(get_db)):
     categories = [c for c in db.scalars(select(Lead.category).distinct().order_by(Lead.category)).all() if c]
     boroughs = [b for b in db.scalars(select(Lead.borough).distinct().order_by(Lead.borough)).all() if b]
     new_yes = db.scalars(select(Lead).where(Lead.status == "Yes", Lead.yes_seen.is_(False))).all()
+    paid = db.scalar(select(func.coalesce(func.sum(Lead.amount_paid), 0)))
     return {
         "total": total,
         "by_status": by_status,
@@ -249,6 +315,9 @@ def stats(db: Session = Depends(get_db)):
         "statuses": STATUSES,
         "new_yes": [{"id": lead.id, "name": lead.name} for lead in new_yes],
         "sent_today": outreach.sent_today(db),
+        "to_call": by_status["To Call"],
+        "clients": sum(by_status[s] for s in CLIENT_STATUSES),
+        "paid_total": paid,
     }
 
 
@@ -280,10 +349,15 @@ def connections(db: Session = Depends(get_db)):
         "google_places": bool(e.google_places_api_key),
         "hunter": bool(e.hunter_api_key),
         "neverbounce": bool(e.neverbounce_api_key),
-        "claude": ai.is_configured(),
+        "claude": bool(e.anthropic_api_key),
+        "gemini": bool(e.gemini_api_key),
+        "ai_provider": ai.provider(),
         "claude_model": e.claude_model,
         "outreach_provider": e.outreach_provider,
         "instantly": bool(e.instantly_api_key and e.instantly_campaign_id),
+        "smtp": bool(e.smtp_user and e.smtp_password),
+        "smtp_user": e.smtp_user,
+        "map_source": pipeline.map_source(get_settings(db)),
         "alert_webhook": bool(e.alert_webhook_url),
         "public_base_url": e.public_base_url,
         "public_base_url_is_local": base_url_is_local(),

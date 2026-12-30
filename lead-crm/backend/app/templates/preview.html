@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+{% if not final %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <title>{{ lead.name }}{% if lead.borough %} | {{ lead.borough }}{% endif %}</title>
 <style>
   :root { --accent: {{ theme.accent }}; --dark: {{ theme.dark }}; --soft: {{ theme.soft }}; }
@@ -57,7 +57,7 @@
 </style>
 </head>
 <body>
-<div class="notice">This is a free preview made for {{ lead.name }}. It is not live yet.</div>
+{% if not final %}<div class="notice">This is a free preview made for {{ lead.name }}. It is not live yet.</div>{% endif %}
 
 <div class="wrap">
   <header class="top">
@@ -131,6 +131,7 @@
     {{ lead.name }}{% if lead.address %} · {{ lead.address }}{% endif %}
     {% set credits = photos|map(attribute="credit")|select|unique|list %}
     {% if credits %}<div class="credit">Photos from Google Maps: {{ credits|join(", ") }}</div>{% endif %}
+    {% if from_osm %}<div class="credit">Map data © OpenStreetMap contributors</div>{% endif %}
   </div>
 </footer>
 </body>

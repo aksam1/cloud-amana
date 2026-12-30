@@ -40,6 +40,9 @@ Unsubscribe here: {{unsubscribe_url}}
 
 DEFAULTS = {
     # Phase 2: what to search for
+    # "auto" uses Google Maps when GOOGLE_PLACES_API_KEY is set, otherwise free OpenStreetMap.
+    "map_source": "auto",
+    "max_new_per_search": 40,  # OpenStreetMap: most new leads added per category and borough each run
     "categories": ["restaurant", "barber shop", "nail salon"],
     "boroughs": ["Brooklyn", "Queens"],
     "max_pages_per_search": 1,  # 20 businesses per page, up to 3 pages
@@ -67,8 +70,11 @@ DEFAULTS = {
     "followup_body": DEFAULT_FOLLOWUP_BODY,
 }
 
+_CHOICES = {"map_source": ("auto", "google", "openstreetmap")}
+
 _INT_LIMITS = {
     "max_pages_per_search": (1, 3),
+    "max_new_per_search": (1, 500),
     "daily_run_hour": (0, 23),
     "batch_limit": (1, 500),
     "score_threshold": (1, 10),
@@ -112,6 +118,8 @@ def save_settings(db: Session, changes: dict) -> dict:
             value = cleaned
         else:
             value = str(value)
+            if key in _CHOICES and value not in _CHOICES[key]:
+                raise ValueError(f"{key} must be one of: {', '.join(_CHOICES[key])}")
         current[key] = value
     row = db.get(Setting, 1)
     if row is None:

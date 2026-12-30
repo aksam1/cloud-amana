@@ -62,7 +62,19 @@ export default function SettingsPage() {
               </label>
             </div>
             <label>
-              Pages per search (20 businesses each)
+              Map to search
+              <select value={form.map_source} onChange={set("map_source")}>
+                <option value="auto">Google Maps if its key is set, otherwise OpenStreetMap</option>
+                <option value="openstreetmap">OpenStreetMap only (free, no key)</option>
+                <option value="google">Google Maps only</option>
+              </select>
+            </label>
+            <label>
+              OpenStreetMap: most new leads per category and borough each run
+              <input type="number" min="1" max="500" value={form.max_new_per_search} onChange={set("max_new_per_search")} />
+            </label>
+            <label>
+              Google Maps: pages per search (20 businesses each)
               <select value={form.max_pages_per_search} onChange={set("max_pages_per_search")}>
                 <option value="1">1 page</option>
                 <option value="2">2 pages</option>
@@ -70,8 +82,8 @@ export default function SettingsPage() {
               </select>
             </label>
             <p className="muted">
-              This makes {searches} {searches === 1 ? "search" : "searches"} a day, up to {searches * form.max_pages_per_search} paid
-              Google requests. Check Google's current Places pricing before adding many.
+              This makes {searches} {searches === 1 ? "search" : "searches"} a day, up to {searches * form.max_pages_per_search} Google
+              requests if you use Google Maps, which stay free only within Google's monthly free allowance. OpenStreetMap is free.
             </p>
           </section>
 
