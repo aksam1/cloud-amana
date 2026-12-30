@@ -82,23 +82,26 @@ function garden(i) {
   const river = `M${left.join(' L')} L${right.join(' L')} Z`;
   const shine = Array.from({ length: 17 }, (_, n) => at(n / 16)).map(([x, y], n) => `${n ? 'L' : 'M'}${f1(x + (n / 16) * 8)} ${f1(y)}`).join(' ');
   return svg(`
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".4" stop-color="#f6dfa0"/><stop offset=".75" stop-color="#d9e2a8"/><stop offset="1" stop-color="#a9c98a"/></linearGradient>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9e6"/><stop offset=".35" stop-color="#f2e2b0"/><stop offset=".7" stop-color="#f6d99a"/><stop offset="1" stop-color="#b9cf8a"/></linearGradient>
 <radialGradient id="sun" cx="${sx}%" cy="8%" r="70%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".3" stop-color="#fff3cf" stop-opacity=".8"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
 <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#8cc7d8"/></linearGradient>
-<linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe9" stop-opacity=".55"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/></linearGradient></defs>
+<linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe9" stop-opacity=".8"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/></linearGradient>
+<filter id="clouds" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .035" numOctaves="4" seed="${11 + i}"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .92  0 0 0 1.5 -.62"/></filter></defs>
 <rect width="${W}" height="${H}" fill="url(#sky)"/><rect width="${W}" height="${H}" fill="url(#sun)"/>
-<path d="${ridge(78, 26, i + 1, 40)}" fill="#cfdcae" opacity=".8"/>
-<path d="${ridge(90, 22, i + 7, 32)}" fill="#a9c487" opacity=".9"/>
+<rect width="${W}" height="80" filter="url(#clouds)" opacity=".9"/>
+<ellipse cx="${sx * 4}" cy="18" rx="150" ry="40" fill="#fffdf2" opacity=".55" filter="url(#mist)"/>
+<path d="${ridge(78, 26, i + 1, 40)}" fill="#c3d6a0" opacity=".85"/>
+<path d="${ridge(90, 22, i + 7, 32)}" fill="#94b873" opacity=".95"/>
 <ellipse cx="200" cy="92" rx="260" ry="10" fill="#fffbe9" opacity=".55" filter="url(#mist)"/>
-<path d="${ridge(108, 20, i + 13, 28)}" fill="#6f9a56"/>
+<path d="${ridge(108, 20, i + 13, 28)}" fill="#5f8c48"/>
 ${trees}
-<path d="${ridge(132, 12, i + 21, 36)}" fill="#557f43"/>
+<path d="${ridge(132, 12, i + 21, 36)}" fill="#4a7638"/>
 <path d="${river}" fill="url(#water)" opacity=".95"/>
 <path d="${shine}" stroke="#fff" stroke-width="1.3" fill="none" opacity=".75" filter="url(#soft)"/>
-<path d="${ridge(156, 8, i + 29, 30)}" fill="#3f6a33"/>
+<path d="${ridge(156, 8, i + 29, 30)}" fill="#355f2b"/>
 ${flowers}
-<polygon points="${sx * 4 - 30},0 ${sx * 4 + 10},0 ${sx * 4 + 120},170 ${sx * 4 + 40},170" fill="url(#shaft)" opacity=".5"/>
-<polygon points="${sx * 4 + 40},0 ${sx * 4 + 62},0 ${sx * 4 + 190},170 ${sx * 4 + 150},170" fill="url(#shaft)" opacity=".35"/>
+<polygon points="${sx * 4 - 30},0 ${sx * 4 + 10},0 ${sx * 4 + 120},170 ${sx * 4 + 40},170" fill="url(#shaft)" opacity=".55" filter="url(#soft)"/>
+<polygon points="${sx * 4 + 40},0 ${sx * 4 + 62},0 ${sx * 4 + 190},170 ${sx * 4 + 150},170" fill="url(#shaft)" opacity=".4" filter="url(#soft)"/>
 <ellipse cx="200" cy="140" rx="240" ry="7" fill="#fffbe9" opacity=".28" filter="url(#mist)"/>`);
 }
 
