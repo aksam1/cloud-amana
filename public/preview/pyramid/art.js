@@ -93,12 +93,12 @@ const PYART = (() => {
     <path d="M${f(CX + w / 2 - 1)} ${f(y + 1.5)} V${f(y + h - 1)} H${f(CX - w / 2 + 1.5)}" fill="none" stroke="#fff6dc" stroke-width="1" opacity="${edge}"/>`;
 
   // lettering cut into the stone: a crisp line of light under dark letters, or of shade under light ones
-  const carve = (y, name, sub, light, small) => {
+  const carve = (yn, ys, name, sub, light, ns, ss) => {
     const nc = light ? '#fff6dc' : '#3a210b', sc = light ? '#dbe6f7' : '#553416';
     const under = light ? '#06102a' : '#fff3d2';
-    const ncls = `py-name${small ? ' py-name-sm' : ''}`, scls = `py-sub${small ? ' py-sub-sm' : ''}`;
-    return `<text x="${CX}" y="${y + 1}" text-anchor="middle" class="${ncls}" fill="${under}" opacity=".55">${name}</text><text x="${CX}" y="${y}" text-anchor="middle" class="${ncls}" fill="${nc}">${name}</text>
-      <text x="${CX}" y="${y + (small ? 14 : 16) + 0.8}" text-anchor="middle" class="${scls}" fill="${under}" opacity=".45">${sub}</text><text x="${CX}" y="${y + (small ? 14 : 16)}" text-anchor="middle" class="${scls}" fill="${sc}">${sub}</text>`;
+    const n = (y, fill, op) => `<text x="${CX}" y="${y}" text-anchor="middle" class="py-name" style="font-size:${ns}px"${op ? ` opacity="${op}"` : ''} fill="${fill}">${name}</text>`;
+    const m = (y, fill, op) => `<text x="${CX}" y="${y}" text-anchor="middle" class="py-sub" style="font-size:${ss}px"${op ? ` opacity="${op}"` : ''} fill="${fill}">${sub}</text>`;
+    return n(yn + 0.9, under, 0.55) + n(yn, nc) + m(ys + 0.7, under, 0.45) + m(ys, sc);
   };
 
   // Islam: sandstone, five arched bays with lit depths and carved frames
@@ -108,9 +108,9 @@ const PYART = (() => {
     let bays = '';
     for (let k = 0; k < 5; k++) {
       const x = CX + (k - 2) * 62, y0 = b - 4;
-      bays += `<path d="${arch(x, y0, 34, 42)}" fill="url(#py-frame)"/>
-        <path d="${arch(x, y0, 34, 42)}" fill="none" stroke="#5a3616" stroke-width=".9"/>
-        <path d="${arch(x, y0 - 1, 25, 37)}" fill="url(#py-recess)"/>
+      bays += `<path d="${arch(x, y0, 34, 40)}" fill="url(#py-frame)"/>
+        <path d="${arch(x, y0, 34, 40)}" fill="none" stroke="#5a3616" stroke-width=".9"/>
+        <path d="${arch(x, y0 - 1, 25, 35)}" fill="url(#py-recess)"/>
         <path d="M${f(x - 12.5)} ${f(y0 - 1)} V${f(y0 - 27)}" stroke="#1d0d04" stroke-width="2.2" opacity=".55"/>
         <ellipse cx="${x}" cy="${f(y0 - 6)}" rx="16" ry="9" fill="url(#py-bayglow)"/>
         <rect x="${f(x - 20)}" y="${f(y0)}" width="40" height="3" fill="#f6dcaa"/><rect x="${f(x - 20)}" y="${f(y0 + 3)}" width="40" height="1.2" fill="#5a3616" opacity=".6"/>`;
@@ -120,8 +120,8 @@ const PYART = (() => {
       <g clip-path="url(#py-c-islam)">${s.joints}<rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-sideS)"/></g>
       ${s.lit}
       ${bays}
-      ${panel(t + 5, 132, 34, 'url(#py-panel-islam)', 0.6)}
-      ${carve(t + 21, 'ISLAM', 'What you do', false)}`;
+      ${panel(t + 3, 132, 38, 'url(#py-panel-islam)', 0.6)}
+      ${carve(t + 20, t + 34, 'ISLAM', 'What you do', false, 19, 13.5)}`;
   }
 
   // Iman: lapis and gold, six lamps hung in gilded niches
@@ -131,10 +131,10 @@ const PYART = (() => {
     let lamps = '';
     for (let k = 0; k < 6; k++) {
       const x = CX + (k - 2.5) * 33, y0 = b - 4;
-      lamps += `<path d="${arch(x, y0, 24, 36)}" fill="url(#py-gold)"/>
-        <path d="${arch(x, y0, 19, 32)}" fill="url(#py-niche)"/>
+      lamps += `<path d="${arch(x, y0, 24, 33)}" fill="url(#py-gold)"/>
+        <path d="${arch(x, y0, 19, 29)}" fill="url(#py-niche)"/>
         <circle cx="${x}" cy="${f(y0 - 13)}" r="11" fill="url(#py-lampglow)"/>
-        <path d="M${x} ${f(y0 - 33)} V${f(y0 - 21)}" stroke="#e9c37c" stroke-width=".8"/>
+        <path d="M${x} ${f(y0 - 30)} V${f(y0 - 21)}" stroke="#e9c37c" stroke-width=".8"/>
         <path d="M${f(x - 3.4)} ${f(y0 - 18.5)} Q${f(x - 5)} ${f(y0 - 12)} ${f(x - 2)} ${f(y0 - 9)} H${f(x + 2)} Q${f(x + 5)} ${f(y0 - 12)} ${f(x + 3.4)} ${f(y0 - 18.5)}Z" fill="#ffe7a6" stroke="#b77d2c" stroke-width=".7"/>
         <path d="M${f(x - 2.4)} ${f(y0 - 21)} H${f(x + 2.4)} L${f(x + 3.4)} ${f(y0 - 18.5)} H${f(x - 3.4)}Z" fill="#c89545"/>
         <ellipse cx="${x}" cy="${f(y0 - 13)}" rx="1.6" ry="2.6" fill="#fffef4"/>
@@ -150,17 +150,17 @@ const PYART = (() => {
       ${s.lit}
       ${frieze}
       ${lamps}
-      ${panel(t + 14, 128, 35, 'url(#py-panel-iman)', 0.35)}
-      ${carve(t + 30, 'IMAN', 'What you believe', true)}`;
+      ${panel(t + 10.5, 128, 34, 'url(#py-panel-iman)', 0.35)}
+      ${carve(t + 26, t + 39, 'IMAN', 'What you believe', true, 18, 13)}`;
   }
 
   // Ihsan: the smallest and brightest, gold lit from within; soft light around it, crisp stone and lattice
   function ihsan() {
     const t = 52, b = 132;
-    const s = build('ihsan', t, b, 8, 16, { hi: 0.18, lo: 0.05, joint: '#b7883c', ledge: 0.8 }, [84, 124, 46]);
+    const s = build('ihsan', t, b, 8, 16, { hi: 0.18, lo: 0.05, joint: '#b7883c', ledge: 0.8 }, [80, 132, 46]);
     let glints = '';
     for (let k = 0; k < 6; k++) {
-      const x = CX + (k - 2.5) * 14, y = b - 6;
+      const x = CX + (k - 2.5) * 9, y = 89;
       glints += `<path d="M${x} ${y - 3.6} L${x + 0.9} ${y - 0.9} L${x + 3.6} ${y} L${x + 0.9} ${y + 0.9} L${x} ${y + 3.6} L${x - 0.9} ${y + 0.9} L${x - 3.6} ${y} L${x - 0.9} ${y - 0.9}Z" fill="#fffdf2" stroke="#c9963f" stroke-width=".4"/>`;
     }
     // the capstone: a small pointed stone at the very top
@@ -172,7 +172,8 @@ const PYART = (() => {
       ${s.lit}
       ${cap}
       ${glints}
-      ${carve(t + 52, 'IHSAN', 'How you worship', false, true)}`;
+      ${panel(98, 72, 28, 'url(#py-panel-ihsan)', 0.8)}
+      ${carve(110.5, 121.5, 'IHSAN', 'How you worship', false, 12.5, 11)}`;
   }
 
   // the ground: dunes under the night, lit by the stone, fading out at the sides
