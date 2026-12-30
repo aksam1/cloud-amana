@@ -47,6 +47,7 @@ const PYART = (() => {
 <radialGradient id="py-bayglow"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
 <linearGradient id="py-ledge-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d4"/><stop offset="1" stop-color="#e9c48a"/></linearGradient>
 <linearGradient id="py-ledge-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#7c5530"/></linearGradient>
+<linearGradient id="py-pillar" x1="0" x2="1"><stop offset="0" stop-color="#f7e0b0"/><stop offset=".55" stop-color="#e2b67a"/><stop offset="1" stop-color="#b98650"/></linearGradient>
 <linearGradient id="py-panel-islam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dcaa"/><stop offset="1" stop-color="#dcae6e"/></linearGradient>
 <linearGradient id="py-panel-iman" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5594"/><stop offset="1" stop-color="#1b3a70"/></linearGradient>
 <linearGradient id="py-panel-ihsan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#f6dfa4"/></linearGradient>
@@ -113,15 +114,15 @@ const PYART = (() => {
   function islam() {
     const [t, b] = [242, 336];
     const s = build('islam', t, b, 10.5, 24, { hi: 0.09, lo: 0.05, joint: '#8a5a2e', ledge: 0.5 });
+    // five slim pillars carved in low relief, one for each pillar of Islam: the stone's own colour, light and shade only
     let bays = '';
     for (let k = 0; k < 5; k++) {
-      const x = CX + (k - 2) * 62, y0 = b - 4;
-      bays += `<path d="${arch(x, y0, 34, 40)}" fill="url(#py-frame)"/>
-        <path d="${arch(x, y0, 34, 40)}" fill="none" stroke="#5a3616" stroke-width=".9"/>
-        <path d="${arch(x, y0 - 1, 25, 35)}" fill="url(#py-recess)"/>
-        <path d="M${f(x - 12.5)} ${f(y0 - 1)} V${f(y0 - 27)}" stroke="#1d0d04" stroke-width="2.2" opacity=".55"/>
-        <ellipse cx="${x}" cy="${f(y0 - 6)}" rx="16" ry="9" fill="url(#py-bayglow)"/>
-        <rect x="${f(x - 20)}" y="${f(y0)}" width="40" height="3" fill="#f6dcaa"/><rect x="${f(x - 20)}" y="${f(y0 + 3)}" width="40" height="1.2" fill="#5a3616" opacity=".6"/>`;
+      const x = CX + (k - 2) * 62, top = 290, bot = b - 3, w = 9;
+      bays += `<rect x="${f(x - w / 2 + 1.6)}" y="${top + 4}" width="${w}" height="${bot - top - 6}" fill="#4a2c12" opacity=".18"/>
+        <rect x="${f(x - w / 2)}" y="${top + 3}" width="${w}" height="${bot - top - 6}" fill="url(#py-pillar)"/>
+        <rect x="${f(x - w / 2 - 3)}" y="${top}" width="${w + 6}" height="3.4" fill="url(#py-pillar)"/><rect x="${f(x - w / 2 - 3)}" y="${top + 3.4}" width="${w + 6}" height=".9" fill="#4a2c12" opacity=".25"/>
+        <rect x="${f(x - w / 2 - 3)}" y="${bot - 3.4}" width="${w + 6}" height="3.4" fill="url(#py-pillar)"/><rect x="${f(x - w / 2 - 3)}" y="${bot - 3.4}" width="${w + 6}" height=".7" fill="#fff4d6" opacity=".5"/>
+        <path d="M${f(x - w / 2 + 0.6)} ${top + 4} V${bot - 4}" stroke="#fff4d6" stroke-width=".8" opacity=".55"/>`;
     }
     return `<clipPath id="py-c-islam">${s.clip}</clipPath>
       ${s.rows}
@@ -139,9 +140,9 @@ const PYART = (() => {
     let lamps = '';
     for (let k = 0; k < 6; k++) {
       const x = CX + (k - 2.5) * 33, y0 = b - 4;
-      lamps += `<path d="${arch(x, y0, 24, 33)}" fill="url(#py-gold)"/>
+      lamps += `<path d="${arch(x, y0, 24, 33)}" fill="url(#py-gold)" opacity=".72"/>
         <path d="${arch(x, y0, 19, 29)}" fill="url(#py-niche)"/>
-        <circle cx="${x}" cy="${f(y0 - 13)}" r="11" fill="url(#py-lampglow)"/>
+        <circle cx="${x}" cy="${f(y0 - 13)}" r="10" fill="url(#py-lampglow)" opacity=".8"/>
         <path d="M${x} ${f(y0 - 30)} V${f(y0 - 21)}" stroke="#e9c37c" stroke-width=".8"/>
         <path d="M${f(x - 3.4)} ${f(y0 - 18.5)} Q${f(x - 5)} ${f(y0 - 12)} ${f(x - 2)} ${f(y0 - 9)} H${f(x + 2)} Q${f(x + 5)} ${f(y0 - 12)} ${f(x + 3.4)} ${f(y0 - 18.5)}Z" fill="#ffe7a6" stroke="#b77d2c" stroke-width=".7"/>
         <path d="M${f(x - 2.4)} ${f(y0 - 21)} H${f(x + 2.4)} L${f(x + 3.4)} ${f(y0 - 18.5)} H${f(x - 3.4)}Z" fill="#c89545"/>
@@ -256,7 +257,7 @@ const PYART = (() => {
   /* ---------- the painted strips over each level of the climb ---------- */
   const SW = 400, SH = 170;
   const FIN = `<rect width="${SW}" height="${SH}" fill="url(#s-grain)"/><rect width="${SW}" height="${SH}" fill="url(#s-vig)"/>`;
-  const SDEFS = `<filter id="s-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><filter id="s-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="s-g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0"/></filter><pattern id="s-grain" width="400" height="170" patternUnits="userSpaceOnUse"><rect width="400" height="170" filter="url(#s-g)"/></pattern><radialGradient id="s-vig" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>`;
+  const SDEFS = `<filter id="s-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><filter id="s-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="s-g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0"/></filter><pattern id="s-grain" width="400" height="170" patternUnits="userSpaceOnUse"><rect width="400" height="170" filter="url(#s-g)"/></pattern><radialGradient id="s-vig" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>`;
   const svgS = (defs, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SW} ${SH}"><defs>${SDEFS}${defs}</defs>${body}${FIN}</svg>`;
   const dune = (y, amp, seed, fill) => {
     let d = `M0 ${y}`;
@@ -265,19 +266,28 @@ const PYART = (() => {
   };
   function strip(id) {
     if (id === 'islam') {
-      let cols = '';
+      // a sandstone arcade of five lit arches at dusk, like the pyramid's base, with the desert in front
+      let bays = '', stars = '', courses = '';
+      for (let k = 0; k < 18; k++) stars += `<circle cx="${f(rnd(k * 5) * 400)}" cy="${f(rnd(k * 9) * 34)}" r="${f(0.4 + rnd(k) * 0.7)}" fill="#fff8e0" opacity="${f(0.3 + rnd(k * 3) * 0.4)}"/>`;
+      for (let y = 66; y < 146; y += 10) courses += `<path d="M40 ${y} H360" stroke="#7a4e26" stroke-width=".7" opacity=".3"/>`;
       for (let k = 0; k < 5; k++) {
-        const x = 108 + k * 46;
-        cols += `<rect x="${x - 9}" y="58" width="18" height="70" fill="#7a4a26"/><rect x="${x - 9}" y="58" width="6" height="70" fill="#f3cf8c" opacity=".55"/><rect x="${x - 12}" y="52" width="24" height="7" fill="#a56a36"/><rect x="${x - 12}" y="126" width="24" height="5" fill="#5a3418"/>`;
+        const x = 80 + k * 60;
+        bays += `<rect x="${x - 7 + 2}" y="72" width="14" height="70" fill="#4a2c12" opacity=".18"/><rect x="${x - 7}" y="70" width="14" height="70" fill="url(#s-frame)"/>
+          <rect x="${x - 11}" y="66" width="22" height="5" fill="url(#s-frame)"/><rect x="${x - 11}" y="140" width="22" height="5" fill="url(#s-frame)"/>
+          <path d="M${x - 6} 71 V139" stroke="#fff4d6" stroke-width="1" opacity=".55"/>`;
       }
-      return svgS(`<linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d55"/><stop offset=".45" stop-color="#b8664a"/><stop offset=".8" stop-color="#f2b56c"/><stop offset="1" stop-color="#ffd99a"/></linearGradient>`,
-        `<rect width="${SW}" height="${SH}" fill="url(#s-sky)"/>
-        <ellipse cx="200" cy="120" rx="170" ry="40" fill="#ffe2a8" opacity=".55" filter="url(#s-blur)"/>
-        ${dune(118, 14, 3, '#9a5a3a')}
-        <path d="M86 52 H314 V44 Q200 30 86 44Z" fill="#8c5530"/><path d="M86 52 H314" stroke="#f6d49a" stroke-width="2" opacity=".6"/>
-        ${cols}
-        ${dune(138, 12, 9, '#6e3f2a')}${dune(156, 10, 17, '#3d2220')}
-        <rect width="${SW}" height="${SH}" fill="#ffcf8a" opacity=".06"/>`);
+      return svgS(`<linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2348"/><stop offset=".45" stop-color="#5a3c5a"/><stop offset=".85" stop-color="#c47a52"/><stop offset="1" stop-color="#f0b06a"/></linearGradient>
+        <linearGradient id="s-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d49b"/><stop offset=".5" stop-color="#d9a868"/><stop offset="1" stop-color="#a86f3c"/></linearGradient>
+        <linearGradient id="s-side" x1="0" x2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".2"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#120802" stop-opacity=".45"/></linearGradient>
+        <linearGradient id="s-frame" x1="0" x2="1"><stop offset="0" stop-color="#fbe6b8"/><stop offset=".5" stop-color="#e2b67a"/><stop offset="1" stop-color="#9c6a38"/></linearGradient>
+        <linearGradient id="s-recess" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c160a"/><stop offset=".55" stop-color="#7a3d18"/><stop offset=".85" stop-color="#d98a3c"/><stop offset="1" stop-color="#ffd58a"/></linearGradient>`,
+        `<rect width="${SW}" height="${SH}" fill="url(#s-sky)"/>${stars}
+        <ellipse cx="200" cy="150" rx="210" ry="40" fill="#ffd79a" opacity=".35" filter="url(#s-blur)"/>
+        <rect x="40" y="58" width="320" height="92" fill="url(#s-wall)"/>${courses}
+        <rect x="34" y="50" width="332" height="5" fill="#fff0c8"/><rect x="34" y="55" width="332" height="5" fill="#b98a52"/><rect x="34" y="60" width="332" height="2" fill="#000" opacity=".3"/>
+        <rect x="40" y="58" width="320" height="92" fill="url(#s-side)"/>
+        ${bays}
+        ${dune(156, 9, 9, '#5e3828')}${dune(166, 6, 17, '#2e1a1c')}`);
     }
     if (id === 'iman') {
       let stars = '';
