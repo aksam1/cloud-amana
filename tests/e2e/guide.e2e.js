@@ -10,7 +10,7 @@ const button = (page, name) => page.getByRole('button', { name, exact: true });
 async function arrive(page) {
   await page.goto('/#/');
   await skipOpening(page);
-  await page.getByRole('button', { name: /Begin your journey/ }).click();
+  await page.goto('/#/begin'); // the home button plays the first story; the view choice is here
   await page.getByRole('button', { name: /I'm exploring Islam/ }).click();
   await expect(page).toHaveURL(/#\/guide$/);
 }

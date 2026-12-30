@@ -170,7 +170,7 @@ export default function App() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const cap = setTimeout(() => setReady(true), 3500);
+    const cap = setTimeout(() => setReady(true), 1200);
     document.fonts?.ready.then(() => setReady(true));
     return () => clearTimeout(cap);
   }, []);

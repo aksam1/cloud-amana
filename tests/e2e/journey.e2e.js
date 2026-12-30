@@ -31,7 +31,7 @@ test('a first-time visitor understands the app, reflects, and reaches a lesson t
   await page.keyboard.press('Escape');
   await expect(verse).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Amanah' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Begin your journey/ })).toBeInViewport();
+  await expect(page.getByRole('button', { name: /Watch the first story/ })).toBeInViewport();
   await expect(page.getByRole('button', { name: 'Privacy', exact: true })).toBeInViewport();
   await expect(page.getByText(/only (Allah|God) knows the state of anyone's heart/i)).toBeAttached();
   await reflect(page, 2); // "Sometimes" to everything: the case that once led to an empty page
@@ -51,8 +51,8 @@ test.describe('with reduced motion', () => {
     // every line and the title are fully shown, none waiting on an animation
     const faded = await page.locator('.hook-in').evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
     expect(faded).toBe(0);
-    await page.getByRole('button', { name: /Begin your journey/ }).click();
-    await expect(page).toHaveURL(/#\/begin$/);
+    await page.getByRole('button', { name: /Watch the first story/ }).click();
+    await expect(page).toHaveURL(/#\/scene\/heavens/);
   });
 });
 
@@ -96,7 +96,7 @@ test('finishing a unit lights its stone, and progress can be deleted', async ({ 
   await page.getByRole('button', { name: 'Delete everything' }).click();
   await expect(page.getByText(/has been deleted/)).toBeVisible();
   await page.goto('/');
-  await expect(page.getByRole('button', { name: /Begin your journey/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Watch the first story/ })).toBeVisible();
 });
 
 test('a backup can be saved, the device wiped, and the backup brought back', async ({ page }) => {
@@ -361,7 +361,7 @@ test('the About page says where the words come from and what is stored, and a wr
   await page.goto('/#/no-such-page');
   await expect(page.getByRole('heading', { name: 'That page does not exist' })).toBeVisible();
   await page.getByRole('button', { name: 'Go to the start' }).click();
-  await expect(page.getByRole('button', { name: /Begin your journey/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Watch the first story/ })).toBeVisible();
 });
 
 test('a verse still waiting for its text shows its reference and a way to read it', async ({ page }) => {
@@ -377,7 +377,8 @@ test('story first: a new visitor chooses a view, may skip how Amanah works, then
   await page.goto('/');
   await skipOpening(page);
   await expect(page.getByRole('button', { name: 'Guide', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: /Begin your journey/ }).click();
+  // the home button now plays the first story; the view choice is still at #/begin
+  await page.goto('/#/begin');
   await expect(page.getByRole('heading', { name: /how would you like to explore/ })).toBeVisible();
   await page.getByRole('button', { name: /I'm exploring Islam/ }).click();
   // a newcomer is shown how Amanah works (tests/e2e/guide.e2e.js), and can skip it at once

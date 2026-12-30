@@ -12,9 +12,9 @@ test('a reader is appraised, reads why, changes an answer and can erase it all',
   await page.getByRole('button', { name: 'Your worth', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'What are you worth to your Creator?' })).toBeVisible();
   // the track is chosen first
-  await expect(page.getByRole('button', { name: 'Begin the appraisal' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Begin: \d+ quick questions/ })).toBeDisabled();
   await page.getByRole('button', { name: "I'm Muslim" }).click();
-  await page.getByRole('button', { name: 'Begin the appraisal' }).click();
+  await page.getByRole('button', { name: /^Begin: \d+ quick questions/ }).click();
 
   await expect(page.getByText('Part 1 of 4')).toBeVisible();
   const score = page.getByTestId('worth-score');
@@ -53,7 +53,7 @@ test('a reader is appraised, reads why, changes an answer and can erase it all',
   await receipt.getByRole('link', { name: 'Why? Quarrelling' }).click();
   await expect(page.getByRole('heading', { name: 'Quarrelling' })).toBeVisible();
   await expect(page.getByText(/most quarrelsome/)).toBeVisible();
-  await expect(page.getByText(/awaiting scholar review/)).toBeVisible();
+  await expect(page.getByText(/awaiting scholar review/)).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Change my answer' }).click();
   await question(page, 'quarrel').getByRole('button', { name: 'No, I can let it go' }).click();

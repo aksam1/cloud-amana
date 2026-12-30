@@ -360,7 +360,6 @@ function Saying({ id }) {
       <figcaption className="flex flex-wrap items-center justify-between gap-x-3">
         <span className="flex flex-wrap items-center gap-2 font-body text-[0.98rem] italic text-ivory/60">
           {h.collection} {h.number}
-          {h.status !== 'reviewed' && <span className="rounded-full border border-gold/30 px-2 py-0.5 text-[0.8rem] text-ivory/60">Awaiting scholar review</span>}
         </span>
         <button type="button" className={FOLD} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? 'Hide the saying' : 'Read the saying'}

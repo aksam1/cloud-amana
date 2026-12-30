@@ -43,7 +43,7 @@ test('the worth count speaks to each reader in their own terms', async ({ page }
   await arrive(page, 'curious');
   await page.goto('/#/worth');
   await expect(page.getByRole('heading', { name: 'What does the Quran value in a person?' })).toBeVisible();
-  await page.getByRole('button', { name: 'Begin the appraisal' }).click();
+  await page.getByRole('button', { name: /^Begin: \d+ quick questions/ }).click();
   await page.locator('#q-sincerity').getByRole('button', { name: /even if no one/ }).click();
   await expect(page.locator('#q-sincerity').getByRole('button', { name: /Islam says: God loves this/ })).toBeVisible();
   await page.goto('/#/worth/result');

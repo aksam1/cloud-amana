@@ -128,7 +128,7 @@ function Landing({ say, mode, answers }) {
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" className="btn-gold disabled:opacity-50" disabled={!mode} onClick={() => go(`/worth/quiz/${done ? resume.id : SECTIONS[0].id}`)}>
-          {done ? 'Resume' : 'Begin the appraisal'}
+          {done ? 'Resume' : `Begin: ${factorsIn(SECTIONS[0].id).length} quick questions`}
         </button>
         {done > 0 && (
           <button type="button" className="hud-btn" onClick={() => go('/worth/result')}>
@@ -276,9 +276,16 @@ function Quiz({ say, mode, answers, section, focus }) {
             <Icon name="back" className="h-4 w-4" />
             Previous
           </button>
-          <button type="button" className={`btn-gold ${partDone ? 'worth-ready' : ''}`} onClick={() => go(next ? `/worth/quiz/${next.id}` : '/worth/result')} disabled={!next && !answeredCount(answers)}>
-            {next ? 'Save and continue' : voice(mode).finish}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {next && answeredCount(answers) > 0 && (
+              <button type="button" className="hud-btn" onClick={() => go('/worth/result')}>
+                See my worth now
+              </button>
+            )}
+            <button type="button" className={`btn-gold ${partDone ? 'worth-ready' : ''}`} onClick={() => go(next ? `/worth/quiz/${next.id}` : '/worth/result')} disabled={!next && !answeredCount(answers)}>
+              {next ? 'Save and continue' : voice(mode).finish}
+            </button>
+          </div>
         </div>
       </div>
     </>
@@ -351,6 +358,8 @@ function Result({ say, mode, answers }) {
     [v.tally[3], counts.hated, -1, ['hates']],
   ];
   const opened = tally.find(([label]) => label === kind);
+  // "On the way" answers add points but sit in none of the four boxes, so they are named under them
+  const onWay = sections.flatMap((s) => s.lines).filter((l) => l.verdict === 'part').length;
   const among = opened ? sections.flatMap((s) => s.lines).filter((l) => opened[3].includes(l.verdict)) : [];
   const showAll = () => {
     document.querySelectorAll('.worth-receipt details').forEach((d) => (d.open = true));
@@ -359,7 +368,7 @@ function Result({ say, mode, answers }) {
   return (
     <div className="worth-result">
       <section className="mt-3 rounded-3xl border border-gold/60 bg-[radial-gradient(circle_at_50%_0%,#4a3414_0%,#120d0a_75%)] px-5 pb-5 pt-4 text-center">
-        <p className={QUIET}>Appraisal complete</p>
+        <p className={QUIET}>{counts.answered < FACTORS.length ? `So far: ${counts.answered} of ${FACTORS.length} answered` : 'Appraisal complete'}</p>
         <h1 className="mt-1 font-display text-gold-hi">
           <span className="block text-[1.35rem] font-semibold">{v.worth}</span>
           <span className="block text-[3.6rem] font-semibold leading-none tracking-wide" aria-hidden="true">{shown.toLocaleString('en-US')}</span>
@@ -389,6 +398,12 @@ function Result({ say, mode, answers }) {
               <li className={QUIET}>None this time.</li>
             )}
           </motion.ul>
+        )}
+        {onWay > 0 && <p className={`mt-2 ${QUIET}`}>And {onWay} on the way, {signed(onWay * VERDICTS.part.points)} in all.</p>}
+        {counts.answered < FACTORS.length && (
+          <button type="button" className="hud-btn no-print mt-3" onClick={() => go(`/worth/quiz/${(SECTIONS.find((s) => answeredCount(answers, s.id) < factorsIn(s.id).length) || SECTIONS[0]).id}`)}>
+            Answer the rest for your full count
+          </button>
         )}
         <p className={`mt-3 ${QUIET}`}>{say(v.heart)}</p>
         <div className="text-left">
@@ -668,7 +683,6 @@ function Source({ say, source, shown = false, more }) {
       <figcaption className="flex flex-wrap items-center justify-between gap-x-3">
         <span className="font-body text-[0.98rem] italic text-ivory/60">
           {name}
-          {h && h.status !== 'reviewed' ? ', awaiting scholar review' : ''}
         </span>
         {!shown && (
           <button type="button" className={LINK} aria-expanded={open} aria-label={`${open ? 'Hide' : more || 'Read'}: ${name}`} onClick={() => setOpen(!open)}>

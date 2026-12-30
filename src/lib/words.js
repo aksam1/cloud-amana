@@ -9,12 +9,12 @@ export const MODES = {
   muslim: {
     pick: "I'm Muslim",
     short: 'Muslim view',
-    blurb: 'Says Allah. Straight into the stories, with a verse to carry and one thing to do.',
+    blurb: 'Straight into the stories, with a verse to carry and one thing to do.',
   },
   curious: {
     pick: "I'm exploring Islam",
     short: 'Exploring view',
-    blurb: 'Says God. Three basics first, and questions asked as Muslims tell the stories.',
+    blurb: 'Three short basics first, then the stories, told plainly for anyone.',
   },
 };
 

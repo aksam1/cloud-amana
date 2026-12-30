@@ -300,7 +300,6 @@ function Teaching({ data, v, say, onNext }) {
                   {x.who}
                   {x.work ? `, ${x.work}` : ''}
                 </span>
-                {x.status !== 'reviewed' && <Draft />}
               </figcaption>
             </figure>
           ))}
@@ -326,7 +325,6 @@ function Teaching({ data, v, say, onNext }) {
   );
 }
 
-const Draft = () => <span className="rounded-full border border-[#8a6a4e]/50 px-2 py-0.5 font-body text-[0.8rem] italic text-ink-soft">Awaiting scholar review</span>;
 
 // A screen shows little by default: each card gives its point in a line, and its full text when asked for.
 const FOLD = 'mt-1 inline-flex min-h-[44px] items-center font-body text-[1rem] font-semibold text-ink underline decoration-[#8a6a4e] underline-offset-4';
@@ -394,7 +392,6 @@ function HadithCard({ id, about, open: start = false }) {
       <figcaption className="mt-1 flex flex-wrap items-center justify-between gap-x-3">
         <span className="flex flex-wrap items-center gap-2 font-body text-[0.98rem] italic text-ink-soft">
           {h.collection} {h.number}
-          {h.status !== 'reviewed' && <Draft />}
         </span>
         <button type="button" className={FOLD} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? 'Hide the saying' : 'Read the saying'}

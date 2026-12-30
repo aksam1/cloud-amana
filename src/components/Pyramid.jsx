@@ -284,7 +284,9 @@ function Home() {
     href: openLesson ? `/lesson/${openLesson.chapter}/${openLesson.key.split(':')[1]}` : '/story',
     note: openLesson ? `${openLesson.title}.` : 'The whole chronicle, from the first light to the Last Day.',
   };
-  const begin = { label: 'Begin your journey', href: '/begin', note: 'Free, private, no account.' };
+  // A newcomer's one tap plays the first story (the owner's five-second problem, 30 Dec 2026): the view is asked later,
+  // when a lesson needs it, and opening a scene counts as begun, so the guide's first two steps are done by it.
+  const begin = { label: 'Watch the first story', href: `/scene/${FIRST_STORY}`, note: 'About a minute. Free, private, no account.' };
   const unitCta = resumeUnit && { label: `Continue ${resumeUnit.title}`, href: `/unit/${resume.id}`, note: `You were on ${STEP_NAME[resume.step] || 'the lesson'}.` };
   const storyCta = resume?.kind === 'scene' && { label: 'Continue the story', href: `/scene/${resume.id}`, note: whereInStory(resume), where: resume };
   const cta =
@@ -409,6 +411,10 @@ function Home() {
                   <p className="max-w-[30ch] text-pretty font-body text-[1.02rem] italic leading-snug text-ivory/60">{button.note}</p>
                 )}
               </div>
+              {/* the second door, the worth quiz: the site's quickest thing to try, a tap from the start screen */}
+              <button type="button" className="hud-btn mt-4 short:mt-2" onClick={() => go('/worth')}>
+                {mode === 'curious' ? 'What does the Quran value in you?' : 'What are you worth to your Creator?'}
+              </button>
               {/* the journey as one line: the step just done, this one, the next (the Journey page holds them all) */}
               {step && <Rail className="mt-7 max-w-[30rem] [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] short:hidden tiny:mt-5" />}
               {(step || c.state.journey?.off) && (
@@ -1401,6 +1407,36 @@ function Waiting({ state }) {
   );
 }
 
+/**
+ * The last worth count, on Progress, so a returning reader sees it again (src/lib/worth.js, loaded only when there
+ * is a count to show, so Progress does not carry the quiz's data).
+ */
+function WorthCard({ worth }) {
+  const [count, setCount] = useState(null);
+  const answers = worth?.answers;
+  useEffect(() => {
+    if (!answers || !Object.keys(answers).length) return undefined;
+    let here = true;
+    import('../lib/worth.js').then(({ appraise }) => {
+      const r = appraise(answers);
+      if (here && r.counts.answered) setCount(r);
+    });
+    return () => {
+      here = false;
+    };
+  }, [answers]);
+  if (!count) return null;
+  return (
+    <section className="mt-4 rounded-2xl border border-gold/30 bg-black/30 p-5" aria-labelledby="worth-h">
+      <h2 id="worth-h" className="font-body text-[1.05rem] italic text-ivory/60">What you are worth, by your own answers</h2>
+      <p className="font-display text-[1.9rem] font-semibold leading-tight text-gold-hi">{count.total.toLocaleString('en-US')} points</p>
+      <button type="button" className="mt-1 min-h-[44px] font-body text-[1.05rem] text-gold-hi/90 underline decoration-gold/40 underline-offset-4" onClick={() => go('/worth/result')}>
+        See it, or change an answer
+      </button>
+    </section>
+  );
+}
+
 function Progress() {
   const c = useClimb();
   const say = useSay();
@@ -1432,12 +1468,25 @@ function Progress() {
       {/* the one number that matters first: how far into the story */}
       <section className="mt-6 rounded-2xl border border-gold/40 bg-black/35 p-5" aria-labelledby="story-h">
         <h2 id="story-h" className="font-body text-[1.05rem] italic text-ivory/60">The story</h2>
-        <p className="font-body text-[clamp(1.9rem,6.5vw,2.4rem)] font-semibold leading-tight text-gold-hi">
-          {watched} of {SCENES.length} scenes watched
-        </p>
-        <div className="mt-3">
-          <Meter value={Math.round((100 * watched) / Math.max(1, SCENES.length))} />
-        </div>
+        {watched ? (
+          <>
+            <p className="font-body text-[clamp(1.9rem,6.5vw,2.4rem)] font-semibold leading-tight text-gold-hi">
+              {watched} of {SCENES.length} scenes watched
+            </p>
+            <div className="mt-3">
+              <Meter value={Math.round((100 * watched) / Math.max(1, SCENES.length))} />
+            </div>
+          </>
+        ) : (
+          <>
+            {/* nothing watched yet: an invitation, not a row of zeros */}
+            <p className="font-body text-[clamp(1.7rem,6vw,2.2rem)] font-semibold leading-tight text-gold-hi">Your first story is waiting</p>
+            <button type="button" className="btn-gold mt-3" onClick={() => go(`/scene/${FIRST_STORY}`)}>
+              Watch the first story
+            </button>
+            <p className="mt-2 font-body text-[0.98rem] italic text-ivory/55">0 scenes watched so far.</p>
+          </>
+        )}
         <p className="mt-3 font-body text-[1.04rem] text-ivory/75">
           {learned} of {HISTORY_PARTS} lessons taken. A short one closes each part of the story.
         </p>
@@ -1445,6 +1494,8 @@ function Progress() {
           {watched ? 'Continue, or see every chapter' : 'See every chapter'}
         </button>
       </section>
+
+      <WorthCard worth={c.state.worth} />
 
       <div className="mt-6 grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <Monument className="mx-auto w-full max-w-[380px]" meters={c.meters} done={c.done} lit={c.lit} peak={c.peak} start={c.state.placement ? c.current : undefined} />

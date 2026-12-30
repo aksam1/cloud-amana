@@ -29,7 +29,7 @@
       "ask": "When you do a good thing, who is it for?",
       "options": [
         { "text": "For God, even if no one ever knows", "verdict": "loves" },
-        { "text": "A bit of both", "verdict": "part" },
+        { "text": "A bit of both", "verdict": "none", "say": "Not counted: part of it was for people" },
         { "text": "Mostly so that people see", "verdict": "dislikes", "say": "He does not accept it" }
       ],
       "curious": {"ask": "When you do a good thing, who is it for?", "options": ["For what is right, even if no one ever knows", "A bit of both", "Mostly so that people see"]},
@@ -71,7 +71,7 @@
       "options": [
         { "text": "Holding on and still going", "verdict": "loves" },
         { "text": "Struggling, some days badly", "verdict": "part" },
-        { "text": "I have mostly given up", "verdict": "none" }
+        { "text": "I have mostly given up", "verdict": "none", "say": "Nothing taken away. You can start again today" }
       ],
       "why": "Holding firm when it is long and heavy is something God says He loves.",
       "sources": [{ "ref": "3:146", "ar": [19, 21], "en": "And Allah loves the steadfast." }]

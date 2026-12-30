@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react';
 import { Stage, useCamera } from './Stage.jsx';
 import { PendingCaption, VerseCaption } from './Captions.jsx';
@@ -23,6 +23,51 @@ import { useTitle } from '../lib/title.js';
 
 // WebGL scenes load their renderer (Three.js) only when one is played.
 const GLStage = lazy(() => import('../gl/GLStage.jsx'));
+
+// Can this device draw the 3D scenes at all? Asked once. Without it (an old phone, some in-app browsers, a machine
+// with its graphics turned off) the scene is still told: its words, verses and buttons over its own colours.
+let draws3d;
+function canDraw3d() {
+  if (draws3d === undefined) {
+    try {
+      const c = document.createElement('canvas');
+      draws3d = !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      draws3d = false;
+    }
+  }
+  return draws3d;
+}
+
+/** A 3D stage that fails while drawing falls back to the flat one, so the story goes on instead of an error page. */
+class StageGuard extends Component {
+  state = { failed: null };
+  static getDerivedStateFromError(error) {
+    return { failed: error || new Error('stage') };
+  }
+  componentDidCatch(error) {
+    console.error('[amanah] the 3D stage failed; telling the scene in words', error);
+  }
+  render() {
+    const { failed } = this.state;
+    if (!failed) return this.props.children;
+    // a renderer file that could not be downloaded (offline) is the page's to explain, not a drawing failure
+    if (navigator.onLine === false || /dynamically imported|Failed to fetch|Importing a module|ChunkLoad/i.test(String(failed?.message))) throw failed;
+    return this.props.fallback;
+  }
+}
+
+/** The scene without its pictures: its own haze, and one quiet line saying why. */
+function FlatStage({ scene }) {
+  const tint = scene.world?.fog || scene.base || '#1a1630';
+  return (
+    <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 50% 35%, ${tint} 0%, #05060d 78%)` }}>
+      <p className="absolute inset-x-0 top-20 mx-auto max-w-[30rem] px-6 text-center font-body text-[1rem] italic text-ivory/60">
+        This device can&apos;t draw the moving pictures, so the story is told in words.
+      </p>
+    </div>
+  );
+}
 
 const EASE = { inOut: [0.45, 0, 0.25, 1], out: [0.15, 0.6, 0.3, 1], in: [0.6, 0, 0.9, 0.5], linear: 'linear' };
 const TITLE_MS = 2800;
@@ -108,7 +153,7 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
   const next = nextScene(scene.id);
   // while this scene plays, the next WebGL scene paints its opening cards in the background
   useEffect(() => {
-    if (still || next?.renderer !== 'gl') return undefined;
+    if (still || next?.renderer !== 'gl' || !canDraw3d()) return undefined;
     const t = setTimeout(() => import('../gl/GLStage.jsx').then((m) => m.prepaint(next)), 5000);
     return () => clearTimeout(t);
   }, [next, still]);
@@ -346,11 +391,15 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
 
   return (
     <div className="relative h-full w-full select-none overflow-hidden bg-night">
-      {scene.renderer === 'gl' ? (
-        // while the 3D renderer loads, the scene's own haze rather than the black behind it
-        <Suspense fallback={<div className="absolute inset-0" style={{ background: scene.world?.fog || scene.base || '#07060a' }} />}>
-          <GLStage scene={scene} beat={beat} start={start} still={still} moment={moment === undefined ? 1 : Number(moment)} reduced={reduced} durations={durations} />
-        </Suspense>
+      {scene.renderer === 'gl' && !canDraw3d() ? (
+        <FlatStage scene={scene} />
+      ) : scene.renderer === 'gl' ? (
+        <StageGuard key={scene.id} fallback={<FlatStage scene={scene} />}>
+          {/* while the 3D renderer loads, the scene's own haze rather than the black behind it */}
+          <Suspense fallback={<div className="absolute inset-0" style={{ background: scene.world?.fog || scene.base || '#07060a' }} />}>
+            <GLStage scene={scene} beat={beat} start={start} still={still} moment={moment === undefined ? 1 : Number(moment)} reduced={reduced} durations={durations} />
+          </Suspense>
+        </StageGuard>
       ) : (
         <Stage scene={scene} beat={beat} cam={cam} reduced={reduced} />
       )}
