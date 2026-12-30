@@ -55,31 +55,39 @@ const PYART = (() => {
   // a level built of stone courses: each course a little narrower than the one under it, so the edge steps like
   // laid stone; blocks with offset joints, a lit top to each ledge and a shadow under it; no blur anywhere
   function build(id, t, b, ch, bw, tone, calm) {
-    let rows = '', joints = '', lit = '', outline = [];
+    // the silhouette: a smooth slope with gently worn edges, a little chipped where each course meets the side
+    const L = [], R = [];
+    let k = 0;
+    for (let y = b; y >= t - 0.01; y -= ch / 2, k++) {
+      const yy = Math.max(t, y);
+      const w = half(yy) - (k % 2 ? 0.3 + rnd(k * 7 + bw) * 0.5 : 0.7 + rnd(k * 11 + bw) * 1.1);
+      L.push([CX - w, yy]);
+      R.unshift([CX + w, yy]);
+    }
+    const pts = [...L, ...R].map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
+    let rows = `<polygon points="${pts}" fill="url(#py-g-${id})"/>`, joints = '', lit = '';
     let r = 0;
     for (let y = b; y > t + 0.5; y -= ch, r++) {
       const y0 = Math.max(t, y - ch);
-      const hw = Math.max(4, half(y) - 1.2 + (rnd(r * 13 + bw) - 0.5) * 1.4);
-      rows += `<rect x="${f(CX - hw)}" y="${f(y0)}" width="${f(2 * hw)}" height="${f(y - y0)}" fill="url(#py-g-${id})"/>`;
-      // blocks: a gentle change of tone from one to the next, and the joints between them
+      const hw = half(y);
+      // blocks: a faint change of tone from one to the next, and faint joints between them
       const off = (r % 2) * bw * 0.5;
       for (let x = CX - hw - off; x < CX + hw; x += bw) {
         const x0 = Math.max(CX - hw, x), x1 = Math.min(CX + hw, x + bw);
         if (x1 - x0 < 2) continue;
         const v = rnd(r * 31 + Math.round(x));
-        if (v > 0.55) rows += `<rect x="${f(x0)}" y="${f(y0)}" width="${f(x1 - x0)}" height="${f(y - y0)}" fill="${v > 0.8 ? '#fff6e0' : '#000'}" opacity="${v > 0.8 ? tone.hi : tone.lo}"/>`;
+        if (v > 0.55) joints += `<rect x="${f(x0)}" y="${f(y0)}" width="${f(x1 - x0)}" height="${f(y - y0)}" fill="${v > 0.8 ? '#fff6e0' : '#000'}" opacity="${f((v > 0.8 ? tone.hi : tone.lo) * 0.6)}"/>`;
         const quiet = calm && y0 >= calm[0] && y <= calm[1] && Math.abs(x - CX) < calm[2];
-        if (x > CX - hw + 1 && !quiet) joints += `<path d="M${f(x)} ${f(y0 + 0.6)} V${f(y - 0.4)}" stroke="${tone.joint}" stroke-width=".8"/><path d="M${f(x + 0.8)} ${f(y0 + 0.6)} V${f(y - 0.4)}" stroke="#fff6dc" stroke-width=".5" opacity=".28"/>`;
+        if (x > CX - hw + 1 && !quiet) joints += `<path d="M${f(x)} ${f(y0 + 0.8)} V${f(y - 0.6)}" stroke="${tone.joint}" stroke-width=".7" opacity=".42"/>`;
       }
-      lit += `<path d="M${f(CX - hw)} ${f(y0 + 0.5)} H${f(CX + hw)}" stroke="#fff4d6" stroke-width=".9" opacity="${tone.ledge}"/><path d="M${f(CX - hw)} ${f(y - 0.5)} H${f(CX + hw)}" stroke="${tone.joint}" stroke-width="1"/>`;
-      // the lit left end and the shaded right end of each course
-      lit += `<rect x="${f(CX - hw)}" y="${f(y0)}" width="1.4" height="${f(y - y0)}" fill="#fff4d6" opacity=".55"/><rect x="${f(CX + hw - 1.6)}" y="${f(y0)}" width="1.6" height="${f(y - y0)}" fill="#120802" opacity=".45"/>`;
-      outline.push([hw, y0, y]);
+      joints += `<path d="M${f(CX - hw)} ${f(y0 + 0.5)} H${f(CX + hw)}" stroke="#fff4d6" stroke-width=".7" opacity="${f(tone.ledge * 0.5)}"/><path d="M${f(CX - hw)} ${f(y - 0.4)} H${f(CX + hw)}" stroke="${tone.joint}" stroke-width=".8" opacity=".4"/>`;
     }
-    let clip = '';
-    outline.forEach(([hw, y0, y]) => (clip += `<rect x="${f(CX - hw)}" y="${f(y0)}" width="${f(2 * hw)}" height="${f(y - y0)}"/>`));
-    return { rows, joints, lit, clip };
+    // light catching the left edge, shade along the right
+    lit += `<polyline points="${L.map(([x, y]) => `${f(x + 0.6)},${f(y)}`).join(' ')}" fill="none" stroke="#fff4d6" stroke-width="1.2" opacity=".6"/>`;
+    lit += `<polyline points="${R.map(([x, y]) => `${f(x - 0.6)},${f(y)}`).join(' ')}" fill="none" stroke="#120802" stroke-width="1.4" opacity=".4"/>`;
+    return { rows, joints, lit, clip: `<polygon points="${pts}"/>` };
   }
+
 
   // a ledge where one level rests on the next: a top face catching the light, a front face, a shadow beneath
   const ledge = (y, hw) => `<rect x="${f(CX - hw)}" y="${y + 6}" width="${f(2 * hw)}" height="3" fill="#000" opacity=".32"/>
@@ -188,11 +196,52 @@ const PYART = (() => {
       <ellipse cx="${CX + 16}" cy="337" rx="200" ry="7" fill="url(#py-shadow)"/>`;
   };
 
+
+  // the night behind it: a starry sky, light spreading from the peak, and dunes going back into the dark, all faint
+  // and fading out at every edge so it melts into the page; scenery only
+  const BGDEFS = `
+<radialGradient id="py-bgfade" gradientUnits="userSpaceOnUse" cx="200" cy="210" r="300"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+<mask id="py-bgmask" maskUnits="userSpaceOnUse" x="-200" y="-140" width="800" height="560"><rect x="-200" y="-140" width="800" height="560" fill="url(#py-bgfade)"/></mask>
+<linearGradient id="py-bgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1830" stop-opacity="0"/><stop offset=".55" stop-color="#1c2446"/><stop offset=".85" stop-color="#3a2f4e"/><stop offset="1" stop-color="#4a3648"/></linearGradient>
+<linearGradient id="py-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".13"/><stop offset=".8" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient>
+<linearGradient id="py-crest" x1="0" x2="1"><stop offset="0" stop-color="#f3c78a" stop-opacity="0"/><stop offset=".5" stop-color="#f3c78a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c78a" stop-opacity="0"/></linearGradient>
+<linearGradient id="py-band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4e6" stop-opacity="0"/><stop offset=".5" stop-color="#9fb4e6" stop-opacity=".12"/><stop offset="1" stop-color="#9fb4e6" stop-opacity="0"/></linearGradient>`;
+  function backdrop() {
+    let stars = '';
+    for (let k = 0; k < 90; k++) {
+      const x = -180 + rnd(k * 3.1) * 760, y = -120 + rnd(k * 7.3) * 380;
+      const r = 0.35 + rnd(k * 1.7) ** 3 * 1.3;
+      stars += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#fff8e6" opacity="${f(0.25 + rnd(k * 5.9) * 0.6)}"/>`;
+      if (r > 1.2) stars += `<path d="M${f(x - 3)} ${f(y)} H${f(x + 3)} M${f(x)} ${f(y - 3)} V${f(y + 3)}" stroke="#fff8e6" stroke-width=".35" opacity=".5"/>`;
+    }
+    // soft beams of light opening down from the peak
+    let rays = '';
+    [-46, -27, -10, 10, 27, 46].forEach((a, i) => {
+      const spread = 7 + (i % 2) * 5;
+      const toX = (deg) => CX + Math.tan((deg * Math.PI) / 180) * 340;
+      rays += `<polygon points="${CX},${APEX} ${f(toX(a - spread / 2))},380 ${f(toX(a + spread / 2))},380" fill="url(#py-ray)" opacity="${f(0.5 + (i % 3) * 0.2)}"/>`;
+    });
+    const ridge = (y, amp, seed, step) => {
+      let d = `M-200 ${y}`;
+      for (let x = -200; x <= 600; x += step) d += ` Q${f(x + step / 2)} ${f(y - amp * (0.45 + rnd(seed + x) * 0.55))} ${f(x + step)} ${f(y - amp * 0.18 * rnd(seed + x * 2))}`;
+      return d;
+    };
+    const far = ridge(318, 26, 3, 90), mid = ridge(332, 20, 11, 70);
+    return `<g mask="url(#py-bgmask)" pointer-events="none">
+      <rect x="-200" y="-140" width="800" height="520" fill="url(#py-bgsky)"/>
+      ${stars}
+      <g filter="url(#py-blur3)">${rays}</g>
+      <path d="${far} V420 H-200Z" fill="#2a2240"/><path d="${far}" fill="none" stroke="url(#py-crest)" stroke-width="1.2"/>
+      <path d="${mid} V420 H-200Z" fill="#33263a"/><path d="${mid}" fill="none" stroke="url(#py-crest)" stroke-width="1"/>
+    </g>`;
+  }
+
   function diagram(labels) {
     const tier = (id, body, rim) => `<g class="tier" data-id="${id}" role="button" tabindex="0" aria-label="${labels[id]}">${body}
       <polygon class="rim" points="${rim}" fill="none" stroke="#fffbe9" stroke-width="2"/></g>`;
     return `<svg class="mono" viewBox="0 0 400 372" role="group" aria-label="The pyramid: tap a level to climb to it">
-      <defs>${DEFS}${DEFS2}</defs>
+      <defs>${DEFS}${DEFS2}${BGDEFS}</defs>
+      ${backdrop()}
       <ellipse cx="${CX}" cy="120" rx="190" ry="150" fill="url(#py-halo)"/>
       ${ground()}
       ${tier('islam', islam(), poly(242, 336))}
