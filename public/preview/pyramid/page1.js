@@ -45,7 +45,7 @@ const mini = (k) => `<svg viewBox="0 0 30 24" aria-hidden="true">${ORDER.map((id
   const ys = [[17, 23], [10, 16], [2, 9]][i];
   const w = (y) => 15 * (y / 23) + 0.5;
   const p = i === 2 ? `15,${ys[0]} ${15 + w(ys[1])},${ys[1]} ${15 - w(ys[1])},${ys[1]}` : `${15 - w(ys[0])},${ys[0]} ${15 + w(ys[0])},${ys[0]} ${15 + w(ys[1])},${ys[1]} ${15 - w(ys[1])},${ys[1]}`;
-  return `<polygon points="${p}" fill="${i <= k ? '#f0cd86' : 'rgba(176,130,62,.35)'}"/>`;
+  return `<polygon points="${p}" fill="${i <= k ? ['#e2b67a', '#5b8bc9', '#fbe7b0'][i] : 'rgba(176,130,62,.3)'}"/>`;
 }).join('')}</svg>`;
 
 function pyramid() {
@@ -80,7 +80,7 @@ function pyramid() {
     </header>
     <div class="now" id="now"><div><span id="now-mini">${mini(0)}</span><b id="now-name">Islam</b><i id="now-plain">What you do</i></div></div>
     <div class="climbing" id="climbing"><div class="spine"><div class="fill" id="fill"></div></div>${levels}</div>
-    <section class="peak"><div class="peak-light" aria-hidden="true"></div><h2>At the peak</h2><p>Ihsan is not a grade to reach. It is to worship Allah as though you see Him, and to know that He sees you.</p><p class="fine">A tool for learning and self-reflection. Only Allah knows the state of anyone's heart.</p></section>`;
+    <section class="peak"><div class="peak-light" aria-hidden="true"></div>${PYART.peak()}<h2>At the peak</h2><p>Ihsan is not a grade to reach. It is to worship Allah as though you see Him, and to know that He sees you.</p><p class="fine">A tool for learning and self-reflection. Only Allah knows the state of anyone's heart.</p></section>`;
   $('v-py').querySelectorAll('.tier').forEach((g) => {
     const go = () => $(`lv-${g.dataset.id}`).scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
     g.addEventListener('click', go);

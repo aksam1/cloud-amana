@@ -282,5 +282,22 @@ const PYART = (() => {
       ${dune(160, 6, id === 'islam' ? 9 : id === 'iman' ? 13 : 21, '#1a1626')}`);
   }
 
-  return { diagram, strip, url: (s) => `data:image/svg+xml;utf8,${encodeURIComponent(s)}` };
+  // the end of the climb: the peak alone, in Ihsan's light-gold stone, with its one pillar
+  function peak() {
+    let c = '';
+    for (let y = 40; y < 96; y += 11) { const hw = (y - 6) * 0.62; c += `<path d="M${f(60 - hw + 2)} ${y} H${f(60 + hw - 2)}" stroke="#b7883c" stroke-width=".6" opacity=".35"/>`; }
+    return `<svg class="peak-art" viewBox="0 0 120 110" aria-hidden="true"><defs>
+      <linearGradient id="pk-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#f6dfa4"/><stop offset="1" stop-color="#dcb066"/></linearGradient>
+      <linearGradient id="pk-s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a3a10" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="pk-p" x1="0" x2="1"><stop offset="0" stop-color="#fffef6"/><stop offset=".55" stop-color="#f6dfa4"/><stop offset="1" stop-color="#d9ae62"/></linearGradient>
+      <filter id="pk-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      <path d="M60 2 L112 100 H8Z" fill="#ffe3a0" opacity=".45" filter="url(#pk-b)"/>
+      <path d="M60 6 L110 98 H10Z" fill="url(#pk-g)"/>${c}<path d="M60 6 L110 98 H10Z" fill="url(#pk-s)"/>
+      <rect x="56" y="50" width="8" height="3" fill="url(#pk-p)"/><rect x="57" y="53" width="6" height="34" fill="url(#pk-p)"/><rect x="56" y="87" width="8" height="3" fill="url(#pk-p)"/>
+      <path d="M57.6 54 V86" stroke="#fff" stroke-width=".8" opacity=".6"/>
+      <rect x="4" y="98" width="112" height="3" fill="#fffbe9"/><rect x="4" y="101" width="112" height="3" fill="#d6ab5e"/>
+    </svg>`;
+  }
+
+  return { diagram, strip, peak, url: (s) => `data:image/svg+xml;utf8,${encodeURIComponent(s)}` };
 })();
