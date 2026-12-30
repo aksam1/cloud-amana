@@ -54,7 +54,7 @@ const PYART = (() => {
 
   // a level built of stone courses: each course a little narrower than the one under it, so the edge steps like
   // laid stone; blocks with offset joints, a lit top to each ledge and a shadow under it; no blur anywhere
-  function build(id, t, b, ch, bw, tone) {
+  function build(id, t, b, ch, bw, tone, calm) {
     let rows = '', joints = '', lit = '', outline = [];
     let r = 0;
     for (let y = b; y > t + 0.5; y -= ch, r++) {
@@ -68,7 +68,8 @@ const PYART = (() => {
         if (x1 - x0 < 2) continue;
         const v = rnd(r * 31 + Math.round(x));
         if (v > 0.55) rows += `<rect x="${f(x0)}" y="${f(y0)}" width="${f(x1 - x0)}" height="${f(y - y0)}" fill="${v > 0.8 ? '#fff6e0' : '#000'}" opacity="${v > 0.8 ? tone.hi : tone.lo}"/>`;
-        if (x > CX - hw + 1) joints += `<path d="M${f(x)} ${f(y0 + 0.6)} V${f(y - 0.4)}" stroke="${tone.joint}" stroke-width=".8"/><path d="M${f(x + 0.8)} ${f(y0 + 0.6)} V${f(y - 0.4)}" stroke="#fff6dc" stroke-width=".5" opacity=".28"/>`;
+        const quiet = calm && y0 >= calm[0] && y <= calm[1] && Math.abs(x - CX) < calm[2];
+        if (x > CX - hw + 1 && !quiet) joints += `<path d="M${f(x)} ${f(y0 + 0.6)} V${f(y - 0.4)}" stroke="${tone.joint}" stroke-width=".8"/><path d="M${f(x + 0.8)} ${f(y0 + 0.6)} V${f(y - 0.4)}" stroke="#fff6dc" stroke-width=".5" opacity=".28"/>`;
       }
       lit += `<path d="M${f(CX - hw)} ${f(y0 + 0.5)} H${f(CX + hw)}" stroke="#fff4d6" stroke-width=".9" opacity="${tone.ledge}"/><path d="M${f(CX - hw)} ${f(y - 0.5)} H${f(CX + hw)}" stroke="${tone.joint}" stroke-width="1"/>`;
       // the lit left end and the shaded right end of each course
@@ -156,7 +157,7 @@ const PYART = (() => {
   // Ihsan: the smallest and brightest, gold lit from within; soft light around it, crisp stone and lattice
   function ihsan() {
     const t = 52, b = 132;
-    const s = build('ihsan', t, b, 8, 16, { hi: 0.18, lo: 0.05, joint: '#b7883c', ledge: 0.8 });
+    const s = build('ihsan', t, b, 8, 16, { hi: 0.18, lo: 0.05, joint: '#b7883c', ledge: 0.8 }, [84, 124, 46]);
     let glints = '';
     for (let k = 0; k < 6; k++) {
       const x = CX + (k - 2.5) * 14, y = b - 6;

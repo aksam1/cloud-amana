@@ -254,3 +254,6 @@ $('t-ab').addEventListener('click', () => show('ab'));
 pyramid();
 abodes();
 show(location.hash === '#abodes' ? 'ab' : 'py');
+
+// ?closeup: the pyramid alone, drawn large, for a sharp review picture (a review aid only)
+if (/[?&]closeup\b/.test(location.search)) document.documentElement.classList.add('closeup');
