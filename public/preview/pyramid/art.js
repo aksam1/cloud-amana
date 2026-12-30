@@ -245,59 +245,41 @@ const PYART = (() => {
     return `<path d="${d} V${SH} H0Z" fill="${fill}"/>`;
   };
   function strip(id) {
-    if (id === 'islam') {
-      // a sandstone arcade of five lit arches at dusk, like the pyramid's base, with the desert in front
-      let bays = '', stars = '', courses = '';
-      for (let k = 0; k < 18; k++) stars += `<circle cx="${f(rnd(k * 5) * 400)}" cy="${f(rnd(k * 9) * 34)}" r="${f(0.4 + rnd(k) * 0.7)}" fill="#fff8e0" opacity="${f(0.3 + rnd(k * 3) * 0.4)}"/>`;
-      for (let y = 66; y < 146; y += 10) courses += `<path d="M40 ${y} H360" stroke="#7a4e26" stroke-width=".7" opacity=".3"/>`;
-      for (let k = 0; k < 5; k++) {
-        const x = 80 + k * 60;
-        bays += `<rect x="${x - 7 + 2}" y="72" width="14" height="70" fill="#4a2c12" opacity=".18"/><rect x="${x - 7}" y="70" width="14" height="70" fill="url(#s-frame)"/>
-          <rect x="${x - 11}" y="66" width="22" height="5" fill="url(#s-frame)"/><rect x="${x - 11}" y="140" width="22" height="5" fill="url(#s-frame)"/>
-          <path d="M${x - 6} 71 V139" stroke="#fff4d6" stroke-width="1" opacity=".55"/>`;
-      }
-      return svgS(`<linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2348"/><stop offset=".45" stop-color="#5a3c5a"/><stop offset=".85" stop-color="#c47a52"/><stop offset="1" stop-color="#f0b06a"/></linearGradient>
-        <linearGradient id="s-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d49b"/><stop offset=".5" stop-color="#d9a868"/><stop offset="1" stop-color="#a86f3c"/></linearGradient>
-        <linearGradient id="s-side" x1="0" x2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".2"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#120802" stop-opacity=".45"/></linearGradient>
-        <linearGradient id="s-frame" x1="0" x2="1"><stop offset="0" stop-color="#fbe6b8"/><stop offset=".5" stop-color="#e2b67a"/><stop offset="1" stop-color="#9c6a38"/></linearGradient>
-        <linearGradient id="s-recess" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c160a"/><stop offset=".55" stop-color="#7a3d18"/><stop offset=".85" stop-color="#d98a3c"/><stop offset="1" stop-color="#ffd58a"/></linearGradient>`,
-        `<rect width="${SW}" height="${SH}" fill="url(#s-sky)"/>${stars}
-        <ellipse cx="200" cy="150" rx="210" ry="40" fill="#ffd79a" opacity=".35" filter="url(#s-blur)"/>
-        <rect x="40" y="58" width="320" height="92" fill="url(#s-wall)"/>${courses}
-        <rect x="34" y="50" width="332" height="5" fill="#fff0c8"/><rect x="34" y="55" width="332" height="5" fill="#b98a52"/><rect x="34" y="60" width="332" height="2" fill="#000" opacity=".3"/>
-        <rect x="40" y="58" width="320" height="92" fill="url(#s-side)"/>
-        ${bays}
-        ${dune(156, 9, 9, '#5e3828')}${dune(166, 6, 17, '#2e1a1c')}`);
+    // each level's picture is a close look at its own wall: the same carved stone, the same slim pillars and the same calm light as the pyramid, in the level's colour
+    const L = {
+      islam: { n: 5, sky: ['#0e1a2e', '#2a2446', '#5a3c54'], glow: '#ffd79a', wall: ['#f1d49b', '#d9a868', '#a86f3c'], joint: '#7a4e26', pil: ['#f7e0b0', '#e2b67a', '#b98650'], shade: '#4a2c12', ledge: ['#fff0c8', '#b98a52'] },
+      iman: { n: 6, sky: ['#0b1428', '#14244a', '#22386a'], glow: '#ffe3a8', wall: ['#4a78b8', '#2f5694', '#1a3466'], joint: '#14295a', pil: ['#9dbbe8', '#5b8bc9', '#2e5594'], shade: '#0c1d44', ledge: ['#f4dcaa', '#b98a52'] },
+      ihsan: { n: 1, sky: ['#0e1a2e', '#3a3050', '#9a7a62'], glow: '#ffdf9a', wall: ['#fff6dc', '#f6dfa4', '#dcb066'], joint: '#b7883c', pil: ['#fffef6', '#f6dfa4', '#d9ae62'], shade: '#8a6224', ledge: ['#fffbe9', '#d6ab5e'] },
+    }[id];
+    const top = 54, bot = 150, x0 = 30, x1 = 370;
+    let stars = '';
+    for (let k = 0; k < 22; k++) stars += `<circle cx="${f(rnd(k * 5 + 1) * 400)}" cy="${f(rnd(k * 9 + 2) * 40)}" r="${f(0.4 + rnd(k) * 0.7)}" fill="#fff8e0" opacity="${f(0.25 + rnd(k * 3) * 0.4)}"/>`;
+    let courses = '';
+    for (let y = top + 12, r = 0; y < bot; y += 12, r++) {
+      courses += `<path d="M${x0} ${y} H${x1}" stroke="${L.joint}" stroke-width=".7" opacity=".3"/>`;
+      for (let x = x0 + (r % 2 ? 18 : 36); x < x1; x += 36) courses += `<path d="M${x} ${y - 12} V${y}" stroke="${L.joint}" stroke-width=".6" opacity=".22"/>`;
     }
-    if (id === 'iman') {
-      let stars = '';
-      for (let k = 0; k < 40; k++) stars += `<circle cx="${f(rnd(k * 3) * 400)}" cy="${f(rnd(k * 7) * 70)}" r="${f(0.4 + rnd(k) * 0.9)}" fill="#fff8e0" opacity="${f(0.4 + rnd(k * 5) * 0.5)}"/>`;
-      let lamps = '';
-      for (let k = 0; k < 6; k++) {
-        const x = 70 + k * 52;
-        lamps += `<path d="M${x - 18} 150 V98 Q${x - 18} 76 ${x} 70 Q${x + 18} 76 ${x + 18} 98 V150Z" fill="#0c1b3a" stroke="#d9ad62" stroke-width="1.4"/>
-          <line x1="${x}" y1="72" x2="${x}" y2="96" stroke="#d9ad62" stroke-width=".8"/>
-          <circle cx="${x}" cy="106" r="16" fill="#ffd27a" opacity=".55" filter="url(#s-blur)"/>
-          <path d="M${x - 6} 102 Q${x} 92 ${x + 6} 102 L${x + 4} 114 H${x - 4}Z" fill="#fff1c4" filter="url(#s-glow)"/>`;
-      }
-      return svgS(`<linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1834"/><stop offset=".7" stop-color="#1c3a72"/><stop offset="1" stop-color="#2d5594"/></linearGradient>`,
-        `<rect width="${SW}" height="${SH}" fill="url(#s-sky)"/>${stars}
-        <path d="M318 26 a14 14 0 1 0 10 24 a11 11 0 1 1 -10 -24Z" fill="#fbe7b0" opacity=".9" filter="url(#s-glow)"/>
-        <rect x="0" y="62" width="400" height="8" fill="#c89545" opacity=".85"/>
-        ${lamps}
-        <rect x="0" y="150" width="400" height="20" fill="#0a1530"/><rect x="0" y="150" width="400" height="1.5" fill="#e9c37c" opacity=".6"/>
-        <ellipse cx="200" cy="152" rx="200" ry="10" fill="#ffd27a" opacity=".2" filter="url(#s-blur)"/>`);
+    let pil = '';
+    const gap = L.n === 1 ? 0 : (x1 - x0 - 60) / (L.n - 1), w = L.n === 1 ? 14 : L.n === 6 ? 12 : 14;
+    for (let k = 0; k < L.n; k++) {
+      const x = L.n === 1 ? 200 : x0 + 30 + k * gap, cw = w * 1.6, ch = 5, pt = top + 16, pb = bot - 2;
+      pil += `<rect x="${f(x - w / 2 + 3)}" y="${pt + ch}" width="${w}" height="${pb - pt - 2 * ch}" fill="${L.shade}" opacity=".2"/>
+        <rect x="${f(x - w / 2)}" y="${pt + ch}" width="${w}" height="${pb - pt - 2 * ch}" fill="url(#s-pil)"/>
+        <rect x="${f(x - cw / 2)}" y="${pt}" width="${f(cw)}" height="${ch}" fill="url(#s-pil)"/><rect x="${f(x - cw / 2)}" y="${pt + ch}" width="${f(cw)}" height="1" fill="${L.shade}" opacity=".25"/>
+        <rect x="${f(x - cw / 2)}" y="${pb - ch}" width="${f(cw)}" height="${ch}" fill="url(#s-pil)"/>
+        <path d="M${f(x - w / 2 + 1)} ${pt + ch + 1} V${pb - ch - 1}" stroke="#fff4d6" stroke-width="1" opacity=".55"/>`;
     }
-    // ihsan: an arch of light opening onto brightness, mist below; the light is the morning's, nothing stands in it
-    return svgS(`<linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b86a"/><stop offset=".5" stop-color="#fbe2a8"/><stop offset="1" stop-color="#fff6dc"/></linearGradient><radialGradient id="s-in" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fffef6"/><stop offset=".6" stop-color="#fff0c4"/><stop offset="1" stop-color="#f4cf86"/></radialGradient><pattern id="s-star" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9 2 11 7 16 9 11 11 9 16 7 11 2 9 7 7Z" fill="none" stroke="#a87228" stroke-width=".8" opacity=".5"/></pattern>`,
-      `<rect width="${SW}" height="${SH}" fill="url(#s-sky)"/>
-      <rect width="${SW}" height="${SH}" fill="url(#s-star)" opacity=".7"/>
-      <path d="M0 0 H400 V170 H0Z M150 170 V86 Q150 40 200 26 Q250 40 250 86 V170Z" fill="#b27a34" fill-rule="evenodd" opacity=".55"/>
-      <path d="M150 170 V86 Q150 40 200 26 Q250 40 250 86 V170Z" fill="url(#s-in)"/>
-      <path d="M150 170 V86 Q150 40 200 26 Q250 40 250 86 V170" fill="none" stroke="#fffbe9" stroke-width="3" filter="url(#s-glow)"/>
-      <path d="M138 170 V84 Q138 32 200 16 Q262 32 262 84 V170" fill="none" stroke="#fff3cf" stroke-width="1.5" opacity=".6"/>
-      <ellipse cx="200" cy="120" rx="80" ry="60" fill="#ffffff" opacity=".55" filter="url(#s-blur)"/>
-      <path d="M0 150 Q100 138 200 146 T400 142 V170 H0Z" fill="#fff6dc" opacity=".8" filter="url(#s-blur)"/>`);
+    const g3 = (gid, c, v) => `<linearGradient id="${gid}" ${v ? 'x1="0" y1="0" x2="0" y2="1"' : 'x1="0" x2="1"'}><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
+    return svgS(`${g3('s-sky', L.sky, 1)}${g3('s-wall', L.wall, 1)}${g3('s-pil', L.pil, 0)}
+      <linearGradient id="s-side" x1="0" x2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".18"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a0602" stop-opacity=".4"/></linearGradient>`,
+      `<rect width="${SW}" height="${SH}" fill="url(#s-sky)"/>${stars}
+      <ellipse cx="200" cy="${top + 10}" rx="${id === 'ihsan' ? 200 : 170}" ry="${id === 'ihsan' ? 60 : 40}" fill="${L.glow}" opacity="${id === 'ihsan' ? 0.3 : 0.16}" filter="url(#s-blur)"/>
+      <rect x="${x0}" y="${top}" width="${x1 - x0}" height="${bot - top}" fill="url(#s-wall)"/>${courses}
+      <rect x="${x0}" y="${top}" width="${x1 - x0}" height="${bot - top}" fill="url(#s-side)"/>
+      <rect x="${x0 - 6}" y="${top - 8}" width="${x1 - x0 + 12}" height="4" fill="${L.ledge[0]}"/><rect x="${x0 - 6}" y="${top - 4}" width="${x1 - x0 + 12}" height="4" fill="${L.ledge[1]}"/><rect x="${x0 - 6}" y="${top}" width="${x1 - x0 + 12}" height="2.5" fill="#000" opacity=".3"/>
+      ${pil}
+      <rect x="${x0 - 6}" y="${bot}" width="${x1 - x0 + 12}" height="4" fill="${L.ledge[0]}"/><rect x="${x0 - 6}" y="${bot + 4}" width="${x1 - x0 + 12}" height="4" fill="${L.ledge[1]}"/>
+      ${dune(160, 6, id === 'islam' ? 9 : id === 'iman' ? 13 : 21, '#1a1626')}`);
   }
 
   return { diagram, strip, url: (s) => `data:image/svg+xml;utf8,${encodeURIComponent(s)}` };
