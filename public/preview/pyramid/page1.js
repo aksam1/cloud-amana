@@ -52,17 +52,18 @@ function pyramid() {
   const branch = '<svg class="branch" viewBox="0 0 26 46" aria-hidden="true"><path d="M2 23 C 10 23, 14 10, 26 10"/></svg>';
   const levels = ORDER.map((id, k) => {
     const l = L[id];
-    return `<div class="level" id="lv-${id}" data-k="${k}">
+    return `<div class="level lv-${id}" id="lv-${id}" data-k="${k}">
       <div class="chop" aria-hidden="true">${k + 1}</div>
       <div class="step">Level ${k + 1} of 3 · ${l.units.length} lessons</div>
       <h2>${esc(l.title)}</h2>
       <p class="plain">${esc(PLAIN[id])}</p>
+      <img class="strip" src="${PYART.url(PYART.strip(id))}" alt="" width="400" height="170">
       <div class="plate jibril"><div class="in">
         ${k === 0 ? `<p class="ctx">${esc(PY.context.replace(/ Asked about excellence \(ihsan\), he said:/, ' Each level is one of his answers.'))}</p>` : ''}
         <blockquote>“${esc(l.hadith)}”</blockquote><span class="cite">The Prophet ﷺ, answering Jibril. Sahih Muslim 8</span>
       </div></div>
     </div>
-    ${l.units.map((u, i) => `<div class="ev"><span class="seal" aria-hidden="true"></span><div class="card">${branch}
+    ${l.units.map((u, i) => `<div class="ev ev-${id}"><span class="seal" aria-hidden="true"></span><div class="card">${branch}
       <a class="plate lesson" href="${SITE}unit/${u.id}"><div class="in"><span class="num">${esc(l.title)} · lesson ${i + 1} of ${l.units.length}</span>
         <h3>${esc(u.title)}<small>${esc(u.en)}</small></h3><p>${esc(u.brief)}</p><span class="go">Open the lesson</span></div></a>
     </div></div>`).join('')}`;
@@ -79,7 +80,7 @@ function pyramid() {
     </header>
     <div class="now" id="now"><div><span id="now-mini">${mini(0)}</span><b id="now-name">Islam</b><i id="now-plain">What you do</i></div></div>
     <div class="climbing" id="climbing"><div class="spine"><div class="fill" id="fill"></div></div>${levels}</div>
-    <section class="peak"><h2>At the peak</h2><p>Ihsan is not a grade to reach. It is to worship Allah as though you see Him, and to know that He sees you.</p><p class="fine">A tool for learning and self-reflection. Only Allah knows the state of anyone's heart.</p></section>`;
+    <section class="peak"><div class="peak-light" aria-hidden="true"></div><h2>At the peak</h2><p>Ihsan is not a grade to reach. It is to worship Allah as though you see Him, and to know that He sees you.</p><p class="fine">A tool for learning and self-reflection. Only Allah knows the state of anyone's heart.</p></section>`;
   $('v-py').querySelectorAll('.tier').forEach((g) => {
     const go = () => $(`lv-${g.dataset.id}`).scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
     g.addEventListener('click', go);
