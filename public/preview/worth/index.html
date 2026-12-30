@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A mirror for your deeds</title>
+<meta name="claude:search" content="A prototype self-reflection quiz, A mirror for your deeds: 30 short questions, character first and faith last, each answer weighed by a Quran verse or sahih hadith, with source-stated rewards shown as facts.">
+<style>
+/* Amanah's tokens: lapis night, bronze, verdigris for what He loves, lacquer red for what He dislikes, ivory. */
+:root{color-scheme:dark;--lapis:#0e1a2e;--deep:#0a1322;--bronze:#b0823e;--gold:#f0cd86;--verdi:#5fa391;--lacquer:#c0473a;--ivory:#efe6d2;--soft:rgba(239,230,210,.72)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:radial-gradient(120% 60% at 50% 0%,#1d2c4a,var(--lapis) 60%,var(--deep));color:var(--ivory);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,.num,.part{font-family:Marcellus,serif;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 120px}
+.view[hidden]{display:none}
+/* the start */
+.start{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.start h1{margin:0;font-size:clamp(40px,11vw,64px);line-height:.98;color:#fbf3dd}
+.start p{margin:0;color:var(--soft);font-size:20px;max-width:32ch}
+.tracks{display:grid;gap:10px;margin-top:10px}
+.track{text-align:left;padding:16px 18px;border-radius:2px 16px 2px 16px;background:linear-gradient(170deg,#2a2018,#150f0b);border:1px solid rgba(176,130,62,.5);box-shadow:0 14px 30px -14px #000}
+.track b{display:block;font:400 22px Marcellus,serif;color:#fbf3dd}
+.track span{color:var(--soft);font-size:17px}
+.track:hover{border-color:var(--gold)}
+.fine{font-size:15px;font-style:italic;color:rgba(239,230,210,.5)}
+/* the count, always in view: the memorable thing on the page */
+.meter{position:sticky;top:0;z-index:4;margin:0 -18px;padding:12px 18px 10px;background:linear-gradient(var(--lapis) 70%,transparent)}
+.meter .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.part{font-size:16px;color:var(--bronze)}
+.of{font-size:15px;font-style:italic;color:var(--soft)}
+.num{font-size:clamp(54px,17vw,88px);line-height:1;color:#fbf3dd;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-shadow:0 2px 24px rgba(240,205,134,.25)}
+.num small{font:italic 500 18px "Cormorant Garamond",serif;color:var(--soft);margin-left:6px;letter-spacing:0}
+.ticks{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;margin-top:8px}
+.ticks i{height:4px;border-radius:2px;background:rgba(239,230,210,.14)}
+.ticks i.done{background:var(--bronze)}
+.ticks i.now{background:var(--gold)}
+.pop{position:absolute;right:18px;top:40px;font:400 30px Marcellus,serif;opacity:0;pointer-events:none}
+.pop.go{animation:pop 1.1s ease-out}
+@keyframes pop{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.plus{color:var(--verdi)}.minus{color:var(--lacquer)}.zero{color:var(--soft)}
+/* one question at a time */
+.q{margin-top:18px}
+.q h2{margin:0 0 14px;font-size:clamp(25px,7vw,32px);line-height:1.15;color:#fbf3dd}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:15px 16px;min-height:56px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(239,230,210,.2);font-size:19px;font-weight:600;transition:border-color .2s,background .2s}
+.opt:hover{border-color:rgba(240,205,134,.6)}
+.opt.picked{background:rgba(240,205,134,.12);border-color:var(--gold)}
+.opt.dim{opacity:.45}
+/* after an answer: what it counts, why, and what the world's Muslims say */
+.why{margin-top:16px;padding:16px 16px 12px;border-radius:2px 16px 2px 16px;background:linear-gradient(170deg,#2a2018,#150f0b);border:1px solid rgba(176,130,62,.45);animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.verdict{font:400 19px Marcellus,serif}
+.why p{margin:6px 0 0;color:var(--soft)}
+.src{font-size:15px;font-style:italic;color:var(--bronze)}
+.ayah{margin:10px 0 0;padding:8px 0 8px 12px;border-left:3px solid var(--verdi);font-size:18px;font-style:italic;color:#fbf3dd}
+.ayah cite{display:block;font-size:14px;font-style:normal;color:var(--soft);margin-top:4px}
+.weigh{font-size:15.5px;color:var(--gold)!important}
+.fact{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(95,163,145,.12);border:1px solid rgba(95,163,145,.35);font-size:17px;color:var(--ivory)}
+.fact b{color:var(--verdi);font-weight:600}
+.fact cite{display:block;margin-top:4px;font-size:14px;font-style:italic;color:var(--soft)}
+.stat{margin-top:12px;padding-top:12px;border-top:1px solid rgba(176,130,62,.3)}
+.stat .bar{height:10px;border-radius:5px;background:rgba(239,230,210,.12);overflow:hidden;margin:6px 0 4px}
+.stat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bronze),var(--gold));border-radius:5px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.stat b{font:400 24px Marcellus,serif;color:#fbf3dd}
+.stat span{color:var(--soft)}
+.stat small{display:block;font-size:14px;font-style:italic;color:rgba(239,230,210,.55)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.btn.go{min-height:56px;padding:0 34px;font-size:20px}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(#f6dca2,#c99a4a);color:#24170b;font-weight:700;font-size:18px}
+.ghost{min-height:48px;padding:0 4px;background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:17px}
+/* a part finished */
+.break{margin-top:28px;text-align:center}
+.break h2{font-size:34px;margin:0;color:#fbf3dd}
+.break p{color:var(--soft)}
+.break .nav{justify-content:center;flex-wrap:wrap}
+/* the record: every answer leaves a line, like a receipt that keeps growing */
+.record{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#150f0b;border-top:1px solid rgba(176,130,62,.5);box-shadow:0 -10px 30px #0008}
+.record button.head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;min-height:52px;background:none;border:0;text-align:left;max-width:560px;margin:0 auto}
+.record .last{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.record .tog{font:400 14px Marcellus,serif;color:var(--bronze);flex:none}
+.lines{max-height:0;overflow:auto;transition:max-height .4s;max-width:560px;margin:0 auto;padding:0 18px}
+.record.open .lines{max-height:55svh;padding-bottom:14px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(239,230,210,.15);font-size:17px}
+.line em{font-style:normal;font-family:Marcellus,serif;flex:none}
+/* the result */
+.res{text-align:center;margin-top:8px}
+.res .num{font-size:clamp(70px,24vw,120px)}
+.stamp{display:inline-block;margin-top:10px;padding:4px 16px;border:2px solid var(--lacquer);color:var(--lacquer);font:400 20px Marcellus,serif;transform:rotate(-4deg);border-radius:4px}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 6px}
+.tally div{padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(239,230,210,.15)}
+.tally b{display:block;font:400 28px Marcellus,serif}
+.tally span{font-size:14px;color:var(--soft);line-height:1.2;display:block}
+.story{margin-top:20px;text-align:left;padding:16px;border-radius:2px 16px 2px 16px;background:linear-gradient(170deg,#1f3a33,#10201c);border:1px solid rgba(95,163,145,.5)}
+.story h2{margin:2px 0 4px;font-size:24px;color:#fbf3dd}
+.story a{color:var(--gold);font-weight:700}
+.sections{margin-top:20px;text-align:left}
+.sec{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(239,230,210,.12);font-size:19px}
+.sec em{font-style:normal;font-family:Marcellus,serif}
+.note{margin-top:18px;font-size:15px;font-style:italic;color:rgba(239,230,210,.55)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="page1.js"></script>
+<style>
+html.framed body{margin:0;min-height:100svh;background:radial-gradient(80% 60% at 50% 40%,#1d2c4a,#070b14)!important;overflow:hidden}
+.phone-stage{min-height:100svh;display:grid;place-items:center;align-content:center;gap:14px;padding:20px}
+.phone{width:390px;height:min(844px,calc(100svh - 110px));border-radius:46px;border:11px solid #17171c;box-shadow:0 0 0 2px #3a3a44,0 40px 80px #000c;overflow:hidden;background:#0e1a2e}
+.phone iframe{display:block;width:100%;height:100%;border:0}
+.phone-full{justify-self:end;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(176,130,62,.6);background:rgba(14,26,46,.8);color:#efe6d2;font:600 17px "Cormorant Garamond",Georgia,serif;cursor:pointer}
+.phone-note{margin:0;color:rgba(239,230,210,.55);font:italic 500 15px "Cormorant Garamond",Georgia,serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="view start" id="v-start">
+    <h1>A mirror for your deeds</h1>
+    <p>Not your money or your looks. Thirty quick questions, each one weighed by a verse or a sahih saying. A score to reflect on: only Allah knows what any deed is worth.</p>
+    <div><button class="btn go" type="button" id="go">Begin</button></div>
+    <p class="fine">About three minutes. Your answers stay on this device. An estimate from your own words, never Allah's verdict.</p>
+  </section>
+
+  <section class="view" id="v-quiz" hidden>
+    <div class="meter">
+      <div class="top"><span class="part" id="part">Your reflection score</span><span class="of" id="of">1 of 30</span></div>
+      <div class="num" id="num">0<small>points</small></div>
+      <div class="ticks" id="ticks"></div>
+      <span class="pop" id="pop"></span>
+    </div>
+    <div id="stage"></div>
+  </section>
+
+  <section class="view" id="v-result" hidden></section>
+</div>
+
+<div class="record" id="record" hidden>
+  <button class="head" type="button" aria-expanded="false" id="rechead"><span class="last" id="last">Nothing counted yet</span><span class="tog" id="tog">The record</span></button>
+  <div class="lines" id="lines"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="page2.js"></script>
+</body>
+</html>
