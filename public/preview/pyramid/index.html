@@ -52,7 +52,7 @@ body.ab .dunes{opacity:0}
 .tier.on .rim{opacity:1}
 .tier .rim{opacity:0;transition:opacity .35s}
 .tier text{pointer-events:none}
-.hint{margin:4px 0 0;font:italic 500 16px "Cormorant Garamond",serif;color:var(--faint)}
+.hint{position:relative;margin:4px 0 0;font:italic 500 16px "Cormorant Garamond",serif;color:var(--faint)}
 .climb{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 0;color:var(--gold);font-size:18px;font-weight:600;text-decoration:none;min-height:44px}
 .climb span{display:block;width:3px;height:48px;background:linear-gradient(var(--bronze),transparent);border-radius:3px;animation:grow 2.4s ease-in-out infinite;transform-origin:top}
 @keyframes grow{0%{transform:scaleY(.2)}60%,100%{transform:scaleY(1)}}
@@ -162,7 +162,7 @@ body.ab .dunes{opacity:0}
 .py-light-sub{fill:#dce7f8;stroke:rgba(8,20,48,.5);stroke-width:2px}
 .mono{width:min(100%,470px);margin-top:4px}
 .closeup body{overflow:hidden}.closeup .tour-strip,.closeup .tour-foot,.closeup .hero>:not(.mono),.closeup .now,.closeup .dunes{display:none!important}.closeup .mono{width:1000px;max-width:none;margin:0 auto}
-.artnote{margin:2px auto 0;max-width:34ch;font:italic 500 15px "Cormorant Garamond",Georgia,serif;color:var(--faint)}
+.artnote{position:relative;margin:2px auto 0;max-width:34ch;font:italic 500 15px "Cormorant Garamond",Georgia,serif;color:var(--faint)}
 .tier:hover polygon:first-of-type,.tier.on polygon:first-of-type{filter:brightness(1.08)}
 .now{position:fixed;left:0;right:0;top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
 </style>

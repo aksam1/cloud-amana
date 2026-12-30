@@ -201,7 +201,8 @@ const PYART = (() => {
   // and fading out at every edge so it melts into the page; scenery only
   const BGDEFS = `
 <radialGradient id="py-bgfade" gradientUnits="userSpaceOnUse" cx="200" cy="210" r="300"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-<mask id="py-bgmask" maskUnits="userSpaceOnUse" x="-200" y="-140" width="800" height="560"><rect x="-200" y="-140" width="800" height="560" fill="url(#py-bgfade)"/></mask>
+<linearGradient id="py-bgbottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="py-bgmask" maskUnits="userSpaceOnUse" x="-200" y="-140" width="800" height="512"><rect x="-200" y="-140" width="800" height="512" fill="url(#py-bgfade)"/><rect x="-200" y="326" width="800" height="47" fill="url(#py-bgbottom)"/></mask>
 <linearGradient id="py-bgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1830" stop-opacity="0"/><stop offset=".55" stop-color="#1c2446"/><stop offset=".85" stop-color="#3a2f4e"/><stop offset="1" stop-color="#4a3648"/></linearGradient>
 <linearGradient id="py-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".13"/><stop offset=".8" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient>
 <linearGradient id="py-crest" x1="0" x2="1"><stop offset="0" stop-color="#f3c78a" stop-opacity="0"/><stop offset=".5" stop-color="#f3c78a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c78a" stop-opacity="0"/></linearGradient>
@@ -228,11 +229,11 @@ const PYART = (() => {
     };
     const far = ridge(318, 26, 3, 90), mid = ridge(332, 20, 11, 70);
     return `<g mask="url(#py-bgmask)" pointer-events="none">
-      <rect x="-200" y="-140" width="800" height="520" fill="url(#py-bgsky)"/>
+      <rect x="-200" y="-140" width="800" height="512" fill="url(#py-bgsky)"/>
       ${stars}
       <g filter="url(#py-blur3)">${rays}</g>
-      <path d="${far} V420 H-200Z" fill="#2a2240"/><path d="${far}" fill="none" stroke="url(#py-crest)" stroke-width="1.2"/>
-      <path d="${mid} V420 H-200Z" fill="#33263a"/><path d="${mid}" fill="none" stroke="url(#py-crest)" stroke-width="1"/>
+      <path d="${far} V372 H-200Z" fill="#2a2240"/><path d="${far}" fill="none" stroke="url(#py-crest)" stroke-width="1.2"/>
+      <path d="${mid} V372 H-200Z" fill="#33263a"/><path d="${mid}" fill="none" stroke="url(#py-crest)" stroke-width="1"/>
     </g>`;
   }
 
