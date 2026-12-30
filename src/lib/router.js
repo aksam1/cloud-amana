@@ -1,7 +1,7 @@
 // Hash routes: #/ (the start screen) · #/pyramid (the pyramid: #/pyramid/placement|result|progress, #/unit/:id?step=)
 // · #/stories (back into the story where the reader left it) · #/story (the story in order; #/chronicle, the old
 // title page's address, opens it too)
-// · #/explore (the other ways in) · #/worth[/quiz/:part | /result | /why/:question | /how] (what are you worth?) · #/map?arrive=&from= · #/scene/:id (?beat=n opens at a moment, &still holds it,
+// · #/timeline (the story of time: every event on one scroll) · #/explore (the other ways in) · #/worth[/quiz/:part | /result | /why/:question | /how] (what are you worth?) · #/map?arrive=&from= · #/scene/:id (?beat=n opens at a moment, &still holds it,
 // &t=0.5 holds it halfway through its timed motions)
 // · #/lesson/:chapter/:part?then=<route> (the lesson after a part; ?then is where it continues)
 // · #/begin (choose a view; a new visitor then sees how Amanah works, and with the guide closed: where to start)
@@ -22,6 +22,8 @@ function parse(hash) {
   if (parts[0] === 'stories') return { name: 'stories', query, key: 'stories' };
   // the story in order (#/story: every chapter, part, scene and lesson) and the other ways in (#/explore)
   if (parts[0] === 'story') return { name: 'story', query, key: 'story' };
+  // the whole story as one scroll, from the first light to the Last Day (Timeline.jsx)
+  if (parts[0] === 'timeline') return { name: 'timeline', query, key: 'timeline' };
   if (parts[0] === 'explore') return { name: 'explore', query, key: 'explore' };
   if (parts[0] === 'chronicle') return { name: 'story', query, key: 'story' };
   if (parts[0] === 'pyramid') return { name: 'pyramid', view: parts[1] || 'landing', query, key: `pyramid:${parts[1] || ''}:${query.again ?? ''}` };

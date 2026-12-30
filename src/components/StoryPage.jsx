@@ -74,6 +74,21 @@ export default function StoryPage() {
       {!guided && started && !all && <p className="mt-2 font-body text-[1.02rem] italic text-ivory/65">{whereInStory(up)}</p>}
       <ResumeGuide className="-ml-3 mt-2 self-start" />
       <Unveiled className="mt-5" />
+      <a
+        href="#/timeline"
+        onClick={(e) => {
+          e.preventDefault();
+          go('/timeline');
+        }}
+        className="mt-5 flex min-h-[60px] items-center gap-3 rounded-xl border border-gold/35 bg-black/25 px-4 py-3 text-left hover:border-gold/60"
+      >
+        <Icon name="map" className="h-5 w-5 shrink-0 text-gold" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-[1.05rem] font-semibold text-gold-hi">The story of time</span>
+          <span className="block font-body text-[1rem] italic leading-snug text-ivory/70">Every age and prophet on one scroll, oldest first.</span>
+        </span>
+        <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold/80" />
+      </a>
 
       <ol className="mt-6 grid gap-2" aria-label="Every step, in order">
         <Fold

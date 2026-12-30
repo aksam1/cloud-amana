@@ -1,0 +1,466 @@
+/* #/timeline (Timeline.jsx). Lapis night, bronze, verdigris and a lacquer seal; the page's age sets --tone. */
+.tl-page {
+  --bronze: #b0823e;
+  --verdi: #4e8c7e;
+  --lacquer: #8e2b23;
+  --lapis: #0e1a2e;
+  --soft: rgba(239, 230, 210, 0.74);
+  --x: 22px;
+  --reach: 20px;
+  position: relative;
+  color: #efe6d2;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.tl-page::before {
+  content: '';
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 45vh;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--tone) 40%, transparent));
+  transition: background 1.4s;
+}
+.tl-page h1,
+.tl-page h2,
+.tl-page h3,
+.tl-carve {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+/* the first screen */
+.tl-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 8px;
+}
+.tl-shot {
+  position: relative;
+  margin: 0 -20px;
+  height: 42svh;
+  min-height: 240px;
+  overflow: hidden;
+}
+.tl-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.tl-shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(10, 14, 30, 0) 50%, #0e1530);
+}
+.tl-hero h1 {
+  margin: -56px 0 0;
+  position: relative;
+  font-size: clamp(40px, 12vw, 76px);
+  line-height: 0.95;
+  color: #fbf3dd;
+  text-shadow: 0 3px 30px #000;
+}
+.tl-hero p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 19px;
+  max-width: 30ch;
+}
+.tl-ages {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: relative;
+}
+.tl-ages::before {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 13px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4a63a8, #5f8c4f, #b0823e, #4e8c7e, #a8473a);
+}
+.tl-ages a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 60px;
+  text-decoration: none;
+  color: #efe6d2;
+  font: 500 15px/1.15 var(--font-body);
+  text-align: center;
+}
+.tl-ages a i {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 4px solid #0e1530;
+  box-shadow: 0 0 0 1px #fff4, 0 4px 10px #000a;
+}
+.tl-ages small {
+  font: italic 500 14px var(--font-body);
+  color: var(--soft);
+}
+
+/* where you are: the age and the date, held at the top while the timeline passes */
+.tl-now {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.tl-now.on {
+  opacity: 1;
+}
+.tl-now div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 16px;
+  border-radius: 6px;
+  background: rgba(14, 26, 46, 0.9);
+  border: 1px solid rgba(176, 130, 62, 0.55);
+  backdrop-filter: blur(8px);
+}
+.tl-now b {
+  font: 600 15px var(--font-body);
+  color: var(--bronze);
+}
+.tl-now i {
+  font-style: normal;
+  font-size: 17px;
+}
+
+/* the spine: bronze, filling with gold as the reader goes */
+.tl-line {
+  position: relative;
+  padding: 2vh 0 16vh;
+}
+.tl-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 8px;
+  margin-left: -4px;
+  border-radius: 4px;
+  background: linear-gradient(#4a63a8 0 6%, #5f8c4f 6% 14%, #b0823e 14% 82%, #4e8c7e 82% 91%, #a8473a 91%);
+  opacity: 0.85;
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.22), inset -2px 0 0 rgba(0, 0, 0, 0.45), 0 0 0 1px #0008;
+}
+.tl-fill {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #7a5524, #f0cd86 50%, #7a5524);
+  box-shadow: 0 0 16px #f0cd8666;
+}
+
+/* each age opens with a band and a lacquer seal on the spine */
+.tl-age {
+  position: relative;
+  margin: 10vh 0 7vh;
+  padding-left: calc(var(--x) * 2 + 8px);
+}
+.tl-chop {
+  position: absolute;
+  left: var(--x);
+  top: 2px;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  border-radius: 6px;
+  background: var(--lacquer);
+  box-shadow: inset 0 0 0 2px #c0473a, 0 0 0 3px #0e1530;
+  display: grid;
+  place-items: center;
+}
+.tl-chop svg {
+  width: 22px;
+  height: 22px;
+}
+.tl-age h2 {
+  margin: 0;
+  font-size: clamp(28px, 8vw, 48px);
+  line-height: 1.05;
+  color: #fbf3dd;
+}
+.tl-age p {
+  margin: 8px 0 0;
+  font-style: italic;
+  color: var(--soft);
+  font-size: 19px;
+}
+
+/* an event: its seal on the spine, a branch, and a lacquered card */
+.tl-ev {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--x) * 2) minmax(0, 1fr);
+  align-items: center;
+  margin: 0 0 11vh;
+}
+.tl-seal {
+  grid-column: 1;
+  justify-self: center;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6b4a24, #1d150c 70%);
+  border: 3px solid var(--bronze);
+  box-shadow: 0 3px 6px #000a;
+  transition: background 0.5s, box-shadow 0.5s, transform 0.5s;
+}
+.tl-ev.seen .tl-seal {
+  background: radial-gradient(circle at 35% 30%, #f6dca2, #b0823e 55%, #6b4a24);
+}
+.tl-ev.on .tl-seal {
+  background: #f0cd86;
+  transform: scale(1.3);
+  box-shadow: 0 0 0 4px rgba(240, 205, 134, 0.25), 0 0 20px #f0cd86;
+}
+.tl-card {
+  grid-column: 2;
+  position: relative;
+  max-width: 520px;
+  opacity: 0.4;
+  transform: translateY(22px) scale(0.94);
+  transform-origin: left center;
+  transition: opacity 0.8s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tl-ev.seen .tl-card {
+  opacity: 0.8;
+  transform: scale(0.97);
+}
+.tl-ev.on .tl-card {
+  opacity: 1;
+  transform: none;
+}
+.tl-branch {
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--reach) - 2px);
+  width: calc(var(--reach) + 4px);
+  height: 46px;
+  margin-top: -23px;
+  overflow: visible;
+}
+.tl-branch path {
+  fill: none;
+  stroke: var(--bronze);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+  transition: stroke-dashoffset 1s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tl-branch .leaf {
+  fill: var(--verdi);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0.4s 0.7s;
+}
+.tl-ev.seen .tl-branch path {
+  stroke-dashoffset: 0;
+}
+.tl-ev.seen .tl-branch .leaf {
+  opacity: 1;
+}
+.tl-plate {
+  position: relative;
+  background: linear-gradient(170deg, #2a2018, #150f0b 60%);
+  border-radius: 2px 18px 2px 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 0 rgba(240, 205, 134, 0.18) inset, 0 0 0 1px rgba(176, 130, 62, 0.45) inset, 0 10px 20px -8px #000c, 0 36px 60px -24px #000;
+}
+.tl-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--verdi), var(--bronze));
+  z-index: 1;
+}
+.tl-frame {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+.tl-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -40px 40px -20px #150f0b, inset 0 0 60px #0006;
+}
+.tl-pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tl-chip {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(21, 15, 11, 0.85);
+  border: 1px solid rgba(176, 130, 62, 0.6);
+  font: italic 600 15px var(--font-body);
+  color: #f0cd86;
+}
+.tl-body {
+  padding: 12px 18px 10px;
+}
+.tl-ev h3 {
+  margin: 2px 0 0;
+  font-size: clamp(20px, 5.6vw, 26px);
+  line-height: 1.15;
+  color: #fbf3dd;
+}
+.tl-ev p {
+  margin: 6px 0 0;
+  color: var(--soft);
+}
+.tl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 2px;
+}
+.tl-row button,
+.tl-row a {
+  font: 600 17px var(--font-body);
+  background: none;
+  border: 0;
+  color: var(--bronze);
+  padding: 10px 0;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(176, 130, 62, 0.45);
+  text-underline-offset: 5px;
+}
+.tl-carve {
+  display: none;
+}
+.tl-end {
+  text-align: center;
+  padding: 2vh 0 6vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.tl-end h2 {
+  font-size: clamp(26px, 7vw, 40px);
+  margin: 0;
+  color: #fbf3dd;
+  line-height: 1.1;
+}
+.tl-end p {
+  margin: 0;
+  color: var(--soft);
+}
+
+/* wide screens: the spine stands in the middle and the cards hang on both sides, the date carved opposite */
+@media (min-width: 820px) {
+  .tl-page {
+    --x: 50%;
+    --reach: 44px;
+  }
+  .tl-age {
+    padding: 56px 0 0;
+    text-align: center;
+  }
+  .tl-ev {
+    grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+    margin-bottom: 8vh;
+  }
+  .tl-seal {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .tl-card {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    width: 100%;
+  }
+  .tl-ev.l .tl-card {
+    grid-column: 1;
+    justify-self: end;
+    transform-origin: right center;
+  }
+  .tl-ev.l .tl-branch {
+    left: auto;
+    right: calc(-1 * var(--reach) - 2px);
+    transform: scaleX(-1);
+  }
+  .tl-carve {
+    display: block;
+    grid-row: 1;
+    font-size: 22px;
+    line-height: 1.1;
+    color: rgba(240, 205, 134, 0.35);
+    transition: color 0.6s;
+    max-width: 16ch;
+  }
+  .tl-ev.on .tl-carve {
+    color: #f0cd86;
+  }
+  .tl-ev.r .tl-carve {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
+    padding-right: 30px;
+  }
+  .tl-ev.l .tl-carve {
+    grid-column: 3;
+    justify-self: start;
+    padding-left: 30px;
+  }
+  .tl-chip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-page *,
+  .tl-page::before {
+    transition: none !important;
+    animation: none !important;
+  }
+  .tl-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .tl-branch path {
+    stroke-dashoffset: 0 !important;
+  }
+  .tl-branch .leaf {
+    opacity: 1 !important;
+  }
+}

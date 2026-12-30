@@ -11,6 +11,7 @@ import { titleFor } from './lib/title.js';
 
 // Every page loads on demand, so the home page never waits for the whole story (about 1 MB) to download.
 const Stories = lazy(() => import('./components/Stories.jsx'));
+const Timeline = lazy(() => import('./components/Timeline.jsx'));
 const StoryPage = lazy(() => import('./components/StoryPage.jsx'));
 const Explore = lazy(() => import('./components/Explore.jsx'));
 const Basics = lazy(() => import('./components/Basics.jsx'));
@@ -243,6 +244,8 @@ export default function App() {
             <Sheet id={route.id} device={route.query.device} />
           ) : route.name === 'stories' ? (
             <Stories />
+          ) : route.name === 'timeline' ? (
+            <Timeline />
           ) : route.name === 'story' ? (
             <StoryPage />
           ) : route.name === 'explore' ? (
