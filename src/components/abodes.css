@@ -283,7 +283,7 @@
   height: 9px;
   margin-top: 14px;
   height: 12px;
-  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 12'%3E%3Cdefs%3E%3ClinearGradient id='l' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23f0cd86' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f0cd86'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='1' x2='0'%3E%3Cstop offset='0' stop-color='%23f0cd86' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f0cd86'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 6H56' stroke='url(%23l)'/%3E%3Cpath d='M84 6H140' stroke='url(%23r)'/%3E%3Cpath d='M70 1 75 6 70 11 65 6Z' fill='%23f0cd86'/%3E%3Ccircle cx='59' cy='6' r='1.3' fill='%23f0cd86'/%3E%3Ccircle cx='81' cy='6' r='1.3' fill='%23f0cd86'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 12'%3E%3Cdefs%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='0' x2='56'%3E%3Cstop offset='0' stop-color='%23f0cd86' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f0cd86'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' gradientUnits='userSpaceOnUse' x1='140' x2='84'%3E%3Cstop offset='0' stop-color='%23f0cd86' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f0cd86'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 6H56' stroke='url(%23l)'/%3E%3Cpath d='M84 6H140' stroke='url(%23r)'/%3E%3Cpath d='M70 1 75 6 70 11 65 6Z' fill='%23f0cd86'/%3E%3Ccircle cx='59' cy='6' r='1.3' fill='%23f0cd86'/%3E%3Ccircle cx='81' cy='6' r='1.3' fill='%23f0cd86'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .ab-throne h2::after {
   margin: 14px auto 0;
