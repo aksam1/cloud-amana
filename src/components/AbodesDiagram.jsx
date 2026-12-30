@@ -15,14 +15,14 @@ import { FIRE, PARADISE, stopById, stopName } from '../lib/abodes.js';
 export const W = 400;
 const C = W / 2;
 const TT = 14; // the canopy's top
-const TB = 86; // the canopy's base
-const LH = 38; // one level's height (about 32 px on a phone)
-const PT = TB + 22; // the gardens' top
+const TB = 80; // the canopy's base
+const LH = 34; // one level's height (about 30 px on a phone)
+const PT = TB + 18; // the gardens' top
 const PB = PT + 7 * LH; // the gardens' foot
-const BH = 54; // the ground between the two
+const BH = 44; // the ground between the two
 const FT = PB + BH; // the Fire's top
 const FB = FT + 7 * LH; // the Fire's foot
-export const H = FB + 44;
+export const H = FB + 36;
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const rnd = (n) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
@@ -63,14 +63,14 @@ function Garden({ l, name, onPick }) {
   const { i, y0, y1 } = l;
   const foot = G_HALF(i);
   const brow = foot - 7; // each terrace leans back a little
-  const hedge = y0 + 11; // the line of trees along the brow
+  const hedge = y0 + 10; // the line of trees along the brow
   const face = `${r1(C - brow)},${hedge} ${r1(C + brow)},${hedge} ${r1(C + foot)},${y1} ${r1(C - foot)},${y1}`;
   // the hedge: overlapping crowns along the brow, in two tones, with a few taller trees at the ends
   const crowns = [];
   const n = Math.round((brow * 2) / 9);
   for (let k = 0; k <= n; k++) {
     const x = C - brow + (k * brow * 2) / n;
-    const r = 4.2 + rnd(i * 31 + k) * 3.2;
+    const r = 3.8 + rnd(i * 31 + k) * 2.8;
     crowns.push(<circle key={`c${k}`} cx={r1(x)} cy={r1(hedge - r * 0.35)} r={r1(r)} fill={LEAF[i]} />);
   }
   for (let k = 0; k <= n; k += 2) {
@@ -109,10 +109,10 @@ function Garden({ l, name, onPick }) {
       {crowns}
       {tall}
       <path d={`M${r1(C - foot)} ${y1 - 0.6} H${r1(C + foot)}`} stroke="#6f5524" strokeOpacity=".55" strokeWidth="1.2" />
-      <text x={C} y={y1 - 8} textAnchor="middle" className="ab-t-g" style={{ fontSize: `${fit(name, w)}px` }}>
+      <text x={C} y={y1 - 6.5} textAnchor="middle" className="ab-t-g" style={{ fontSize: `${fit(name, w)}px` }}>
         {name}
       </text>
-      <text x={r1(C - foot + 12)} y={y1 - 8} className="ab-t-num">
+      <text x={r1(C - foot + 12)} y={y1 - 6.5} className="ab-t-num">
         {i + 1}
       </text>
     </g>
@@ -152,10 +152,10 @@ function Stratum({ l, name, onPick }) {
       <path d={`M${r1(C - top + 3)} ${y0 + 0.8} H${r1(C + top - 3)}`} stroke="#ff8a45" strokeWidth="2.2" opacity={0.5 + i * 0.06} filter="url(#ab-ember)" />
       <path d={`M${r1(C - top + 3)} ${y0 + 0.8} H${r1(C + top - 3)}`} stroke="#ffd2a0" strokeWidth=".6" opacity={0.3 + i * 0.05} />
       {cracks}
-      <text x={C} y={y1 - 12} textAnchor="middle" className="ab-t-f" style={{ fontSize: `${fit(name, w, 17)}px` }}>
+      <text x={C} y={y1 - 10} textAnchor="middle" className="ab-t-f" style={{ fontSize: `${fit(name, w, 17)}px` }}>
         {name}
       </text>
-      <text x={r1(C - foot + 12)} y={y1 - 12} className="ab-t-num ab-t-num-f">
+      <text x={r1(C - foot + 12)} y={y1 - 10} className="ab-t-num ab-t-num-f">
         {i + 1}
       </text>
     </g>

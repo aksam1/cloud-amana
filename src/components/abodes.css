@@ -71,8 +71,8 @@
   width: 100%;
   max-width: 460px;
   height: auto;
-  max-height: calc(100svh - 250px);
-  margin: 10px auto 0;
+  max-height: calc(100svh - 190px);
+  margin: 6px auto 0;
   overflow: visible;
 }
 .ab-hit {
