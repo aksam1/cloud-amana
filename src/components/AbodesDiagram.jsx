@@ -68,23 +68,15 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
     <svg viewBox={`0 0 ${W} ${H}`} className={`ab-diagram ${className}`} role="group" aria-label="The two abodes: the Throne, the seven gardens, the ground between and the seven levels of the Fire">
       <defs>
         <linearGradient id="ab-canopy" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff6dc" stopOpacity=".55" />
-          <stop offset=".7" stopColor="#f0cd86" stopOpacity=".18" />
-          <stop offset="1" stopColor="#f0cd86" stopOpacity=".05" />
+          <stop offset="0" stopColor="#f0cd86" stopOpacity=".34" />
+          <stop offset="1" stopColor="#f0cd86" stopOpacity=".08" />
         </linearGradient>
         <linearGradient id="ab-sheen" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
           <stop offset=".5" stopColor="#fff" stopOpacity=".28" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="ab-glowdown" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff3cf" stopOpacity=".22" />
-          <stop offset="1" stopColor="#fff3cf" stopOpacity="0" />
-        </linearGradient>
       </defs>
-
-      {/* a soft wash of light from the canopy down over the gardens */}
-      <polygon points={`${C - 160},${TH} ${C + 160},${TH} ${C + WIDE + 6},${PB} ${C - WIDE - 6},${PB}`} fill="url(#ab-glowdown)" />
 
       {/* the Throne: a wide canopy, a created thing, with its label inside it */}
       <g className="ab-hit ab-throne" data-level="throne" role="button" tabIndex={0} aria-label={say('The Throne, which God created')} {...act(() => onPick('throne'))}>

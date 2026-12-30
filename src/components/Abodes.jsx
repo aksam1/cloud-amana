@@ -132,7 +132,6 @@ export default function Abodes({ at }) {
 
         {/* ── Screen 1: the diagram ───────────────────────── */}
         <section id="ab-first" className="ab-first">
-          <GuideBar className="mb-4 text-left" />
           <h1 className="ab-title" tabIndex={-1}>
             {ABODES.title}
           </h1>
@@ -146,6 +145,8 @@ export default function Abodes({ at }) {
             <span aria-hidden="true" />
           </button>
           <p className="ab-hint">or tap any level to go straight to it</p>
+          {/* the guide's next step waits under the diagram, so the diagram is the first thing seen */}
+          <GuideBar className="mt-8 w-full text-left" />
         </section>
 
         {/* ── Screen 2: the descent ───────────────────────── */}
@@ -220,6 +221,8 @@ function Level({ l, n, i, side, mode, say }) {
   const paradise = side === 'paradise';
   const curious = mode === 'curious';
   const way = paradise ? null : wayBackOf(l);
+  const title = curious ? l.en.split(',')[0] : l.name;
+  const under = curious ? l.name : l.en;
   return (
     <section id={`ab-${l.id}`} className="ab-lv" data-stop={n} style={{ '--accent': paradise ? '#bfe3a8' : '#ff9f73' }}>
       <Strip kind={paradise ? 'g' : 'f'} i={i} />
@@ -227,8 +230,8 @@ function Level({ l, n, i, side, mode, say }) {
         {paradise ? 'Garden' : 'Level'} {i + 1} of 7
       </div>
       {/* someone exploring reads the meaning first, with the Quran's name beneath it */}
-      <h3 tabIndex={-1}>{curious ? l.en.split(',')[0] : l.name}</h3>
-      <p className="ab-en">{curious ? l.name : l.en}</p>
+      <h3 tabIndex={-1}>{title}</h3>
+      {under !== title && <p className="ab-en">{under}</p>}
       <p className="ab-named">Named in Quran {named(l.named)}</p>
       <dl>
         <div>
