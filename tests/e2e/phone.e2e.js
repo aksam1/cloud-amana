@@ -16,17 +16,13 @@ test('a page with a way back keeps it at the top while the page scrolls', async 
   expect((await box(back)).top).toBeLessThan(24);
 });
 
-test('each level of the two abodes has a full-size row, which opens it and takes the reader back', async ({ page }) => {
+test('the two abodes fit on one phone screen, and a level takes the reader to it', async ({ page }) => {
   await page.goto('/#/abodes');
-  const row = page.getByRole('button', { name: 'Saqar', exact: true });
-  await row.scrollIntoViewIfNeeded();
-  expect((await box(row)).height).toBeGreaterThanOrEqual(44);
-  await row.click();
-  const card = page.getByRole('dialog', { name: /Saqar/ });
-  await expect(card).toBeVisible();
-  await card.getByRole('button', { name: 'Close and see both abodes' }).click();
-  await expect(row).toBeFocused();
-  await expect(row).toBeInViewport();
+  const lv = page.locator('[data-level="saqar"]');
+  await expect(lv).toBeInViewport();
+  expect((await box(lv)).height).toBeGreaterThanOrEqual(24);
+  await lv.click();
+  await expect(page.locator('#ab-saqar').getByRole('heading', { name: 'Saqar' })).toBeInViewport();
 });
 
 test("the map's eras are one row along the foot, all on screen", async ({ page }) => {

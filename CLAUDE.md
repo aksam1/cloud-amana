@@ -147,8 +147,7 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
   Journey page. The card on the Journey page leaves it out (`Shell guide="plain"`), since the page shows every step.
 - Where the reader meets it, each with its own way to close it: Home's one button (`fromGuide` in Pyramid.jsx; a step
   left half done keeps "Continue …"), `GuideBar.jsx` on the pages that pass `guide` to `Shell`, on the pyramid and on
-  the two abodes (× with an Undo, and "Skip this step"; on the abodes it folds away with the introduction, or on a
-  phone the level would sit behind its pop-up), the end of a part in the scene player (`stopAfter`: take it, skip it
+  the two abodes (× with an Undo, and "Skip this step"; on the abodes it sits above the diagram), the end of a part in the scene player (`stopAfter`: take it, skip it
   or close it; hands-free play waits), a unit's Done panel, and the pill at the foot of the map (action only on phones).
   Closed, it is offered back on Home, Journey and a unit's end (`ResumeGuide`), on Begin ("Follow the guide again") and
   by the switch in Settings ("Guide me, one step at a time"). `stopAfter` only speaks for a scene in the guide's own
@@ -296,9 +295,9 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
 - **44 px targets everywhere**, including the drawings. Map seals carry a transparent hit circle that grows as the map
   zooms out (`hit = clamp(24/zk, 40, 56)` design units) and labels keep about 14 px on screen; the overview's least zoom
   is 0.42, where neighbouring hit circles still never overlap. Monument seals are sized in screen pixels, capped at half
-  the distance to their neighbour, with a level's band as the large target when zoomed out. The abodes' courses are
-  about 23 px tall on a phone and cannot grow, so "Read them in order, from the top" and the pop-up's Up/Down are the
-  44 px way through them. Inline links inside a sentence are exempt (WCAG 2.5.8).
+  the distance to their neighbour, with a level's band as the large target when zoomed out. The abodes' diagram
+  courses are about 30 px tall on a phone (the whole diagram fits one screen), with "Begin the descent" as the 48 px
+  way down through every level. Inline links inside a sentence are exempt (WCAG 2.5.8).
 - The chronicle (`Chronicle.jsx` `hidden`) steps out of the way while the scene's title card or the bridge page shows.
 - The same type rules reach the small labels: chronicle, captions, `SourceBadge`, the map's dossier and list, and the
   scene's top bar are italic Cormorant with commas, never tracked caps or "A · B" strings.
@@ -405,12 +404,16 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
 
 ## The two abodes (Nov 2026)
 
-- `#/abodes` (`Abodes.jsx`, `AbodesMonument.jsx`, data `src/pyramid/abodes.json`, engine `src/lib/abodes.js`,
-  plan `docs/ABODES-BLUEPRINT.md`): a diamond of 7 levels of Paradise above and 7 of the Fire below, the ground
-  between (the bridge, the wall, the heights) and the Throne as a labelled canopy of light on top (never God).
+- `#/abodes` (`Abodes.jsx`, `AbodesDiagram.jsx`, `abodes.css`, data `src/pyramid/abodes.json`, engine
+  `src/lib/abodes.js`, plan `docs/ABODES-BLUEPRINT.md`). Two screens (the owner's design, 30 Dec 2026): first a diagram
+  that fits one phone screen (the Throne as a labelled canopy, never God; 7 garden terraces widening down; the ground
+  between; 7 Fire courses narrowing to the lowest depth), each level a button that scrolls to it; then one descent
+  (Throne, gardens, between, Fire, way back), its sky colour and right-hand gauge following the reader, each level with
+  a painted strip and "Read the sources" (verses in Arabic and English, sayings). `?at=<stop>` opens at that stop.
 - Each level shows what the Quran names as leading there and what it says of the level, verses by `ref` only. The
   names are Quranic; their order is from later scholars, and the page says so once. Only Firdaus as highest is sahih.
-- Punishment is shown only as verse text; the drawing stays abstract (dark stone, no figures, no shaped flames).
+- Punishment is shown only as verse text; the drawings stay abstract (stone, rock and a low glow, no figures, no shaped
+  flames). The owner approved the descent's warm Fire strips on 30 Dec 2026.
   Every Fire card carries the way back (39:53 and 25:70; 4:146 for al-Hawiyah). No people are drawn in either abode,
   and nothing (a score, an answer, "you") ever links a reader to a level. Never predict anyone's place.
 - The 100 grades of Paradise (blueprint §8) are shelved by the owner, not planned.

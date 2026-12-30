@@ -1,7 +1,7 @@
 // The Two Abodes page's rules (docs/ABODES-BLUEPRINT.md), checked on every run of `npm test`.
 import { describe, expect, it } from 'vitest';
 import { ABODES, ayat, cardSources, expandRef, FIRE, hadithById, PARADISE, STOPS, stopById, wayBackOf } from './abodes.js';
-import { viewOf } from '../components/AbodesMonument.jsx';
+import { H, LEVELS as COURSES, W } from '../components/AbodesDiagram.jsx';
 
 const LEVELS = [...PARADISE, ...FIRE];
 
@@ -105,33 +105,18 @@ describe('wording', () => {
   });
 });
 
-describe('the picture', () => {
-  const a = 400 / 530;
-
-  it('shows the whole diamond when nothing is chosen', () => {
-    expect(viewOf(null)).toEqual([0, 0, 400, 530]);
-  });
-
-  it('frames every stop at the picture’s own shape, never closer than about twice', () => {
-    for (const s of STOPS) {
-      for (const side of [true, false]) {
-        const [, , w, h] = viewOf(s.id, side);
-        expect(w, s.id).toBeGreaterThanOrEqual(210);
-        expect(w, s.id).toBeLessThanOrEqual(400);
-        expect(w / h).toBeCloseTo(a, 2);
-      }
+describe('the diagram', () => {
+  it('draws the fourteen levels in order, the gardens above and the Fire below, each inside the picture', () => {
+    expect(COURSES.map((c) => c.id)).toEqual(LEVELS.map((l) => l.id));
+    for (const c of COURSES) {
+      expect(c.y1).toBeGreaterThan(c.y0);
+      expect(c.y0).toBeGreaterThan(0);
+      expect(c.y1).toBeLessThan(H);
     }
-  });
-
-  it('keeps each level inside the frame, in its middle beside the pop-up and in the upper part above it', () => {
-    for (const l of LEVELS) {
-      const [, y, , h] = viewOf(l.id, true);
-      const [, yUp, , hUp] = viewOf(l.id, false);
-      const course = LEVELS.indexOf(l) < 7 ? 70 + PARADISE.indexOf(l) * 30 : 310 + FIRE.indexOf(l) * 30;
-      const mid = course + 15;
-      expect((mid - y) / h, l.id).toBeCloseTo(0.5, 2);
-      expect((mid - yUp) / hUp, l.id).toBeCloseTo(0.24, 2);
-    }
+    const lastGarden = COURSES[6];
+    const firstFire = COURSES[7];
+    expect(firstFire.y0).toBeGreaterThan(lastGarden.y1); // the ground between the two lies in the gap
+    expect(W).toBe(400);
   });
 
   it('has a stop for every id the page can open', () => {
