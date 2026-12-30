@@ -221,6 +221,15 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         </text>
       </g>
 
+      {/* a quiet aside opposite the Throne's label: the shape shows what is higher and lower, not how big anything is
+          (the Quran calls it "the Great Throne", 9:129) */}
+      <text x={W - 12} y={TT + 30} textAnchor="end" className="ab-t-hint ab-t-scale">
+        drawn to show height,
+      </text>
+      <text x={W - 12} y={TT + 46} textAnchor="end" className="ab-t-hint ab-t-scale">
+        not real size
+      </text>
+
       {/* the two sides, named in the empty corners */}
       <text x={12} y={PT + 20} className="ab-t-side ab-g">
         Paradise
