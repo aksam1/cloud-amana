@@ -249,7 +249,7 @@ const PYART = (() => {
     const L = {
       islam: { n: 5, sky: ['#0e1a2e', '#2a2446', '#5a3c54'], glow: '#ffd79a', wall: ['#f1d49b', '#d9a868', '#a86f3c'], joint: '#7a4e26', pil: ['#f7e0b0', '#e2b67a', '#b98650'], shade: '#4a2c12', ledge: ['#fff0c8', '#b98a52'] },
       iman: { n: 6, sky: ['#0b1428', '#14244a', '#22386a'], glow: '#ffe3a8', wall: ['#4a78b8', '#2f5694', '#1a3466'], joint: '#14295a', pil: ['#9dbbe8', '#5b8bc9', '#2e5594'], shade: '#0c1d44', ledge: ['#f4dcaa', '#b98a52'] },
-      ihsan: { n: 1, sky: ['#0e1a2e', '#3a3050', '#9a7a62'], glow: '#ffdf9a', wall: ['#fff6dc', '#f6dfa4', '#dcb066'], joint: '#b7883c', pil: ['#fffef6', '#f6dfa4', '#d9ae62'], shade: '#8a6224', ledge: ['#fffbe9', '#d6ab5e'] },
+      ihsan: { n: 1, sky: ['#0e1a2e', '#3a3050', '#9a7a62'], glow: '#f3c97c', wall: ['#fff6dc', '#f6dfa4', '#dcb066'], joint: '#b7883c', pil: ['#fffef6', '#f6dfa4', '#d9ae62'], shade: '#8a6224', ledge: ['#fffbe9', '#d6ab5e'] },
     }[id];
     const top = 54, bot = 150, x0 = 30, x1 = 370;
     let stars = '';
