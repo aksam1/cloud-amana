@@ -4,6 +4,7 @@ import { inMode, useMode } from '../lib/words.js';
 import { go } from '../lib/router.js';
 import { quranLink } from '../lib/site.js';
 import { ABODES, ayat, expandRef, FIRE, hadithById, PARADISE, stopById, stopName, wayBackOf } from '../lib/abodes.js';
+import { stripSvg } from '../lib/abodesArt.js';
 import { Shell } from './Pyramid.jsx';
 import GuideBar from './GuideBar.jsx';
 import AbodesDiagram from './AbodesDiagram.jsx';
@@ -357,43 +358,7 @@ function Canopy() {
   );
 }
 
-// A painted strip for each level: hills, a river and round trees in the gardens; a span of light between; dark rock
-// and a low glow in the Fire. Built as a string from fixed shapes (no reader's data in it).
-const rnd = (n) => Math.abs(Math.sin(n * 91.7) * 43758.5) % 1;
-const f1 = (n) => n.toFixed(1);
-export function stripSvg(kind, i) {
-  const W = 400;
-  const H = 170;
-  if (kind === 'g') {
-    const hill = (y, amp, seed, fill) => {
-      let d = `M0 ${y}`;
-      for (let x = 0; x <= W; x += 50) d += ` Q${x + 25} ${f1(y - amp * rnd(seed + x))} ${x + 50} ${y}`;
-      return `<path d="${d} V${H} H0Z" fill="${fill}"/>`;
-    };
-    let trees = '';
-    for (let k = 0; k < 7; k++) {
-      const x = 20 + rnd(i * 10 + k) * 360;
-      const y = 112 + rnd(i * 7 + k) * 20;
-      const r = 9 + rnd(i * 3 + k) * 9;
-      trees += `<rect x="${f1(x - 1.2)}" y="${f1(y)}" width="2.4" height="${f1(r)}" fill="#2a3b22"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#5f8f4a"/><circle cx="${f1(x - r * 0.3)}" cy="${f1(y - r * 0.3)}" r="${f1(r * 0.5)}" fill="#86b46a" opacity=".7"/>`;
-    }
-    const ry = 140 + (i % 3) * 6;
-    const river = `M-10 ${ry} C 90 ${ry - 14} 180 ${ry + 12} 260 ${ry - 2} S 380 ${ry - 10} 410 ${ry}`;
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g" cx="${Math.round(30 + rnd(i) * 40)}%" cy="10%" r="80%"><stop offset="0" stop-color="#fff8dc"/><stop offset=".35" stop-color="#d9e6b0"/><stop offset="1" stop-color="#6d8f62"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>${hill(96, 28, i, '#7fa86a')}${hill(118, 22, i + 5, '#5d8a4c')}${trees}<path d="${river}" stroke="#bfe6f0" stroke-width="7" fill="none" opacity=".85"/><path d="${river}" stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".7"/></svg>`;
-  }
-  if (kind === 'b') {
-    const inner =
-      i === 0
-        ? `<ellipse cx="200" cy="170" rx="260" ry="40" fill="#ff7a3c" opacity=".3"/><path d="M0 90 Q200 70 400 90" stroke="#f0cd86" stroke-width="2" fill="none"/>`
-        : i === 1
-          ? `<rect x="0" y="40" width="${W}" height="100" fill="#2a2840"/><rect x="180" y="66" width="40" height="74" rx="20" fill="#f6e9c0" opacity=".85"/><rect x="0" y="40" width="${W}" height="3" fill="#6a6690"/>`
-          : `<path d="M0 150 L60 110 L120 130 L200 70 L280 128 L340 104 L400 140 V170 H0Z" fill="#2c2b45"/><path d="M0 34 Q200 20 400 34" stroke="#fff6d8" stroke-opacity=".3" stroke-width="10" fill="none"/>`;
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d63"/><stop offset=".55" stop-color="#1a1a2e"/><stop offset="1" stop-color="#3a140c"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#b)"/>${inner}</svg>`;
-  }
-  let rock = `M0 ${70 + i * 4}`;
-  for (let x = 0; x <= W; x += 40) rock += ` L${x + 20} ${f1(48 + i * 4 + rnd(i * 13 + x) * 30)} L${x + 40} ${70 + i * 4}`;
-  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="f" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ffb070"/><stop offset=".25" stop-color="#d4502a"/><stop offset=".6" stop-color="#5a1a0e"/><stop offset="1" stop-color="#1a0806"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#f)"/><path d="${rock} V0 H0Z" fill="#160807"/><path d="M0 ${H} Q100 ${130 - i * 3} 200 ${H} T400 ${H}" fill="#2a0c06" opacity=".7"/></svg>`;
-}
+// A painted strip for each level (src/lib/abodesArt.js): landscapes only, never a person, an angel, God or a flame.
 function Strip({ kind, i }) {
   const src = useMemo(() => `data:image/svg+xml;utf8,${encodeURIComponent(stripSvg(kind, i))}`, [kind, i]);
   return <img className="ab-strip" src={src} alt="" width="400" height="170" decoding="async" />;

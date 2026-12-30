@@ -112,12 +112,13 @@
   font-weight: 600;
   font-size: 19px;
   letter-spacing: 0.06em;
-  fill: #fff1cc;
+  fill: #4a3412;
 }
 .ab-t-sub {
   font-style: italic;
+  font-weight: 600;
   font-size: 14px;
-  fill: #f0cd86;
+  fill: #7a5524;
 }
 .ab-t-g {
   font-weight: 700;
@@ -265,6 +266,20 @@
 .ab-band {
   padding: 14vh 0 3vh;
 }
+.ab-band h2::after,
+.ab-throne h2::after {
+  content: '';
+  display: block;
+  width: 140px;
+  height: 9px;
+  margin-top: 14px;
+  background:
+    linear-gradient(45deg, transparent 40%, var(--gold) 40% 60%, transparent 60%) center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, rgba(240, 205, 134, 0.85) 30% 42%, transparent 42% 58%, rgba(240, 205, 134, 0.85) 58% 70%, transparent) center / 100% 1px no-repeat;
+}
+.ab-throne h2::after {
+  margin: 14px auto 0;
+}
 .ab-band h2 {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 10vw, 3.4rem);
@@ -282,16 +297,20 @@
 }
 .ab-strip {
   display: block;
-  width: 100%;
+  width: calc(100% - 8px);
   height: auto;
   aspect-ratio: 40 / 17;
-  border-radius: 14px;
-  margin-bottom: 16px;
-  box-shadow: 0 20px 40px -18px #000c, 0 0 0 1px rgba(243, 234, 214, 0.12) inset;
+  margin: 4px 4px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(240, 205, 134, 0.55);
+  /* a gilded double frame, like a painting hung in a hall */
+  box-shadow: 0 0 0 3px rgba(12, 9, 6, 0.75), 0 0 0 4px rgba(240, 205, 134, 0.3), 0 26px 44px -18px #000;
 }
 .ab-n {
-  font-size: 1rem;
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .ab-lv h3 {
@@ -300,6 +319,7 @@
   font-size: clamp(1.9rem, 8.4vw, 2.8rem);
   line-height: 1.05;
   color: #fffbe9;
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .ab-en {
   margin: 4px 0 0;
@@ -491,5 +511,24 @@
   .ab-list section {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* the diagram's sparks drift up from the lowest depth, round only */
+.ab-spark {
+  animation: ab-rise 4s ease-in infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes ab-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px);
   }
 }
