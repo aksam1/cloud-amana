@@ -86,16 +86,19 @@ function garden(i) {
 <radialGradient id="sun" cx="${sx}%" cy="8%" r="70%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".3" stop-color="#fff3cf" stop-opacity=".8"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
 <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#8cc7d8"/></linearGradient>
 <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe9" stop-opacity=".8"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/></linearGradient>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d0" stop-opacity="0"/><stop offset=".5" stop-color="#fff4d0" stop-opacity=".35"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></linearGradient>
 <filter id="clouds" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .035" numOctaves="4" seed="${11 + i}"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .92  0 0 0 1.5 -.62"/></filter></defs>
 <rect width="${W}" height="${H}" fill="url(#sky)"/><rect width="${W}" height="${H}" fill="url(#sun)"/>
 <rect width="${W}" height="80" filter="url(#clouds)" opacity=".9"/>
 <ellipse cx="${sx * 4}" cy="18" rx="150" ry="40" fill="#fffdf2" opacity=".55" filter="url(#mist)"/>
-<path d="${ridge(78, 26, i + 1, 40)}" fill="#c3d6a0" opacity=".85"/>
-<path d="${ridge(90, 22, i + 7, 32)}" fill="#94b873" opacity=".95"/>
+<path d="${ridge(78, 26, i + 1, 40)}" fill="#c3d6a0" opacity=".8" filter="url(#soft)"/>
+<path d="${ridge(90, 22, i + 7, 32)}" fill="#a2c07c" opacity=".9" filter="url(#soft)"/>
+<rect y="70" width="${W}" height="50" fill="url(#haze)"/>
 <ellipse cx="200" cy="92" rx="260" ry="10" fill="#fffbe9" opacity=".55" filter="url(#mist)"/>
-<path d="${ridge(108, 20, i + 13, 28)}" fill="#5f8c48"/>
+<path d="${ridge(108, 20, i + 13, 28)}" fill="#6f9a52"/>
 ${trees}
-<path d="${ridge(132, 12, i + 21, 36)}" fill="#4a7638"/>
+<path d="${ridge(132, 12, i + 21, 36)}" fill="#5a8642"/>
+<rect y="120" width="${W}" height="30" fill="url(#haze)" opacity=".6"/>
 <path d="${river}" fill="url(#water)" opacity=".95"/>
 <path d="${shine}" stroke="#fff" stroke-width="1.3" fill="none" opacity=".75" filter="url(#soft)"/>
 <path d="${ridge(156, 8, i + 29, 30)}" fill="#355f2b"/>

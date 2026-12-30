@@ -131,7 +131,11 @@
 }
 .ab-t-g {
   font-weight: 700;
-  fill: #2f2610;
+  fill: #2a220c;
+  /* a soft light halo, so the name reads on every garden, the deep green ones too */
+  stroke: rgba(255, 249, 226, 0.6);
+  stroke-width: 3px;
+  paint-order: stroke;
 }
 .ab-t-f {
   font-weight: 600;

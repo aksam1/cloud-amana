@@ -54,65 +54,53 @@ function act(fn) {
 
 // ── the gardens ─────────────────────────────────────────
 
-// garden light: brightest under the Throne, deepening to the green-gold of the lower gardens
-const STONE_TOP = ['#fff6dc', '#fbefcc', '#f3e6b4', '#e9dca0', '#dcd08e', '#cec683', '#beba78'];
-const STONE_FOOT = ['#e8cf93', '#dcc283', '#d0b674', '#c2aa68', '#b39e5e', '#a39255', '#93864c'];
-const LEAF = ['#7fa35a', '#749a52', '#6a904b', '#5f8644', '#557c3e', '#4b7238', '#426832'];
 
 function Garden({ l, name, onPick }) {
   const { i, y0, y1 } = l;
+  // one smooth body widening downward, the mirror of the Fire: each garden starts where the one above it ends
+  const top = i === 0 ? G_HALF(0) - 10 : G_HALF(i - 1);
   const foot = G_HALF(i);
-  const brow = foot - 7; // each terrace leans back a little
-  const hedge = y0 + 10; // the line of trees along the brow
-  const face = `${r1(C - brow)},${hedge} ${r1(C + brow)},${hedge} ${r1(C + foot)},${y1} ${r1(C - foot)},${y1}`;
-  // the hedge: overlapping crowns along the brow, in two tones, with a few taller trees at the ends
-  const crowns = [];
-  const n = Math.round((brow * 2) / 9);
-  for (let k = 0; k <= n; k++) {
-    const x = C - brow + (k * brow * 2) / n;
-    const r = 3.8 + rnd(i * 31 + k) * 2.8;
-    crowns.push(<circle key={`c${k}`} cx={r1(x)} cy={r1(hedge - r * 0.35)} r={r1(r)} fill={LEAF[i]} />);
+  const face = `${r1(C - top)},${y0} ${r1(C + top)},${y0} ${r1(C + foot)},${y1} ${r1(C - foot)},${y1}`;
+  // a soft hedge along the brow: one wavy band of leaves, not separate shapes
+  let hedge = `M${r1(C - top + 2)} ${y0 + 1}`;
+  const n = Math.max(8, Math.round((top * 2) / 7));
+  for (let k = 1; k <= n; k++) {
+    const x = C - top + 2 + (k * (top * 2 - 4)) / n;
+    hedge += ` Q${r1(x - (top * 2) / n / 2)} ${r1(y0 - 2.5 - rnd(i * 29 + k) * 3)} ${r1(x)} ${r1(y0 + 0.5)}`;
   }
-  for (let k = 0; k <= n; k += 2) {
-    const x = C - brow + (k * brow * 2) / n + 2;
-    const r = 2.4 + rnd(i * 17 + k) * 1.8;
-    crowns.push(<circle key={`h${k}`} cx={r1(x - 1)} cy={r1(hedge - r - 2.4)} r={r1(r)} fill="#b9d98a" opacity=".55" />);
-  }
-  const tall = [-1, 1].map((s) => {
-    const x = C + s * (brow - 5);
-    return (
-      <g key={s}>
-        <ellipse cx={x} cy={hedge - 9} rx="3.6" ry="9" fill={LEAF[Math.min(6, i + 1)]} />
-        <ellipse cx={x - 1} cy={hedge - 11} rx="1.6" ry="5" fill="#c6e39a" opacity=".45" />
-      </g>
-    );
-  });
-  // the rivers running down from al-Firdaus, one at each side of the name
+  hedge += ` L${r1(C + top - 1)} ${y0 + 6} Q${C} ${y0 + 8} ${r1(C - top + 1)} ${y0 + 6} Z`;
+  // rivers of light running down from al-Firdaus, the mirror of the Fire's ember cracks
   const rivers = [-1, 1].map((s) => {
-    const xt = C + s * brow * 0.62;
-    const xb = C + s * foot * 0.62;
+    const xt = C + s * top * 0.6;
+    const xb = C + s * foot * 0.6;
+    const mid = (y0 + y1) / 2;
+    const d = `M${r1(xt)} ${y0 + 2} Q${r1((xt + xb) / 2 + s * 4)} ${r1(mid)} ${r1(xb)} ${y1}`;
     return (
       <g key={s}>
-        <path d={`M${r1(xt)} ${hedge - 1} L${r1(xb)} ${y1}`} stroke="#bfe8f4" strokeWidth="2.8" strokeLinecap="round" opacity=".85" />
-        <path d={`M${r1(xt)} ${hedge - 1} L${r1(xb)} ${y1}`} stroke="#fff" strokeWidth="1" strokeLinecap="round" opacity=".9" />
-        <ellipse cx={r1(xb)} cy={y1 - 0.5} rx="6" ry="1.8" fill="#e6f8ff" opacity=".7" />
+        <path d={d} stroke="#eafcff" strokeWidth="1.5" fill="none" opacity=".85" filter="url(#ab-ember)" />
+        <ellipse cx={r1(xb)} cy={y1 - 0.5} rx="5" ry="1.6" fill="#f4fdff" opacity=".6" filter="url(#ab-soft)" />
       </g>
     );
   });
-  const w = 2 * foot * 0.62 - 22; // the room between the two rivers
+  const w = 2 * top * 0.6 - 16; // the room between the two rivers
   return (
     <g className="ab-hit ab-dlv" style={{ '--d': `${i * 55}ms` }} data-level={l.id} role="button" tabIndex={0} aria-label={`${name}, garden ${i + 1} of 7`} {...act(() => onPick(l.id))}>
-      <polygon points={face} fill={`url(#ab-gs${i})`} className="ab-course" />
-      <polygon points={face} fill="url(#ab-pat-wall)" opacity=".55" />
-      <polygon points={face} fill="url(#ab-gold-side)" opacity=".5" />
+      <polygon points={face} fill="url(#ab-paradise)" className="ab-course" />
+      <polygon points={face} fill={`url(#ab-gglow${i})`} />
+      <polygon points={face} fill="url(#ab-pat-leaf)" opacity=".5" />
+      <polygon points={face} fill="url(#ab-plight)" />
+      <polygon points={face} fill="url(#ab-gold-side)" opacity=".45" />
       {rivers}
-      {crowns}
-      {tall}
-      <path d={`M${r1(C - foot)} ${y1 - 0.6} H${r1(C + foot)}`} stroke="#6f5524" strokeOpacity=".55" strokeWidth="1.2" />
-      <text x={C} y={y1 - 6.5} textAnchor="middle" className="ab-t-g" style={{ fontSize: `${fit(name, w)}px` }}>
+      <path d={hedge} fill="#5f8a45" opacity=".6" filter="url(#ab-soft)" />
+      {Array.from({ length: Math.round(top / 9) }, (_, k) => (
+        <circle key={k} cx={r1(C - top + 6 + rnd(i * 41 + k) * (top * 2 - 12))} cy={r1(y0 + rnd(i * 43 + k) * 3)} r={r1(0.8 + rnd(k + i) * 0.9)} fill={k % 3 ? '#fff6d0' : '#f7d6e0'} opacity=".85" />
+      ))}
+      {/* the seam of light along the top of each garden */}
+      <path d={`M${r1(C - top + 3)} ${y0 + 0.6} H${r1(C + top - 3)}`} stroke="#fff2c4" strokeWidth="2" opacity={0.75 - i * 0.06} filter="url(#ab-ember)" />
+      <text x={C} y={y1 - 9} textAnchor="middle" className="ab-t-g" style={{ fontSize: `${fit(name, w)}px` }}>
         {name}
       </text>
-      <text x={r1(C - foot + 12)} y={y1 - 6.5} className="ab-t-num">
+      <text x={r1(C - foot + 12)} y={y1 - 9} className="ab-t-num">
         {i + 1}
       </text>
     </g>
@@ -202,14 +190,17 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         </linearGradient>
         {GARDEN_GRADIENTS}
         {FIRE_GRADIENTS}
-        {/* painted grain: stone in the gardens' walls, rough rock in the Fire */}
-        <filter id="ab-grain-f" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="2" seed="4" />
-          <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .55 0" />
+        {/* painted texture: leaves in the gardens, rough rock in the Fire */}
+        <filter id="ab-leaf-f" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".09 .16" numOctaves="3" seed="21" />
+          <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .45  0 0 0 0 .18  0 0 0 1.3 -.55" />
         </filter>
-        <pattern id="ab-pat-wall" width="400" height="760" patternUnits="userSpaceOnUse">
-          <rect width="400" height="760" filter="url(#ab-grain-f)" />
+        <pattern id="ab-pat-leaf" width="400" height="760" patternUnits="userSpaceOnUse">
+          <rect width="400" height="760" filter="url(#ab-leaf-f)" />
         </pattern>
+        <filter id="ab-soft" x="-10%" y="-100%" width="120%" height="300%">
+          <feGaussianBlur stdDeviation="1.2" />
+        </filter>
         <filter id="ab-rock-f" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="turbulence" baseFrequency=".035 .09" numOctaves="3" seed="9" />
           <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.55" />
@@ -308,7 +299,7 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
       </g>
       {/* mist where one garden meets the next */}
       {PARADISE.slice(1).map((_, k) => (
-        <ellipse key={k} cx={C} cy={PT + (k + 1) * LH + 1} rx={G_HALF(k) * 0.9} ry="2.4" fill="#fffaf0" opacity=".35" filter="url(#ab-mist)" pointerEvents="none" />
+        <ellipse key={k} cx={C} cy={PT + (k + 1) * LH + 1} rx={G_HALF(k) * 0.85} ry="2" fill="#fffaf0" opacity=".25" filter="url(#ab-mist)" pointerEvents="none" />
       ))}
 
       {/* the ground between: a dark gulf with ember light rising from below, and the bridge laid over it */}
@@ -338,12 +329,29 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
   );
 }
 
-const GARDEN_GRADIENTS = Array.from({ length: 7 }, (_, i) => (
-  <linearGradient key={i} id={`ab-gs${i}`} x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stopColor={STONE_TOP[i]} />
-    <stop offset="1" stopColor={STONE_FOOT[i]} />
-  </linearGradient>
-));
+// one light over all seven gardens, ivory under the Throne blending down into the green of the lowest, so no garden
+// jumps in colour from the next; each garden adds only a soft brighter band at its foot, like the Fire's glow below
+const GARDEN_GRADIENTS = [
+  <linearGradient key="all" id="ab-paradise" gradientUnits="userSpaceOnUse" x1="0" y1={PT} x2="0" y2={PB}>
+    <stop offset="0" stopColor="#fff6d6" />
+    <stop offset=".22" stopColor="#f3dc98" />
+    <stop offset=".55" stopColor="#c3cd80" />
+    <stop offset=".82" stopColor="#8fb265" />
+    <stop offset="1" stopColor="#6c9550" />
+  </linearGradient>,
+  <radialGradient key="light" id="ab-plight" gradientUnits="userSpaceOnUse" cx={C} cy={PT - 10} r={PB - PT}>
+    <stop offset="0" stopColor="#fffdf0" stopOpacity=".7" />
+    <stop offset=".45" stopColor="#fff6d6" stopOpacity=".18" />
+    <stop offset="1" stopColor="#fff6d6" stopOpacity="0" />
+  </radialGradient>,
+  ...Array.from({ length: 7 }, (_, i) => (
+    <linearGradient key={i} id={`ab-gglow${i}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#3f5f2c" stopOpacity=".22" />
+      <stop offset=".5" stopColor="#ffffff" stopOpacity="0" />
+      <stop offset="1" stopColor="#ffe9a8" stopOpacity=".42" />
+    </linearGradient>
+  )),
+];
 const FIRE_GRADIENTS = Array.from({ length: 7 }, (_, i) => (
   <linearGradient key={i} id={`ab-fs${i}`} x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stopColor={['#4a2a22', '#43251e', '#3b201b', '#341c18', '#2d1815', '#261412', '#20100f'][i]} />
