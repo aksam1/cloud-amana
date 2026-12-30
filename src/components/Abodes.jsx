@@ -8,7 +8,7 @@ import { stripSvg } from '../lib/abodesArt.js';
 import { Shell } from './Pyramid.jsx';
 import GuideBar from './GuideBar.jsx';
 import AbodesDiagram from './AbodesDiagram.jsx';
-import ThroneArt from './AbodesThrone.jsx';
+import ThroneCrown from './AbodesThrone.jsx';
 import './abodes.css';
 
 /*
@@ -341,11 +341,11 @@ function Saying({ id }) {
 
 // ── Pictures: shapes only, never a person, an angel or God ──
 
-// The Throne's canopy at the top of the descent: wide and shallow, a created thing, never a point or a sun.
+// The Throne at the top of the descent: the same crown as the diagram's, a created thing, never a point or a sun.
 function Canopy() {
   return (
-    <svg viewBox="0 0 400 104" className="ab-canopy" aria-hidden="true">
-      <ThroneArt p="abd" cx={200} top={16} base={86} half={176} />
+    <svg viewBox="0 0 200 112" className="ab-canopy" aria-hidden="true">
+      <ThroneCrown p="abd" cx={100} base={104} half={38} height={56} joinTo={38} joinY={104} />
     </svg>
   );
 }

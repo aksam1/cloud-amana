@@ -129,6 +129,14 @@
   font-size: 14px;
   fill: #7a5524;
 }
+.ab-t-throne-out {
+  fill: #fbe7b0;
+  font-size: 17px;
+}
+.ab-t-sub-out {
+  fill: #e9c98a;
+  font-size: 13px;
+}
 .ab-t-g {
   font-weight: 700;
   fill: #2a220c;
@@ -255,8 +263,8 @@
 }
 .ab-canopy {
   display: block;
-  width: min(360px, 92%);
-  margin: 0 auto 18px;
+  width: min(220px, 60%);
+  margin: 0 auto 14px;
   overflow: visible;
 }
 .ab-throne h2 {

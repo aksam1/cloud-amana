@@ -1,95 +1,73 @@
 /*
- * The Throne for the two abodes: a vast canopy of layered arches, a created thing, drawn as abstract majesty and
- * never as a figure, a point, a sun or anything that implies a form for God. Its vault carries a faint eight-pointed
- * star lattice; a fringe of small pointed arches hangs from its base; its light falls softly onto the highest garden,
- * blending into the ivory of al-Firdaus. Used by the diagram (AbodesDiagram.jsx) and the top of the descent
+ * The Throne for the two abodes, a created thing drawn as abstract majesty: never a figure, a point of light, a sun or
+ * anything that implies a form for God. Used by the diagram (AbodesDiagram.jsx) and the top of the descent
  * (Abodes.jsx). `p` prefixes every id, so the two drawings never share one.
  */
 
 const r1 = (n) => Math.round(n * 10) / 10;
-const rnd = (n) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
-
-const arch = (cx, base, top, h) => `M${r1(cx - h)} ${r1(base)} C${r1(cx - h * 0.8)} ${r1(top - 24)}, ${r1(cx + h * 0.8)} ${r1(top - 24)}, ${r1(cx + h)} ${r1(base)} Z`;
 
 /**
- * cx: the centre; top and base: the crown's height and the base line; half: half the width at the base;
- * fall: how far its light falls below the base (0 for none); fallTo: half the width of what the light falls on.
+ * The Throne as the small crown of the diagram: a pointed arch of gold, narrower than the highest garden, with a
+ * star lattice in it, nested arches of light around it (never rays, never a point of light), and a band of light
+ * below it that joins its base to the top of al-Firdaus, so the outline narrows cleanly all the way up.
+ * cx, base: centre and base line; half, height: the arch's size; joinTo, joinY: half width and line of the garden top.
  */
-export default function ThroneArt({ p, cx, top, base, half, fall = 0, fallTo = half * 0.5, bright = false }) {
-  const outer = arch(cx, base, top, half);
-  const fringe = [];
-  for (let x = cx - half + 8; x < cx + half - 12; x += 14) {
-    fringe.push(<path key={x} d={`M${r1(x)} ${base} q3.5 1 7 6 q3.5 -5 7 -6`} fill="#f0cd86" fillOpacity=".35" stroke="#fff3c8" strokeOpacity=".4" strokeWidth=".5" />);
-  }
-  const motes = Array.from({ length: 16 }, (_, k) => {
-    const a = Math.PI * (0.06 + rnd(k * 7) * 0.88);
-    const rr = 1.06 + rnd(k * 3) * 0.12;
-    return <circle key={k} cx={r1(cx - Math.cos(a) * half * rr)} cy={r1(base - Math.sin(a) * (base - top) * rr * 1.05)} r={r1(0.6 + rnd(k) * 1)} fill="#fff6d6" opacity={r1(0.35 + rnd(k * 5) * 0.5)} />;
-  });
+export default function ThroneCrown({ p, cx, base, half, height, joinTo, joinY }) {
+  const pointed = (h, H) => {
+    const t = base - H;
+    return `M${r1(cx - h)} ${base} V${r1(base - H * 0.42)} C${r1(cx - h)} ${r1(t + H * 0.22)} ${r1(cx - h * 0.3)} ${r1(t + H * 0.08)} ${cx} ${r1(t)} C${r1(cx + h * 0.3)} ${r1(t + H * 0.08)} ${r1(cx + h)} ${r1(t + H * 0.22)} ${r1(cx + h)} ${r1(base - H * 0.42)} V${base} Z`;
+  };
+  const body = pointed(half, height);
   return (
     <g>
       <defs>
         <linearGradient id={`${p}-body`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e9c06a" />
-          <stop offset=".45" stopColor="#f3dca0" />
+          <stop offset="0" stopColor="#f2cf7c" />
+          <stop offset=".5" stopColor="#f8e6b4" />
+          <stop offset="1" stopColor="#fffaf0" />
+        </linearGradient>
+        <linearGradient id={`${p}-join`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fffbea" />
           <stop offset="1" stopColor="#fff6d6" />
         </linearGradient>
-        <linearGradient id={`${p}-side`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#6b4a1c" stopOpacity=".45" />
-          <stop offset=".3" stopColor="#6b4a1c" stopOpacity="0" />
-          <stop offset=".7" stopColor="#6b4a1c" stopOpacity="0" />
-          <stop offset="1" stopColor="#6b4a1c" stopOpacity=".45" />
-        </linearGradient>
-        <linearGradient id={`${p}-fall`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff6d6" stopOpacity=".85" />
-          <stop offset="1" stopColor="#fff6d6" stopOpacity="0" />
-        </linearGradient>
-        {/* an eight-pointed star lattice: two squares, one turned a quarter */}
-        <pattern id={`${p}-star`} width="16" height="16" patternUnits="userSpaceOnUse">
-          <path d="M4 4h8v8h-8z M8 2.3l5.7 5.7-5.7 5.7-5.7-5.7z" fill="none" stroke="#a87634" strokeWidth=".5" />
-          <path d="M0 8h2.3 M13.7 8H16 M8 0v2.3 M8 13.7V16" stroke="#a87634" strokeWidth=".5" />
+        <pattern id={`${p}-star`} width="12" height="12" patternUnits="userSpaceOnUse">
+          <path d="M3 3h6v6h-6z M6 1.7l4.3 4.3-4.3 4.3-4.3-4.3z" fill="none" stroke="#a87634" strokeWidth=".45" />
         </pattern>
         <clipPath id={`${p}-clip`}>
-          <path d={outer} />
+          <path d={body} />
         </clipPath>
-        <filter id={`${p}-bloom`} x="-40%" y="-80%" width="180%" height="260%">
-          <feGaussianBlur stdDeviation="12" />
+        <filter id={`${p}-bloom`} x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="10" />
         </filter>
-        <filter id={`${p}-soft`} x="-20%" y="-50%" width="140%" height="200%">
-          <feGaussianBlur stdDeviation="5" />
+        <filter id={`${p}-soft`} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" />
         </filter>
-        <filter id={`${p}-glow`} x="-10%" y="-20%" width="120%" height="140%">
-          <feGaussianBlur stdDeviation="1.6" result="b" />
+        <filter id={`${p}-glow`} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="1.4" result="b" />
           <feMerge>
             <feMergeNode in="b" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
       </defs>
-
-      {/* its halo: wide, like the canopy itself, never a point of light */}
-      <ellipse cx={cx} cy={base - (base - top) * 0.3} rx={half + 30} ry={(base - top) * 1.05} fill="#ffe6a8" opacity={bright ? 0.6 : 0.32} filter={`url(#${p}-bloom)`} />
-      {bright && <ellipse cx={cx} cy={base - (base - top) * 0.25} rx={half + 8} ry={(base - top) * 0.7} fill="#fff6dc" opacity=".55" filter={`url(#${p}-soft)`} />}
-      {/* the light falling from it onto the highest garden */}
-      {fall > 0 && (
-        <polygon points={`${r1(cx - half * 0.9)},${base} ${r1(cx + half * 0.9)},${base} ${r1(cx + fallTo)},${r1(base + fall)} ${r1(cx - fallTo)},${r1(base + fall)}`} fill={`url(#${p}-fall)`} filter={`url(#${p}-soft)`} />
-      )}
-
-      <path d={outer} fill={`url(#${p}-body)`} />
+      {/* the brightest light of the whole picture, wide and soft around the crown */}
+      <ellipse cx={cx} cy={base - height * 0.45} rx={half * 1.9} ry={height * 1.05} fill="#ffe9b0" opacity=".6" filter={`url(#${p}-bloom)`} />
+      {/* nested arches of light around it, fading outward */}
+      {[1.2, 1.42].map((s, k) => (
+        <path key={s} d={pointed(half * s, height * (1 + (s - 1) * 0.62))} fill="none" stroke="#f6dea0" strokeWidth={1.1 - k * 0.3} opacity={0.5 - k * 0.2} filter={`url(#${p}-glow)`} />
+      ))}
+      {/* the band of light joining it to the highest garden */}
+      <polygon points={`${r1(cx - half)},${base} ${r1(cx + half)},${base} ${r1(cx + joinTo)},${joinY} ${r1(cx - joinTo)},${joinY}`} fill={`url(#${p}-join)`} opacity=".92" />
+      <polygon points={`${r1(cx - half)},${base} ${r1(cx + half)},${base} ${r1(cx + joinTo)},${joinY} ${r1(cx - joinTo)},${joinY}`} fill="#fffdf4" opacity=".6" filter={`url(#${p}-soft)`} />
+      <path d={body} fill={`url(#${p}-body)`} />
       <g clipPath={`url(#${p}-clip)`}>
-        <rect x={cx - half} y={top - 30} width={half * 2} height={base - top + 30} fill={`url(#${p}-star)`} opacity=".45" />
-        {/* the vaults within it, each a little lighter, and a broad soft light at its heart */}
-        {[1, 2, 3].map((k) => (
-          <path key={k} d={arch(cx, base, top + k * 10, half * (1 - k * 0.17))} fill="#fffaf0" fillOpacity={0.12 + k * 0.05} stroke="#c9974a" strokeOpacity={0.55 - k * 0.1} strokeWidth=".9" />
-        ))}
-        <ellipse cx={cx} cy={base - 4} rx={half * 0.62} ry={(base - top) * 0.45} fill="#fffdf4" opacity=".55" filter={`url(#${p}-soft)`} />
-        <rect x={cx - half} y={top - 30} width={half * 2} height={base - top + 30} fill={`url(#${p}-side)`} />
+        <rect x={cx - half} y={base - height} width={half * 2} height={height} fill={`url(#${p}-star)`} opacity=".5" />
+        <path d={pointed(half * 0.62, height * 0.7)} fill="#fffdf4" fillOpacity=".5" stroke="#c9974a" strokeOpacity=".45" strokeWidth=".7" />
+        <ellipse cx={cx} cy={base - 2} rx={half * 0.7} ry={height * 0.35} fill="#fffdf4" opacity=".7" filter={`url(#${p}-soft)`} />
       </g>
-      <path d={outer} fill="none" stroke="#fff3c8" strokeWidth={bright ? 2 : 1.3} filter={`url(#${p}-glow)`} />
-      <path d={`M${r1(cx - half)} ${base} H${r1(cx + half)}`} stroke="#c9974a" strokeWidth="1.4" />
-      <path d={`M${r1(cx - half)} ${base - 0.8} H${r1(cx + half)}`} stroke="#fff6d6" strokeWidth=".7" />
-      {fringe}
-      {motes}
+      <path d={body} fill="none" stroke="#fff3c8" strokeWidth="1.6" filter={`url(#${p}-glow)`} />
+      <path d={`M${r1(cx - half - 4)} ${base} H${r1(cx + half + 4)}`} stroke="#d9a54e" strokeWidth="1.6" />
+      <path d={`M${r1(cx - half - 4)} ${base - 0.9} H${r1(cx + half + 4)}`} stroke="#fff6d6" strokeWidth=".7" />
     </g>
   );
 }

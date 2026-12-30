@@ -1,5 +1,5 @@
 import { FIRE, PARADISE, stopById, stopName } from '../lib/abodes.js';
-import ThroneArt from './AbodesThrone.jsx';
+import ThroneCrown from './AbodesThrone.jsx';
 
 /*
  * The first screen of the two abodes (#/abodes): one painted diagram of the whole, sized to fit a phone's screen.
@@ -27,6 +27,7 @@ export const H = FB + 36;
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const rnd = (n) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
+const THRONE_HALF = 44; // the Throne: narrower than the top of al-Firdaus (G_HALF(0) - 14)
 const G_HALF = (i) => 80 + (i * (188 - 80)) / 6; // a garden's half width at its foot: the higher, the smaller
 const F_HALF = (i) => 190 - (i * (190 - 92)) / 6; // a Fire level's half width at its top
 
@@ -207,22 +208,15 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         </filter>
       </defs>
 
-      {/* clouds of light at the canopy's sides */}
-      {[
-        [C - 112, TB - 2, 34, 9],
-        [C + 112, TB - 2, 34, 9],
-        [C, TB + 8, 90, 7],
-      ].map(([x, y, rx, ry], k) => (
-        <ellipse key={k} cx={x} cy={y} rx={rx} ry={ry} fill="#fff4d6" opacity=".35" filter="url(#ab-mist)" />
-      ))}
-
       {/* the Throne: a vast canopy of layered arches, a created thing, with its label inside it */}
       <g className="ab-hit ab-throne" data-level="throne" role="button" tabIndex={0} aria-label={say('The Throne, which God created')} {...act(() => onPick('throne'))}>
-        <ThroneArt p="abt" cx={C} top={TT + 8} base={TB} half={128} bright fall={PT - TB + 18} fallTo={G_HALF(0) - 8} />
-        <text x={C} y={TT + 42} textAnchor="middle" className="ab-t-throne">
+        {/* the smallest and brightest piece, a crown at the tip: narrower than the top of al-Firdaus, so the outline
+            keeps narrowing upward; its label stands in the corner, where it can be read on a phone */}
+        <ThroneCrown p="abt" cx={C} base={TB} half={THRONE_HALF} height={48} joinTo={G_HALF(0) - 14} joinY={PT} />
+        <text x={12} y={TT + 30} className="ab-t-throne ab-t-throne-out">
           The Throne
         </text>
-        <text x={C} y={TT + 57} textAnchor="middle" className="ab-t-sub">
+        <text x={12} y={TT + 46} className="ab-t-sub ab-t-sub-out">
           {say('which God created')}
         </text>
       </g>
