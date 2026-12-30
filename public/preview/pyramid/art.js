@@ -32,113 +32,149 @@ const PYART = (() => {
 <linearGradient id="py-seam" x1="0" x2="1"><stop offset="0" stop-color="#ffe7a6" stop-opacity="0"/><stop offset=".5" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></linearGradient>
 <radialGradient id="py-bay"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".95"/><stop offset=".45" stop-color="#b0632a" stop-opacity=".9"/><stop offset="1" stop-color="#3a1d0b"/></radialGradient>
 <radialGradient id="py-lamp"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffd981"/><stop offset=".75" stop-color="#c07d2e" stop-opacity=".7"/><stop offset="1" stop-color="#0f2246" stop-opacity="0"/></radialGradient>
-<radialGradient id="py-halo" gradientUnits="userSpaceOnUse" cx="200" cy="96" r="150"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".42"/><stop offset=".45" stop-color="#d9a24e" stop-opacity=".12"/><stop offset="1" stop-color="#e8b965" stop-opacity="0"/></radialGradient>
+<radialGradient id="py-halo" gradientUnits="userSpaceOnUse" cx="200" cy="96" r="150"><stop offset="0" stop-color="#f6cf7e" stop-opacity=".3"/><stop offset=".45" stop-color="#c98f3e" stop-opacity=".1"/><stop offset="1" stop-color="#e8b965" stop-opacity="0"/></radialGradient>
 <linearGradient id="py-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a3a"/><stop offset=".5" stop-color="#3c2a2e"/><stop offset="1" stop-color="#1b1420"/></linearGradient>
 <radialGradient id="py-sandlight" gradientUnits="userSpaceOnUse" cx="200" cy="340" rx="220" r="220"><stop offset="0" stop-color="#f0c27a" stop-opacity=".5"/><stop offset=".5" stop-color="#c88a4a" stop-opacity=".14"/><stop offset="1" stop-color="#c88a4a" stop-opacity="0"/></radialGradient>
 <radialGradient id="py-fadeG" gradientUnits="userSpaceOnUse" cx="200" cy="340" r="200"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="py-fade" maskUnits="userSpaceOnUse" x="0" y="300" width="400" height="80"><rect x="0" y="300" width="400" height="80" fill="url(#py-fadeG)"/></mask><radialGradient id="py-shadow"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
 
-  // Islam: sandstone, five arched bays
-  function islam() {
-    const [t, b] = T.islam;
-    const p = poly(t, b);
-    let bays = '';
-    for (let k = 0; k < 5; k++) {
-      const x = CX + (k - 2) * 62;
-      const y0 = b - 5;
-      bays += `<path d="${arch(x, y0, 30, 48)}" fill="#3a1f0e" opacity=".55" transform="translate(1.6 1.2)"/>
-        <path d="${arch(x, y0, 30, 48)}" fill="url(#py-bay)"/>
-        <path d="${arch(x, y0, 30, 48)}" fill="none" stroke="#fff0c8" stroke-width="1.1" opacity=".55"/>
-        <ellipse cx="${x}" cy="${y0 - 6}" rx="9" ry="5" fill="#ffe2a0" opacity=".45" filter="url(#py-blur3)"/>`;
+  // more paint: crisp gradients for the frames, recesses, lamps and the ledges between levels
+  const DEFS2 = `
+<linearGradient id="py-recess" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c160a"/><stop offset=".55" stop-color="#7a3d18"/><stop offset=".85" stop-color="#d98a3c"/><stop offset="1" stop-color="#ffd58a"/></linearGradient>
+<linearGradient id="py-frame" x1="0" x2="1"><stop offset="0" stop-color="#fbe6b8"/><stop offset=".5" stop-color="#e2b67a"/><stop offset="1" stop-color="#9c6a38"/></linearGradient>
+<linearGradient id="py-niche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06112a"/><stop offset=".7" stop-color="#14295a"/><stop offset="1" stop-color="#3d4f7a"/></linearGradient>
+<linearGradient id="py-gold" x1="0" x2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".45" stop-color="#e8bd6c"/><stop offset="1" stop-color="#9a6a2a"/></linearGradient>
+<radialGradient id="py-lampglow"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset=".4" stop-color="#ffc760" stop-opacity=".35"/><stop offset="1" stop-color="#ffc760" stop-opacity="0"/></radialGradient>
+<radialGradient id="py-bayglow"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+<linearGradient id="py-ledge-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d4"/><stop offset="1" stop-color="#e9c48a"/></linearGradient>
+<linearGradient id="py-ledge-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#7c5530"/></linearGradient>
+<linearGradient id="py-panel-islam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dcaa"/><stop offset="1" stop-color="#dcae6e"/></linearGradient>
+<linearGradient id="py-panel-iman" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5594"/><stop offset="1" stop-color="#1b3a70"/></linearGradient>
+<linearGradient id="py-panel-ihsan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#f6dfa4"/></linearGradient>
+<linearGradient id="py-sideS" x1="0" x2="1"><stop offset="0" stop-color="#fff8e4" stop-opacity=".28"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#120802" stop-opacity=".55"/></linearGradient>`;
+
+  // a level built of stone courses: each course a little narrower than the one under it, so the edge steps like
+  // laid stone; blocks with offset joints, a lit top to each ledge and a shadow under it; no blur anywhere
+  function build(id, t, b, ch, bw, tone) {
+    let rows = '', joints = '', lit = '', outline = [];
+    let r = 0;
+    for (let y = b; y > t + 0.5; y -= ch, r++) {
+      const y0 = Math.max(t, y - ch);
+      const hw = Math.max(4, half(y) - 1.2 + (rnd(r * 13 + bw) - 0.5) * 1.4);
+      rows += `<rect x="${f(CX - hw)}" y="${f(y0)}" width="${f(2 * hw)}" height="${f(y - y0)}" fill="url(#py-g-${id})"/>`;
+      // blocks: a gentle change of tone from one to the next, and the joints between them
+      const off = (r % 2) * bw * 0.5;
+      for (let x = CX - hw - off; x < CX + hw; x += bw) {
+        const x0 = Math.max(CX - hw, x), x1 = Math.min(CX + hw, x + bw);
+        if (x1 - x0 < 2) continue;
+        const v = rnd(r * 31 + Math.round(x));
+        if (v > 0.55) rows += `<rect x="${f(x0)}" y="${f(y0)}" width="${f(x1 - x0)}" height="${f(y - y0)}" fill="${v > 0.8 ? '#fff6e0' : '#000'}" opacity="${v > 0.8 ? tone.hi : tone.lo}"/>`;
+        if (x > CX - hw + 1) joints += `<path d="M${f(x)} ${f(y0 + 0.6)} V${f(y - 0.4)}" stroke="${tone.joint}" stroke-width=".8"/><path d="M${f(x + 0.8)} ${f(y0 + 0.6)} V${f(y - 0.4)}" stroke="#fff6dc" stroke-width=".5" opacity=".28"/>`;
+      }
+      lit += `<path d="M${f(CX - hw)} ${f(y0 + 0.5)} H${f(CX + hw)}" stroke="#fff4d6" stroke-width=".9" opacity="${tone.ledge}"/><path d="M${f(CX - hw)} ${f(y - 0.5)} H${f(CX + hw)}" stroke="${tone.joint}" stroke-width="1"/>`;
+      // the lit left end and the shaded right end of each course
+      lit += `<rect x="${f(CX - hw)}" y="${f(y0)}" width="1.4" height="${f(y - y0)}" fill="#fff4d6" opacity=".55"/><rect x="${f(CX + hw - 1.6)}" y="${f(y0)}" width="1.6" height="${f(y - y0)}" fill="#120802" opacity=".45"/>`;
+      outline.push([hw, y0, y]);
     }
-    // courses of stone, soft and uneven, not ruled lines
-    let courses = '';
-    for (let y = t + 12; y < b - 2; y += 12) {
-      const w = half(y);
-      courses += `<path d="M${f(CX - w)} ${y} Q${f(CX - w / 3)} ${f(y + 1.2 * rnd(y))} ${CX} ${f(y + 0.6)} T${f(CX + w)} ${y}" stroke="#5a3616" stroke-width=".9" fill="none" opacity="${f(0.18 + rnd(y * 3) * 0.12)}"/>`;
-    }
-    return `<clipPath id="py-c-islam"><polygon points="${p}"/></clipPath>
-      <polygon points="${p}" fill="url(#py-g-islam)"/>
-      <g clip-path="url(#py-c-islam)">
-        <rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-pat-stone)"/>
-        ${courses}
-        <ellipse cx="${CX - 40}" cy="${t + 6}" rx="150" ry="22" fill="#fff1cc" opacity=".35" filter="url(#py-blur8)"/>
-        ${bays}
-        <polygon points="${p}" fill="url(#py-side)"/>
-        <rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-pat-grain)"/>
-      </g>
-      <polyline points="${f(CX - half(b))},${b} ${f(CX - half(t))},${t} ${f(CX + half(t))},${t}" fill="none" stroke="#fff1cc" stroke-width="1.3" opacity=".6"/>
-      <text x="${CX}" y="${t + 21}" text-anchor="middle" class="py-name py-dark">ISLAM</text>
-      <text x="${CX}" y="${t + 36}" text-anchor="middle" class="py-sub py-dark-sub">What you do</text>`;
+    let clip = '';
+    outline.forEach(([hw, y0, y]) => (clip += `<rect x="${f(CX - hw)}" y="${f(y0)}" width="${f(2 * hw)}" height="${f(y - y0)}"/>`));
+    return { rows, joints, lit, clip };
   }
 
-  // Iman: lapis and gold, six lamps in their niches
-  function iman() {
-    const [t, b] = T.iman;
-    const p = poly(t, b);
-    let lamps = '';
-    for (let k = 0; k < 6; k++) {
-      const x = CX + (k - 2.5) * 33;
-      const y0 = b - 6;
-      lamps += `<path d="${arch(x, y0, 20, 31)}" fill="#0b1a38"/>
-        <path d="${arch(x, y0, 20, 31)}" fill="none" stroke="#e9c37c" stroke-width="1.2" opacity=".85"/>
-        <circle cx="${x}" cy="${y0 - 14}" r="12" fill="url(#py-lamp)" filter="url(#py-blur3)"/>
-        <path d="M${x - 3.2} ${y0 - 17} Q${x} ${y0 - 23} ${x + 3.2} ${y0 - 17} L${x + 2} ${y0 - 11} H${x - 2}Z" fill="#fff4cf" filter="url(#py-glow)"/>
-        <line x1="${x}" y1="${y0 - 29}" x2="${x}" y2="${y0 - 21}" stroke="#e9c37c" stroke-width=".7" opacity=".8"/>`;
-    }
-    // a gilded frieze along its brow
-    const w = half(t + 5);
-    let frieze = '';
-    for (let x = CX - w + 6; x < CX + w - 4; x += 9) frieze += `<path d="M${f(x)} ${t + 5} l3 -2.6 3 2.6 -3 2.6Z" fill="#fbe4a6" opacity=".85"/>`;
-    return `<clipPath id="py-c-iman"><polygon points="${p}"/></clipPath>
-      <polygon points="${p}" fill="url(#py-g-iman)"/>
-      <g clip-path="url(#py-c-iman)">
-        <rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-pat-lapis)"/>
-        <rect x="0" y="${t}" width="400" height="10" fill="#c89545"/>
-        <rect x="0" y="${t}" width="400" height="10" fill="url(#py-pat-grain)"/>
-        ${frieze}
-        <rect x="0" y="${t + 10}" width="400" height="1.4" fill="#fff1cc" opacity=".6"/>
-        <ellipse cx="${CX - 30}" cy="${t + 22}" rx="90" ry="16" fill="#cfe0ff" opacity=".22" filter="url(#py-blur8)"/>
-        <ellipse cx="${CX}" cy="${b - 18}" rx="${f(half(b) * 0.9)}" ry="16" fill="#ffcf7a" opacity=".2" filter="url(#py-blur8)"/>
-        ${lamps}
-        <polygon points="${p}" fill="url(#py-side)"/>
-        <rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-pat-grain)"/>
-      </g>
-      <polyline points="${f(CX - half(b))},${b} ${f(CX - half(t))},${t} ${f(CX + half(t))},${t}" fill="none" stroke="#fff1cc" stroke-width="1.2" opacity=".55"/>
-      <text x="${CX}" y="${t + 31}" text-anchor="middle" class="py-name py-light">IMAN</text>
-      <text x="${CX}" y="${t + 45}" text-anchor="middle" class="py-sub py-light-sub">What you believe</text>`;
-  }
+  // a ledge where one level rests on the next: a top face catching the light, a front face, a shadow beneath
+  const ledge = (y, hw) => `<rect x="${f(CX - hw)}" y="${y + 6}" width="${f(2 * hw)}" height="3" fill="#000" opacity=".32"/>
+    <rect x="${f(CX - hw)}" y="${y}" width="${f(2 * hw)}" height="2.6" fill="url(#py-ledge-top)"/>
+    <rect x="${f(CX - hw)}" y="${y + 2.6}" width="${f(2 * hw)}" height="3.6" fill="url(#py-ledge-face)"/>
+    <rect x="${f(CX - hw)}" y="${y}" width="1.6" height="6.2" fill="#fff6dc" opacity=".7"/><rect x="${f(CX + hw - 1.6)}" y="${y}" width="1.6" height="6.2" fill="#2a160a" opacity=".6"/>`;
 
-  // Ihsan: the smallest and brightest, gold lit from within
-  function ihsan() {
-    const [t, b] = T.ihsan;
-    const p = poly(t, b);
-    let glints = '';
-    for (let k = 0; k < 6; k++) {
-      const x = CX + (k - 2.5) * 15;
-      const y = b - 6;
-      glints += `<path d="M${x} ${y - 4} L${x + 1} ${y - 1} L${x + 4} ${y} L${x + 1} ${y + 1} L${x} ${y + 4} L${x - 1} ${y + 1} L${x - 4} ${y} L${x - 1} ${y - 1}Z" fill="#fffdf0" filter="url(#py-glow)"/>`;
-    }
-    return `<clipPath id="py-c-ihsan"><polygon points="${p}"/></clipPath>
-      <polygon points="${p}" fill="#ffe7a8" filter="url(#py-blur8)" opacity=".9"/>
-      <polygon points="${p}" fill="url(#py-g-ihsan)"/>
-      <g clip-path="url(#py-c-ihsan)">
-        <rect x="120" y="${t}" width="160" height="${b - t}" fill="url(#py-pat-star)"/>
-        <ellipse cx="${CX}" cy="${t + 34}" rx="26" ry="30" fill="#fffef6" opacity=".75" filter="url(#py-blur8)"/>
-        <polygon points="${p}" fill="url(#py-side)" opacity=".6"/>
-        ${glints}
-      </g>
-      <polygon points="${p}" fill="none" stroke="#fffbe9" stroke-width="1.4" opacity=".8" filter="url(#py-glow)"/>
-      <text x="${CX}" y="${t + 66}" text-anchor="middle" class="py-name py-name-sm py-dark">IHSAN</text>
-      <text x="${CX}" y="${t + 79}" text-anchor="middle" class="py-sub py-sub-sm py-dark-sub">How you worship</text>`;
-  }
+  // a smooth inscription panel set into the courses, so the lettering has a calm ground
+  const panel = (y, w, h, face, edge) => `<rect x="${f(CX - w / 2)}" y="${f(y)}" width="${w}" height="${h}" rx="2" fill="${face}"/>
+    <path d="M${f(CX - w / 2 + 1)} ${f(y + h - 1)} V${f(y + 1)} H${f(CX + w / 2 - 1)}" fill="none" stroke="#120802" stroke-width="1" opacity=".35"/>
+    <path d="M${f(CX + w / 2 - 1)} ${f(y + 1.5)} V${f(y + h - 1)} H${f(CX - w / 2 + 1.5)}" fill="none" stroke="#fff6dc" stroke-width="1" opacity="${edge}"/>`;
 
-  // the seams between tiers: light rising from within
-  const seam = (y) => {
-    const w = half(y) + 6;
-    return `<rect x="${f(CX - w)}" y="${y - 3}" width="${f(2 * w)}" height="6" fill="url(#py-seam)" opacity=".9" filter="url(#py-blur3)"/><rect x="${f(CX - w + 10)}" y="${y - 0.6}" width="${f(2 * w - 20)}" height="1.2" fill="url(#py-seam)"/>`;
+  // lettering cut into the stone: a crisp line of light under dark letters, or of shade under light ones
+  const carve = (y, name, sub, light, small) => {
+    const nc = light ? '#fff6dc' : '#3a210b', sc = light ? '#dbe6f7' : '#553416';
+    const under = light ? '#06102a' : '#fff3d2';
+    const ncls = `py-name${small ? ' py-name-sm' : ''}`, scls = `py-sub${small ? ' py-sub-sm' : ''}`;
+    return `<text x="${CX}" y="${y + 1}" text-anchor="middle" class="${ncls}" fill="${under}" opacity=".55">${name}</text><text x="${CX}" y="${y}" text-anchor="middle" class="${ncls}" fill="${nc}">${name}</text>
+      <text x="${CX}" y="${y + (small ? 14 : 16) + 0.8}" text-anchor="middle" class="${scls}" fill="${under}" opacity=".45">${sub}</text><text x="${CX}" y="${y + (small ? 14 : 16)}" text-anchor="middle" class="${scls}" fill="${sc}">${sub}</text>`;
   };
 
-  // the ground: dunes under the night, lit by the stone
+  // Islam: sandstone, five arched bays with lit depths and carved frames
+  function islam() {
+    const [t, b] = [242, 336];
+    const s = build('islam', t, b, 10.5, 24, { hi: 0.09, lo: 0.05, joint: '#8a5a2e', ledge: 0.5 });
+    let bays = '';
+    for (let k = 0; k < 5; k++) {
+      const x = CX + (k - 2) * 62, y0 = b - 4;
+      bays += `<path d="${arch(x, y0, 34, 42)}" fill="url(#py-frame)"/>
+        <path d="${arch(x, y0, 34, 42)}" fill="none" stroke="#5a3616" stroke-width=".9"/>
+        <path d="${arch(x, y0 - 1, 25, 37)}" fill="url(#py-recess)"/>
+        <path d="M${f(x - 12.5)} ${f(y0 - 1)} V${f(y0 - 27)}" stroke="#1d0d04" stroke-width="2.2" opacity=".55"/>
+        <ellipse cx="${x}" cy="${f(y0 - 6)}" rx="16" ry="9" fill="url(#py-bayglow)"/>
+        <rect x="${f(x - 20)}" y="${f(y0)}" width="40" height="3" fill="#f6dcaa"/><rect x="${f(x - 20)}" y="${f(y0 + 3)}" width="40" height="1.2" fill="#5a3616" opacity=".6"/>`;
+    }
+    return `<clipPath id="py-c-islam">${s.clip}</clipPath>
+      ${s.rows}
+      <g clip-path="url(#py-c-islam)">${s.joints}<rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-sideS)"/></g>
+      ${s.lit}
+      ${bays}
+      ${panel(t + 5, 132, 34, 'url(#py-panel-islam)', 0.6)}
+      ${carve(t + 21, 'ISLAM', 'What you do', false)}`;
+  }
+
+  // Iman: lapis and gold, six lamps hung in gilded niches
+  function iman() {
+    const [t, b] = [142, 232];
+    const s = build('iman', t, b, 9, 20, { hi: 0.07, lo: 0.1, joint: '#14295a', ledge: 0.3 });
+    let lamps = '';
+    for (let k = 0; k < 6; k++) {
+      const x = CX + (k - 2.5) * 33, y0 = b - 4;
+      lamps += `<path d="${arch(x, y0, 24, 36)}" fill="url(#py-gold)"/>
+        <path d="${arch(x, y0, 19, 32)}" fill="url(#py-niche)"/>
+        <circle cx="${x}" cy="${f(y0 - 13)}" r="11" fill="url(#py-lampglow)"/>
+        <path d="M${x} ${f(y0 - 33)} V${f(y0 - 21)}" stroke="#e9c37c" stroke-width=".8"/>
+        <path d="M${f(x - 3.4)} ${f(y0 - 18.5)} Q${f(x - 5)} ${f(y0 - 12)} ${f(x - 2)} ${f(y0 - 9)} H${f(x + 2)} Q${f(x + 5)} ${f(y0 - 12)} ${f(x + 3.4)} ${f(y0 - 18.5)}Z" fill="#ffe7a6" stroke="#b77d2c" stroke-width=".7"/>
+        <path d="M${f(x - 2.4)} ${f(y0 - 21)} H${f(x + 2.4)} L${f(x + 3.4)} ${f(y0 - 18.5)} H${f(x - 3.4)}Z" fill="#c89545"/>
+        <ellipse cx="${x}" cy="${f(y0 - 13)}" rx="1.6" ry="2.6" fill="#fffef4"/>
+        <rect x="${f(x - 13)}" y="${f(y0)}" width="26" height="2.4" fill="#e9c37c"/>`;
+    }
+    // a gilded frieze along its brow, crisp diamonds on a gold band
+    const fw = half(t + 6) + 1;
+    let frieze = `<rect x="${f(CX - fw)}" y="${t}" width="${f(2 * fw)}" height="9" fill="url(#py-gold)"/><rect x="${f(CX - fw)}" y="${t + 9}" width="${f(2 * fw)}" height="1.2" fill="#3a2a10"/>`;
+    for (let x = CX - fw + 7; x < CX + fw - 4; x += 9) frieze += `<path d="M${f(x)} ${t + 4.5} l3 -3 3 3 -3 3Z" fill="#7a4e1a" opacity=".75"/>`;
+    return `<clipPath id="py-c-iman">${s.clip}</clipPath>
+      ${s.rows}
+      <g clip-path="url(#py-c-iman)"><rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-pat-lapis)"/>${s.joints}<rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-sideS)"/></g>
+      ${s.lit}
+      ${frieze}
+      ${lamps}
+      ${panel(t + 14, 128, 35, 'url(#py-panel-iman)', 0.35)}
+      ${carve(t + 30, 'IMAN', 'What you believe', true)}`;
+  }
+
+  // Ihsan: the smallest and brightest, gold lit from within; soft light around it, crisp stone and lattice
+  function ihsan() {
+    const t = 52, b = 132;
+    const s = build('ihsan', t, b, 8, 16, { hi: 0.18, lo: 0.05, joint: '#b7883c', ledge: 0.8 });
+    let glints = '';
+    for (let k = 0; k < 6; k++) {
+      const x = CX + (k - 2.5) * 14, y = b - 6;
+      glints += `<path d="M${x} ${y - 3.6} L${x + 0.9} ${y - 0.9} L${x + 3.6} ${y} L${x + 0.9} ${y + 0.9} L${x} ${y + 3.6} L${x - 0.9} ${y + 0.9} L${x - 3.6} ${y} L${x - 0.9} ${y - 0.9}Z" fill="#fffdf2" stroke="#c9963f" stroke-width=".4"/>`;
+    }
+    // the capstone: a small pointed stone at the very top
+    const cap = `<path d="M${CX} ${APEX} L${f(CX + half(t) - 0.6)} ${t} H${f(CX - half(t) + 0.6)}Z" fill="#fffbe9" stroke="#e0b45e" stroke-width=".6"/>`;
+    return `<path d="M${CX} ${APEX - 6} L${f(CX + half(b) + 14)} ${b + 4} H${f(CX - half(b) - 14)}Z" fill="#ffe3a0" opacity=".55" filter="url(#py-blur8)"/>
+      <clipPath id="py-c-ihsan">${s.clip}</clipPath>
+      ${s.rows}
+      <g clip-path="url(#py-c-ihsan)"><rect x="120" y="${t}" width="160" height="${b - t}" fill="url(#py-pat-star)"/>${s.joints}<rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-sideS)" opacity=".55"/></g>
+      ${s.lit}
+      ${cap}
+      ${glints}
+      ${carve(t + 52, 'IHSAN', 'How you worship', false, true)}`;
+  }
+
+  // the ground: dunes under the night, lit by the stone, fading out at the sides
   const ground = () => {
     let d1 = 'M0 342', d2 = 'M0 356';
     for (let x = 0; x <= 400; x += 50) {
@@ -146,22 +182,22 @@ const PYART = (() => {
       d2 += ` Q${x + 25} ${f(350 + rnd(x + 7) * 8)} ${x + 50} ${f(355 + rnd(x + 9) * 5)}`;
     }
     return `<g mask="url(#py-fade)"><path d="${d1} V372 H0Z" fill="url(#py-sand)"/><path d="${d1} V372 H0Z" fill="url(#py-sandlight)"/>
-      <ellipse cx="${CX + 14}" cy="338" rx="210" ry="11" fill="url(#py-shadow)"/>
-      <path d="${d2} V372 H0Z" fill="#1a121d" opacity=".85"/>
-      <rect x="0" y="330" width="400" height="16" fill="#c89a6a" opacity=".12" filter="url(#py-blur8)"/></g>`;
+      <path d="${d2} V372 H0Z" fill="#1a121d" opacity=".85"/></g>
+      <ellipse cx="${CX + 16}" cy="337" rx="200" ry="7" fill="url(#py-shadow)"/>`;
   };
 
   function diagram(labels) {
-    const tier = (id, body) => `<g class="tier" data-id="${id}" role="button" tabindex="0" aria-label="${labels[id]}">${body}
-      <polygon class="rim" points="${poly(...T[id])}" fill="none" stroke="#fffbe9" stroke-width="2.2"/></g>`;
+    const tier = (id, body, rim) => `<g class="tier" data-id="${id}" role="button" tabindex="0" aria-label="${labels[id]}">${body}
+      <polygon class="rim" points="${rim}" fill="none" stroke="#fffbe9" stroke-width="2"/></g>`;
     return `<svg class="mono" viewBox="0 0 400 372" role="group" aria-label="The pyramid: tap a level to climb to it">
-      <defs>${DEFS}</defs>
+      <defs>${DEFS}${DEFS2}</defs>
       <ellipse cx="${CX}" cy="120" rx="190" ry="150" fill="url(#py-halo)"/>
       ${ground()}
-      ${seam(136)}${seam(236)}
-      ${tier('islam', islam())}
-      ${tier('iman', iman())}
-      ${tier('ihsan', ihsan())}
+      ${tier('islam', islam(), poly(242, 336))}
+      ${ledge(232, half(242) + 3)}
+      ${tier('iman', iman(), poly(142, 232))}
+      ${ledge(132, half(142) + 3)}
+      ${tier('ihsan', ihsan(), poly(APEX, 132))}
     </svg>`;
   }
 
