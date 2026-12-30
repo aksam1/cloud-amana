@@ -72,12 +72,8 @@ function pyramid() {
       <p class="kicker">Islam, Iman and Ihsan</p>
       <h1>The Pyramid</h1>
       <p class="sub">The three levels of the religion, in the words of the Prophet ﷺ. Start at the base and climb.</p>
-      <svg class="mono" viewBox="0 0 360 318" role="group" aria-label="The pyramid: tap a level to climb to it">
-        <defs>${defs()}<radialGradient id="sunG"><stop offset="0" stop-color="#f6dca2" stop-opacity=".55"/><stop offset="1" stop-color="#f6dca2" stop-opacity="0"/></radialGradient><radialGradient id="shadowG"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
-        <circle class="sun" cx="180" cy="40" r="78" fill="url(#sunG)"/>
-        <ellipse cx="196" cy="303" rx="190" ry="12" fill="url(#shadowG)"/>
-        ${ORDER.map((id) => tierSvg(id, false)).join('')}
-      </svg>
+      ${PYART.diagram(Object.fromEntries(ORDER.map((id) => [id, `${esc(L[id].title)}, ${esc(PLAIN[id])}: ${L[id].units.length} lessons`])))}
+      <p class="artnote">The colours are an artist's choice. The three levels are from the hadith of Jibril.</p>
       <p class="hint">Tap a level to climb to it</p>
       <a class="climb" href="#lv-islam">Begin at the base<span></span></a>
     </header>
