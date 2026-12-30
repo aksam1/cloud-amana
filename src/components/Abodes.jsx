@@ -8,6 +8,7 @@ import { stripSvg } from '../lib/abodesArt.js';
 import { Shell } from './Pyramid.jsx';
 import GuideBar from './GuideBar.jsx';
 import AbodesDiagram from './AbodesDiagram.jsx';
+import ThroneArt from './AbodesThrone.jsx';
 import './abodes.css';
 
 /*
@@ -343,34 +344,8 @@ function Saying({ id }) {
 // The Throne's canopy at the top of the descent: wide and shallow, a created thing, never a point or a sun.
 function Canopy() {
   return (
-    <svg viewBox="0 0 300 84" className="ab-canopy" aria-hidden="true">
-      <defs>
-        <linearGradient id="ab-can-gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff3c8" />
-          <stop offset=".4" stopColor="#f0cd86" />
-          <stop offset="1" stopColor="#7a5122" />
-        </linearGradient>
-        <linearGradient id="ab-can-in" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fffaf0" />
-          <stop offset="1" stopColor="#f6dca0" />
-        </linearGradient>
-        <filter id="ab-can-bloom" x="-30%" y="-80%" width="160%" height="260%">
-          <feGaussianBlur stdDeviation="10" />
-        </filter>
-      </defs>
-      <ellipse cx="150" cy="62" rx="150" ry="22" fill="#f0cd86" opacity=".35" filter="url(#ab-can-bloom)" />
-      <path d="M10 66 C40 0, 260 0, 290 66 Z" fill="url(#ab-can-gold)" stroke="#fff0c0" strokeWidth=".8" />
-      <path d="M30 60 C58 14, 242 14, 270 60 Z" fill="url(#ab-can-in)" stroke="#a87634" strokeWidth=".7" />
-      {Array.from({ length: 15 }, (_, k) => (
-        <path key={k} d={`M${45 + k * 15} 60 Q${150 + (45 + k * 15 - 150) * 0.5} 26 ${150 + (45 + k * 15 - 150) * 0.3} 14`} stroke="#c9974a" strokeOpacity=".3" fill="none" />
-      ))}
-      {Array.from({ length: 12 }, (_, k) => (
-        <path key={k} d={`M${30 + k * 20} 65 v-5 a10 6 0 0 1 20 0 v5`} fill="#5c3d18" fillOpacity=".55" stroke="#fff0c0" strokeOpacity=".55" strokeWidth=".6" />
-      ))}
-      <path d="M10 66 H290" stroke="#fff3c8" strokeWidth="1.2" />
-      {Array.from({ length: 14 }, (_, k) => (
-        <path key={k} d={`M${10 + k * 20} 66.5 q10 8 20 0`} fill="#d9a54e" fillOpacity=".5" stroke="#fff0c0" strokeOpacity=".5" strokeWidth=".6" />
-      ))}
+    <svg viewBox="0 0 400 104" className="ab-canopy" aria-hidden="true">
+      <ThroneArt p="abd" cx={200} top={16} base={86} half={176} />
     </svg>
   );
 }

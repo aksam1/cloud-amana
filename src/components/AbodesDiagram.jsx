@@ -1,4 +1,5 @@
 import { FIRE, PARADISE, stopById, stopName } from '../lib/abodes.js';
+import ThroneArt from './AbodesThrone.jsx';
 
 /*
  * The first screen of the two abodes (#/abodes): one painted diagram of the whole, sized to fit a phone's screen.
@@ -151,38 +152,15 @@ function Stratum({ l, name, onPick }) {
 }
 
 export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
-  const canopy = `M${C - 156} ${TB} C${C - 126} ${TT - 6}, ${C + 126} ${TT - 6}, ${C + 156} ${TB} Z`;
-  const inner = `M${C - 132} ${TB - 6} C${C - 104} ${TT + 10}, ${C + 104} ${TT + 10}, ${C + 132} ${TB - 6} Z`;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={`ab-diagram ${className}`} role="group" aria-label="The two abodes: the Throne, the seven gardens, the ground between and the seven levels of the Fire">
       <defs>
-        {/* gilding: dark bronze at the base, bright gold, a pale crest */}
-        <linearGradient id="ab-gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff3c8" />
-          <stop offset=".35" stopColor="#f0cd86" />
-          <stop offset=".7" stopColor="#c08a3e" />
-          <stop offset="1" stopColor="#7a5122" />
-        </linearGradient>
         <linearGradient id="ab-gold-side" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#000" stopOpacity=".35" />
           <stop offset=".25" stopColor="#000" stopOpacity="0" />
           <stop offset=".75" stopColor="#000" stopOpacity="0" />
           <stop offset="1" stopColor="#000" stopOpacity=".35" />
         </linearGradient>
-        <linearGradient id="ab-inner" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fffaf0" stopOpacity=".95" />
-          <stop offset="1" stopColor="#f6dca0" stopOpacity=".85" />
-        </linearGradient>
-        {/* the light from the canopy over the gardens: broad, falling, never from a point */}
-        <linearGradient id="ab-fall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff1c8" stopOpacity=".2" />
-          <stop offset="1" stopColor="#fff1c8" stopOpacity="0" />
-        </linearGradient>
-        <radialGradient id="ab-halo" cx="50%" cy="60%" r="50%">
-          <stop offset="0" stopColor="#ffe9b0" stopOpacity=".5" />
-          <stop offset=".6" stopColor="#d9a54e" stopOpacity=".12" />
-          <stop offset="1" stopColor="#d9a54e" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="ab-chasm" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#0d0c18" stopOpacity="0" />
           <stop offset=".5" stopColor="#0a0910" stopOpacity=".85" />
@@ -226,8 +204,6 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         </filter>
       </defs>
 
-      {/* the canopy's halo and the light that falls from it over the gardens */}
-      <ellipse cx={C} cy={TB - 14} rx="196" ry="70" fill="url(#ab-halo)" />
       {/* clouds of light at the canopy's sides */}
       {[
         [C - 150, TB - 4, 46, 12],
@@ -239,35 +215,13 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         <ellipse key={k} cx={x} cy={y} rx={rx} ry={ry} fill="#fff4d6" opacity=".35" filter="url(#ab-mist)" />
       ))}
 
-      {/* the Throne: a wide gilded canopy, a created thing, with its label inside it */}
+      {/* the Throne: a vast canopy of layered arches, a created thing, with its label inside it */}
       <g className="ab-hit ab-throne" data-level="throne" role="button" tabIndex={0} aria-label={say('The Throne, which God created')} {...act(() => onPick('throne'))}>
-        <path d={canopy} fill="#f0cd86" opacity=".45" filter="url(#ab-bloom)" />
-        <path d={canopy} fill="url(#ab-gold)" stroke="#fff0c0" strokeWidth="1" className="ab-course" />
-        <path d={canopy} fill="url(#ab-gold-side)" />
-        <path d={inner} fill="url(#ab-inner)" stroke="#a87634" strokeWidth=".8" />
-        {/* the canopy's folds */}
-        <clipPath id="ab-inner-clip">
-          <path d={inner} />
-        </clipPath>
-        <g clipPath="url(#ab-inner-clip)">
-          {Array.from({ length: 21 }, (_, k) => {
-            const x = C - 130 + k * 13;
-            return <path key={k} d={`M${x} ${TB - 6} Q${C + (x - C) * 0.55} ${TT + 14} ${C + (x - C) * 0.35} ${TT}`} stroke="#c9974a" strokeOpacity=".28" strokeWidth="1" fill="none" />;
-          })}
-        </g>
-        {/* the arcade along its base and a row of studs */}
-        {Array.from({ length: 13 }, (_, k) => {
-          const x = C - 130 + k * 20;
-          return <path key={k} d={`M${x} ${TB - 1} v-7 a10 7 0 0 1 20 0 v7`} fill="#5c3d18" fillOpacity=".55" stroke="#fff0c0" strokeOpacity=".6" strokeWidth=".7" />;
-        })}
-        <path d={`M${C - 156} ${TB} H${C + 156}`} stroke="#fff3c8" strokeWidth="1.4" />
-        {Array.from({ length: 16 }, (_, k) => (
-          <path key={k} d={`M${C - 150 + k * 20} ${TB + 0.5} q10 9 20 0`} fill="#d9a54e" fillOpacity=".5" stroke="#fff0c0" strokeOpacity=".55" strokeWidth=".7" />
-        ))}
-        <text x={C} y={TT + 34} textAnchor="middle" className="ab-t-throne">
+        <ThroneArt p="abt" cx={C} top={TT} base={TB} half={184} fall={PT - TB + 18} fallTo={G_HALF(0) - 4} />
+        <text x={C} y={TT + 38} textAnchor="middle" className="ab-t-throne">
           The Throne
         </text>
-        <text x={C} y={TT + 50} textAnchor="middle" className="ab-t-sub">
+        <text x={C} y={TT + 54} textAnchor="middle" className="ab-t-sub">
           {say('which God created')}
         </text>
       </g>
