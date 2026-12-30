@@ -35,7 +35,7 @@ const PYART = (() => {
 <radialGradient id="py-halo" gradientUnits="userSpaceOnUse" cx="200" cy="96" r="150"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".42"/><stop offset=".45" stop-color="#d9a24e" stop-opacity=".12"/><stop offset="1" stop-color="#e8b965" stop-opacity="0"/></radialGradient>
 <linearGradient id="py-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a3a"/><stop offset=".5" stop-color="#3c2a2e"/><stop offset="1" stop-color="#1b1420"/></linearGradient>
 <radialGradient id="py-sandlight" gradientUnits="userSpaceOnUse" cx="200" cy="340" rx="220" r="220"><stop offset="0" stop-color="#f0c27a" stop-opacity=".5"/><stop offset=".5" stop-color="#c88a4a" stop-opacity=".14"/><stop offset="1" stop-color="#c88a4a" stop-opacity="0"/></radialGradient>
-<radialGradient id="py-shadow"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
+<radialGradient id="py-fadeG" gradientUnits="userSpaceOnUse" cx="200" cy="340" r="200"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="py-fade" maskUnits="userSpaceOnUse" x="0" y="300" width="400" height="80"><rect x="0" y="300" width="400" height="80" fill="url(#py-fadeG)"/></mask><radialGradient id="py-shadow"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
 
   // Islam: sandstone, five arched bays
   function islam() {
@@ -79,11 +79,11 @@ const PYART = (() => {
     for (let k = 0; k < 6; k++) {
       const x = CX + (k - 2.5) * 33;
       const y0 = b - 6;
-      lamps += `<path d="${arch(x, y0, 20, 34)}" fill="#0b1a38"/>
-        <path d="${arch(x, y0, 20, 34)}" fill="none" stroke="#e9c37c" stroke-width="1.2" opacity=".85"/>
+      lamps += `<path d="${arch(x, y0, 20, 31)}" fill="#0b1a38"/>
+        <path d="${arch(x, y0, 20, 31)}" fill="none" stroke="#e9c37c" stroke-width="1.2" opacity=".85"/>
         <circle cx="${x}" cy="${y0 - 14}" r="12" fill="url(#py-lamp)" filter="url(#py-blur3)"/>
         <path d="M${x - 3.2} ${y0 - 17} Q${x} ${y0 - 23} ${x + 3.2} ${y0 - 17} L${x + 2} ${y0 - 11} H${x - 2}Z" fill="#fff4cf" filter="url(#py-glow)"/>
-        <line x1="${x}" y1="${y0 - 31}" x2="${x}" y2="${y0 - 21}" stroke="#e9c37c" stroke-width=".7" opacity=".8"/>`;
+        <line x1="${x}" y1="${y0 - 29}" x2="${x}" y2="${y0 - 21}" stroke="#e9c37c" stroke-width=".7" opacity=".8"/>`;
     }
     // a gilded frieze along its brow
     const w = half(t + 5);
@@ -104,8 +104,8 @@ const PYART = (() => {
         <rect x="0" y="${t}" width="400" height="${b - t}" fill="url(#py-pat-grain)"/>
       </g>
       <polyline points="${f(CX - half(b))},${b} ${f(CX - half(t))},${t} ${f(CX + half(t))},${t}" fill="none" stroke="#fff1cc" stroke-width="1.2" opacity=".55"/>
-      <text x="${CX}" y="${t + 35}" text-anchor="middle" class="py-name py-light">IMAN</text>
-      <text x="${CX}" y="${t + 50}" text-anchor="middle" class="py-sub py-light-sub">What you believe</text>`;
+      <text x="${CX}" y="${t + 31}" text-anchor="middle" class="py-name py-light">IMAN</text>
+      <text x="${CX}" y="${t + 45}" text-anchor="middle" class="py-sub py-light-sub">What you believe</text>`;
   }
 
   // Ihsan: the smallest and brightest, gold lit from within
@@ -145,10 +145,10 @@ const PYART = (() => {
       d1 += ` Q${x + 25} ${f(334 + rnd(x) * 8)} ${x + 50} ${f(340 + rnd(x + 1) * 5)}`;
       d2 += ` Q${x + 25} ${f(350 + rnd(x + 7) * 8)} ${x + 50} ${f(355 + rnd(x + 9) * 5)}`;
     }
-    return `<path d="${d1} V372 H0Z" fill="url(#py-sand)"/><path d="${d1} V372 H0Z" fill="url(#py-sandlight)"/>
+    return `<g mask="url(#py-fade)"><path d="${d1} V372 H0Z" fill="url(#py-sand)"/><path d="${d1} V372 H0Z" fill="url(#py-sandlight)"/>
       <ellipse cx="${CX + 14}" cy="338" rx="210" ry="11" fill="url(#py-shadow)"/>
       <path d="${d2} V372 H0Z" fill="#1a121d" opacity=".85"/>
-      <rect x="0" y="330" width="400" height="16" fill="#c89a6a" opacity=".12" filter="url(#py-blur8)"/>`;
+      <rect x="0" y="330" width="400" height="16" fill="#c89a6a" opacity=".12" filter="url(#py-blur8)"/></g>`;
   };
 
   function diagram(labels) {
