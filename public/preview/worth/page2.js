@@ -18,7 +18,7 @@ const STORY = {
   giving: ['zakat', 'The owners of the garden', 'They planned to keep the harvest from the poor.'],
 };
 const DEFAULT_STORY = ['character', 'Yusuf forgives his brothers', 'After everything they did, he chose to forgive.'];
-const SITE = 'https://amanah-stories.netlify.app/#/unit/';
+const SITE = '/#/unit/';
 
 const { sections: SECTIONS, verdicts: V, factors: F } = DATA;
 // the first questions are about character, worded for anyone; the faith ones speak of Allah

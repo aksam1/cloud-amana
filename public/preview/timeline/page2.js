@@ -1,6 +1,6 @@
 
 if (!window.FRAMED) {
-const SITE = 'https://amanah-stories.netlify.app/#/scene/';
+const SITE = '/#/scene/';
 const ERAS = {
   creation: { short: 'Creation', name: 'Creation', line: 'Before time, then the heavens and the earth', tone: '#2a3a6b', patina: '#4a63a8' },
   adam: { short: 'Adam', name: 'Adam and his children', line: 'The first people, and the first home', tone: '#34502c', patina: '#5f8c4f' },

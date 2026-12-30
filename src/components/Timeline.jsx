@@ -4,6 +4,7 @@ import { useStore } from '../lib/store.js';
 import { Shell } from './Pyramid.jsx';
 import { AGES, EVENTS } from '../lib/timeline.js';
 import './timeline.css';
+import TourNext from './TourNext.jsx';
 import heavensWide from '../assets/poster/heavens-l.webp';
 import heavens from '../assets/previews/heavens.webp';
 import search from '../assets/previews/search.webp';
@@ -212,6 +213,7 @@ export default function Timeline() {
           >
             Back to your journey
           </a>
+          <TourNext id="timeline" />
         </section>
       </div>
     </Shell>

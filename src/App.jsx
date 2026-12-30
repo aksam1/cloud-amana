@@ -32,6 +32,7 @@ const Abodes = lazy(() => import('./components/Abodes.jsx'));
 const Worth = lazy(() => import('./components/Worth.jsx'));
 const Guide = lazy(() => import('./components/Guide.jsx'));
 const Next = lazy(() => import('./components/Next.jsx'));
+const Tour = lazy(() => import('./components/Tour.jsx'));
 
 /** Shown until the calligraphy fonts arrive (capped, so a slow network never blocks the story). */
 function Loader() {
@@ -248,6 +249,8 @@ export default function App() {
             <Timeline />
           ) : route.name === 'story' ? (
             <StoryPage />
+          ) : route.name === 'tour' ? (
+            <Tour />
           ) : route.name === 'explore' ? (
             <Explore />
           ) : route.name === 'basics' ? (

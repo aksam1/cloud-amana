@@ -414,8 +414,8 @@ function Home() {
               {/* the second door, the worth quiz: the site's quickest thing to try. A first visit, whose Trust lines fill the
                   screen, has it as the gold link in the footer instead, so the footer (and Privacy) stays in view. */}
               {!first && (
-              <button type="button" className="hud-btn mt-4 short:mt-2" onClick={() => go('/worth')}>
-                {mode === 'curious' ? 'What does the Quran value in you?' : 'What are you worth to your Creator?'}
+              <button type="button" className="hud-btn mt-4 short:mt-2" onClick={() => go('/tour')}>
+                See what&rsquo;s new: four new pieces
               </button>
               )}
               {/* the journey as one line: the step just done, this one, the next (the Journey page holds them all) */}
@@ -461,7 +461,7 @@ function Home() {
           >
             <div className="-ml-1.5 flex flex-wrap font-body text-[1.02rem] max-sm:w-[calc(100%+0.75rem)] max-sm:justify-between sm:-ml-3 sm:gap-x-1 sm:shrink-0 sm:order-2 short:order-2 tiny:text-[0.98rem]">
               {[
-                ['Your worth', '/worth'],
+                ["What's new", '/tour'],
                 ['Guide', '/guide'],
                 ['Settings', '/settings'],
                 ['About', '/about'],
@@ -470,7 +470,7 @@ function Home() {
                 <button
                   key={name}
                   type="button"
-                  className={`inline-flex min-h-[44px] items-center rounded-full px-1.5 sm:px-3 transition-colors hover:bg-ivory/5 hover:text-ivory ${to === '/worth' ? 'font-semibold text-gold-hi' : 'text-ivory/65'}`}
+                  className={`inline-flex min-h-[44px] items-center rounded-full px-1.5 sm:px-3 transition-colors hover:bg-ivory/5 hover:text-ivory ${to === '/tour' ? 'font-semibold text-gold-hi' : 'text-ivory/65'}`}
                   onClick={() => go(to)}
                 >
                   {name}

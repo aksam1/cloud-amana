@@ -1,15 +1,12 @@
 // #/worth, "What are you worth?": from the home page through the four parts to a receipt, and back out again.
 import { expect, test } from '@playwright/test';
-import { skipOpening } from './opening.js';
 
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('amanah:v1') || '{}').worth ?? null);
 const question = (page, id) => page.locator(`#q-${id}`);
 
 test('a reader is appraised, reads why, changes an answer and can erase it all', async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto('/');
-  await skipOpening(page);
-  await page.getByRole('button', { name: 'Your worth', exact: true }).click();
+  await page.goto('/#/worth');
   await expect(page.getByRole('heading', { name: 'What are you worth to your Creator?' })).toBeVisible();
   // the track is chosen first
   await expect(page.getByRole('button', { name: /^Begin: \d+ quick questions/ })).toBeDisabled();

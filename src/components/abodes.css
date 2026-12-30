@@ -553,3 +553,8 @@
     transform: translateY(-26px);
   }
 }
+/* the aside opposite the Throne's label: quiet, but large enough to read on a phone */
+.ab-t-scale {
+  font-size: 14px;
+  fill: rgba(243, 234, 214, 0.72);
+}

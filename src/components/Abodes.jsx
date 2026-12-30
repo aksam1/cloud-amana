@@ -9,6 +9,7 @@ import { Shell } from './Pyramid.jsx';
 import GuideBar from './GuideBar.jsx';
 import AbodesDiagram from './AbodesDiagram.jsx';
 import ThroneCrown from './AbodesThrone.jsx';
+import TourNext from './TourNext.jsx';
 import './abodes.css';
 
 /*
@@ -203,6 +204,7 @@ export default function Abodes({ at }) {
                 Back to the diagram
               </button>
             </div>
+            <TourNext id="abodes" />
           </section>
         </div>
       </div>

@@ -10,6 +10,7 @@ const NAMES = {
   story: 'Your journey',
   timeline: 'The story of time',
   explore: 'Explore',
+  tour: "What's new",
   basics: 'Three basics',
   stories: 'Back to the story',
   map: 'The map of time',
