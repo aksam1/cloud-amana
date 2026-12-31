@@ -1,6 +1,6 @@
 // Chapter 2: from Adam's children to the first idols.
 import { band, clamp, cloudSea, cmix, disc, E, glow, group, hill, LEAF, leaf, line, mix, motes, oval, peak, poly, rgba, ridgeY, ring, rnd, rr, sky, stars, TAU, tree, V, vg, wind } from '../kit.js';
-import { arch, archPath, brazier, house, idol, K, lamp, lantern, MAT, P, pmany, pmix, room, shade, shaft, town } from '../things.js';
+import { arch, archPath, brazier, house, idol, jar, K, lamp, lantern, MAT, P, pmany, pmix, room, shade, shaft, town } from '../things.js';
 import { back, bloom, chart, curve, front, grove, stall, trail } from '../lands.js';
 import { domes, HEAVENS } from '../worlds.js';
 
@@ -95,12 +95,12 @@ function idris(c, { t, k }) {
   if (go > 0) group(c, { a: clamp(go * 2 - 1) }, (g) => {
     room(g, t, { M: shade('mud', pmix('night', 'dawn', day), 0.35), y: 900, floor: ['#8a4a78', '#2a1444'], dark: 0.3 - day * 0.25, win: [660, 560, 150, 240, null, (q) => { q.save(); q.beginPath(); archPath(q, 660, 560, 150, 240); q.clip(); sky(q, pmix('night', 'dawn', day).sky, 280, 600); stars(q, t, { n: 60, a: 1 - day, y0: 280, y1: 560 }); q.restore(); }] });
     shaft(g, 660, 440, 120, 420, 1060, 420, '#ffd9b0', day * 0.5);
-    // a plain mat, and a shelf of written leaves
+    // a plain mat and a few jars
     poly(g, [[300, 1010], [620, 1010], [690, 1100], [230, 1100]], '#2f9a90');
     poly(g, [[322, 1018], [600, 1018], [656, 1090], [264, 1090]], '#5fd0b8');
     poly(g, [[350, 1026], [570, 1026], [612, 1080], [308, 1080]], '#2f9a90');
     rr(g, 90, 600, 250, 16, 5, '#c97a5a');
-    for (let i = 0; i < 6; i++) rr(g, 110 + i * 36, 600 - 84 + (i % 3) * 14, 26, 84 - (i % 3) * 14, 5, ['#ffd98a', '#e8707a', '#4fb0b8', '#b88ae8'][i % 4]);
+    for (let i = 0; i < 4; i++) jar(g, 125 + i * 60, 602, 0.5 + (i % 2) * 0.12, [['#ffd98a', '#c8783a'], ['#8fe0e8', '#3f8ab8']][i % 2]);
     const wob = 1 - gust * (0.35 + 0.35 * Math.sin(t * 11));
     lamp(g, 215, 900, 1.5, t, wob);
     lamp(g, 760, 905, 1, t + 3, 1 - gust * (0.4 + 0.4 * Math.sin(t * 9 + 2)));

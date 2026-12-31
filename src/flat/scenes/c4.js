@@ -137,14 +137,14 @@ function strength(c, { t, k }) {
 
 // The rain stops; the sky stays empty
 function drought(c, { t, k }) {
-  const dry = k(0, 0.6, 7) * 0.45 + k(1, 0, 7) * 0.3 + k(2, 0, 7) * 0.25;
+  const dry = 0.86 * (1 - k(4, 1, 9, E.io) * 0.7);
   const offer = k(4, 0.6, 7, E.io);
   const p = pmix('green', 'sand', clamp(dry * 1.3));
   back(c, t, p, { seed: 43, y: 700, peaks: 0.5, pk: 'mesa', cl: dry < 0.9 ? 2 : 0, sun: [450, 290 - dry * 30, 54 + dry * 26] });
   glow(c, 450, 270, 620, '#ffe0a0', dry * 0.6);
   iram(c, t, 760, { s: 0.5, p, hang: 0 });
   hill(c, { y: 790, amp: 18, seed: 6, top: p.near[0], bot: p.near[1], rim: p.rim });
-  // the river shrinks to cracked mud
+  // a low river, and what they were promised if they turned back
   const w = 1 - dry * 0.97;
   poly(c, [[430, 795], [500, 795], [1130, V.bot + 20], [-280, V.bot + 20]], vg(c, 795, 1230, ['#c98a6a', '#6a2f5a']));
   if (w > 0.04) poly(c, [[465 - 30 * w, 797], [465 + 32 * w, 797], [430 + 640 * w, V.bot + 20], [430 - 640 * w, V.bot + 20]], vg(c, 797, 1230, ['#d6fff6', '#4fc0d8', '#2a7ab8']));

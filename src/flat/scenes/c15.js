@@ -1,6 +1,6 @@
 // Chapter 15: Ilyas, Al-Yasa' and Yunus.
-import { band, bolt, clamp, cloud, clouds, cmix, disc, E, FIRE, flame, glow, group, hill, LEAF, line, mix, motes, oval, rain, rgba, ring, rnd, rr, sky, stars, strike, tree, V, vg, water } from '../kit.js';
-import { arch, boat, brazier, column, idol, jar, lamp, P, pmany, pmix, road, sack, shade, steps, sunDisc, town, wall } from '../things.js';
+import { band, clamp, cloud, clouds, cmix, disc, E, FIRE, flame, glow, group, hill, LEAF, line, mix, motes, oval, rain, ring, rnd, rr, sky, stars, tree, V, vg, water } from '../kit.js';
+import { arch, boat, brazier, column, idol, jar, lamp, moon, P, pmany, pmix, road, sack, shade, steps, sunDisc, town, wall } from '../things.js';
 import { back, beams, curve, tuft } from '../lands.js';
 
 // Grey smoke round a stone, and rain that comes from somewhere else
@@ -32,14 +32,14 @@ function leaving(c, { t, k }) {
 }
 
 const bigSea = (c, t, y, amp, C, a = 1) => { for (let r = 0; r < 4; r++) { c.save(); c.globalAlpha *= a; c.beginPath(); c.moveTo(V.l - 30, V.bot + 20); for (let x = V.l - 30; x <= V.r + 40; x += 18) c.lineTo(x, y + r * 78 + amp * Math.sin(x * 0.0085 + t * (0.9 + r * 0.15) + r * 1.7) - amp * 0.4 * Math.abs(Math.sin(x * 0.0042 + t * 0.5 + r))); c.lineTo(V.r + 40, V.bot + 20); c.closePath(); c.fillStyle = vg(c, y + r * 78 - amp, y + r * 78 + 300, [cmix(C[0], C[1], r / 4), cmix(C[1], C[2], r / 3)]); c.fill(); c.lineWidth = 6; c.strokeStyle = 'rgba(255,255,255,.55)'; c.stroke(); c.restore(); } };
-// A storm, a drawn lot; then down
+// Lots drawn on the ship; then down
 function lots(c, { t, k }) {
-  const draw = k(0, 3, 5, E.lin); const down = k(1, 0.4, 4, E.io); const shut = k(1, 5, 5, E.io); const last = k(2, 0, 10); const p = P.storm; const y0 = mix(0, 1500, down);
-  group(c, { y: -y0 }, (g) => { sky(g, p.sky, V.top, 800); for (let i = 0; i < 9; i++) cloud(g, V.l + ((i * 151 + t * 30) % (V.r - V.l + 300)) - 100, 200 + (i % 3) * 70, 1.3, cmix(p.cloud[0], '#8a90c0', 0.3), p.cloud[1], p.cloud[2], i, 1); const f = strike(t, 3.4); if (f > 0) { c.fillStyle = `rgba(220,230,255,${0.3 * f})`; c.fillRect(V.l - 20, V.top - 20, V.r - V.l + 40, 3000); bolt(g, 700, 220, 640, f, Math.floor(t / 3.4)); } rain(g, t, { n: 120 }); });
-  if (down < 1) group(c, { y: -y0 }, (g) => { const by = 760 + 40 * Math.sin(t * 1.1); group(g, { x: 450, y: by, r: 0.13 * Math.sin(t * 1.1 + 0.8) }, (h) => { boat(h, 0, 0, 1.7, { t, bob: 0, cloth: ['#d8d8f0', '#8a8ab8'] }); });
+  const draw = k(0, 3, 5, E.lin); const down = k(1, 0.4, 4, E.io); const shut = k(1, 5, 5, E.io); const last = k(2, 0, 10); const p = P.dusk; const y0 = mix(0, 1500, down);
+  group(c, { y: -y0 }, (g) => { sky(g, p.sky, V.top, 800); stars(g, t, { a: p.star, y1: 520 }); moon(g, 690, 240, 46, 0.6); clouds(g, t, p.cloud, { n: 4, y0: 170, y1: 360, s: 0.9 }); });
+  if (down < 1) group(c, { y: -y0 }, (g) => { const by = 770 + 14 * Math.sin(t * 1.1); group(g, { x: 450, y: by, r: 0.045 * Math.sin(t * 1.1 + 0.8) }, (h) => { boat(h, 0, 0, 1.7, { t, bob: 0, cloth: ['#fff4dc', '#e8a8a0'] }); });
     // tokens tossed; one comes out red
     for (let i = 0; i < 7; i++) { const q = clamp(draw * 7 - i * 0.7); if (q > 0) { const x = 190 + i * 87; const y = 470 - Math.sin(Math.min(1, q) * Math.PI) * 90; group(g, { x, y, r: (1 - Math.min(1, q)) * 6 }, (h) => { rr(h, -24, -34, 48, 68, 12, i === 4 && draw >= 0.9 ? '#ff5a5a' : '#fff0d8'); rr(h, -24, 22, 48, 12, [0, 0, 12, 12], 'rgba(60,20,70,.2)'); disc(h, 0, -6, 7, 'rgba(60,20,70,.5)'); }); } }
-    bigSea(g, t, 800, 46, ['#6a9ac8', '#2f5a98', '#14205a']); });
+    bigSea(g, t, 800, 20, ['#c87aa8', '#6a4a9a', '#1f1a5a']); });
   if (down > 0) { const U = mix(1500, 0, down); group(c, { y: U }, (g) => { band(g, V.top - 40, V.bot + 20, vg(g, V.top, 1100, [cmix('#3f8ac8', '#0a0c30', shut), cmix('#1f3f90', '#060620', shut), '#080420'])); if (shut < 1) beams(g, t, { x: 450, y: V.top - 20, n: 5, a: 0.22 * (1 - shut), col: '#bfe8ff' }); for (let i = 0; i < 40; i++) { const q = (t * 0.18 + rnd(i)) % 1; ring(g, 450 + (rnd(i + 2) - 0.5) * 360 * (0.4 + q), 1000 - q * 800, 5 + 11 * rnd(i + 4), 3, '#dff6ff', (1 - q) * (1 - shut * 0.7)); }
     // the dark closes round, one curve and then the other
     if (shut > 0) for (const d of [-1, 1]) { g.beginPath(); const yy = 600 + d * mix(900, 0, shut); g.moveTo(V.l - 40, yy + d * 60); g.quadraticCurveTo(450, yy - d * 140 * (1 - shut) + d * 20, V.r + 40, yy + d * 60); g.lineTo(V.r + 40, d < 0 ? V.top - 60 : V.bot + 60); g.lineTo(V.l - 40, d < 0 ? V.top - 60 : V.bot + 60); g.closePath(); g.fillStyle = d < 0 ? '#0a0a38' : '#060524'; g.fill(); } glow(g, 450, 760, 260 + 24 * Math.sin(t), '#6ab8ff', 0.6 * shut * (0.7 + 0.3 * last)); for (let i = 0; i < 4; i++) { const q = (t * 0.1 + i / 4) % 1; ring(g, 450, 760, 60 + q * 420, 4, '#5a9ae0', shut * (1 - q) * 0.4); } }); }

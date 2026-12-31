@@ -1,5 +1,5 @@
 // Chapter 3: Nuh. The call, the ship, the water and the washed earth.
-import { band, bolt, clamp, clouds, cmix, disc, dk, dust, E, FIRE, flame, glow, group, hill, LEAF, leaf, lg, line, lt, mix, motes, oval, peak, poly, rain, rgba, ring, rnd, rr, sky, sparkle, stars, strike, TAU, tiles, tree, V, vg, water, wind } from '../kit.js';
+import { band, bolt, clamp, clouds, cmix, disc, dk, dust, E, glow, group, hill, LEAF, leaf, lg, line, lt, mix, motes, oval, peak, poly, rain, rgba, ring, rnd, rr, sky, sparkle, stars, strike, TAU, tiles, tree, V, vg, water, wind } from '../kit.js';
 import { arch, archPath, ark, brazier, colonnade, column, cup, house, idol, jar, K, lamp, lantern, MAT, moon, P, pmany, pmix, room, shade, steps, sunDisc, town } from '../things.js';
 import { back, bloom, cracks, curve, front, grove, tuft } from '../lands.js';
 import { falls } from '../worlds.js';
@@ -347,20 +347,18 @@ function descend(c, { t, k }) {
   const ramp = k(0, 0.6, 3, E.io);
   const out = k(1, 0.4, 8, E.lin);
   const bow = k(2, 0, 5, E.io);
-  const fire = k(3, 0.4, 1.6, E.back);
   const grow = k(4, 0, 6, E.io);
   const far = k(5, 0, 3, E.io);
   if (far < 1) {
     const p = pmix('green', 'gold', grow * 0.7);
     const g = back(c, t, p, { seed: 38, y: 760, peaks: 0.9, sun: [180, 300, 54] });
-    if (bow > 0) for (let i = 0; i < 6; i++) { c.save(); c.globalAlpha = 0.6 * bow; c.lineWidth = 17; c.strokeStyle = ['#ff7a7a', '#ffb45a', '#ffe67a', '#7ae08a', '#5fc0f0', '#a88af0'][i]; c.beginPath(); c.arc(560, 860, 470 - i * 17, Math.PI, Math.PI * (1 + bow)); c.stroke(); c.restore(); }
+    motes(c, t, { n: 26, a: bow, y0: 340, y1: 900 });
     grove(c, t, g, p.leaf, [['round', 60, 0.36], ['cyp', 130, 0.34], ['wide', 850, 0.44]]);
     ark(c, 330, 850, 0.72, { ramp });
     front(c, t, p, { y: 900, amp: 16, seed: 5 });
     const W = [[[540, 970], [650, 1010], [780, 1010], [960, 960]], [[540, 980], [560, 1060], [700, 1130], [900, 1160]], [[530, 980], [440, 1050], [260, 1080], [-60, 1060]], [[530, 985], [470, 1130], [380, 1300]]];
     W.forEach((L, j) => { const C = curve(L, 14); for (let i = 0; i < C.length * clamp(out * 1.7 - j * 0.2); i += 2) for (const d of [-1, 1]) paw(c, C[i][0] + d * 18, C[i][1] + (i % 4 ? 7 : 0), 0.7, j, C[Math.min(C.length - 1, i + 1)], C[i]); });
     bloom(c, t, () => 940, { n: 20, seed: 6, d: 120, k: k(1, 0, 4), s: 0.5 });
-    if (fire > 0) { for (let j = 0; j < 7; j++) { const q = (t * 0.1 + j / 7) % 1; oval(c, 730 + Math.sin(t * 0.7 + q * 5) * 18, 880 - q * 420, 14 + q * 34, 12 + q * 24, rgba('#ffffff', 0.35 * (1 - q) * fire)); } flame(c, 730, 985, 110 * fire, t, FIRE, { halo: '#ff9a4d' }); }
     [[640, 0.62], [800, 0.72], [540, 0.5], [880, 0.6], [90, 0.7], [200, 0.6]].forEach(([x, s], i) => { const q = E.back(clamp(grow * 2.4 - i * 0.25)); if (q > 0) house(c, x, 930 + s * 40, 130 * s, 94 * s * q, shade('reed', p, 0.3), { roof: 'reed', win: 0, lit: grow }); });
   }
   if (far > 0) group(c, { a: E.soft(far) }, (g) => {
