@@ -11,10 +11,10 @@
     { "title": "The House", "from": 73, "to": 77 }
   ],
   "bridge": {
-    "where": "From Ur in Mesopotamia to Makkah",
+    "where": "From his people's land to Makkah",
     "line": ["Nuh", "…", "Azar", "Ibrahim"],
     "text": [
-      "Ibrahim, known as Abraham, is honoured by Muslims, Jews and Christians. His own father carves idols.",
+      "Ibrahim, known as Abraham, is honoured by Muslims, Jews and Christians. His own father worships idols.",
       "This chapter follows his life, from his search for the truth to the Ka'ba, the House of God he raised in Makkah."
     ]
   }

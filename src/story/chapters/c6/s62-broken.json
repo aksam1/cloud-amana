@@ -8,7 +8,7 @@
   "source": "quran",
   "ayahs": ["21:58"],
   "art": [
-    "The idols are carved stone, wood and clay with blank faces; the temple is imagined. Ibrahim appears only as a steady light, from behind. The axe the commentaries say he left with the largest idol is not shown.",
+    "The idols are carved stone, wood and clay with blank faces; the temple is imagined. Ibrahim appears only as a steady light, from behind.",
     "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time.",
     "The wall of baked brick is imagined; its fine courses are of the kind built in Mesopotamia and in Assyria.",
     "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
@@ -59,9 +59,9 @@
   ],
   "beats": [
     { "dur": 8500, "ambient": ["crowd", "voices"], "cam": { "pos": [800, 520, 1000], "look": [800, 560, -3000] },
-      "say": "On the day of their festival the people left the city, and Ibrahim stayed behind." },
+      "say": "When his people went away and left him, Ibrahim stayed behind." },
     { "dur": 8000, "ambient": ["echo", "air"], "cam": { "dx": 6000, "from": { "pos": [800, 520, 1200], "look": [800, 500, -3000] }, "pos": [800, 500, 980], "look": [800, 520, -3000] },
-      "say": "He went into the temple, where the idols stood in silence." },
+      "say": "He turned to their idols and said: why do you not speak?" },
     { "dur": 9000, "ambient": ["echo", "stone"], "sfx": [{ "name": "drop", "at": 300 }, { "name": "rumble", "at": 700 }, { "name": "drop", "at": 1200 }, { "name": "drop", "at": 1900 }, { "name": "drop", "at": 2500 }],
       "cam": { "dx": 6000, "pos": [800, 490, 920], "look": [800, 520, -3000] },
       "say": "He broke them to pieces, all but the largest of them." },

@@ -67,11 +67,11 @@
   ],
   "beats": [
     { "dur": 9000, "ambient": ["water", "air"], "cam": { "pos": [800, 520, 1100], "look": [800, 560, -3000] },
-      "say": "Ibrahim left his people, and with him went his wife Sarah and Lut, who believed in him." },
+      "say": "Ibrahim left his people. Lut, who believed in him, went with him, and so did his wife Sarah." },
     { "dur": 10000, "ambient": ["wind", "desert"], "cam": { "dx": 6000, "from": { "pos": [700, 500, 1150], "look": [760, 600, -3000] }, "pos": [900, 490, 1050], "look": [860, 600, -3000] },
-      "say": "They travelled far toward the west, trusting God to guide them." },
+      "say": "He said: I am going to my Lord; He will guide me." },
     { "dur": 10000, "ambient": ["wind"], "cam": { "dx": 12000, "from": { "pos": [800, 560, 1150], "look": [800, 560, -3000] }, "pos": [800, 540, 1000], "look": [800, 540, -3000] },
-      "say": "Over plains and rivers and mountain passes they went on." },
+      "say": "God brought them to the land He had blessed for all people." },
     { "dur": 13000, "ambient": ["birds", "air"], "cam": { "dx": 18000, "from": { "pos": [800, 520, 1150], "look": [800, 360, -3000] }, "pos": [800, 520, 1000], "look": [800, 330, -3000] },
       "verse": { "ref": "37:99", "place": "sky", "en": "And [then] he said, \"Indeed, I will go to [where I am ordered by] my Lord; He will guide me." } }
   ]

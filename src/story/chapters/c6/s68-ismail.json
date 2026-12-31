@@ -9,7 +9,7 @@
   "ayahs": ["37:100-101"],
   "art": [
     "Sarah and Hajar appear only as dim figures of light; Ismail, newborn, as a small light. Ibrahim appears as a steady light.",
-    "That Hajar came to Sarah in Egypt and that Sarah gave her to Ibrahim is told in the hadith (al-Bukhari). The camp in the land of Canaan is imagined."
+    "That a tyrant gave Hajar to Sarah is told in Sahih al-Bukhari 3358, and that she was Ismail's mother in 3364. The camp is imagined."
   ],
   "ambient": ["sheep", "air"],
   "base": "#26222e",
@@ -42,7 +42,7 @@
   ],
   "beats": [
     { "dur": 10000, "ambient": ["sheep", "air"], "cam": { "pos": [800, 520, 1100], "look": [820, 570, -3000] },
-      "say": "Years passed in the land where they had settled, and Sarah had no children. In Egypt she had been given a companion, Hajar, and she gave Hajar to Ibrahim as a wife." },
+      "say": "Sarah had no children. On their journey a tyrant had given her a servant, Hajar, and Hajar became the mother of Ibrahim's son Ismail." },
     { "dur": 10000, "ambient": ["crickets", "fire"], "cam": { "pos": [830, 545, 760], "look": [850, 640, -3000] },
       "say": "Old by now, Ibrahim prayed for a son who would be righteous." },
     { "dur": 12000, "ambient": ["birds", "air"], "cam": { "pos": [920, 545, 780], "look": [950, 630, -3000] },
