@@ -35,7 +35,7 @@
     {"type": "dust", "box": [-1400, 200, -8000, 3000, 950, 600], "count": 400, "size": 2.6, "color": "#fff0d8", "opacity": 0.28, "wind": [4, -2, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 10000, "ambient": ["voices", "wind"], "cam": {"pos": [900, 525, 600], "look": [920, 760, -3000]}, "say": "Crowds followed Isa wherever he went, bringing the blind and the sick."},
+    {"dur": 10000, "ambient": ["voices", "wind"], "cam": {"pos": [900, 525, 600], "look": [920, 760, -3000]}},
     {"dur": 11000, "ambient": ["voices", "air"], "cam": {"pos": [940, 525, 650], "look": [960, 750, -3000]}, "say": "By God's permission he healed the blind and the leper,"},
     {"dur": 11000, "ambient": ["air"], "world": {"bloom": 0.9}, "cam": {"pos": [1180, 530, 550], "look": [1220, 780, -3000]}, "say": "and by God's permission he brought the dead back to life. These are signs, he told them, if you are believers."},
     {"dur": 12000, "ambient": ["air"], "cam": {"pos": [960, 520, 800], "look": [980, 700, -3000]}, "verse": { "ref": "3:49", "ar": [25,31], "place": "sky", "en": "…And I cure the blind and the leper, and I give life to the dead - by permission of Allah.…" }}
