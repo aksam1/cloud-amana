@@ -3,26 +3,26 @@
   "parts": [
     {
       "part": 0,
-      "watchFor": "Watch how Idris's light stays steady when the lamps around him flicker.",
+      "watchFor": "Watch what the Quran says of Idris: truthful, patient, and raised high.",
       "questions": [
         {
-          "q": "What did Idris do when most people walked past or mocked him?",
+          "q": "What does the Quran count Idris among?",
           "options": [
-            "He gave up",
-            "He moved away",
-            "He kept calling, season after season, with patience",
-            "He mocked them back"
+            "The patient",
+            "The kings",
+            "The travellers",
+            "The warriors"
           ],
-          "answer": 2,
+          "answer": 0,
           "replay": {
             "scene": "call",
-            "beat": 4
+            "beat": 0
           }
         }
       ],
       "lesson": {
-        "text": "Idris was a man of truth who kept calling people to God with patience, and God raised him to a high station. Steady, truthful effort is never lost with God.",
-        "curious": "Muslims honour Idris, often identified with the biblical Enoch, as a truthful prophet who kept calling people to God patiently, and was raised to a high station.",
+        "text": "Idris was a man of truth and a prophet, counted among the patient, and God raised him to a high station. Steady, truthful effort is never lost with God.",
+        "curious": "Muslims honour Idris, often identified with the biblical Enoch, as a truthful prophet, counted among the patient, whom God raised to a high station.",
         "ref": "19:56"
       },
       "carry": {

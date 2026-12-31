@@ -3,11 +3,11 @@
   "chapter": 2,
   "order": 23,
   "node": "idris",
-  "title": "The Call and the Patience",
+  "title": "Patient and Righteous",
   "arabic": "الصبر",
   "source": "quran",
   "ayahs": ["21:85"],
-  "art": ["The market and the townspeople are imagined; Idris appears only as a figure of light seen from behind.", "The look of the early village is imagined; its low mud-brick houses are of the kind built in the first generations."],
+  "art": ["The market, the townspeople and what Idris does there are imagined; the Quran tells only that he was patient and righteous (21:85–86). Idris appears only as a figure of light seen from behind.", "The look of the early village is imagined; its low mud-brick houses are of the kind built in the first generations."],
   "ambient": ["crowd", "wind"],
   "base": "#9fb4c4",
   "captions": "parchment",
@@ -49,10 +49,10 @@
     {"type": "tint", "show": [3, 4], "color": "#9db3c6", "amount": 0.2, "blend": "soft-light"}
   ],
   "beats": [
-    {"dur": 6500, "cam": {"pos": [800, 520, 900], "look": [800, 600, -3000], "ease": "inOut"}, "say": "In the market square, Idris called his people to worship God alone."},
-    {"dur": 7500, "cam": {"pos": [860, 560, 300], "look": [1055, 953, -2030.3]}, "say": "A few stopped to listen; most walked past, and some mocked him."},
+    {"dur": 6500, "cam": {"pos": [800, 520, 900], "look": [800, 600, -3000], "ease": "inOut"}, "say": "The Quran counts Idris among the patient."},
+    {"dur": 7500, "cam": {"pos": [860, 560, 300], "look": [1055, 953, -2030.3]}},
     {"dur": 4500, "ambient": ["wind", "voices"], "world": {"fog": "#d8b890"}, "cam": {"pos": [840, 560, 360], "look": [995, 952, -2030.3]}},
     {"dur": 4500, "ambient": ["wind"], "world": {"fog": "#c8ccd0", "light": 0.95}, "cam": {"pos": [820, 560, 420], "look": [933, 951, -2030.3]}},
-    {"dur": 9000, "ambient": ["crowd", "wind"], "world": {"fog": "#d8ccb0", "light": 1.05}, "cam": {"pos": [800, 330, 500], "look": [800, 1282, -1777.8]}, "say": "Season after season he kept calling, patient, and the circle around him grew.", "verse": {"ref": "21:85", "ar": [0, 7], "place": "lower", "en": "And [mention] Ishmael and Idrees and Dhul-Kifl; all were of the patient."}}
+    {"dur": 9000, "ambient": ["crowd", "wind"], "world": {"fog": "#d8ccb0", "light": 1.05}, "cam": {"pos": [800, 330, 500], "look": [800, 1282, -1777.8]}, "say": "God admitted him into His mercy; he was among the righteous.", "verse": {"ref": "21:85", "ar": [0, 7], "place": "lower", "en": "And [mention] Ishmael and Idrees and Dhul-Kifl; all were of the patient."}}
   ]
 }

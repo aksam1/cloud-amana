@@ -7,7 +7,7 @@
   "arabic": "إدريس",
   "source": "quran",
   "ayahs": ["19:56"],
-  "art": ["Idris appears only as a figure of light seen from far behind; the camera stops short of his door out of respect. The town at night is imagined."],
+  "art": ["Idris appears only as a figure of light seen from far behind. The town and what he does in it are imagined; the Quran tells only that he was a man of truth and a prophet (19:56)."],
   "ambient": ["voices", "wind"],
   "base": "#0b1024",
   "captions": "parchment",
@@ -36,9 +36,9 @@
     {"type": "dust", "box": [-600, -300, -6000, 600, 400, 0], "count": 160, "size": 2.2, "color": "#ffe0b0", "opacity": 0.25, "wind": [1, -1, 0], "swirl": 20}
   ],
   "beats": [
-    {"dur": 7000, "cam": {"pos": [800, 452, 200], "look": [800, 470, -6000], "ease": "inOut"}, "say": "In one of the towns, on a quiet street, a lamp burned late into the night."},
-    {"dur": 7000, "ambient": ["wind"], "cam": {"pos": [800, 452, -900], "look": [800, 472, -6000], "ease": "inOut"}, "say": "Inside, a man sat alone in prayer, his light steadier than any lamp: Idris."},
+    {"dur": 7000, "cam": {"pos": [800, 452, 200], "look": [800, 470, -6000], "ease": "inOut"}},
+    {"dur": 7000, "ambient": ["wind"], "cam": {"pos": [800, 452, -900], "look": [800, 472, -6000], "ease": "inOut"}, "say": "Among the prophets was Idris."},
     {"dur": 8500, "ambient": ["wind"], "cam": {"pos": [800, 454, -1500], "look": [800, 500, -6000], "ease": "inOut"}, "verse": {"ref": "19:56", "ar": [0, 8], "place": "sky", "en": "And mention in the Book, Idrees. Indeed, he was a man of truth and a prophet."}},
-    {"dur": 6000, "ambient": [], "cam": {"pos": [800, 454, -1600], "look": [800, 498, -6000], "ease": "out"}, "say": "The lamps flickered; his light did not."}
+    {"dur": 6000, "ambient": [], "cam": {"pos": [800, 454, -1600], "look": [800, 498, -6000], "ease": "out"}, "say": "The Quran calls him a man of truth, and a prophet."}
   ]
 }

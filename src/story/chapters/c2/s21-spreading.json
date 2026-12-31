@@ -7,7 +7,7 @@
   "arabic": "الانتشار",
   "source": "quran",
   "ayahs": ["2:213"],
-  "art": ["The lands, settlements and the slow forgetting are imagined; the verse says only that mankind was once one."],
+  "art": ["The lands and settlements are imagined; the Quran tells that mankind was once one community, then they differed (2:213, 10:19)."],
   "ambient": ["wind", "birds"],
   "base": "#5a7a9a",
   "captions": "parchment",
@@ -25,7 +25,7 @@
   "beats": [
     {"dur": 6000, "cam": {"pos": [900, 500, 1100], "look": [900, 540, -3000]}, "say": "Generation after generation, the children of Adam spread across the earth."},
     {"dur": 6000, "ambient": ["wind", "birds", "water", "voices"], "cam": {"pos": [900, 505, 1100], "look": [900, 545, -3000], "dx": 9000}},
-    {"dur": 6000, "ambient": ["crowd", "wind"], "world": {"fog": "#b8aea4", "light": 0.95}, "cam": {"pos": [900, 505, 1100], "look": [900, 545, -3000], "dx": 18000}, "say": "Villages became towns, and in their busy streets many began to forget."},
-    {"dur": 8000, "ambient": ["crowd"], "world": {"fog": "#a8a0a0", "light": 0.9}, "cam": {"pos": [-300, 760, -400], "look": [-594, 2107, -4000.0], "ease": "inOut", "dx": 18000}, "say": "Yet a few still remembered, kneeling quietly at the edges.", "verse": {"ref": "2:213", "ar": [0, 3], "place": "lower", "en": "Mankind was [of] one religion [before their deviation]…"}}
+    {"dur": 6000, "ambient": ["crowd", "wind"], "world": {"fog": "#b8aea4", "light": 0.95}, "cam": {"pos": [900, 505, 1100], "look": [900, 545, -3000], "dx": 18000}, "say": "In time, they came to differ among themselves."},
+    {"dur": 8000, "ambient": ["crowd"], "world": {"fog": "#a8a0a0", "light": 0.9}, "cam": {"pos": [-300, 760, -400], "look": [-594, 2107, -4000.0], "ease": "inOut", "dx": 18000}, "verse": {"ref": "2:213", "ar": [0, 3], "place": "lower", "en": "Mankind was [of] one religion [before their deviation]…"}}
   ]
 }
