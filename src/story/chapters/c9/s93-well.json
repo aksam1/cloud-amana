@@ -7,7 +7,7 @@
   "arabic": "البئر",
   "source": "quran",
   "ayahs": ["12:18"],
-  "art": ["Nothing is shown of how he was put into the well; the shirt is told, not shown.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
+  "art": ["Nothing is shown of how he was put into the well.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["desert", "wind"],
   "base": "#d8c0a0",
   "captions": "parchment",

@@ -92,7 +92,7 @@ function wellScene(c, { t, k }) {
   if (home > 0) group(c, { a: home }, (g) => {
     room(g, t, { M: shade('mud', P.night, 0.55), y: 910, floor: ['#4a3f8a', '#141040'], dark: 0.4, win: [180, 540, 130, 200, null, (q) => { q.save(); q.beginPath(); archPath(q, 180, 540, 130, 200); q.clip(); sky(q, P.night.sky, 300, 560); stars(q, t, { n: 70, y0: 300, y1: 520 }); q.restore(); }] });
     line(g, [[330, 470], [810, 470]], 9, '#8a5a6a');
-    shirt(g, 570, 630, 1.35, { stain: 1 - patience * 0.0, sway: 3 * Math.sin(t) });
+    shirt(g, 570, 630, 1.35, { sway: 3 * Math.sin(t) });
     // not one tear in it: that is how he knew
     const L = 0.4 + 0.6 * patience;
     lamp(g, 220, 914, 1.3, t, L);
