@@ -136,17 +136,8 @@ function asiyaprayer(c, { t, k }) {
   const p = pmix('ember', 'night', 0.35 + lit * 0.65);
   sky(c, [p.sky[0], cmix(p.sky[1], '#6a4ac8', ask * 0.6), cmix(p.sky[2], '#c88ae0', ask * 0.6), cmix(p.sky[3], '#ffc8b8', ask * 0.6)], V.top, 900);
   stars(c, t, { n: 140, y1: 640 });
-  // far above, over clouds, a small house in a garden
-  if (ask > 0) {
-    const q = E.back(clamp(ask * 1.1));
-    group(c, { x: 450, y: 330 + 8 * Math.sin(t * 0.7), s: 0.86 * q, a: clamp(ask * 1.6) * (0.75 + 0.25 * see) }, (g) => {
-      for (let i = 0; i < 5; i++) cloud(g, -260 + i * 130, 90 + (i % 2) * 22, 0.9, '#ffffff', '#ffc8d8', '#ffffff', i, 1);
-      oval(g, 0, 50, 260, 40, '#8fe08a'); oval(g, 0, 58, 260, 36, '#3fae88');
-      house(g, 0, 46, 150, 120, { a: '#fff4dc', b: '#ffc8c0', r: '#ffffff', d: '#c8688a', w: '#ffe08a' }, { roof: 'dome', lit: 1, win: 2 });
-      for (const [x, s, C] of [[-170, 0.46, LEAF.blossom], [-110, 0.34, LEAF.green], [120, 0.38, LEAF.green], [185, 0.48, LEAF.gold]]) tree(g, 'round', x, 56, s, C, t);
-      for (let i = 0; i < 5; i++) cloud(g, -230 + i * 120, 140 + (i % 2) * 18, 0.8, '#fff4f0', '#f0a8d0', '#ffffff', i + 7, 1, -1);
-    });
-  }
+  // Paradise is not pictured: the stars above her window only grow brighter
+  for (let i = 0; i < 22; i++) { const e = E.back(clamp(ask * 2.6 - i * 0.06)); if (e > 0) { const x = 40 + 820 * rnd(i * 3.7 + 1); const y = 110 + 440 * rnd(i * 5.3 + 2); sparkle(c, x, y, (15 + 13 * rnd(i + 4)) * e * (0.86 + 0.14 * Math.sin(t * 1.6 + i * 2)) * (1 + 0.25 * see), i % 4 ? '#ffffff' : '#ffe6a0'); glow(c, x, y, 70, '#fff2d0', 0.5 * e); } }
   for (let i = 0; i < 20; i++) { const q = (t * 0.07 + rnd(i)) % 1; const x = 640 + (rnd(i + 0.3) - 0.5) * 60 - q * 190 + Math.sin(t + i) * 10; disc(c, x, 800 - q * 340, 4.4 * Math.sin(q * Math.PI) * ask, '#fff2d0'); }
   palace(c, t, pmix('ember', 'night', 0.6), 450, 1010, 1.1, { lit: 0 });
   rr(c, 610, 770, 56, 80, [28, 28, 4, 4], cmix('#2a1040', '#ffe6a0', lit)); glow(c, 638, 810, 230, '#ffdf9a', 0.75 * lit);

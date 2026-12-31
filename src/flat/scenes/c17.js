@@ -1,6 +1,6 @@
 // Chapter 17: Isa. The signs are told by what they leave behind.
-import { band, clamp, cloud, clouds, cmix, disc, dune, E, EMBER, flame, glow, group, hill, LEAF, line, lmix, mix, motes, oval, peak, poly, rgba, ring, rnd, rr, sky, stars, tiles, tree, V, vg, wind } from '../kit.js';
-import { arch, book, feather, house, jar, K, lamp, lantern, pmany, pmix, rock, shade, steps, town } from '../things.js';
+import { band, clamp, cloud, clouds, cmix, disc, dune, E, EMBER, flame, glow, group, hill, LEAF, lg, line, lmix, mix, motes, oval, peak, poly, rgba, ring, rnd, rr, sky, stars, TAU, tiles, tree, V, vg, wind } from '../kit.js';
+import { arch, book, feather, house, K, lamp, lantern, pmany, pmix, rock, shade, steps, town } from '../things.js';
 import { back, bloom, curve, front } from '../lands.js';
 
 // Clay on the potter's board; then feathers
@@ -42,7 +42,8 @@ function table(c, { t, k }) {
   back(c, t, p, { seed: 180, y: 720, peaks: 0.9 }); front(c, t, p, { y: 850, amp: 14, seed: 4 }); for (const [x, s] of [[70, 0.8], [840, 0.86]]) tree(c, 'round', x, 880, s, p.leaf, t);
   for (let i = 0; i < 11; i++) { const a = Math.PI * (i / 10); lamp(c, 450 + Math.cos(a) * 390 - 14, 960 + Math.sin(a) * 100, 0.56, t + i, 1); } for (let i = 0; i < 20; i++) { const q = (t * 0.07 + rnd(i)) % 1; disc(c, 450 + (rnd(i + 1) - 0.5) * 700, 940 - q * 620, 5 * Math.sin(q * Math.PI), '#fff2c4', ask * (1 - down)); }
   if (down > 0) { const y = mix(60, 950, down) + 5 * Math.sin(t) * (1 - rest); const M = ['#fff6e4', '#ffd0a8', '#a8586a']; glow(c, 450, y - 60, 520, '#fff2c8', 0.5 * down); for (let i = 0; i < 9; i++) cloud(c, 450 + (i - 4) * 78, y + 46 + (i % 2) * 14, 0.72, '#ffffff', '#ffd0d8', '#ffffff', i, 1 - rest); if (rest > 0) for (const x of [250, 630]) rr(c, x, y + 10, 24, 90 * rest, 5, M[2]); rr(c, 190, y - 10, 520, 30, 12, M[1]); rr(c, 180, y - 22, 540, 24, 12, M[0]); for (let i = 0; i < 12; i++) poly(c, [[190 + i * 44, y + 2], [234 + i * 44, y + 2], [212 + i * 44, y + 36]], i % 2 ? '#ff9a8a' : '#ffffff');
-    const D = (x, w, fn) => { oval(c, x, y - 26, w, 13, '#ffe8c0'); oval(c, x, y - 29, w * 0.86, 9, '#ffffff'); fn(x, y - 32); }; D(280, 62, (x, Y) => { for (const [a, b] of [[-22, 0], [20, 0], [0, -20]]) { oval(c, x + a, Y + b - 6, 30, 17, '#d8905a'); oval(c, x + a, Y + b - 11, 24, 10, '#ffc88a'); } }); D(450, 74, (x, Y) => { for (const [a, b, r, col] of [[-36, -10, 21, '#ff7a5a'], [0, -14, 24, '#ffc83a'], [36, -10, 21, '#8fd07a'], [-18, -40, 20, '#c2486a'], [18, -40, 20, '#ff8ab0']]) { disc(c, x + a, Y + b, r, col); disc(c, x + a - 6, Y + b - 8, 5, 'rgba(255,255,255,.7)'); } }); D(620, 60, (x, Y) => { for (let i = 0; i < 14; i++) disc(c, x - 32 + (i % 6) * 13, Y - 6 - Math.floor(i / 6) * 14, 10, i % 2 ? '#7a3fa0' : '#9a5ac0'); }); jar(c, 360, y - 24, 0.7, ['#8fe0e8', '#3f8ab8']); jar(c, 545, y - 24, 0.7, ['#8fe0e8', '#3f8ab8']); }
+    // what was on it is not told, so every dish stays under its cover
+    for (const [x, w] of [[262, 58], [360, 44], [450, 74], [540, 44], [638, 58]]) { oval(c, x, y - 26, w, 12, '#ffe8c0'); c.beginPath(); c.ellipse(x, y - 30, w * 0.82, w * 0.74, 0, Math.PI, TAU); c.closePath(); c.fillStyle = lg(c, x - w, 0, x + w, 0, ['#fff0c0', '#ffc86a', '#c8783a']); c.fill(); rr(c, x - w * 0.86, y - 36, w * 1.72, 9, 4, '#e89a48'); disc(c, x, y - 34 - w * 0.76, 8, '#ffe6a0'); } }
   motes(c, t, { n: 30, a: last, y0: 300, y1: 960 });
 }
 
