@@ -3,7 +3,7 @@
 import { band, clamp, cmix, disc, dk, E, glow, group, LEAF, line, lt, mix, oval, poly, rgba, ring, rnd, rr, sparkle, stars, TAU, tree, V } from '../kit.js';
 import { basket, idol, MAT, moon, P, steps, tent, town, ziggurat } from '../things.js';
 import { chart, curve, grove, trail } from '../lands.js';
-import { above, contours, drop, fill, frame, inside, leafShape, panels, paper, pattern, pDome, pRough, rays, ribbon, ripples, shapeOf, strata } from '../views.js';
+import { above, contours, drop, fill, frame, inside, leafShape, onRim, panels, paper, pattern, pDisc, pDome, pRough, rays, ribbon, ripples, shapeOf, strata } from '../views.js';
 
 function journey(c, { t, k }) {
   const go = k(0, 0.6, 9, E.lin) * 0.2 + k(1, 0, 10, E.lin) * 0.45 + k(2, 0, 10, E.lin) * 0.35;
@@ -128,13 +128,16 @@ function fire(c, { t, k }) {
   crown(440, 24, 160, '#e23a3a', -t * 0.04);
   crown(380, 22, 130, '#ff7a2e', t * 0.05);
   crown(320, 20, 100, '#ffc23f', -t * 0.05);
-  const r = mix(60, 320, q);
+  const r = mix(1, 320, q);
   disc(c, X, Y, 330, '#ffe98a');
   disc(c, X, Y, r, '#bff4ff');
-  disc(c, X, Y, r * 0.86, '#7fdcf5');
-  disc(c, X, Y, r * 0.66, '#3fb4e8');
-  disc(c, X, Y, r * 0.44, '#2a8ad4');
-  ripples(c, X, Y, t, '#ffffff', { n: 4, r: r * 0.95, sq: 1, w: 6, a: q });
+  // cool and safe inside: frost on calm water
+  inside(c, pDisc(X, Y, r), () => {
+    rr(c, X - 340, Y - 340, 680, 340, 0, '#d8f8ff'); rr(c, X - 340, Y - 40, 680, 400, 0, '#7fdcf5');
+    pattern.waves(c, ['#7fdcf5', '#5cc8ee'], { h: 60, amp: 14, len: 150 });
+    rr(c, X - 340, Y - 340, 680, 300, 0, '#d8f8ff');
+    for (let i = 0; i < 15; i++) { const x = X - 290 + (i % 5) * 146 + (Math.floor(i / 5) % 2) * 60; const y = Y - 280 + Math.floor(i / 5) * 200 + ((t * 26 + i * 40) % 90); group(c, { x, y, r: t * 0.2 + i, a: q }, () => { for (let j = 0; j < 6; j++) onRim(c, 0, 0, 0, (j / 6) * TAU, () => { rr(c, -4, -46, 8, 46, 4, '#3fb4e8'); line(c, [[-14, -42], [0, -28], [14, -42]], 6, '#3fb4e8'); }); }); }
+  });
   for (let i = 0; i < 10; i++) line(c, [[X + Math.cos(i * 0.63) * 700, Y + Math.sin(i * 0.63) * 760], [X + Math.cos(i * 0.63 + 0.3) * 860, Y + Math.sin(i * 0.63 + 0.3) * 900]], 34, '#7a3a2a');
 }
 // One crown, very large and very near. Then the sun comes up beside it, where it always does.
@@ -211,9 +214,11 @@ function valley(c, { t, k }) {
 function zamzam(c, { t, k }) {
   fill(c, '#fbeaa8');
   pattern.dots(c, '#f5df8f', 64, 6);
-  const L = (q) => shapeOf(c, (g) => { const X = q < 0 ? V.l - 20 : V.r + 20; const e = q < 0 ? 180 : 720; g.moveTo(X, V.top - 20); for (let i = 0; i <= 14; i++) g.quadraticCurveTo(e + q * -46 * (i % 2 ? 1 : 0.1), V.top + i * 130 - 65, e + q * (i % 2 ? 26 : -10), V.top + i * 130); g.lineTo(X, V.bot + 20); }, q < 0 ? '#d9693f' : '#2f8f8a');
+  const L = (q) => shapeOf(c, (g) => { const X = q < 0 ? V.l - 20 : V.r + 20; const e = q < 0 ? 180 : 720; g.moveTo(X, V.top - 20); for (let i = 0; i <= 18; i++) g.quadraticCurveTo(e + q * -46 * (i % 2 ? 1 : 0.1), V.top + i * 130 - 65, e + q * (i % 2 ? 26 : -10), V.top + i * 130); g.lineTo(X, V.bot + 20); }, q < 0 ? '#d9693f' : '#2f8f8a');
   L(-1); L(1);
   for (const q of [-1, 1]) for (let i = 0; i < 9; i++) line(c, [[q < 0 ? 40 : 790, 60 + i * 130], [q < 0 ? 120 : 860, 90 + i * 130]], 9, q < 0 ? '#ee8a58' : '#4fb0a4');
+  steps(c, [[330, 1120], [150, 900], [90, 560], [110, 250]], k(0, 0.4, 3.6), { n: 20, s0: 1.7, s1: 1.2, col: '#fff3d0', a: 0.95 });
+  for (let i = 0; i < 4; i++) ring(c, 110, 170, 60 + i * 46 + 6 * Math.sin(t + i), 5, '#fff3d0', k(0, 3, 1) * (0.8 - i * 0.18));
   const a = k(1, 0, 6, E.lin);
   const n = 7;
   for (let i = 0; i < n; i++) {
@@ -253,7 +258,7 @@ function dream(c, { t, k }) {
 function ransom(c, { t, k }) {
   const g = k(2, 0, 2.4);
   fill(c, '#c8f2e4');
-  for (let i = 0; i < 7; i++) poly(c, [[620 + i * 60, V.top - 20], [680 + i * 60, V.top - 20], [120 + i * 150 - 200, V.bot], [20 + i * 150 - 200, V.bot]], rgba('#fffbe0', 0.2 + 0.5 * g));
+  contours(c, 455, 680, 1500, 1500, ['#c8f2e4', '#b4ead8', '#c8f2e4', '#b4ead8', '#c8f2e4', '#b4ead8', '#c8f2e4', '#b4ead8', '#c8f2e4'], 6, 0.07);
   const P = [[70, 640], [450, 470], [840, 620], [470, 830]];
   poly(c, P.map(([x, y]) => [x, y + 120]), '#6fb8a8');
   poly(c, [P[0], P[3], [470, 950], [70, 760]], '#d2dcea');

@@ -178,7 +178,9 @@ function command(c, { t, k }) {
       for (const q of [a, b]) disc(c, q[0], q[1], 9 * m, '#ffe27a');
     }
   }
-  if (g < 0.02) disc(c, 450, 530, 12, '#ffffff');
+  const z = k(0, 0, 2.4) * (1 - k(1, 0, 1.4));
+  if (z > 0) for (let i = 1; i < 6; i++) { c.save(); c.setLineDash([26, 18]); c.lineDashOffset = t * 12 * (i % 2 ? 1 : -1); ring(c, 450, 530, i * 74 * z, 5, '#ffffff', 0.9 - i * 0.13); c.restore(); }
+  if (g < 0.02) disc(c, 450, 530, 15, '#ffffff');
 }
 // Planks and nails, close up: the side of the ship laid board by board.
 function building(c, { t, k }) {

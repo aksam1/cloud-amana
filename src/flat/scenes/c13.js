@@ -139,10 +139,10 @@ function qarun(c, { t, k }) {
   const y = mix(560, 1010, d);
   const g = k(0, 0, 2);
   const front = () => {
-    shapeOf(c, (q) => { q.moveTo(V.l - 20, 560); q.lineTo(mix(300, 190, d), 560); q.lineTo(mix(430, 250, d), 760); q.lineTo(mix(410, 230, d), 940); q.lineTo(mix(450, 330, d), V.bot + 20); q.lineTo(V.l - 20, V.bot + 20); q.closePath(); }, '#7a4a3a');
-    shapeOf(c, (q) => { q.moveTo(V.r + 20, 560); q.lineTo(mix(600, 710, d), 560); q.lineTo(mix(470, 650, d), 740); q.lineTo(mix(490, 680, d), 950); q.lineTo(mix(450, 570, d), V.bot + 20); q.lineTo(V.r + 20, V.bot + 20); q.closePath(); }, '#6a3f34');
-    for (const s of [0, 1]) for (let j = 1; j < 5; j++) line(c, s ? [[mix(560, 700, d) + 20 * (j % 2), 560 + j * 120], [V.r + 20, 540 + j * 130]] : [[V.l - 20, 540 + j * 130], [mix(340, 200, d) - 20 * (j % 2), 560 + j * 120]], 13, s ? '#7f5040' : '#8f5a46');
-    line(c, [[V.l - 20, 560], [mix(300, 190, d), 560]], 26, '#5fae5a'); line(c, [[mix(600, 710, d), 560], [V.r + 20, 560]], 26, '#5fae5a');
+    shapeOf(c, (q) => { q.moveTo(V.l - 20, 560); q.lineTo(mix(450, 190, d), 560); q.lineTo(mix(450, 250, d), 760); q.lineTo(mix(450, 230, d), 940); q.lineTo(mix(450, 330, d), V.bot + 20); q.lineTo(V.l - 20, V.bot + 20); q.closePath(); }, '#7a4a3a');
+    shapeOf(c, (q) => { q.moveTo(V.r + 20, 560); q.lineTo(mix(450, 710, d), 560); q.lineTo(mix(450, 650, d), 740); q.lineTo(mix(450, 680, d), 950); q.lineTo(mix(450, 570, d), V.bot + 20); q.lineTo(V.r + 20, V.bot + 20); q.closePath(); }, '#6a3f34');
+    for (const s of [0, 1]) for (let j = 1; j < 5; j++) line(c, s ? [[mix(450, 700, d) + 20 * (j % 2), 560 + j * 120], [V.r + 20, 540 + j * 130]] : [[V.l - 20, 540 + j * 130], [mix(450, 200, d) - 20 * (j % 2), 560 + j * 120]], 13, s ? '#7f5040' : '#8f5a46');
+    line(c, [[V.l - 20, 560], [mix(450, 190, d), 560]], 26, '#5fae5a'); line(c, [[mix(450, 710, d), 560], [V.r + 20, 560]], 26, '#5fae5a');
   };
   if (d > 0) shapeOf(c, (q) => { q.rect(mix(400, 180, d), 560, mix(100, 540, d), V.bot); }, '#1a0c1a');
   group(c, { x: 450, y, r: d * 0.14 }, () => { const w = 250; rr(c, -w, -330, w * 2, 330, 6, '#ffc83a'); rr(c, 60, -330, w - 60, 330, 6, '#e09a24'); for (let i = 0; i < 6; i++) { rr(c, -w + 24 + i * 82, -300, 30, 300, 6, '#ffe48a'); } rr(c, -w - 24, -362, w * 2 + 48, 40, 8, '#ffe48a'); shapeOf(c, pDome(0, -360, 220, 190), '#ffd24a'); shapeOf(c, (q) => { q.moveTo(10, -550); q.arc(0, -440, 110, -1.4, 0); q.lineTo(110, -360); q.lineTo(20, -360); q.closePath(); }, '#e8a82e'); shapeOf(c, pDome(0, 0, 100, 180), '#7a2a1f'); for (const q of [-1, 1]) { shapeOf(c, pDome(q * 210, -360, 80, 90), '#ffd24a'); } });
@@ -153,8 +153,8 @@ function qarun(c, { t, k }) {
 function twoseas(c, { t, k }) {
   const X = (y) => 450 + 70 * Math.sin(y / 170 + t * 0.12) + 26 * Math.sin(y / 60 - t * 0.3);
   const side = (s) => { c.beginPath(); const e = s < 0 ? V.l - 30 : V.r + 30; c.moveTo(e, V.top - 30); for (let y = V.top - 30; y <= V.bot + 30; y += 22) c.lineTo(X(y), y); c.lineTo(e, V.bot + 30); c.closePath(); };
-  c.save(); side(-1); c.clip(); fill(c, '#2fd8c0'); pattern.scales(c, ['#2fd8c0', '#4fe4cc', '#7ff0dc'], 110, V.top - 40, V.bot + 40, t * 8); c.restore();
-  c.save(); side(1); c.clip(); fill(c, '#1a2f8f'); pattern.scales(c, ['#1a2f8f', '#24409f', '#2f52b4'], 150, V.top - 40, V.bot + 40, -t * 8); c.restore();
+  c.save(); side(-1); c.clip(); fill(c, '#2fd8c0'); pattern.scales(c, ['#2fd8c0', '#4fe4cc', '#7ff0dc'], 150, V.top - 40, V.bot + 40, t * 8); c.restore();
+  c.save(); side(1); c.clip(); fill(c, '#1a2f8f'); pattern.scales(c, ['#1a2f8f', '#24409f', '#2f52b4'], 210, V.top - 40, V.bot + 40, -t * 8); c.restore();
   const L = []; for (let y = V.top - 30; y <= V.bot + 30; y += 22) L.push([X(y), y]);
   line(c, L, 30, '#ffffff'); line(c, L, 9, '#ffe27a');
   shapeOf(c, pRough(120, 930, 250, 230, 4, 0.1, 12), '#ffffff'); shapeOf(c, pRough(120, 930, 226, 208, 4, 0.1, 12), '#d8804a'); shapeOf(c, pRough(90, 900, 150, 134, 6, 0.1, 11), '#f0a868');

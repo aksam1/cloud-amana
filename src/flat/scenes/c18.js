@@ -60,6 +60,8 @@ function ironwall(c, { t, k }) {
   const h = k(1, 2.4, 3);
   const cu = k(2, 0, 3.6);
   fill(c, '#1a0f16');
+  // the two mountains and the gap between them, before there is a wall
+  if (b < 1) { c.save(); c.globalAlpha *= 1 - b; fill(c, ['#ff7a4a', '#ffc27a']); poly(c, [[V.l - 60, V.bot], [V.l - 60, 120], [120, 60], [230, 300], [300, 520], [350, 1040], [350, V.bot]], '#5a2440'); poly(c, [[V.r + 60, V.bot], [V.r + 60, 60], [800, 20], [690, 260], [610, 500], [560, 1040], [560, V.bot]], '#45183a'); poly(c, [[120, 60], [230, 300], [300, 520], [350, 1040], [230, 1040], [180, 420]], '#7a3450'); for (let i = 0; i < 5; i++) house(c, 400 + (i % 3) * 55, 1060 + i * 26, 48, 44, MAT.mud, { win: 1, seed: i }); c.restore(); }
   for (let i = 0; i < 9; i++) flame(c, 40 + i * 104, 1230, 330 * h, t, FIRE, { seed: i, a: 0.9 * (1 - cu * 0.7) });
   const s = 150;
   for (let j = 0; j < 9; j++) for (let i = -7; i < 13; i++) {
@@ -104,6 +106,7 @@ function dam(c, { t, k }) {
   const e = k(3, 0, 3);
   fill(c, '#bfe8f0');
   const s = Math.sin(t * 38) * 4 * b * (1 - e);
+  rr(c, V.l - 30, 1120, V.r - V.l + 60, V.bot, 0, '#a98a5c'); rr(c, V.l - 30, 1120, V.r - V.l + 60, 30, 0, '#8fa83a');
   c.save(); c.translate(s, 0);
   for (let j = 0; j < 9; j++) { const y = 60 + j * 122; for (let i = -6; i < 12; i++) { const x = i * 172 + (j % 2) * 86; const mid = Math.abs(x + 86 - 450) < 170 + (j < 5 ? 60 : 0) && j > 0; const out = mid ? b : 0; if (out >= 1) continue; group(c, { x: x + 86 + (x > 380 ? 1 : -1) * out * 200, y: y + 61 + out * 700 * (0.6 + rnd(i + j)), r: out * (rnd(i * 3 + j) - 0.5) * 4 }, () => { rr(c, -83, -58, 166, 116, 10, ['#d9b58a', '#cba478', '#e4c49c'][Math.abs(i * 2 + j) % 3]); rr(c, -83, 34, 166, 24, 10, 'rgba(110,60,40,.28)'); }); } }
   for (let i = 0; i < 5; i++) line(c, [[450, 420], [450 + Math.cos(i * 1.3 + 0.3) * 260, 420 + Math.sin(i * 1.3 + 0.3) * 260]], 11, '#7a4a3a', k(1, 0.4, 2) * (1 - b));
@@ -215,7 +218,7 @@ function lordScene(c, { t, k }) {
   const o = k(1, 0, 1.2);
   const l = k(1, 1.4, 3);
   fill(c, '#33172a');
-  const n = 520;
+  const n = V.r > 1000 ? 1050 : 800;
   for (let i = n; i >= 1; i--) {
     const a = i * 2.39996; const r = 33 * Math.sqrt(i); const x = 450 + Math.cos(a) * r; const y = 540 + Math.sin(a) * r;
     if (x < V.l - 20 || x > V.r + 20 || y > V.bot || y < V.top - 20) continue;

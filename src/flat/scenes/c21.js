@@ -2,7 +2,7 @@
 import { band, clamp, cmix, disc, E, FIRE, flame, glow, group, line, mix, oval, poly, rgba, ring, rnd, rr, V } from '../kit.js';
 import { P } from '../things.js';
 import { curve } from '../lands.js';
-import { above, fill, leafShape, shapeOf } from '../views.js';
+import { above, fill, shapeOf } from '../views.js';
 
 const lights = (c, t, n, fn) => { for (let i = 0; i < n; i++) { const v = fn(i); if (!v || v[2] <= 0) continue; const [x, y, a, s = 1] = v; glow(c, x, y, 46 * s, '#ffe0a0', 0.8 * a); disc(c, x, y, 5.5 * s, '#fff8e0', a); } };
 // Everything that stood up from the earth, pressed down until each band of it is a straight line.
@@ -27,7 +27,7 @@ function moths(c, { t, k }) {
   wool(c, 170, 760 + up, 1.05, ['#f7b8cc', '#ffd0dc', '#f0a0bc'], t, 3); wool(c, 720, 720 + up, 1.25, ['#fff0c8', '#ffe2a4', '#fff8e0'], t, 9); wool(c, 440, 930 + up, 1.35, ['#c4f0e4', '#a0e0d4', '#e0faf2'], t, 21); wool(c, 60, 1130 + up, 1.2, ['#d4c4f8', '#bca8f0', '#e8dcff'], t, 33); wool(c, 830, 1140 + up, 1.2, ['#f7b8cc', '#ffd0dc', '#f0a0bc'], t, 41);
   if (V.r > 1000) { wool(c, -330, 900, 1.4, ['#fff0c8', '#ffe2a4', '#fff8e0'], t, 51); wool(c, 1260, 900, 1.4, ['#d4c4f8', '#bca8f0', '#e8dcff'], t, 61); }
   for (let i = 0; i < 22 * m; i++) { const q = (t * 0.08 + rnd(i)) % 1; disc(c, 60 + rnd(i * 3) * 780 + Math.sin(t + i) * 30, mix(900, 40, q), 24 * (1 - q) + 8, rgba('#ffffff', 0.6 * m)); }
-  for (let i = 0; i < 46; i++) { const a = t * (0.4 + rnd(i)) + i * 3; const x = V.l + rnd(i * 7) * (V.r - V.l) + Math.cos(a) * 70 + Math.sin(a * 2.3) * 30; const y = V.top + 60 + rnd(i * 11) * 1150 + Math.sin(a * 1.4) * 80; const e = clamp(d * 2 - rnd(i)); if (e <= 0) continue; const w = Math.abs(Math.sin(t * 9 + i)); for (const s of [-1, 1]) leafShape(c, x, y, 24 * e * (0.4 + 0.6 * w), 11 * e, s > 0 ? -0.6 : Math.PI + 0.6, '#fffbe0'); disc(c, x, y, 4 * e, '#ffb52e'); }
+  for (let i = 0; i < 46; i++) { const a = t * (0.4 + rnd(i)) + i * 3; const x = V.l + rnd(i * 7) * (V.r - V.l) + Math.cos(a) * 70 + Math.sin(a * 2.3) * 30; const y = V.top + 60 + rnd(i * 11) * 1150 + Math.sin(a * 1.4) * 80; const e = clamp(d * 2 - rnd(i)); if (e <= 0) continue; disc(c, x, y, (7 + 13 * rnd(i * 13)) * e, rgba(i % 3 ? '#fffbe0' : '#ffd98a', 0.55 + 0.45 * Math.sin(t * 5 + i) ** 2)); }
 }
 // White with one dark speck. Black with one bright one. Neither is too small.
 function atom(c, { t, k }) {

@@ -11,14 +11,14 @@ function claybirds(c, { t, k }) {
   disc(c, 180, 200, 120, '#a4e6fc'); disc(c, 700, 360, 170, '#a4e6fc');
   band(c, 700, V.bot + 20, '#b8522f');
   band(c, 700, 730, '#e07a4a');
-  for (let j = 0; j < 5; j++) for (let i = -7; i < 14; i++) { const x = 60 + i * 156 + (j % 2) * 78; if (x < V.l - 90 || x > V.r + 90) continue; const y = 800 + j * 120; oval(c, x + 8, y + 34, 62, 18, 'rgba(70,20,20,.35)'); shapeOf(c, pRough(x, y, 58, 40, i * 3 + j, 0.12, 9), ['#d9693f', '#c95a34', '#e27a4c'][Math.abs(i + j) % 3]); shapeOf(c, pRough(x - 14, y - 12, 28, 15, i + j, 0.14, 8), 'rgba(255,225,190,.35)'); if ((i + j) % 2) line(c, curve([[x - 20, y + 10], [x + 4, y + 18], [x + 28, y + 8]], 6), 5, '#8a3420'); }
+  for (let j = 0; j < 5; j++) for (let i = -7; i < 14; i++) { const x = 60 + i * 156 + (j % 2) * 78; if (x < V.l - 90 || x > V.r + 90) continue; const y = 800 + j * 120; oval(c, x + 8, y + 34, 62, 18, 'rgba(70,20,20,.35)'); shapeOf(c, pRough(x, y, 58, 40, i * 3 + j, 0.12, 9), ['#d9693f', '#c95a34', '#e27a4c'][Math.abs(i + j) % 3]); shapeOf(c, pRough(x - 14, y - 12, 28, 15, i + j, 0.14, 8), 'rgba(255,225,190,.35)'); }
   const C = ['#ff6f5a', '#ffd23f', '#ffffff', '#2f6fd8', '#ff9fc4', '#2fb58a'];
   for (let i = 0; i < 40; i++) { const e = E.out(clamp(f * 2 - rnd(i) * 1)); if (e <= 0) continue; const x = 40 + rnd(i * 3) * 820 + Math.sin(t * 0.8 + i) * 26; const y = mix(740, V.top + 60 + rnd(i * 7) * 780, e) + Math.cos(t * 0.7 + i) * 14; const l = 120 + 70 * rnd(i * 5); leafShape(c, x, y, l * e, l * 0.2 * e, -1.57 + (rnd(i * 11) - 0.5) * 2 + Math.sin(t + i) * 0.1, C[i % 6], dk(C[i % 6], 0.25)); }
   if (f <= 0) for (let i = 0; i < 5; i++) { const q = (t * 0.2 + i / 5) % 1; ring(c, 180 + i * 140, 690 - q * 120, 20 + 26 * q, 6, '#ffffff', (1 - q) * 0.7); }
 }
 // Darkness torn open on a garden in full color.
 function healing(c, { t, k }) {
-  const o = 0.08 + 0.92 * k(1, 0, 3.4, E.io);
+  const o = 0.2 + 0.8 * k(1, 0, 3.4, E.io);
   const b = k(2, 0, 3);
   fill(c, '#8fe6ff');
   disc(c, 620, 380, 90, '#ffe27a'); bars(c, 300, 400, 0.7, '#ffffff');

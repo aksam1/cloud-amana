@@ -48,8 +48,7 @@ function tidings(c, { t, k }) {
   const o = k(2, 0, 2.4);
   fill(c, '#0f4f52');
   const Y = [230, 560, 890];
-  Y.forEach((y, i) => { const x = [270, 630, 270][i]; const e = i === 0 ? Math.max(0.25, k(0, 0, 2)) : E.back(clamp(n * 3 - i + 0.4)); for (let r = 4; r > 0; r--) disc(c, x, y, r * 62 * Math.max(0, e), ['#e9f6d8', '#a8d8c0', '#5fa8a0', '#2a7a7a'][r - 1]); if (e > 0.2) { disc(c, x, y, 62 * e, '#fffbe0'); disc(c, x + [30, 14, -26][i], y - 10, 54 * e, '#e9f6d8'); } });
-  line(c, curve([[270, 230], [470, 360], [630, 560], [460, 740], [270, 890]], 14), 4, 'rgba(233,246,216,.4)');
+  Y.forEach((y, i) => { const x = [270, 630, 270][i]; const e = i === 0 ? Math.max(0.25, k(0, 0, 2)) : E.back(clamp(n * 3 - i + 0.4)); if (e <= 0) return; disc(c, x, y, 190 * e, '#0b3f44'); disc(c, x, y, 136 * e, '#e9f6d8'); for (const [a, b, r] of [[-50, -36, 26], [36, -62, 16], [44, 30, 32], [-30, 54, 18], [-4, -4, 12]]) disc(c, x + a * e, y + b * e, r * e, '#b9d8bc'); disc(c, x + [150, 96, 52][i] * e, y - 8 * e, 138 * e, '#0b3f44'); });
   if (o > 0) for (let i = 0; i < 2; i++) { const x = [690, 720][i]; const y = [250, 960][i]; group(c, { x, y, s: o }, () => { if (i === 0) { disc(c, 0, 0, 74, '#ffb84a'); for (let j = 0; j < 12; j++) onRim(c, 0, 0, 84, (j / 12) * TAU + t * 0.05, () => rr(c, -6, -30, 12, 28, 6, '#ffb84a')); } else { disc(c, 0, 0, 84, '#ff7a5c'); disc(c, 0, 0, 58, '#ff9a7a'); for (let j = 0; j < 3; j++) rr(c, -90 - j * 6, 30 + j * 26, 180 + j * 12, 14, 7, '#0f4f52'); } }); }
   for (let i = 0; i < 40; i++) disc(c, V.l + rnd(i) * (V.r - V.l), V.top + rnd(i * 3) * 1300, 3 + 2 * rnd(i * 5), 'rgba(233,246,216,.6)');
 }
@@ -100,14 +99,20 @@ function palmScene(c, { t, k }) {
 function cradle(c, { t, k }) {
   const s = k(1, 0.6, 3);
   fill(c, '#3b1f8a');
-  for (let i = 9; i > 0; i--) { const R = i * 120 + ((t * 26) % 120); const a = clamp(s * 9 - i + 1); if (a <= 0) continue; disc(c, 450, 540, R * mix(0.8, 1, a), i % 2 ? rgba('#5a3ac0', a) : rgba('#7450e0', a)); }
-  if (s > 0) for (let i = 0; i < 30; i++) { const a = i * 2.4 + t * 0.02; const r = 250 + (i % 5) * 110; group(c, { x: 450 + Math.cos(a) * r, y: 540 + Math.sin(a) * r, r: a, a: clamp(s * 2 - (i % 5) * 0.3) }, () => { rr(c, -30, -6, 60, 12, 6, '#ffe27a'); if (i % 3 === 0) disc(c, 0, -20, 6, '#ffe27a'); }); }
-  const w = Math.sin(t * 1.3) * 0.06 * (1 - s * 0.7);
-  group(c, { x: 450, y: 540, r: 0.35 + w }, () => {
-    rr(c, -134 + 14, -190 + 20, 268, 380, 130, 'rgba(20,0,60,.4)'); rr(c, -134, -190, 268, 380, 130, '#e08a4a'); rr(c, -114, -170, 228, 340, 112, '#a8543a'); rr(c, -102, -158, 204, 316, 100, '#fff4e4');
-    for (let i = 0; i < 16; i++) onRim(c, 0, 0, 0, 0, () => { const a = (i / 16) * TAU; line(c, [[Math.cos(a) * 112, Math.sin(a) * 168], [Math.cos(a) * 132, Math.sin(a) * 188]], 9, '#c46f38'); });
-    shapeOf(c, (q) => { q.moveTo(-100, -20); q.bezierCurveTo(-40, -50, 40, 0, 100, -30); q.lineTo(100, 60); q.arc(0, 58, 100, 0, Math.PI); q.closePath(); }, '#ff8fb0'); for (let i = 0; i < 9; i++) disc(c, -64 + (i % 3) * 62, 24 + Math.floor(i / 3) * 44, 11, '#ffffff');
-    rr(c, -56, -138, 112, 74, 30, '#e8f0ff');
+  for (let i = 9; i > 0; i--) { const R = i * 120 + ((t * 26) % 120); const a = clamp(s * 9 - i + 1); if (a <= 0) continue; disc(c, 450, 600, R * mix(0.8, 1, a), i % 2 ? rgba('#5a3ac0', a) : rgba('#7450e0', a)); }
+  if (s > 0) for (let i = 0; i < 30; i++) { const a = i * 2.4 + t * 0.02; const r = 390 + (i % 5) * 90; group(c, { x: 450 + Math.cos(a) * r, y: 600 + Math.sin(a) * r, r: a, a: clamp(s * 2 - (i % 5) * 0.3) }, () => { rr(c, -30, -6, 60, 12, 6, '#ffe27a'); if (i % 3 === 0) disc(c, 0, -20, 6, '#ffe27a'); }); }
+  const w = Math.sin(t * 1.3) * 0.08 * (1 - s * 0.6);
+  oval(c, 450, 836, 300, 30, 'rgba(20,0,60,.4)', 0);
+  group(c, { x: 450, y: 820, r: w }, () => {
+    for (const x of [-150, 150]) rr(c, x - 14, -110, 28, 90, 8, '#a8543a');
+    line(c, curve([[-262, -52], [-150, -8], [0, 6], [150, -8], [262, -52]], 12), 26, '#e08a4a');
+    shapeOf(c, (q) => { q.moveTo(70, -330); q.bezierCurveTo(90, -520, 300, -520, 262, -330); q.closePath(); }, '#ffd257');
+    shapeOf(c, (q) => { q.moveTo(70, -330); q.bezierCurveTo(90, -470, 190, -500, 196, -330); q.closePath(); }, '#ffe9a0');
+    shapeOf(c, (q) => { q.moveTo(-236, -330); q.bezierCurveTo(-200, -400, -90, -396, 70, -352); q.lineTo(70, -300); q.lineTo(-236, -300); q.closePath(); }, '#ff8fb0');
+    poly(c, [[-262, -330], [272, -330], [206, -96], [-196, -96]], '#e08a4a');
+    poly(c, [[-262, -330], [272, -330], [264, -300], [-254, -300]], '#ffb06a');
+    for (let i = 0; i < 8; i++) rr(c, -200 + i * 54 - (i - 3.5) * 2, -282, 16, 168, 8, '#b8602f');
+    for (let i = 0; i < 5; i++) shapeOf(c, (q) => { const x = -236 + i * 62; q.moveTo(x, -330); q.quadraticCurveTo(x + 31, -270, x + 62, -330); q.closePath(); }, '#fff4e4');
   });
 }
 export default {

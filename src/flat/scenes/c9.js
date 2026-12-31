@@ -23,7 +23,8 @@ function stars11(c, { t, k }) {
   const b = k(2, 0, 2.6);
   fill(c, '#101a5c');
   for (let i = 6; i > 0; i--) disc(c, 450, 1180, i * 210, i % 2 ? '#16237a' : '#101a5c');
-  const hang = (x, y, a, d, fn) => { const e = k(1, d, 1.2, E.back); const Y = mix(-200, y, e) + b * 70; const w = Math.sin(t * 0.9 + x) * 0.03; line(c, [[x, V.top - 20], [x + w * 200, Y - 60]], 4, '#d9b45a'); group(c, { x: x + w * 200, y: Y, r: w + b * a }, fn); };
+  for (let i = 0; i < 70; i++) sparkle(c, V.l + rnd(i) * (V.r - V.l), V.top + rnd(i * 3) * 1500, 7 + 8 * rnd(i * 5), '#8f9fe8', 0.35 + 0.35 * Math.sin(t * 1.4 + i) * k(0));
+  const hang = (x, y, a, d, fn) => { if (!k(1)) return; const e = k(1, d, 1.2, E.back); const Y = mix(-200, y, e) + b * 70; const w = Math.sin(t * 0.9 + x) * 0.03; line(c, [[x, V.top - 20], [x + w * 200, Y - 60]], 4, '#d9b45a'); group(c, { x: x + w * 200, y: Y, r: w + b * a }, fn); };
   for (let i = 0; i < 11; i++) {
     const u = (i - 5) / 5;
     hang(450 + u * 400, 270 + (1 - u * u) * 170 + (i % 2) * 110, -u * 0.5 + 0.2, i * 0.13, () => { const P = []; for (let j = 0; j < 10; j++) { const a = (j / 10) * TAU - Math.PI / 2; const r = j % 2 ? 22 : 52; P.push([Math.cos(a) * r, Math.sin(a) * r]); } poly(c, P, '#ffd257'); poly(c, [P[0], [0, 0], P[9], P[0]], '#fff0b0'); poly(c, [P[2], [0, 0], P[3], P[2]], '#e8a83a'); poly(c, [P[4], [0, 0], P[5], P[4]], '#e8a83a'); });
@@ -138,7 +139,7 @@ function banquet(c, { t, k }) {
       group(c, { x: 70 + s * (20 + rnd(i) * 40), y: 10 + s * rnd(i + 5) * 50, r: s * (rnd(i + 2) - 0.5) * 3 }, () => { rr(c, -9, 6, 18, 60, 8, '#7a3a44'); poly(c, [[-9, 6], [9, 6], [9, -66], [-2, -80], [-9, -60]], '#9fb0cc'); poly(c, [[2, 6], [9, 6], [9, -66], [2, -74]], '#dfe8f6'); });
     });
   }
-  if (h > 0) for (let i = 0; i < 7; i++) poly(c, [[V.l + i * 170 - 60, V.top - 20], [V.l + i * 170 + 10, V.top - 20], [V.l + i * 170 + 210, V.bot + 20], [V.l + i * 170 + 140, V.bot + 20]], rgba('#0f2a4a', 0.5 * h));
+  if (h > 0) for (let i = 0; i < (V.r - V.l) / 170 + 2; i++) poly(c, [[V.l + i * 170 - 60, V.top - 20], [V.l + i * 170 + 10, V.top - 20], [V.l + i * 170 + 210, V.bot + 20], [V.l + i * 170 + 140, V.bot + 20]], rgba('#0f2a4a', 0.5 * h));
 }
 // Two dreams, one over the other: grapes over a cup, and a tray of bread with crumbs scattered from it.
 function prison(c, { t, k }) {
@@ -160,6 +161,8 @@ function prison(c, { t, k }) {
     [[-96, 34], [96, 34], [0, 54], [-50, -6], [52, -6], [0, -46]].forEach(([x, y]) => { oval(c, x, y, 72, 46, '#d98f3f'); oval(c, x - 4, y - 8, 62, 34, '#ffc46a'); for (let j = -1; j < 2; j++) line(c, [[x - 10 + j * 26, y - 24], [x - 20 + j * 26, y + 4]], 6, '#e0963f'); });
     for (let i = 0; i < 9; i++) { const q = (t * 0.35 + rnd(i)) % 1; group(c, { x: (rnd(i * 3) - 0.5) * 330 + q * 40, y: mix(-10, -210, q), r: i + t, a: 1 - q }, () => rr(c, -10, -7, 20, 14, 5, '#fff0d0')); }
   });
+  const w0 = 1 - k(1, 0, 1.4);
+  if (w0 > 0) { c.save(); c.globalAlpha *= w0; glow(c, 450, 380, 420, '#ffe9a0', 0.5); poly(c, [[300, 540], [600, 540], [780, 1300], [120, 1300]], 'rgba(255,240,180,.12)'); rr(c, 274, 204, 352, 352, 14, '#2a3214'); rr(c, 300, 230, 300, 300, 6, '#8fd8f0'); disc(c, 520, 310, 34, '#fff3b0'); c.restore(); }
   const g = 1 - k(1, 0, 2) * 0.55;
   for (const x of [120, 340, 560, 780]) { c.globalAlpha = g; rr(c, x - 16, V.top - 20, 32, V.bot + 200, 6, '#1a2010'); c.globalAlpha = 1; }
 }
@@ -195,6 +198,7 @@ function innocence(c, { t, k }) {
   const d = o * 130;
   link(-20 - d * 0.3, 260 - d * 0.2, 0.55); link(140 - d * 0.5, 390 - d * 0.1, 0.75);
   link(930 + d * 0.3, 760 + d * 0.3, 0.55); link(780 + d * 0.5, 660 + d * 0.3, 0.8);
+  if (V.r > 1000) for (let i = 1; i < 6; i++) { link(-20 - d * 0.3 - i * 160, 260 - i * 110, i % 2 ? 0.75 : 0.55); link(930 + d * 0.3 + i * 160, 760 + d * 0.3 + i * 100, i % 2 ? 0.8 : 0.55); }
   // the middle ring has come apart
   for (const s of [-1, 1]) group(c, { x: 450 + s * d * 0.9, y: 520 + s * d * 0.5, r: 0.62 + s * o * 0.25 }, () => { for (const [q, col, w] of [[12, 'rgba(40,80,100,.18)', 60], [0, '#e0962e', 60], [-8, '#ffc95a', 28]]) { c.beginPath(); c.arc(0, q, 118, s < 0 ? Math.PI * 0.52 : -Math.PI * 0.48, s < 0 ? Math.PI * 1.48 : Math.PI * 0.48); c.lineWidth = w; c.lineCap = 'butt'; c.strokeStyle = col; c.stroke(); } });
   if (o > 0) for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; line(c, [[450 + Math.cos(a) * 60 * o, 520 + Math.sin(a) * 60 * o], [450 + Math.cos(a) * 110 * o, 520 + Math.sin(a) * 110 * o]], 10, '#2fb5a8', o); }

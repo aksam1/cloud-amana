@@ -3,7 +3,7 @@
 import { band, clamp, clouds, cmix, disc, dk, dune, E, glow, group, lg, line, mix, oval, poly, rgba, ring, rnd, rr, sky, stars, TAU, V, vg } from '../kit.js';
 import { arch, brazier, colonnade, column, house, idol, jar, MAT, P, pmix, shade, sunDisc } from '../things.js';
 import { curve, front } from '../lands.js';
-import { bars, cracked, drop, fill, inside, iso, isoBox, isoHouse, isoLand, leafShape, pattern } from '../views.js';
+import { above, bars, cracked, drop, fill, inside, iso, isoBox, isoHouse, isoLand, leafShape, pattern } from '../views.js';
 
 function brother(c, { t, k }) {
   const go = k(1, 0, 8, E.io);
@@ -185,6 +185,9 @@ function windScene(c, { t, k }) {
 function trunks(c, { t, k }) {
   fill(c, '#f7b8a6');
   pattern.waves(c, ['#f7b8a6', '#f4ab99'], { h: 50, amp: 12, len: 110 });
+  // the dwellings are there; that is all
+  const e0 = 1 - k(1, 0, 1.6);
+  if (e0 > 0) { c.save(); c.globalAlpha *= e0; for (let i = 0; i < 14; i++) above.house(c, 90 + (i % 4) * 240, 120 + Math.floor(i / 4) * 280 + (i % 2) * 70, 150, 130, (rnd(i) - 0.5) * 0.5, ['#e08a7a', '#b8584f', '#5a1f34']); c.restore(); }
   const L = [[150, 180, 0.4], [520, 120, -0.5], [790, 330, 1.2], [330, 420, -0.15], [90, 640, 1.3], [600, 600, 0.35], [820, 760, -0.4], [330, 820, 0.7], [620, 980, -0.2], [120, 1040, -0.6], [860, 1130, 0.9], [420, 1210, 0.2], [-260, 300, 0.5], [-420, 760, -0.3], [-200, 1000, 0.9], [1160, 240, -0.4], [1240, 700, 0.6], [1090, 1000, 0.1]];
   L.forEach(([x, y, r], i) => {
     const e = k(1, rnd(i) * 1.6, 1, E.back);

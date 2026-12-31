@@ -7,7 +7,7 @@
   "arabic": "تحطيم الأصنام",
   "source": "quran",
   "ayahs": ["21:58"],
-  "art": ["The idols have blank faces.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
+  "art": ["The idols are plain shapes with no faces.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crowd", "voices"],
   "base": "#1a1410",
   "captions": "parchment",

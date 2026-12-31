@@ -7,7 +7,7 @@
   "arabic": "الطوفان",
   "source": "quran",
   "ayahs": ["54:11-12"],
-  "art": ["The town and its statues are imagined.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["rain", "storm"],
   "base": "#10141a",
   "captions": "parchment",

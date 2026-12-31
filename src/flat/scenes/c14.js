@@ -118,6 +118,9 @@ function disputants(c, { t, k }) {
   const w = k(2, 0, 2);
   fill(c, '#2f9f5a');
   pattern.checks(c, '#2f9f5a', '#33a860', 180);
+  // two came over the wall
+  const v = 1 - k(1, 0, 1.2);
+  if (v > 0) { c.save(); c.globalAlpha *= v; steps(c, [[290, V.top], [300, 300], [280, 640], [390, 1080]], k(0, 0, 3), { n: 18, s0: 1.7, s1: 1.7, col: '#0f5a34', a: 0.9 }); steps(c, [[620, V.top], [600, 300], [620, 640], [520, 1080]], k(0, 0.3, 3), { n: 18, s0: 1.7, s1: 1.7, col: '#0f5a34', a: 0.9 }); rr(c, V.l - 20, 402, V.r - V.l + 40, 130, 0, 'rgba(0,50,30,.35)'); rr(c, V.l - 20, 380, V.r - V.l + 40, 130, 0, '#f0e0c0'); for (let i = -6; i < 14; i++) { rr(c, i * 104 + 4, 386, 96, 56, 8, '#fff2d8'); rr(c, i * 104 + 56, 448, 96, 56, 8, '#e4cfa8'); } c.restore(); }
   const S = (x, y, s, col, d) => group(c, { x, y: y + Math.sin(t * 1.3 + d) * 2, s }, () => { oval(c, 4, 12, 27, 20, 'rgba(0,60,40,.28)'); for (let i = 0; i < 7; i++) disc(c, Math.cos((i / 7) * TAU) * 16, Math.sin((i / 7) * TAU) * 11, 11, col); disc(c, 0, 0, 15, col); disc(c, -5, -5, 6, '#ffffff'); });
   let n = 0;
   for (let j = 0; j < 11; j++) for (let i = 0; i < 9; i++) { n++; const e = clamp(g * 2.4 - rnd(n) * 1.3); S(74 + i * 94, 40 + j * 72, E.back(e) * 1.05, i % 4 === 2 && j % 3 === 1 ? '#efe6d4' : '#fffaf0', n); }
@@ -187,7 +190,7 @@ function hoopoe(c, { t, k }) {
   const Y = mix(930, 1130, s);
   const z = mix(1.12, 0.92, s);
   for (let i = 0; i < n; i++) { const q = i - (n - 1) / 2; const a = -Math.PI / 2 + q * 0.27 * o + Math.sin(t * 0.8) * 0.01 * q; const l = (640 - Math.abs(q) * 34) * z; const tip = (d) => [450 + Math.cos(a) * l * d, Y + Math.sin(a) * l * d]; leafShape(c, 450, Y, l, 92 * z, a, i % 2 ? '#ff9a4a' : '#ffb06a', '#d8622e'); const [x, y] = tip(0.82); group(c, { x, y, r: a }, () => { oval(c, -52 * z, 0, 22 * z, 46 * z, '#ffffff'); shapeOf(c, (g) => { g.moveTo(-36 * z, -50 * z); g.bezierCurveTo(30 * z, -46 * z, 80 * z, -14 * z, 112 * z, 0); g.bezierCurveTo(80 * z, 14 * z, 30 * z, 46 * z, -36 * z, 50 * z); g.closePath(); }, '#1c1428'); }); }
-  disc(c, 450, Y + 20, 104 * z, '#d8622e'); disc(c, 450, Y + 30, 76 * z, '#ff9a4a');
+  leafShape(c, 450, Y - 60 * z, 190 * z, 40 * z, Math.PI / 2, '#ffb06a', '#d8622e');
 }
 // The inside of the staff: galleries eaten through the wood; then it gives.
 function termite(c, { t, k }) {
@@ -203,7 +206,7 @@ function termite(c, { t, k }) {
     inside(c, up ? T : (g) => { g.moveTo(300, 640); J.forEach(([x, d]) => g.lineTo(450 + x, 640 + d)); g.lineTo(600, y1); g.lineTo(300, y1); g.closePath(); }, () => {
       rr(c, 520, y0 - 60, 90, y1 - y0 + 120, 0, '#b8783f'); rr(c, 300, y0 - 60, 26, y1 - y0 + 120, 0, '#f0c48a');
       for (let i = 0; i < 6; i++) line(c, curve(Array.from({ length: 9 }, (_, j) => [330 + i * 42 + Math.sin(j + i) * 9, y0 + ((y1 - y0) * j) / 8]), 6), 4, '#c08648');
-      for (let i = 0; i < 9; i++) { const y = 110 + i * 125; const q = clamp(e * 9 - Math.abs(i - 4.4) * 1.4); if (q <= 0) continue; line(c, curve([[340 + 200 * rnd(i), y], [380 + 160 * rnd(i + 3), y + 40], [350 + 190 * rnd(i + 5), y + 86], [380 + 150 * rnd(i + 7), y + 132]], 8), 32 * clamp(q), '#6f3a24'); disc(c, 370 + 170 * rnd(i + 11), y + 50, 24 * clamp(q), '#6f3a24'); }
+      for (let i = 0; i < 9; i++) { const y = 110 + i * 125; const q = clamp(e * 9 - Math.abs(i - 4.4) * 1.4); if (q <= 0) continue; const x = 380 + (i % 3) * 70; shapeOf(c, pRough(x, y + 40, 48 * clamp(q), 36 * clamp(q), i * 3, 0.22, 11), '#6f3a24'); shapeOf(c, pRough(x + 6, y + 48, 32 * clamp(q), 20 * clamp(q), i * 5, 0.22, 10), '#4a2214'); for (let m = 0; m < 3; m++) oval(c, x + (rnd(i * 7 + m) - 0.5) * 190, y + 20 + rnd(i * 9 + m) * 90, 13 * clamp(q), 10 * clamp(q), '#8a4c30', 0); }
     });
   };
   part(false);

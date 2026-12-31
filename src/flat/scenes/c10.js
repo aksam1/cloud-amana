@@ -1,6 +1,6 @@
 // Chapter 10: Ayyub's patience, and Shuʿayb's even balance.
 // A cut through the ground: the spring that was waiting under his feet
-import { band, blob, bolt, clamp, clouds, cmix, disc, dk, dust, E, group, LEAF, line, mix, oval, peak, poly, rgba, ring, rnd, rr, sky, TAU, tiles, tree, V, vg } from '../kit.js';
+import { band, blob, bolt, clamp, clouds, cmix, disc, dk, dust, E, group, LEAF, line, mix, oval, peak, poly, put, rgba, ring, rnd, rr, sky, sprite, TAU, tiles, tree, V, vg } from '../kit.js';
 import { coins, K, pmix, steps, sunDisc } from '../things.js';
 import { curve, tuft } from '../lands.js';
 import { above, fill, inside, leafShape, pattern, pRect, pRough, rays, ripples, shapeOf, strata } from '../views.js';
@@ -95,7 +95,8 @@ function restored(c, { t, k }) {
     const e = second ? k(0, 1.2 + rnd(n) * 1.6, 0.9, E.back) : k(0, rnd(n) * 1, 0.9, E.back);
     if (e <= 0.01) continue;
     const [a, b] = C[(i * 3 + j + 30) % 4];
-    group(c, { x, y, s: e * (0.8 + 0.3 * rnd(n)), r: n + Math.sin(t * 0.6 + n) * 0.06 }, () => { for (const s of [0.4, 3.4]) leafShape(c, 0, 0, 78, 20, s, '#2fbf8a', '#0f7f6a'); for (let q = 0; q < 8; q++) leafShape(c, 0, 0, 54, 17, (q / 8) * TAU, a, dk(a, 0.2)); disc(c, 0, 0, 16, b); disc(c, -4, -5, 5, '#ffffff'); });
+    const F = sprite(`bed${a}${b}`, 170, 170, (g) => { g.translate(85, 85); for (const s of [0.4, 3.4]) leafShape(g, 0, 0, 78, 20, s, '#2fbf8a', '#0f7f6a'); for (let q = 0; q < 8; q++) leafShape(g, 0, 0, 54, 17, (q / 8) * TAU, a, dk(a, 0.2)); disc(g, 0, 0, 16, b); disc(g, -4, -5, 5, '#ffffff'); });
+    put(c, F, x, y, e * (0.8 + 0.3 * rnd(n)), n + Math.sin(t * 0.6 + n) * 0.06);
   }
   const m = k(2, 0, 2);
   if (m > 0) ripples(c, 450, 540, t, '#ffffff', { n: 3, r: 620, sq: 1, w: 7, a: 0.7 * m });
@@ -146,11 +147,11 @@ function reform(c, { t, k }) {
   fill(c, '#e7d2b0');
   const C = [['#e2474c', '#fff4e4'], ['#1f8fb8', '#fff4e4'], ['#ffb52e', '#d8622e'], ['#2fa36a', '#e8f5c8'], ['#8a4ac0', '#f0d8ff']];
   const shut = k(1, 0, 3);
-  for (const s of [-1, 0, 1, 2]) for (let j = 0; j < 9; j++) {
+  for (let s = -4; s < 6; s++) for (let j = 0; j < 9; j++) {
     const x = 60 + s * 400 + (s % 2 ? 0 : 0);
     const y = V.top + 10 + j * 220;
     if (x > V.r + 40 || x + 300 < V.l - 40) continue;
-    const [a, b] = C[(j * 2 + s + 5) % 5];
+    const [a, b] = C[(j * 2 + s + 10) % 5];
     const e = 1 - 0.42 * E.io(clamp(shut * 2.4 - rnd(j * 3 + s) * 1.2));
     const w = 290 * e;
     const x0 = s % 2 ? x + 290 - w : x;

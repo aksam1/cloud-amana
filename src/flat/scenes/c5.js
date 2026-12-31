@@ -214,6 +214,7 @@ function blast(c, { t, k }) {
   const s = Math.sin(t * 40) * 6 * (1 - k(1, 1, 1.6)) * (b > 0 ? 1 : 0);
   c.translate(s, -s);
   fill(c, cmix('#8a7a9a', '#1a1022', b));
+  if (b < 1) { c.save(); c.globalAlpha *= 1 - b; pattern.bricks(c, '#94849f', { w: 300, h: 170, gap: 12, r: 26, cols: ['#94849f', '#82728f', '#9c8ca8'], seed: 17 }); c.restore(); }
   const star = (r, n, o, col) => { const P = []; for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * TAU + o; const q = i % 2 ? r * (0.5 + 0.12 * rnd(i)) : r * (0.8 + 0.5 * rnd(i * 3)); P.push([450 + Math.cos(a) * q, 520 + Math.sin(a) * q * 1.15]); } poly(c, P, col); };
   star(900 * b, 13, 0.1, '#c22f3c');
   star(660 * b, 12, 0.3, '#ff7a3c');
@@ -222,7 +223,7 @@ function blast(c, { t, k }) {
   for (let i = 0; i < 30; i++) {
     const a = (i / 30) * TAU + rnd(i) * 0.2;
     const r = mix(40, 420 + rnd(i * 5) * 420, b) + t * 3 * b;
-    group(c, { x: 450 + Math.cos(a) * r, y: 520 + Math.sin(a) * r * 1.15, r: a + t * 0.1 }, () => { const q = 30 + rnd(i * 7) * 46; poly(c, [[-q, -q * 0.5], [q * 0.3, -q * 0.8], [q, 0], [q * 0.2, q * 0.7], [-q * 0.8, q * 0.5]], ['#d9785a', '#b0503f', '#f0a07a'][i % 3]); poly(c, [[q * 0.3, -q * 0.8], [q, 0], [q * 0.2, q * 0.7]], '#6a2a3a'); });
+    group(c, { x: 450 + Math.cos(a) * r, y: 520 + Math.sin(a) * r * 1.15, r: a + t * 0.1, a: b * 3 }, () => { const q = 30 + rnd(i * 7) * 46; poly(c, [[-q, -q * 0.5], [q * 0.3, -q * 0.8], [q, 0], [q * 0.2, q * 0.7], [-q * 0.8, q * 0.5]], ['#d9785a', '#b0503f', '#f0a07a'][i % 3]); poly(c, [[q * 0.3, -q * 0.8], [q, 0], [q * 0.2, q * 0.7]], '#6a2a3a'); });
   }
   const q = k(2, 0, 2.4);
   if (q > 0) { for (let i = 0; i < 8; i++) bars(c, V.l + rnd(i) * (V.r - V.l), 900 + i * 60, 1.2, i % 2 ? '#7a6a86' : '#5f5070', q);

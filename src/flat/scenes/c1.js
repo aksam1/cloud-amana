@@ -365,11 +365,9 @@ function offerings(c, { t, k }) {
     shapeOf(c, pRough(s < 0 ? 120 : 780, 1240, 460, 360, s + 8, 0.05), A[4]);
   };
   panels(c, [[[[V.l - 30, V.top - 30], [450, V.top - 30], [450, V.bot + 30], [V.l - 30, V.bot + 30]], half(-1, ['#1fb6a6', '#3fcfb8', '#7fe6c8', '#0e8f8c', '#0a6f7a'])], [[[450, V.top - 30], [V.r + 30, V.top - 30], [V.r + 30, V.bot + 30], [450, V.bot + 30]], half(1, ['#f0803c', '#f79a52', '#ffbf74', '#c9502f', '#9a3436'])]], '#fff1d4', 14);
-  glow(c, 215, 560, 260, '#fff6c0', ok);
   altar(c, 215, 690, 1.25, MAT.lime);
   altar(c, 685, 690, 1.25, MAT.grey);
-  if (ok > 0.02) for (let i = 0; i < 9; i++) line(c, [[125 + i * 22, 540], [110 + i * 26, 540 - 260 * ok * (0.6 + 0.4 * rnd(i))]], 9, rgba('#fff6c0', 0.8 * ok));
-  for (let i = 0; i < 5; i++) disc(c, 650 + i * 20 + Math.sin(t + i) * 10, 560 - i * 34 * ok, 20 + i * 8, rgba('#5a2434', 0.32 * ok));
+  if (ok > 0) { c.save(); c.globalAlpha *= ok; c.beginPath(); c.rect(457, V.top - 30, V.r - 420, V.bot - V.top + 60); c.clip(); c.globalCompositeOperation = 'multiply'; fill(c, '#6d6a78'); c.restore(); }
 }
 // A green tree, and beneath it, like a dark reflection, a red one without a leaf.
 function threat(c, { t, k }) {
