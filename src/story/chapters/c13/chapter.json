@@ -11,8 +11,8 @@
     { "title": "The Wandering", "from": 148, "to": 148 }
   ],
   "bridge": {
-    "when": "The forty years after the crossing",
-    "where": "The Sinai desert",
+    "when": "After the crossing",
+    "where": "The wilderness, and Mount Sinai",
     "line": ["Musa · Harun", "the Children of Israel"],
     "text": [
       "Free at last, the Children of Israel are in the desert, where God gives Musa the Torah.",
