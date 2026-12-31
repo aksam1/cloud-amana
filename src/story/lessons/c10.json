@@ -82,12 +82,12 @@
           }
         },
         {
-          "q": "Where did the people run on the day of burning heat?",
+          "q": "What does the Quran call the day Madyan was punished?",
           "options": [
-            "To the river",
-            "To the shade of a dark cloud",
-            "Into their houses",
-            "To the mountains"
+            "The day of the flood",
+            "The day of the black cloud",
+            "The day of the earthquake",
+            "The day of the wind"
           ],
           "answer": 1,
           "replay": {

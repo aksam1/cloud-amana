@@ -16,7 +16,7 @@
   "dissolve": 2400,
   "world": {"fog": "#d8c8a8", "fogNear": 6000, "fogFar": 42000, "light": 1.05, "rays": 0, "bloom": 0.6, "haze": 0.15, "hazeY": 0.62, "shake": 0.3, "dof": 0},
   "cam": {"pos": [1000, 530, 500], "look": [1000, 820, -3000]},
-  "imagePrompt": "The water steps of a white palace on the Nile in morning light, papyrus and palms, a small reed basket drawn in to the lowest step; a soft white light of a noblewoman bending over it among dim amber lights of her women, a cold grey light standing above on the terrace; ink-wash and parchment texture.",
+  "imagePrompt": "The water steps of a white palace on the Nile in morning light, papyrus and palms, a small chest drawn in to the lowest step; a soft white light of a noblewoman bending over it among dim amber lights of her women, a cold grey light standing above on the terrace; ink-wash and parchment texture.",
   "layers": [    {"type": "heavens", "horizon": 630, "tod": [7.4, 8.6, 10000], "sun": {"rise": 6, "set": 18, "x0": 300, "x1": 1300, "peak": 300, "size": 34}, "moon": {"rise": 19, "set": 6.5, "x0": 1300, "x1": 300, "peak": 340, "size": 24}, "at": {"1": {"tod": [8.6, 9.6, 10000]}, "2": {"tod": [9.6, 10.4, 12000]}}},
     {"type": "ridge", "depth": 0.04, "y": 612, "amp": 30, "seed": 800, "sharp": 0.3, "color": "#b0987a", "haze": 0.4, "fog": 0.4},
     {"type": "town", "depth": 0.1, "y": 650, "x0": -200, "x1": 1800, "s": 0.5, "grade": "city", "lit": 0.2, "haze": "#d8c8a8", "seed": 801},
@@ -39,7 +39,7 @@
     {"type": "reeds", "depth": 0.44, "x0": 1350, "x1": 2000, "y": 872, "h": 145, "count": 6, "seed": 831},
     {"type": "dust", "box": [-1400, 200, -8000, 3000, 950, 600], "count": 400, "size": 2.6, "color": "#fff0d8", "opacity": 0.28, "wind": [4, -2, 0], "swirl": 40}],
   "beats": [
-    {"dur": 10000, "ambient": ["water", "birds"], "cam": {"pos": [1000, 530, 500], "look": [1000, 820, -3000]}, "say": "The river carried the basket to Pharaoh's palace, and his household drew it from the water."},
+    {"dur": 10000, "ambient": ["water", "birds"], "cam": {"pos": [1000, 530, 500], "look": [1000, 820, -3000]}, "say": "The river carried the chest to Pharaoh's palace, and his household drew it from the water."},
     {"dur": 11000, "ambient": ["water", "voices"], "cam": {"pos": [980, 540, 300], "look": [980, 900, -3000]}, "say": "Pharaoh's wife looked at the child and said: a comfort for my eyes and yours. Do not kill him; perhaps he will be of use to us, or we will take him as a son."},
     {"dur": 12000, "ambient": ["water", "air"], "cam": {"pos": [1000, 530, 600], "look": [1000, 800, -3000]}, "verse": { "ref": "28:9", "place": "sky", "en": "And the wife of Pharaoh said, \"[He will be] a comfort of the eye for me and for you. Do not kill him; perhaps he may benefit us, or we may adopt him as a son.\" And they perceived not." }}
   ]
