@@ -1,6 +1,6 @@
 {
   "number": 11,
-  "title": "Musa: The Nile to the Mountain",
+  "title": "Musa: The River to the Mountain",
   "arabic": "موسى من النيل إلى الطور",
   "nodes": ["musa"],
   "parts": [
@@ -9,9 +9,9 @@
     { "title": "The Call", "from": 124, "to": 125 }
   ],
   "bridge": {
-    "when": "Centuries after Yusuf",
+    "when": "",
     "where": "Egypt, then Madyan and Mount Sinai",
-    "line": ["Yaqub", "…", "Imran", "Musa"],
+    "line": ["Yaqub", "…", "Musa"],
     "text": [
       "In Egypt, the Children of Israel have become slaves of a cruel Pharaoh.",
       "Musa, known as Moses in the Bible, is born into this time of fear. His story fills three chapters."

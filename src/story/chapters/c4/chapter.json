@@ -8,8 +8,8 @@
     { "title": "The Wind", "from": 43, "to": 48 }
   ],
   "bridge": {
-    "when": "Centuries after the flood",
-    "where": "The dunes of southern Arabia",
+    "when": "",
+    "where": "Al-Ahqaf, the sand dunes",
     "line": ["Nuh", "…", "the people of 'Ad", "Hud"],
     "text": [
       "Nuh's descendants became nations. One, the tribe of 'Ad, built towering monuments and forgot God.",

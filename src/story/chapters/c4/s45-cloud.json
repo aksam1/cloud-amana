@@ -66,13 +66,12 @@
   ],
   "beats": [
     { "dur": 8000, "ambient": ["desert", "city"], "cam": { "pos": [800, 510, 820], "look": [800, 460, -2000] },
-      "say": "One morning a vast dark cloud appeared on the horizon, rolling toward the valleys of ʿAd." },
+      "say": "Then they saw a cloud coming toward their valleys." },
     { "dur": 8000, "ambient": ["cheer", "banners", "city"], "cam": { "pos": [800, 490, 700], "look": [800, 440, -2000] },
-      "say": "The people rushed onto their roofs and columns, cheering, sure it had come to bring them rain." },
+      "say": "They said: this cloud will bring us rain." },
     { "dur": 7000, "ambient": ["cheer", "desert"], "world": { "fog": "#5a5060", "rays": 0.3, "light": 0.95 }, "cam": { "dx": 6000, "pos": [800, 470, 880], "look": [800, 470, 0] } },
     { "dur": 8000, "ambient": ["desert"], "sfx": { "name": "gust", "at": 600 }, "world": { "fog": "#3a3a4a", "fogNear": 3000, "fogFar": 22000, "rays": 0, "light": 0.55, "bloom": 0.4, "haze": 0 },
-      "cam": { "pos": [800, 520, 480], "look": [800, 450, -2000] },
-      "say": "But no rain fell. A first cold gust swept across the plaza, and the cheering stopped." },
+      "cam": { "pos": [800, 520, 480], "look": [800, 450, -2000] } },
     { "dur": 12000, "ambient": ["air"], "cam": { "pos": [800, 500, 520], "look": [800, 440, -2000] },
       "verse": { "ref": "46:24", "ar": [0, 19], "place": "lower", "en": "And when they saw it as a cloud approaching their valleys, they said, \"This is a cloud bringing us rain!\" Rather, it is that for which you were impatient: a wind, within it a painful punishment" } }
   ]

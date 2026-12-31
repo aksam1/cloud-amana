@@ -8,7 +8,7 @@
   "source": "quran",
   "ayahs": ["69:7-8"],
   "art": [
-    "The fallen, hollow palm trunks are the Quran's own image (69:7); no human figures are shown."
+    "The hollow palm trunks are the Quran's likeness for the fallen people (69:7); no human figures are shown."
   ],
   "ambient": ["air"],
   "base": "#d8c8b0",
@@ -39,9 +39,9 @@
   ],
   "beats": [
     { "dur": 9000, "ambient": ["air"], "cam": { "pos": [760, 590, 900], "look": [800, 620, -3000] },
-      "say": "When the wind at last fell still, Iram was gone." },
+      "say": "Afterwards, nothing could be seen but their empty dwellings." },
     { "dur": 9000, "ambient": ["air", "sand"], "cam": { "pos": [880, 600, 520], "look": [880, 730, -3000] },
-      "say": "Only the tops of a few broken columns rose from the smooth sand, and fallen palm trunks lay hollow beside them." },
+      "say": "The Quran likens the fallen people to the hollow trunks of palm trees." },
     { "dur": 13000, "ambient": ["sand", "wind"], "cam": { "pos": [900, 590, 420], "look": [900, 760, -3000] },
       "verse": { "ref": "69:7-8", "ar": [[7, 14], null], "place": "lower", "en": "…so you would see the people therein fallen as if they were hollow trunks of palm trees. Then do you see of them any remains?" } }
   ]

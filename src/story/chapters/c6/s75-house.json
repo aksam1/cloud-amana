@@ -8,8 +8,8 @@
   "source": "quran",
   "ayahs": ["2:127"],
   "art": [
-    "The House is shown as its first builders might have raised it: walls of the valley's dark stone without a roof, as the histories describe. Ibrahim and Ismail appear only as steady lights.",
-    "Ismail's help and the stone Ibrahim stood on as the walls rose are told in the hadith (al-Bukhari)."
+    "The first House's look is imagined, as walls of the valley's dark stone. Ibrahim and Ismail appear only as steady lights.",
+    "Ismail's help and the stone Ibrahim stood on as the walls rose are told in Sahih al-Bukhari 3364."
   ],
   "ambient": ["desert", "voices"],
   "base": "#d8c0a0",

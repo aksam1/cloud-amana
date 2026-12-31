@@ -55,12 +55,10 @@
   ],
   "beats": [
     { "dur": 8000, "ambient": ["crowd", "jeer", "dry"], "cam": { "pos": [800, 470, 600], "look": [800, 430, -2333] },
-      "say": "The drought went on, and the crowd that gathered before Hud grew larger and angrier." },
-    { "dur": 9000, "ambient": ["crowd", "jeer", "dry"],
-      "say": "Their scorn swirled around him like a storm, but it never touched him, and his light stayed calm." },
+      "say": "His people said: Hud, you have brought us no clear proof, and we will not leave our gods on your word." },
+    { "dur": 9000, "ambient": ["crowd", "jeer", "dry"] },
     { "dur": 11000, "ambient": ["jeer", "dry", "voice"],
       "verse": { "ref": "11:56", "ar": [0, 19], "place": "lower", "en": "Indeed, I have relied upon Allah, my Lord and your Lord. There is no creature but that He holds its forelock. Indeed, my Lord is on a path [that is] straight." } },
-    { "dur": 16000, "ambient": ["desert", "dry"], "sfx": { "name": "gate", "at": 12500 }, "cam": { "dx": 6000, "pos": [800, 470, 900], "look": [800, 560, -3000] },
-      "say": "Then he went down the back steps, and the few who believed followed him out of the city and into the desert." }
+    { "dur": 16000, "ambient": ["desert", "dry"], "sfx": { "name": "gate", "at": 12500 }, "cam": { "dx": 6000, "pos": [800, 470, 900], "look": [800, 560, -3000] } }
   ]
 }

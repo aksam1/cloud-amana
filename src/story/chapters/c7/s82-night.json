@@ -53,7 +53,7 @@
     { "dur": 9000, "ambient": ["air", "crickets"], "cam": { "pos": [800, 560, 1100], "look": [800, 640, -3000] },
       "say": "Leave in the last part of the night with your family, the angels told him, and let none of you look back." },
     { "dur": 9000, "ambient": ["wind", "crickets"], "cam": { "dx": 6000, "from": { "pos": [800, 520, 1150], "look": [800, 600, -3000] }, "pos": [820, 525, 1050], "look": [820, 610, -3000] },
-      "say": "But his wife stayed behind; her heart was with her people." },
+      "say": "But his wife stayed behind, with those who remained." },
     { "dur": 13000, "ambient": ["wind"], "cam": { "dx": 6000, "pos": [840, 520, 1080], "look": [840, 600, -3000] },
       "verse": { "ref": "15:65", "place": "sky", "en": "So set out with your family during a portion of the night and follow behind them and let not anyone among you look back and continue on to where you are commanded.\"" } }
   ]

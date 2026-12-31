@@ -3,8 +3,8 @@
   "_note": "One unit = one lesson path in five steps. Write 'God' (the Muslim view shows 'Allah'). Verses by ref only (shown from src/data/ayahs.json); hadith by id only (shown from src/data/hadith.json). 'about' lines are our own words, never a translation.",
   "story": {
     "intro": {
-      "muslim": "Ibrahim grew up in a city of idols, carved by his own father. One night he watched the star, the moon and the sun rise and set, and he reasoned his way to the One who never sets. Watch his search.",
-      "curious": "Ibrahim, known in the Bible as Abraham, grew up in a city of idols carved by his own father. One night he watched the star, the moon and the sun rise and set, and he reasoned his way to one God. Watch his search."
+      "muslim": "Ibrahim grew up among people who worshipped idols, and his own father took idols as gods. One night he watched the star, the moon and the sun rise and set, and he reasoned his way to the One who never sets. Watch his search.",
+      "curious": "Ibrahim, known in the Bible as Abraham, grew up among people who worshipped idols, and his own father took idols as gods. One night he watched the star, the moon and the sun rise and set, and he reasoned his way to one God. Watch his search."
     },
     "chapter": 6,
     "part": 0,

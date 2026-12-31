@@ -41,10 +41,10 @@
   ],
   "beats": [
     { "dur": 8500, "ambient": ["crowd", "air"], "cam": { "pos": [800, 560, 700], "look": [800, 470, -4000] },
-      "say": "Salih's people asked him for a sign, sure that none would come." },
+      "say": "Salih said: this is the she-camel of God, a sign for you." },
     { "dur": 10000, "ambient": ["air", "echo"], "sfx": [{ "name": "rumble", "at": 400 }, { "name": "swell", "at": 1400 }], "world": { "rays": 0.95, "bloom": 0.9 },
       "cam": { "pos": [800, 540, 420], "look": [800, 480, -4000] },
-      "say": "Then God sent them a she-camel, as a clear sign from their Lord." },
+      "say": "Leave her to graze on God's earth, and do not touch her with harm." },
     { "dur": 12000, "ambient": ["air"], "world": { "rays": 0.6, "bloom": 0.65 }, "cam": { "pos": [820, 520, 320], "look": [790, 480, -4000] },
       "verse": { "ref": "7:73", "place": "lower", "en": "And to the Thamud [We sent] their brother Salih. He said, \"O my people, worship Allah; you have no deity other than Him. There has come to you clear evidence from your Lord. This is the she-camel of Allah [sent] to you as a sign. So leave her to eat within Allah 's land and do not touch her with harm, lest there seize you a painful punishment." } }
   ]

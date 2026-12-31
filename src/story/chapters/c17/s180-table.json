@@ -7,7 +7,7 @@
   "arabic": "المائدة",
   "source": "quran",
   "ayahs": ["5:114"],
-  "art": ["Isa appears only as a steady light; his mother, the disciples and the people as soft or dim figures of light. Nothing in these scenes stands for God. The land's look is imagined.", "The table is drawn spread with loaves and fish as the commentaries describe; the Quran tells only that it was sent down (5:112–115)."],
+  "art": ["Isa appears only as a steady light; his mother, the disciples and the people as soft or dim figures of light. Nothing in these scenes stands for God. The land's look is imagined.", "What was on the table is not drawn in detail; the Quran tells only that it was sent down (5:112–115)."],
   "ambient": ["wind", "air"],
   "base": "#1a1820",
   "captions": "parchment",
@@ -33,9 +33,6 @@
     {"type": "light", "depth": 0.42, "pos": [1356, 800], "h": 107, "color": "#fff0dc", "glow": 0.25, "bright": 1.0, "solid": 0.55},
     {"type": "light", "depth": 0.42, "pos": [1402, 804], "h": 107, "color": "#fff0dc", "glow": 0.25, "bright": 1.0, "solid": 0.55},
     {"type": "light", "depth": 0.42, "pos": [1448, 800], "h": 107, "color": "#fff0dc", "glow": 0.25, "bright": 1.0, "solid": 0.55},
-    {"type": "light", "depth": 0.42, "pos": [1494, 804], "h": 107, "color": "#fff0dc", "glow": 0.25, "bright": 1.0, "solid": 0.55},
-    {"type": "light", "depth": 0.42, "pos": [1540, 800], "h": 107, "color": "#fff0dc", "glow": 0.25, "bright": 1.0, "solid": 0.55},
-    {"type": "light", "depth": 0.42, "pos": [1586, 804], "h": 107, "color": "#fff0dc", "glow": 0.25, "bright": 1.0, "solid": 0.55},
     {"type": "light", "depth": 0.43, "pos": [860, 804], "h": 110, "color": "#fffaf0", "glow": 0.6, "bright": 1.35, "at": {"0": {"pose": "raise"}, "1": {"pose": "raise"}}}
   ],
   "beats": [

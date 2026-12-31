@@ -7,7 +7,7 @@
   "arabic": "ذرية إسماعيل",
   "source": "quran",
   "ayahs": ["2:129"],
-  "art": ["Ismail and his sons appear only as lights. That the final messenger came from Ismail's line is the teaching of the Quran's prayer (2:129) and the hadith; he is not shown.", "The growing town and the caravans are imagined.", "The look of the early village is imagined; its low mud-brick houses are of the kind built in the first generations."],
+  "art": ["Ismail and his sons appear only as lights. That the final messenger came from Ismail's line is told in Sahih Muslim 2276, answering the prayer of 2:129; he is not shown.", "The growing town, the caravans and the sons of Ismail are imagined.", "The look of the early village is imagined; its low mud-brick houses are of the kind built in the first generations."],
   "ambient": ["desert", "voices"],
   "base": "#d8c0a0",
   "captions": "parchment",
@@ -43,9 +43,9 @@
     {"type": "dust", "box": [-1400, 200, -9000, 3000, 900, 0], "count": 400, "size": 3, "color": "#fff0dc", "opacity": 0.26, "wind": [3, -3, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 10000, "ambient": ["desert", "voices"], "cam": {"pos": [980, 518, 1000], "look": [1000, 580, -3000]}, "say": "Ismail's sons grew into tribes that spread across Arabia."},
-    {"dur": 10000, "ambient": ["crowd", "wind"], "cam": {"pos": [880, 505, 1250], "look": [880, 545, -3000]}, "say": "Generation after generation, they kept the House their fathers had raised."},
-    {"dur": 10000, "ambient": ["wind", "birds"], "cam": {"pos": [880, 510, 1200], "look": [880, 550, -3000]}, "say": "Ages later, from Ismail's line, God raised the messenger Ibrahim had prayed for."},
+    {"dur": 10000, "ambient": ["desert", "voices"], "cam": {"pos": [980, 518, 1000], "look": [1000, 580, -3000]}},
+    {"dur": 10000, "ambient": ["crowd", "wind"], "cam": {"pos": [880, 505, 1250], "look": [880, 545, -3000]}, "say": "Ibrahim and Ismail had prayed for such a messenger as they raised the House."},
+    {"dur": 10000, "ambient": ["wind", "birds"], "cam": {"pos": [880, 510, 1200], "look": [880, 550, -3000]}, "say": "Ages later, from Ismail's line, God raised that messenger: the Prophet Muhammad ﷺ."},
     {"dur": 13000, "ambient": ["air", "birds"], "cam": {"pos": [900, 512, 1150], "look": [900, 560, -3000]}, "verse": { "ref": "2:129", "ar": [0,11], "place": "sky", "en": "Our Lord, and send among them a messenger from themselves who will recite to them Your verses and teach them the Book and wisdom and purify them.…" }}
   ]
 }

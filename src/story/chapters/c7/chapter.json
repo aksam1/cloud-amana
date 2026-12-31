@@ -4,13 +4,13 @@
   "arabic": "لوط",
   "nodes": ["lut"],
   "parts": [
-    { "title": "The Cities of the Plain", "from": 78, "to": 79 },
+    { "title": "Lut's People", "from": 78, "to": 79 },
     { "title": "The Guests of Lut", "from": 80, "to": 82 },
     { "title": "The Morning", "from": 83, "to": 84 }
   ],
   "bridge": {
     "when": "In Ibrahim's lifetime",
-    "where": "The cities of the plain",
+    "where": "The towns of Lut's people",
     "line": ["Ibrahim's family", "Lut"],
     "text": [
       "Lut, known as Lot in the Bible, believed in Ibrahim, and was sent as a messenger to his own people.",

@@ -8,8 +8,8 @@
     { "title": "The Sea", "from": 133, "to": 136 }
   ],
   "bridge": {
-    "where": "Egypt and the Red Sea",
-    "line": ["Imran", "Musa · Harun"],
+    "where": "Egypt and the sea",
+    "line": ["Musa", "Harun"],
     "text": [
       "God has sent Musa back to Egypt with two signs, the staff and the shining hand, and his brother Harun, known as Aaron.",
       "Their task: call Pharaoh to God, and lead the Children of Israel out of slavery."

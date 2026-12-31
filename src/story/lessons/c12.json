@@ -96,17 +96,17 @@
           }
         },
         {
-          "q": "What did Musa do on the far shore?",
+          "q": "What did Pharaoh cry out as the sea took him?",
           "options": [
-            "Built a city",
-            "Bowed down in thanks to the One who saved them",
-            "Went back to Egypt",
-            "Slept"
+            "Save me, Musa",
+            "I believe in the God of the Children of Israel",
+            "I am your lord, the most high",
+            "Nothing"
           ],
           "answer": 1,
           "replay": {
-            "scene": "shore",
-            "beat": 1
+            "scene": "closes",
+            "beat": 2
           }
         }
       ],

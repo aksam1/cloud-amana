@@ -6,12 +6,12 @@
       "watchFor": "Yusuf has a dream. Watch what his father tells him to do with it.",
       "questions": [
         {
-          "q": "Which of his sons did Yaqub love most?",
+          "q": "Who did the brothers say their father loved more than them?",
           "options": [
             "The eldest",
-            "Yusuf and Binyamin, the two youngest",
-            "All equally",
-            "None of them"
+            "Yusuf and his brother",
+            "Their uncle",
+            "No one"
           ],
           "answer": 1,
           "replay": {
@@ -272,7 +272,7 @@
           "options": [
             "You will be punished",
             "No blame on you today",
-            "Go back to Canaan",
+            "Go back home",
             "I will never forgive you"
           ],
           "answer": 1,

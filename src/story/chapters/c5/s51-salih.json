@@ -43,7 +43,7 @@
   ],
   "beats": [
     { "dur": 9000, "ambient": ["city", "desert"], "cam": { "pos": [800, 580, -700], "look": [800, 548, -9000] },
-      "say": "Among them lived one of their own, Salih, trusted and wise, and his light was not like theirs." },
+      "say": "God sent to Thamud their brother Salih, one they had once placed their hopes in." },
     { "dur": 9000, "ambient": ["crowd", "voice"], "cam": { "pos": [800, 470, -2200], "look": [800, 540, -9000] },
       "say": "He called them to worship God alone, who had brought them out of the earth and settled them in it." },
     { "dur": 12000, "ambient": ["voice", "air"], "cam": { "pos": [800, 420, -2500], "look": [800, 560, -9000] },

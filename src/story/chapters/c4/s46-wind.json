@@ -53,9 +53,9 @@
   ],
   "beats": [
     { "dur": 8000, "ambient": ["roar", "storm"], "sfx": "gust", "cam": { "pos": [700, 290, 1100], "look": [800, 520, -4000] },
-      "say": "Then the wind came, cold and roaring, driving walls of sand higher than the city." },
+      "say": "Then the wind came, cold and roaring." },
     { "dur": 8000, "ambient": ["roar", "storm"], "world": { "light": 0.62 }, "cam": { "pos": [900, 280, 1050], "look": [820, 530, -4000] },
-      "say": "It tore the hangings from the palaces and blew out every flame, and the lights of the city went out one by one." },
+      "say": "It destroyed everything by the command of its Lord." },
     { "dur": 14000, "ambient": ["roar"], "world": { "light": 0.7, "cycle": { "period": 2.4, "min": 0.12 } }, "cam": { "path": [[1060, 300, 1080]], "pos": [1120, 310, 1000], "look": [780, 520, -4000] },
       "say": "For seven nights and eight days it did not stop." },
     { "dur": 12000, "ambient": ["roar"], "cam": { "pos": [1000, 320, 1050], "look": [800, 520, -4000] },

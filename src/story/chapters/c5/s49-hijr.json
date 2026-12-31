@@ -8,7 +8,7 @@
   "source": "quran",
   "ayahs": ["89:9"],
   "art": [
-    "The carved homes follow the tombs of al-Hijr (Hegra) in north-west Arabia, traditionally identified with Thamud; the people of Thamud appear only as figures of dim light."
+    "The carved homes follow the tombs of al-Hijr (Hegra) in north-west Arabia; the Prophet ﷺ passed through al-Hijr, the land of Thamud, on the way to Tabuk (Sahih al-Bukhari 3379). The people of Thamud appear only as figures of dim light."
   ],
   "ambient": ["wind", "echo"],
   "base": "#e8c8a0",
@@ -59,12 +59,12 @@
   ],
   "beats": [
     { "dur": 8000, "ambient": ["wind", "echo"], "cam": { "path": [[800, -100, 1300]], "pos": [800, 300, 820], "look": [800, 580, -9000] },
-      "say": "Generations after ʿAd, another people rose in the north, in a valley of red rock: Thamud." },
+      "say": "After ʿAd, another people rose: Thamud." },
     { "dur": 9000, "ambient": ["wind", "stone", "desert"], "cam": { "path": [[760, 380, 300]], "pos": [720, 430, -600], "look": [760, 590, -9000] },
-      "say": "They cut their homes straight into the mountains, as no one had done before them." },
+      "say": "They carved their homes out of the mountains." },
     { "dur": 8000, "ambient": ["work", "stone"], "sfx": [{ "name": "dig", "at": 600 }, { "name": "scratch", "at": 2400 }, { "name": "dig", "at": 4600 }],
       "cam": { "dx": 6000, "from": { "pos": [800, 520, 1200], "look": [800, 420, 0] }, "pos": [800, 450, 1020], "look": [800, 420, 0] },
-      "say": "Their palaces stood on the plains, and their homes in the rock were made to last forever." },
+      "say": "And they built palaces on the plains." },
     { "dur": 11000, "ambient": ["desert", "wind"], "cam": { "pos": [800, 330, 500], "look": [800, 580, -9000] },
       "verse": { "ref": "89:9", "place": "lower", "en": "And [with] Thamud, who carved out the rocks in the valley?" } }
   ]

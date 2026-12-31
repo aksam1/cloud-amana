@@ -11,7 +11,7 @@
     { "title": "The Trench", "from": 196, "to": 198 }
   ],
   "bridge": {
-    "when": "Uncertain",
+    "when": "",
     "where": "Many lands",
     "text": [
       "The Quran also tells stories outside the line of prophets, as lessons for those who reflect.",

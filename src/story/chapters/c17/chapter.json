@@ -8,8 +8,8 @@
     { "title": "Good News and Ascension", "from": 181, "to": 182 }
   ],
   "bridge": {
-    "when": "About thirty years later",
-    "where": "Galilee and Jerusalem",
+    "when": "",
+    "where": "Among the Children of Israel",
     "line": ["Maryam", "Isa"],
     "text": [
       "Islam honours Isa, known as Jesus, as one of the greatest messengers: a servant of God, not God.",

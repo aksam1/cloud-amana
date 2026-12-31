@@ -8,7 +8,7 @@
   "source": "quran",
   "ayahs": ["26:146-149"],
   "art": [
-    "The groves, fields, springs and herds of the valley are imagined from Salih's words to his people (26:146–149); the people appear only as dim lights."
+    "The groves, fields and springs of the valley are drawn from Salih's words to his people (26:146–149); their look is imagined, and the people appear only as dim lights."
   ],
   "ambient": ["spring", "birds"],
   "base": "#e8cca0",
@@ -77,9 +77,9 @@
   ],
   "beats": [
     { "dur": 8500, "ambient": ["spring", "birds", "rustle"], "cam": { "pos": [800, 500, 880], "look": [800, 560, -4000] },
-      "say": "The valley floor was green: springs ran between the palms, and the fields were heavy with grain." },
+      "say": "They had gardens and springs, fields and palm trees." },
     { "dur": 9000, "ambient": ["herd", "desert"], "cam": { "dx": 6000, "from": { "pos": [700, 470, 1050], "look": [760, 540, -3000] }, "pos": [900, 470, 960], "look": [860, 540, -3000] },
-      "say": "Their herds grew, and they lived secure, sure that it would always be so." },
+      "say": "And they thought they would be left secure in it forever." },
     { "dur": 12000, "ambient": ["crickets", "city"], "world": { "light": 0.85, "fog": "#d0a08a", "rays": 0.25, "bloom": 0.75 },
       "cam": { "dx": 12000, "from": { "pos": [800, 470, 1150], "look": [800, 520, -3000] }, "pos": [800, 450, 1000], "look": [800, 500, -3000] },
       "verse": { "ref": "26:146-149", "place": "lower", "en": "Will you be left in what is here, secure [from death], Within gardens and springs And fields of crops and palm trees with softened fruit? And you carve out of the mountains, homes, with skill." } }

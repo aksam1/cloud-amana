@@ -26,7 +26,7 @@
     {"type": "dust", "box": [-1400, 200, -8000, 3000, 950, 600], "count": 360, "size": 2.4, "color": "#e8e4f0", "opacity": 0.1, "wind": [3, -1, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 11000, "ambient": ["wind", "air"], "cam": {"pos": [800, 520, 1150], "look": [800, 620, -3000]}, "say": "And the Quran ends the passage like this: on that Day a soul will not possess for another soul the power to do a thing. No one can help anyone else, and no one can be persuaded to change."},
+    {"dur": 11000, "ambient": ["wind", "air"], "cam": {"pos": [800, 520, 1150], "look": [800, 620, -3000]}, "say": "And the Quran ends the passage like this: on that Day a soul will not possess for another soul the power to do a thing. No one can help anyone else."},
     {"dur": 11000, "ambient": ["air"], "cam": {"pos": [800, 530, 950], "look": [800, 640, -3000]}, "say": "And the command, that Day, is entirely with God. Nothing of that is shown. The scene is the edge of the world, and the light standing at it."},
     {"dur": 12000, "ambient": ["air", "wind"], "cam": {"pos": [800, 540, 1000], "look": [800, 660, -3000]}, "verse": {"ref": "82:19", "ar": [0, 9], "place": "lower", "en": "It is the Day when a soul will not possess for another soul [power to do] a thing; and the command, that Day, is [entirely] with Allah."}}
   ]

@@ -9,7 +9,7 @@
   "ayahs": ["37:102"],
   "art": [
     "Ibrahim and Ismail appear only as steady lights, far away. The dream is shown only as the night sky.",
-    "That a tribe (Jurhum) settled by the spring is told in the hadith (al-Bukhari); that the dreams of prophets are revelation is the teaching of the Companions."
+    "That a tribe (Jurhum) settled by the spring is told in Sahih al-Bukhari 3364; that the dreams of prophets are revelation is said by Ubaid ibn Umair in Sahih al-Bukhari 859, reciting 37:102."
   ],
   "ambient": ["desert", "voices"],
   "base": "#2a2230",
@@ -43,7 +43,7 @@
   ],
   "beats": [
     { "dur": 10000, "ambient": ["desert", "voices"], "cam": { "pos": [820, 515, 1120], "look": [820, 555, -3000] },
-      "say": "Ibrahim came often to the valley, where a tribe had settled by the spring and Ismail had grown into a young man." },
+      "say": "Ibrahim came back to the valley, where a tribe had settled by the spring and Ismail had grown into a young man." },
     { "dur": 10000, "ambient": ["crickets", "air"], "cam": { "pos": [960, 530, 900], "look": [980, 610, -3000] },
       "say": "Then he saw in a dream that he was sacrificing his son; and the dreams of prophets are true." },
     { "dur": 10000, "ambient": ["wind", "air"], "cam": { "pos": [960, 520, 1080], "look": [980, 570, -3000] },
