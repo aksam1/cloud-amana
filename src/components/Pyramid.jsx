@@ -1059,7 +1059,7 @@ function Landing() {
                     <small>{say(u.english)}</small>
                   </h3>
                   <p>{say(u.brief)}</p>
-                  <span className="go">{ready ? (c.done[u.id] ? 'Open it again' : 'Open the lesson') : 'Still being written'}</span>
+                  <span className="go">{!ready ? 'Still being written' : unitStatus(u.id) === 'history' ? 'Go to the stories' : c.done[u.id] ? 'Open it again' : 'Open the lesson'}</span>
                 </div>
               );
               return (

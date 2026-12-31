@@ -123,3 +123,5 @@
 .pyr .tier:hover polygon:first-of-type,.pyr .tier.on polygon:first-of-type{filter:brightness(1.08)}
 .pyr .now{position:fixed;left:0;right:0;top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
 
+.pyr .now{bottom:calc(74px + env(safe-area-inset-bottom))}
+@media(min-width:640px){.pyr .now{bottom:max(14px,env(safe-area-inset-bottom))}}
