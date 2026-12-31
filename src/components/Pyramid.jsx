@@ -327,7 +327,7 @@ function Home() {
     <div className={`relative h-full w-full overflow-hidden bg-night ${playing ? '' : 'hook-done'}`} onClickCapture={skip}>
       <div className="absolute inset-0" aria-hidden="true">
         <Scenery id={POSTER[shown].id} beat={POSTER[shown].beat} foot={1} fps={0} wipe />
-        {first && <div className="absolute inset-0 bg-night/55" />}
+        {first ? <div className="absolute inset-0 bg-night/55" /> : <div className="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/10 sm:bg-gradient-to-r sm:from-night/85 sm:via-night/40 sm:to-transparent" />}
       </div>
 
       <div className="relative z-10 mx-auto flex h-full max-w-[1240px] flex-col overflow-y-auto px-6 pb-28 pt-5 sm:px-12 sm:pb-7 short:px-8 short:pb-3 short:pt-3">

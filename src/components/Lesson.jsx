@@ -175,7 +175,7 @@ function Remember({ data, mode, lessonKey: key, chapter, part, here, onDone }) {
               disabled={right}
               onClick={() => choose(k)}
               className={`flex min-h-[48px] items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left font-body text-[1.05rem] text-ink transition-colors ${
-                state === 'right' ? 'answer-right border-leaf bg-leaf/20' : state === 'wrong' ? 'answer-wrong border-blood/70 bg-blood/8' : 'border-parchment-2 hover:bg-black/5'
+                state === 'right' ? 'answer-right border-leaf bg-leaf/20' : state === 'wrong' ? 'answer-wrong border-blood/70 bg-blood/8' : 'border-parchment-2 bg-white hover:border-ember'
               }`}
             >
               {inMode(o, mode)}

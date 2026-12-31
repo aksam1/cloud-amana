@@ -67,7 +67,7 @@ export default function Unit({ id, step: startStep }) {
 
   if (!u) {
     return (
-      <Frame level={u.level}>
+      <Frame>
         <h1 className="font-display text-[1.45rem] font-bold leading-tight text-ink">That lesson does not exist</h1>
         <p className="mt-2 font-body text-[1.1rem] leading-snug text-ink-soft">No pyramid lesson is called “{id}”. Your progress is safe.</p>
         <div className="mt-4 flex flex-wrap justify-end gap-2">
@@ -247,7 +247,7 @@ function Choice({ ch, say, choice, setChoice, onNext }) {
             disabled={choice !== null}
             onClick={() => setChoice(k)}
             className={`min-h-[50px] rounded-2xl border px-4 py-2 text-left font-body text-[1.08rem] text-ink transition-colors ${
-              choice === k ? 'border-ember bg-parchment-2/70' : 'border-parchment-2 enabled:hover:bg-black/5 disabled:opacity-60'
+              choice === k ? 'border-ember bg-parchment-2/70' : 'border-parchment-2 bg-white enabled:hover:border-ember disabled:opacity-60'
             }`}
           >
             {say(o.label)}
@@ -438,7 +438,7 @@ function Check({ data, mode, say, firsts, setFirsts, onNext }) {
               onClick={() => pick(k)}
               disabled={picked !== null}
               className={`flex min-h-[50px] items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left font-body text-[1.05rem] text-ink ${
-                state === 'right' ? 'answer-right border-leaf bg-leaf/20' : state === 'wrong' ? 'answer-wrong border-blood/60 bg-blood/8' : 'border-parchment-2 enabled:hover:bg-black/5'
+                state === 'right' ? 'answer-right border-leaf bg-leaf/20' : state === 'wrong' ? 'answer-wrong border-blood/60 bg-blood/8' : 'border-parchment-2 bg-white enabled:hover:border-ember'
               }`}
             >
               {say(o)}

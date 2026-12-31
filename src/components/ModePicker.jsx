@@ -19,7 +19,7 @@ export function ModePicker({ full = false, tone = 'night' }) {
             data-tap="on"
             className={`rounded-3xl border-2 px-5 py-4 text-left transition-colors ${
               ink
-                ? `border-parchment-2 hover:bg-black/5 ${mode === id ? 'bg-parchment-2/70' : ''}`
+                ? `border-parchment-2 hover:border-ember ${mode === id ? 'bg-parchment-2/70' : 'bg-white'}`
                 : `bg-card-2 hover:border-gold ${mode === id ? 'border-gold' : 'border-transparent'}`
             }`}
           >
