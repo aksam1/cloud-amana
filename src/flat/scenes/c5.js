@@ -204,7 +204,7 @@ function three(c, { t, k }) {
     const y = Math.min(b, a < 0 ? 330 : i === 2 ? 1060 : b);
     disc(c, 200 + i * 230, y - 150 + i * 30, 86, cmix('#241140', ['#fff3c0', '#ffc07a', '#8a6ab8'][i], on));
     // homes cut into a rock
-    const X = 690 - i * 220; mount(c, X, y + 6, 440, 210, 'loaf', [cmix('#241140', C[i][1], on), '#1a0c30', cmix('#241140', C[i][2], on)]);
+    const X = 690 - i * 220; mount(c, X, y + 6, 440, 210, 'loaf', [cmix('#241140', C[i][1], on), cmix('#241140', dk(C[i][2], 0.12), on), cmix('#241140', C[i][2], on)]);
     for (const [dx, h] of [[-90, 66], [0, 96], [92, 60]]) { shapeOf(c, pArch(X + dx, y - 24, 50, h), '#1a0c30'); if (i < 2 && dx) shapeOf(c, pArch(X + dx, y - 24, 30, h - 18), cmix('#1a0c30', '#ffd873', on * (1 - i * 0.5))); }
     band(c, y - 26, b + 10, cmix('#241140', C[i][2], on));
     house(c, 180 + i * 60, y - 20, 130, 110, [MAT.red, MAT.red, MAT.dark][i], { roof: 'step', lit: i === 2 ? 0 : 1 - i * 0.5, seed: i });

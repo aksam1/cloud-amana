@@ -1,5 +1,10 @@
 # The Two Abodes: blueprint (rough work, 18 Nov 2026)
 
+> Changed 31 Dec 2026, on the owner's rule that nothing stands here but the Quran and sahih hadith: neither side has
+> seven ranked levels any more. Placed by a source: al-Firdaus the highest and the hundred levels (Bukhari 7423), the
+> seven gates (15:44), the lowest depths (4:145). The other names are listed in no order. Where the plan below says
+> otherwise, this note and src/lib/abodes.test.js stand.
+
 A second monument for Amanah: Paradise as a pyramid of **seven gardens** rising to al-Firdaus, with the Throne
 above it, and the Fire as an inverted pyramid of **seven levels** narrowing to its lowest depth. The two meet at
 the waist, where the bridge is laid over the Fire. Each level shows **what the Quran names as leading there**,
