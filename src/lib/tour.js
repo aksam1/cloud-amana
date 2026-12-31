@@ -1,6 +1,5 @@
 // The draft's tour of what is new (#/tour): four pieces in a set order, each with a way on to the next and back to
-// all four. All four are in the app now; the prototypes under /preview/ stay only for reference.
-// Remove with /preview/ before merging.
+// all four, all in the app.
 export const TOUR = [
   {
     id: 'timeline',

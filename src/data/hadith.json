@@ -725,5 +725,64 @@
       "against": "the English in the fawazahmed0/hadith-api dataset on GitHub",
       "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
     }
+  },
+  "bukhari-349": {
+    "collection": "Sahih al-Bukhari",
+    "number": "349",
+    "narrator": "Abu Dharr, through Anas ibn Malik",
+    "context": "On the night of the ascension, fifty daily prayers were enjoined and then lightened to five. Allah said:",
+    "en": "These are five, and they are fifty, for My word does not change.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-31",
+      "against": "the English on sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "bukhari-645": {
+    "collection": "Sahih al-Bukhari",
+    "number": "645",
+    "narrator": "Abdullah ibn Umar",
+    "en": "Prayer in congregation is twenty-seven times better than prayer offered alone.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-31",
+      "against": "the English on sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "bukhari-6491": {
+    "collection": "Sahih al-Bukhari",
+    "number": "6491",
+    "narrator": "Ibn Abbas",
+    "context": "The Prophet ﷺ said, relating from his Lord:",
+    "en": "Allah has written down the good deeds and the bad. Whoever means to do a good deed and does not do it, Allah writes it for him as one full good deed; and if he means it and does it, Allah writes it as ten good deeds, up to seven hundred times, or many more. Whoever means to do a bad deed and does not do it, Allah writes it for him as one full good deed; and if he means it and does it, Allah writes it as one bad deed.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-31",
+      "against": "the English on sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
+    }
+  },
+  "muslim-2698": {
+    "collection": "Sahih Muslim",
+    "number": "2698",
+    "narrator": "Sa'd ibn Abi Waqqas",
+    "context": "The Prophet ﷺ asked his companions whether any of them was unable to earn a thousand good deeds each day. Asked how, he said:",
+    "en": "Glorify Allah a hundred times, and a thousand good deeds are written for you, or a thousand sins are wiped away.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2026-12-31",
+      "against": "the English on sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word. The English on sunnah.com joins the two with “and”; the Arabic has “aw” (or), followed here."
+    }
   }
 }

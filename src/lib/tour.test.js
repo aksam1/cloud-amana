@@ -7,7 +7,7 @@ describe("the draft's tour of what is new", () => {
     for (const t of TOUR) {
       expect(t.title).toBeTruthy();
       expect(t.line).toBeTruthy();
-      expect(t.href).toMatch(/^(#\/|\/preview\/)/);
+      expect(t.href).toMatch(/^#\//);
     }
   });
 });

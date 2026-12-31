@@ -231,6 +231,8 @@ for (const f of worth.factors) {
   if (f.curious && f.curious.options?.length !== f.options.length) errors.push(`${at}: the exploring view needs as many answers as the other`);
   if (!f.sources?.length) errors.push(`${at}: needs a source`);
   (f.sources || []).forEach((x) => worthSource(at, x));
+  // "Did you know?": a verse or saying on file, shown as it is
+  (f.facts || []).forEach((x) => worthSource(`${at} facts`, x));
 }
 {
   // our own words only: a verse's English is quoted as it is, and is checked against ayahs.json above

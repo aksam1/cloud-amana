@@ -8,7 +8,7 @@ import './tour.css';
 
 /**
  * #/tour, "What's new": the draft's four new pieces in order, so the owner can look through them one after another.
- * Each card opens its piece; each piece ends with the next one (TourNext.jsx, public/preview/tour.js).
+ * Each card opens its piece; each piece ends with the next one (TourNext.jsx).
  */
 const svgUrl = (svg) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 
@@ -48,7 +48,7 @@ export default function Tour() {
         <button type="button" className="btn-gold tour-go" onClick={() => open(TOUR[0].href)}>
           Start with the story of time
         </button>
-        <p className="tour-fine">A draft for review. None of this is on the live site yet.</p>
+        <p className="tour-fine">New on Amanah. Tell us what you think.</p>
       </div>
     </Shell>
   );

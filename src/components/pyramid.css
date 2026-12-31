@@ -1,5 +1,5 @@
 /* The pyramid page (#/pyramid, Pyramid.jsx Landing): the painted pyramid and the climb, in the style of
-   public/preview/pyramid/. Everything is scoped to .pyr. */
+   the approved prototype. Everything is scoped to .pyr. */
 .pyr{--lapis:#0e1a2e;--bronze:#b0823e;--gold:#f0cd86;--verdi:#4e8c7e;--lacquer:#8e2b23;--ivory:#efe6d2;--soft:rgba(239,230,210,.74);--faint:rgba(239,230,210,.5);--line:rgba(176,130,62,.4);--x:24px;--reach:22px;position:relative;isolation:isolate;background:var(--lapis);color:var(--ivory);font:19px/1.5 var(--font-body)}
 .pyr h1,.pyr h2,.pyr h3{font-family:var(--font-display);font-weight:400}
 .pyr blockquote{margin:0}

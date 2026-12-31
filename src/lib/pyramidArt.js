@@ -1,5 +1,5 @@
 /* eslint-disable */
-// The painted pyramid, shared by the site's pyramid page (Pyramid.jsx) and the prototype under /preview/pyramid/.
+// The painted pyramid: the pyramid page (Pyramid.jsx) and the pyramid picture elsewhere (PyramidArt.jsx).
 /*
  * The pyramid, painted in the manner of the two abodes' diagram: three tiers of stone and light, smaller and brighter
  * toward the top. Islam, what you do: warm sandstone with five arched bays, one for each pillar named in the hadith.

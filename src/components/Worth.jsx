@@ -220,6 +220,16 @@ function Quiz({ say, mode, answers, n }) {
                 <p className="mt-1 font-body text-[0.92rem] italic text-ivory/55">{s.note}</p>
               </div>
             ))}
+            {f.facts?.length > 0 && (
+              <div className="rounded-xl border border-gold/35 bg-gold/[0.07] p-3" role="note" aria-label="Did you know?">
+                <p className="font-display text-[1rem] font-semibold tracking-[0.04em] text-gold-hi">Did you know?</p>
+                <div className="grid gap-2">
+                  {f.facts.map((s) => (
+                    <Source key={s.ref || s.hadith} say={say} source={s} shown />
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
         )}
       </section>
