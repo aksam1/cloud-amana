@@ -211,7 +211,7 @@ function cloudScene(c, { t, k }) {
   sky(c, p.sky, V.top, 760);
   sunDisc(c, 210, 270, 52, p.sun, 1 - come * 1.2);
   // the bank of cloud, row on row
-  for (let r = 0; r < 5; r++) for (let i = 0; i < 8; i++) {
+  for (let r = 4; r >= 0; r--) for (let i = 0; i < 8; i++) {
     const q = clamp(come * 1.7 - r * 0.16);
     const x = V.r + 260 - q * (V.r - V.l + 420) * (1 - i / 9) + Math.sin(t * 0.5 + i) * 14;
     if (q > 0) cloud(c, x, 640 - r * 116 + (i % 2) * 40 - q * 20, 1.5 + r * 0.16, '#5f5a8c', '#231f4a', '#9a94c4', r * 5 + i, clamp(q * 3), i % 2 ? 1 : -1);

@@ -1,6 +1,6 @@
 // Grounds and skies a scene can stand on: one call for the back of a picture, one for the front of it.
 import { blob, TAU, V, E, clamp, mix, rnd, rgba, cmix, lg, vg, band, sky, stars, clouds, cloudSea, hill, dune, ridgeY, peak, mesa, water, disc, oval, poly, rr, line, glow, group, put, tree, flower, tiles, sprite, once, mirror } from './kit.js';
-import { K, sunDisc, moon, P, pyramid, shade, town } from './things.js';
+import { K, sunDisc, moon, P, pyramid, shade, town, arch } from './things.js';
 
 /** Sky, light, far mountains and a middle ground. Returns the height of that ground at x. */
 export function back(c, t, p, { seed = 1, sun = null, moonAt = null, peaks = 1, pk = 'peak', py = null, y = 880, kind = 'hill', amp = 34, cl = 3, cy = [230, 470], star = p.star, h = 420, dx = 0, mist = 0.5, st = {} } = {}) {
@@ -295,4 +295,15 @@ export const nile = (c, t, p, { sun = [680, 300, 58], y = 760, lit = 0, seed = 1
     reeds(c, t, 60, y + 270, 0.8);
     reeds(c, t, 850, y + 276, 0.86);
   }
+};
+
+/** The staff on the ground: only the winding track it leaves. */
+export const snakeTrack = (c, Pt, k, { w = 20, col = '#5a2a50', a = 0.7 } = {}) => { const L = curve(Pt, 16); const n = Math.floor(L.length * k); c.save(); c.globalAlpha *= a; for (let i = 1; i < n; i++) { const f = Math.sin(i * 0.55) * w; const g = Math.sin((i - 1) * 0.55) * w; line(c, [[L[i - 1][0], L[i - 1][1] + g], [L[i][0], L[i][1] + f]], w * 0.62, col); } for (let i = 1; i < n; i++) { const f = Math.sin(i * 0.55) * w; const g = Math.sin((i - 1) * 0.55) * w; line(c, [[L[i - 1][0], L[i - 1][1] + g - 4], [L[i][0], L[i][1] + f - 4]], w * 0.2, '#ffffff', 0.35); } c.restore(); return L[Math.max(0, n - 1)]; };
+/** Pharaoh's house: two sloping towers and a gate. */
+export const palace = (c, t, p, x, y, s, { lit = 0 } = {}) => {
+  const M = shade('sand', p, 0.45);
+  group(c, { x, y, s }, (g) => {
+    for (const d of [-1, 1]) { poly(g, [[d * 60, 0], [d * 76, -420], [d * 270, -420], [d * 300, 0]], vg(g, -420, 0, [M.a, cmix(M.a, M.b, 0.5)])); rr(g, d < 0 ? -280 : 66, -440, 214, 26, 4, M.r); if (d > 0) poly(g, [[200, 0], [206, -420], [270, -420], [300, 0]], rgba(M.b, 0.6)); for (let i = 0; i < 3; i++) rr(g, d * 168 - 60, -360 + i * 100, 120, 12, 3, rgba(['#2f9fb0', '#c2386a', '#2f9fb0'][i], 0.8)); line(g, [[d * 110, -420], [d * 110, -560]], 7, '#8a4058'); poly(g, [[d * 110 + 3, -556], [d * 110 + 70, -540 + 8 * Math.sin(t * 3)], [d * 110 + 3, -510]], '#e8506a'); }
+    rr(g, -62, -300, 124, 300, 0, M.b); rr(g, -76, -316, 152, 24, 4, M.r); arch(g, 0, 0, 84, 210, cmix(M.d, '#ffd98a', lit));
+  });
 };
