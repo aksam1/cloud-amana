@@ -7,7 +7,7 @@
   "arabic": "نكال وموعظة",
   "source": "quran",
   "ayahs": [],
-  "art": ["The people of the town appear only as dim figures of light, and their lights simply go out: nothing of what the Quran says happened to them is shown. The Quran tells in 7:166 and 2:65 that they were made apes, despised; that is not shown, and it is not said in the narration either.", "The look of the town is imagined: dressed limestone houses of the Levant in the time of Dawud."],
+  "art": ["The people of the town appear only as dim figures of light, and their lights simply go out: nothing of what the Quran says happened to them is shown. The Quran tells in 7:166 and 2:65 that they were made apes, despised; that is not shown, and it is not said in the narration either.", "The look of the town is imagined."],
   "ambient": ["sea", "wind"],
   "base": "#3a4048",
   "captions": "parchment",
@@ -32,7 +32,7 @@
   ],
   "beats": [
     {"dur": 11000, "ambient": ["sea", "wind"], "cam": {"pos": [640, 535, 700], "look": [560, 740, -3000]}, "say": "When they forgot what they had been reminded of, those who had forbidden the wrong were saved, and those who did wrong were seized."},
-    {"dur": 11000, "ambient": ["sea", "wind"], "cam": {"pos": [800, 515, 1000], "look": [800, 600, -3000]}, "say": "The warners walked out of the town at evening. Behind them its lights went out, and the sea lay calm and empty."},
+    {"dur": 11000, "ambient": ["sea", "wind"], "cam": {"pos": [800, 515, 1000], "look": [800, 600, -3000]}},
     {"dur": 12000, "ambient": ["sea", "air"], "cam": {"pos": [800, 525, 900], "look": [800, 630, -3000]}, "verse": {"ref": "2:66", "place": "sky", "en": "And We made it a deterrent punishment for those who were present and those who succeeded [them] and a lesson for those who fear Allah."}}
   ]
 }

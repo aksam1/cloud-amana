@@ -31,7 +31,7 @@
     {"type": "dust", "box": [-600, 100, -7000, 2200, 700, -5000], "count": 500, "size": 16, "color": "#c8b098", "opacity": 0.4, "wind": [0, 20, 0], "swirl": 80, "blend": "normal", "show": [2, 3]}
   ],
   "beats": [
-    {"dur": 10000, "ambient": ["water", "birds"], "cam": {"pos": [800, 505, 1100], "look": [800, 520, -3000]}, "say": "In Saba there were two great gardens, to the right and to the left, watered from a mighty dam. Eat of your Lord's provision, they were told, and be grateful to Him: a good land, and a forgiving Lord."},
+    {"dur": 10000, "ambient": ["water", "birds"], "cam": {"pos": [800, 505, 1100], "look": [800, 520, -3000]}, "say": "In Saba there were two great gardens, to the right and to the left. Eat of your Lord's provision, they were told, and be grateful to Him: a good land, and a forgiving Lord."},
     {"dur": 9000, "ambient": ["water", "voices"], "cam": {"pos": [800, 505, 1100], "look": [800, 520, -3000]}, "say": "But they turned away."},
     {"dur": 10000, "ambient": ["roar", "water"], "sfx": [{"name": "rumble", "at": 1500}, {"name": "wave", "at": 2600}], "world": {"shake": 1.4}, "cam": {"pos": [800, 505, 1100], "look": [800, 520, -3000]}, "say": "So God sent upon them the flood of the dam."},
     {"dur": 12000, "ambient": ["wind"], "world": {"shake": 0.3}, "cam": {"pos": [800, 505, 1100], "look": [800, 530, -3000]}, "say": "In place of their two gardens grew bitter fruit, tamarisk and a few lote trees: the reward of ingratitude."},
