@@ -9,7 +9,7 @@
     { "title": "Maryam", "from": 174, "to": 176 }
   ],
   "bridge": {
-    "when": "Centuries after Yunus",
+    "when": "",
     "where": "The temple, then a far place",
     "line": ["Imran", "Maryam", "Isa"],
     "text": [
