@@ -48,13 +48,11 @@ export function draw(c, paint, u, w, h, { foot = 1 } = {}) {
   paint(c, u);
   c.restore();
   if (foot) {
-    // a darker foot, so the words always read
-    const wide = V.r - V.l > 1100;
-    const y = wide ? V.bot - 520 : Math.min(V.bot - 620, 1010);
+    // a little shade under the words; each picture keeps its own ground
+    const y = V.bot - 460;
     const g = c.createLinearGradient(0, y, 0, V.bot);
     g.addColorStop(0, 'rgba(16,8,52,0)');
-    g.addColorStop(0.38, `rgba(16,8,52,${(wide ? 0.42 : 0.66) * foot})`);
-    g.addColorStop(1, `rgba(13,6,44,${(wide ? 0.9 : 0.95) * foot})`);
+    g.addColorStop(1, `rgba(13,6,44,${0.6 * foot})`);
     c.fillStyle = g;
     c.fillRect(V.l - 10, y, V.r - V.l + 20, V.bot - y + 10);
   }

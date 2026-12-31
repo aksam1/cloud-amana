@@ -1,70 +1,10 @@
 // Chapter 3: Nuh. The call, the ship, the water and the washed earth.
-import { band, bolt, clamp, clouds, cmix, disc, dk, dust, E, glow, group, hill, LEAF, leaf, lg, line, lt, mix, motes, oval, peak, poly, rain, rgba, ring, rnd, rr, sky, sparkle, stars, strike, TAU, tiles, tree, V, vg, water, wind } from '../kit.js';
-import { arch, archPath, ark, brazier, colonnade, column, cup, house, idol, jar, K, lamp, lantern, MAT, moon, P, pmany, pmix, room, shade, steps, sunDisc, town } from '../things.js';
-import { back, bloom, cracks, curve, front, grove, tuft } from '../lands.js';
-import { falls } from '../worlds.js';
-
-// The town of statues at dawn, and the light that comes down the hill to it
-function nuhCall(c, { t, k }) {
-  const day = k(0, 0, 6) * 0.4 + k(1, 0, 6) * 0.6;
-  const come = k(1, 0.4, 6, E.io);
-  const p = pmix('ash', 'dawn', day);
-  back(c, t, p, { seed: 27, y: 660, peaks: 0.8, sun: [700, mix(700, 430, day), 54] });
-  town(c, { y: 770, style: 'town', seed: 41, s: 0.9, p, lit: 0.5 * (1 - day) });
-  band(c, 766, V.bot + 20, vg(c, 766, 1200, p.near));
-  for (let i = 0; i < 6; i++) { const x = 60 + i * 160; for (let j = 0; j < 4; j++) { const q = (t * 0.07 + i * 0.3 + j / 4) % 1; oval(c, x + Math.sin(t * 0.6 + i + q * 4) * 30, 690 - q * 330, 26 + q * 60, 18 + q * 34, rgba('#8f8494', 0.3 * (1 - q) * (1 - day * 0.7))); } }
-  [[330, 170], [450, 200], [570, 240], [690, 200], [810, 170]].forEach(([x, h]) => { idol(c, x, 950, 82, h, shade('grey', p, 0.4)); brazier(c, x, 1000, 0.34, t + x, 1); });
-  // the hill in front, and a road down it
-  c.beginPath();
-  c.moveTo(V.l - 30, V.bot);
-  c.lineTo(V.l - 30, 800);
-  c.bezierCurveTo(60, 790, 160, 850, 300, 1040);
-  c.bezierCurveTo(380, 1130, 420, 1200, 460, V.bot);
-  c.fillStyle = vg(c, 800, 1250, [p.mid[0], p.near[1]]);
-  c.fill();
-  tree(c, 'cyp', 50, 826, 0.6, p.leaf, t);
-  steps(c, [[90, 830], [170, 890], [240, 970], [330, 1030], [440, 1040]], come, { n: 17, s0: 0.6, s1: 1.1, col: '#fff0c8', a: 0.9 });
-  const q = come * 1.15;
-  glow(c, mix(80, 450, q), mix(800, 1020, q), 260, '#ffe6a0', 0.55 * k(1, 0, 1));
-}
-
-// Day and night, the square and the doors
-function openly(c, { t, k }) {
-  const fast = k(3, 0, 3, E.lin) + k(4, 0, 2, E.lin) + k(5, 0, 2, E.lin) + k(6, 0, 2, E.lin);
-  const nightK = k(1, 0, 1.6) * (1 - k(3, 0, 0.8)) + Math.max(0, Math.sin(fast * Math.PI * 2 - 1)) * (fast < 4 ? 1 : 0) + k(7, 0, 3) * 0.45;
-  const n = clamp(nightK);
-  const p = pmix(k(7, 0, 3) > 0.5 ? 'dusk' : 'day', 'night', k(7, 0, 3) > 0.5 ? 0.2 : n);
-  const a = -Math.PI / 2 + fast * TAU;
-  back(c, t, p, { seed: 28, y: 620, peaks: 0.5, sun: n < 0.95 ? [450 + Math.cos(a) * 380, 560 + Math.sin(a) * 280, 50, 1 - n] : null, moonAt: n > 0.05 ? [450 - Math.cos(a) * 300, 560 - Math.sin(a) * -260, 44, 0.6, n] : null });
-  town(c, { y: 700, style: 'village', seed: 46, s: 0.8, p, lit: n * 0.4 });
-  band(c, 695, V.bot + 20, vg(c, 695, 1200, p.near));
-  oval(c, 450, 1000, 420, 84, rgba(p.rim, 0.22));
-  // the doors of every household
-  const call = Math.max(k(0, 0.3, 1.5) * (1 - k(1, 0, 1)), k(3, 0, 0.6) * (1 - k(7, 0, 1)));
-  const shut = k(2, 0.6, 3.4, E.io);
-  [[90, 860, 1.05], [300, 820, 0.9], [600, 820, 0.9], [810, 860, 1.05]].forEach(([x, y, s], i) => {
-    house(c, x, y, 176 * s, 170 * s, shade(['mud', 'sand', 'sand', 'mud'][i], p, 0.5), { roof: i % 2 ? 'flat' : 'dome', door: 0, win: 0 });
-    const open = clamp(k(1, 0.6 + i * 0.9, 0.9) - shut);
-    const w = 66 * s;
-    const h = 104 * s;
-    arch(c, x, y, w, h, '#24104a');
-    if (open > 0) { arch(c, x, y, w, h, rgba('#ffdc8a', open)); glow(c, x, y - 40, 170 * s, '#ffc56b', 0.6 * open); poly(c, [[x - w / 2, y], [x + w / 2, y], [x + w * 1.1, y + 90], [x - w * 1.1, y + 90]], rgba('#ffdc8a', 0.18 * open)); }
-    c.save();
-    c.beginPath();
-    archPath(c, x, y, w, h);
-    c.clip();
-    rr(c, x - w / 2, y - h - 6, w * (1 - open * 0.8), h + 10, 0, lg(c, x - w / 2, 0, x + w / 2, 0, [cmix('#d98a5a', p.near[0], n * 0.5), '#7a3558']));
-    for (let j = 1; j < 3; j++) line(c, [[x - w / 2, y - (h * j) / 3], [x - w / 2 + w * (1 - open * 0.8), y - (h * j) / 3]], 4, '#5a2448');
-    c.restore();
-    // covered ears: a bar drawn across each door
-    const b = clamp(shut * 4 - i);
-    if (b > 0 && k(3, 0, 0.6) < 1) rr(c, x - w * 0.7, y - h * 0.5, w * 1.4 * b, 12, 5, '#ffb07a');
-  });
-  for (let i = 0; i < 4; i++) { const q = (t * 0.25 + i / 4) % 1; ring(c, 450, 1000, 40 + q * 430, 10 * (1 - q) + 1, '#fff2c4', call * (1 - q) * 0.8, 0.2); }
-  if (k(7, 0, 3) > 0) { glow(c, 450, 1000, 260, '#ffd8a0', 0.4 * k(7, 0, 3), 0.4); wind(c, t, { a: 0.4 * k(7, 1, 3), n: 7, y0: 760, y1: 1040, col: '#ffd0b8' }); }
-}
-
 // Nine hundred and fifty years, told as the rings of one great tree
+import { band, clamp, clouds, disc, dk, E, FIRE, flame, glow, group, LEAF, leaf, line, lt, mix, motes, oval, peak, poly, rain, rgba, ring, rnd, rr, sky, stars, TAU, tree, V, vg, water } from '../kit.js';
+import { ark, banner, house, MAT, moon, P, pmany, steps, sunDisc } from '../things.js';
+import { curve } from '../lands.js';
+import { above, bars, fill, frame, inside, mount, pattern, pDome, pRect, ripples, shapeOf, strata, swirl } from '../views.js';
+
 function centuries(c, { t, k }) {
   const grow = [0, 1, 2, 3, 4, 5].reduce((s, i) => s + k(i, 0, 3.6, E.lin), 0) / 6;
   const yr = grow * 5;
@@ -96,153 +36,6 @@ function centuries(c, { t, k }) {
   if (done > 0) for (let i = 0; i < 3; i++) ring(c, cx, cy, R + 40 + i * 34 + 8 * Math.sin(t + i), 4, '#ffe6a0', done * (0.6 - i * 0.18));
   motes(c, t, { n: 20, a: 0.6 });
 }
-
-// The terrace of the chiefs above; a low lane and one lamp beneath
-function chiefs(c, { t, k }) {
-  const down = k(1, 0.5, 5, E.io) * 0.5 + k(2, 0, 4) * 0.5;
-  const calm = k(2, 0, 3);
-  const p = P.gold;
-  sky(c, p.sky, V.top, 900);
-  sunDisc(c, 200, 330, 56, p.sun);
-  clouds(c, t, p.cloud, { n: 3, y0: 180, y1: 320, s: 0.8 });
-  const dy = 60 - down * 180;
-  group(c, { y: dy }, (g) => {
-    town(g, { y: 620, style: 'town', seed: 50, s: 0.8, p });
-    // the terrace: columns, a rich beam, gold cups
-    const M = MAT.lime;
-    colonnade(g, [120, 340, 560, 780], 690, 44, 380, M, { cap: 'scroll', beam: 1 });
-    tiles().slice(1).forEach((o) => colonnade(g, [120, 340, 560, 780].map((x) => x + o), 690, 44, 380, M, { cap: 'scroll', beam: 1 }));
-    for (let i = 0; i < 3; i++) poly(g, [[180 + i * 220, 310], [280 + i * 220, 310], [262 + i * 220, 400 + 8 * Math.sin(t + i)], [230 + i * 220, 430 + 8 * Math.sin(t + i)], [198 + i * 220, 400 + 8 * Math.sin(t + i)]], ['#c2386a', '#7a3fb0', '#c2386a'][i]);
-    [['#c2386a', 230], ['#7a3fb0', 450], ['#2f8fa8', 670]].forEach(([col, x]) => { rr(g, x - 80, 640, 160, 44, 20, lg(g, x - 80, 0, x + 80, 0, [lt(col, 0.2), dk(col, 0.3)])); rr(g, x - 70, 610, 60, 50, 18, lt(col, 0.35)); cup(g, x + 60, 640, 0.5); });
-    rr(g, V.l - 20, 688, V.r - V.l + 40, 34, 0, vg(g, 688, 722, [M.r, M.a]));
-    rr(g, V.l - 20, 720, V.r - V.l + 40, 900, 0, vg(g, 720, 1200, [M.a, '#8a4a80', '#3a1a5a']));
-    for (let r = 0; r < 9; r++) for (let x = Math.floor(V.l / 130) * 130 + (r % 2) * 65; x < V.r; x += 130) rr(g, x + 5, 740 + r * 44, 120, 36, 4, rgba('#7a3a78', 0.12));
-  });
-  // the lane below
-  const y = mix(1180, 985, down);
-  c.fillStyle = vg(c, y - 20, y + 300, ['#7a3f80', '#22103f']);
-  c.fillRect(V.l - 20, y, V.r - V.l + 40, 800);
-  [[70, 1], [250, 0.85], [660, 0.85], [840, 1]].forEach(([x, s], i) => house(c, x, y + 6, 150 * s, 96 * s, shade('reed', P.dusk, 0.4), { roof: 'reed', lit: 0.3 + 0.7 * calm, seed: i }));
-  lamp(c, 445, y + 20, 0.95, t, k(0, 1, 2));
-  glow(c, 470, y - 30, 420, '#ffd88a', 0.55 * calm);
-  const go = k(3, 0.4, 5, E.io);
-  if (go > 0) for (let i = 0; i < 3; i++) ring(c, 470, y, 80 + 260 * ((t * 0.2 + i / 3) % 1), 5, '#ffe6a0', go * (1 - ((t * 0.2 + i / 3) % 1)) * 0.6, 0.2);
-}
-
-// Night above a sleeping town; the stars draw the ship that is to be built
-const SHIP = [[180, 470], [260, 600], [370, 640], [560, 640], [670, 590], [740, 450], [600, 500], [450, 510], [300, 500], [180, 470]];
-const HOUSE = [[320, 500], [320, 410], [590, 410], [590, 500]];
-const ROOF = [[290, 410], [360, 350], [550, 350], [620, 410]];
-function command(c, { t, k }) {
-  const p = P.night;
-  const shut = k(2, 0.4, 5, E.io);
-  const draw = k(3, 0.4, 7, E.lin);
-  const dawn = k(4, 0, 4, E.io) * 0.35;
-  back(c, t, dawn ? pmix('night', 'dusk', dawn) : p, { seed: 31, y: 800, peaks: 0.5, cl: 2, cy: [150, 220], st: { n: 150 } });
-  // the town's lamps: only a few are still lit
-  town(c, { y: 880, style: 'town', seed: 41, s: 0.62, p, lit: 0.9 - shut * 0.9 });
-  [[180, 838], [610, 846], [760, 850]].forEach(([x, y]) => { glow(c, x, y, 70, '#ffc56b', 0.9 * shut); disc(c, x, y, 6 * shut, '#fff0b8'); });
-  const g = front(c, t, p, { y: 960, amp: 46, seed: 9 });
-  tree(c, 'round', 760, g(760) + 12, 0.8, LEAF.night, t);
-  glow(c, 330, g(330) - 10, 220, '#cfd8ff', 0.35 * k(0, 0, 3), 0.5);
-  const seg = [SHIP, HOUSE, ROOF];
-  let left = draw * 3;
-  seg.forEach((S) => {
-    const q = clamp(left);
-    left -= 1;
-    if (q <= 0) return;
-    const n = (S.length - 1) * q;
-    for (let i = 0; i < n; i++) { const f = Math.min(1, n - i); const b = [mix(S[i][0], S[i + 1][0], f), mix(S[i][1], S[i + 1][1], f)]; line(c, [S[i], b], 4, '#cfe0ff', 0.75); }
-    S.forEach(([x, y], i) => i <= n && (glow(c, x, y, 60, '#cfe0ff', 0.8), sparkle(c, x, y, 20 + 4 * Math.sin(t * 2 + i), '#ffffff')));
-  });
-}
-
-// The ship rises on a dry plain, day after day
-function building(c, { t, k }) {
-  const b = k(0, 0.6, 5, E.lin) * 0.16 + k(1, 0, 6, E.lin) * 0.3 + k(2, 0, 4, E.lin) * 0.22 + k(3, 0, 4, E.lin) * 0.32;
-  const yr = k(1, 0, 6, E.lin) + k(2, 0, 4, E.lin) + k(3, 0, 4, E.lin);
-  const p = pmany([['sand', 0], ['gold', 1], ['dusk', 2], ['sand', 3]], yr);
-  back(c, t, p, { seed: 32, y: 820, peaks: 0.7, pk: 'mesa', kind: 'dune', amp: 30, sun: [mix(150, 760, (yr % 1.001)), 330 - Math.sin((yr % 1.001) * Math.PI) * 60, 54] });
-  front(c, t, p, { y: 930, amp: 14, seed: 6, kind: 'dune' });
-  ark(c, 450, 965, 1.02, { built: Math.max(0.02, b) });
-  if (b < 0.97) for (const x of [90, 300, 620, 820]) { line(c, [[x, 980], [x + (450 - x) * 0.06, 700]], 9, '#c98a5a'); line(c, [[x + 50, 980], [x + 50 + (450 - x) * 0.06, 700]], 9, '#8a4a52'); for (let i = 0; i < 6; i++) line(c, [[x + (450 - x) * 0.01 * i, 950 - i * 44], [x + 50 + (450 - x) * 0.01 * i, 950 - i * 44]], 6, '#a8653f'); }
-  // timber, and pitch in jars
-  for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) { const q = 1 - clamp(b * 1.5 - (r * 0.3 + i * 0.1)); if (q > 0.2) { rr(c, 60 + i * 36 + r * 18 - 20, 1036 - r * 28, 150, 26, 12, lg(c, 0, 1036 - r * 28, 0, 1062 - r * 28, ['#e09a68', '#8a4058'])); oval(c, 60 + i * 36 + r * 18 + 126, 1049 - r * 28, 10, 13, '#ffd6a0'); } }
-  jar(c, 760, 1060, 0.9);
-  jar(c, 830, 1050, 0.8, ['#7a5a8a', '#3a2458']);
-  dust(c, t, { a: 0.5, y0: 860, y1: 1080 });
-  // they mock the ship that has no sea: a dry basin cracks beneath it
-  cracks(c, 450, 1010, 520, k(4, 0, 4), p.near[1], 3, 0.2);
-}
-
-// The sign, the pairs, the loaded ship
-function boarding(c, { t, k }) {
-  const out = k(1, 0, 2.6, E.io);
-  const pairs = k(2, 0.4, 8, E.lin);
-  if (out < 1) group(c, { a: 1 - clamp(out * 1.6 - 0.3), x: 450, y: 700, s: 1 + out * 0.3 }, (g) => {
-    g.translate(-450, -700);
-    room(g, t, { M: MAT.mud, y: 860, floor: ['#b0607a', '#3a1a50'], win: [180, 560, 110, 170, '#8f8cc0'] });
-    // the clay oven, and water where the fire should be
-    const w = k(0, 0.8, 4, E.io);
-    g.beginPath();
-    g.moveTo(270, 950); g.bezierCurveTo(250, 760, 350, 600, 390, 590); g.lineTo(580, 590); g.bezierCurveTo(620, 600, 720, 760, 700, 950); g.closePath();
-    g.fillStyle = lg(g, 260, 0, 710, 0, ['#ffc08a', '#e07a5a', '#8a3558']); g.fill();
-    oval(g, 485, 592, 98, 26, '#5a2048');
-    oval(g, 485, 594, 84, 20, cmix('#2a0f38', '#5fdbe6', w));
-    arch(g, 485, 950, 130, 120, '#3a1238');
-    if (w > 0) {
-      for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * 0.24; const L = (150 + 26 * Math.sin(t * 5 + i)) * w; g.beginPath(); g.moveTo(485 + (i - 3) * 16, 596); g.quadraticCurveTo(485 + Math.cos(a) * L * 1.1, 596 + Math.sin(a) * L * 1.5, 485 + Math.cos(a) * L * 3, 596 + 60 * w); g.lineWidth = 17 - Math.abs(i - 3) * 2; g.lineCap = 'round'; g.strokeStyle = i % 2 ? '#9ff2f2' : '#4cc6e4'; g.stroke(); }
-      for (const [x, ww] of [[370, 40], [600, 44], [480, 70]]) falls(g, x, 600, ww, 360 * w, t, w);
-      water(g, t, mix(1100, 940, w), ['#d6fbff', '#4fc6e0', '#1f6fb0'], { wave: 5, rim: '#ffffff' });
-    }
-  });
-  if (out > 0) {
-    c.save();
-    c.globalAlpha = clamp(out * 1.6 - 0.3);
-    const p = pmix('gold', 'storm', clamp(out * 0.4 + k(1, 2, 4) * 0.6));
-    back(c, t, p, { seed: 32, y: 820, peaks: 0.7, pk: 'mesa', kind: 'dune', amp: 26, cl: 0 });
-    clouds(c, t * 3, p.cloud, { n: 7, y0: 160, y1: 460, s: 1.5, seed: 4 });
-    front(c, t, p, { y: 930, amp: 14, seed: 6, kind: 'dune' });
-    ark(c, 450, 960, 0.94, { lit: 0.85 });
-    // two by two: only their tracks are shown, from every side, to the ship
-    const W = [[[-60, 1180], [180, 1120], [420, 1050], [600, 1000]], [[960, 1120], [860, 1060], [720, 1010]], [[300, 1300], [470, 1160], [560, 1070], [640, 1010]], [[900, 1270], [780, 1140], [690, 1030]]];
-    W.forEach((L, j) => { const C = curve(L, 14); const n = C.length; for (let i = 0; i < n * clamp(pairs * 1.6 - j * 0.15); i += 2) { const [x, y] = C[i]; const s = mix(1.2, 0.5, i / n); for (const d of [-1, 1]) paw(c, x + d * 22 * s, y + (i % 4 ? 8 : 0) * s, s, j, C[Math.min(n - 1, i + 1)], [x, y]); } });
-    rain(c, t, { a: k(3, 3, 4) * 0.7, n: 60 });
-    c.restore();
-  }
-}
-const paw = (c, x, y, s, kind, to, from) => group(c, { x, y, r: Math.atan2(to[1] - from[1], to[0] - from[0]) + Math.PI / 2, s: s * 0.8, a: 0.85 }, (g) => {
-  const col = '#ffe6c0';
-  if (kind === 0) { oval(g, 0, 5, 9, 8, col); for (let i = 0; i < 4; i++) oval(g, -10 + i * 6.6, -7 - (i === 1 || i === 2 ? 4 : 0), 3.4, 4.6, col); } else if (kind === 1) for (const d of [-1, 1]) oval(g, d * 5, 0, 4.4, 11, col, d * 0.14);
-  else if (kind === 2) for (const a of [-0.6, 0, 0.6]) line(g, [[0, 8], [Math.sin(a) * 18, 8 - Math.cos(a) * 20]], 4, col);
-  else { oval(g, 0, 0, 14, 15, col); for (let i = -1; i < 2; i++) oval(g, i * 9, -15, 4, 4, col); }
-});
-
-// Rain from above, springs from below, and one ship
-function deluge(c, { t, k }) {
-  const pour = k(0, 0, 2.6);
-  const burst = k(1, 0.3, 4, E.io);
-  const rise = k(2, 0, 9, E.io);
-  const up = k(3, 0, 6, E.io);
-  const p = P.storm;
-  back(c, t, p, { seed: 34, y: 760, peaks: 0.8, cl: 0 });
-  clouds(c, t * 3, p.cloud, { n: 8, y0: 90, y1: 330, s: 1.7, seed: 8 });
-  const f = strike(t, 4.3) * pour;
-  bolt(c, 250, V.top, 560, f, 9);
-  const lvl = mix(mix(1240, 1010, burst), 660, rise);
-  town(c, { y: 870, style: 'town', seed: 41, s: 0.85, p, lit: 1 - rise * 1.2 });
-  hill(c, { y: 880, amp: 16, seed: 4, top: p.near[0], bot: p.near[1], rim: p.rim });
-  if (burst > 0 && rise < 0.7) [110, 280, 430, 640, 800].forEach((x, i) => { const q = E.out(clamp(burst * 2 - i * 0.2)) * (1 - rise); for (let j = 0; j < 5; j++) { const a = -Math.PI / 2 + (j - 2) * 0.2; const L = (190 + 30 * Math.sin(t * 6 + i + j)) * q; line(c, [[x, 960], [x + Math.cos(a) * L, 960 + Math.sin(a) * L]], 15 - Math.abs(j - 2) * 3, j % 2 ? '#a8f0f6' : '#5fc6e8', 0.9 * q); } oval(c, x, 966, 70 * q, 16 * q, '#d6fbff'); });
-  const sy = lvl - 6;
-  if (rise > 0.15) ark(c, 450, mix(900, sy + 92, clamp(rise * 1.6)), mix(0.62, 0.72, up), { lit: 1, t, bob: 9 });
-  water(c, t, lvl, ['#8fb4d8', '#3f5a9c', '#161a4a'], { wave: 16 + 12 * rise, h: 420, rim: '#cfe4ff' });
-  if (rise > 0 && rise < 1) for (let i = 0; i < 9; i++) { const x = 60 + i * 100; const q = clamp((lvl - 780) / 160); glow(c, x, 850, 50 * q, '#ffc56b', q * (1 - rise)); }
-  water(c, t + 9, lvl + 90, ['#5a78b4', '#2c3f80', '#10123a'], { wave: 20 + 10 * rise, h: 380, rim: '#9fb8e8', a: rise });
-  rain(c, t, { a: pour * (1 - up * 0.3), n: 150, v: 1700 });
-  c.fillStyle = rgba('#dfe8ff', 0.35 * f);
-  c.fillRect(V.l - 10, V.top - 10, V.r - V.l + 20, V.bot - V.top + 20);
-}
-
 const swell = (c, x, y, w, h, C, foam = '#eaf6ff') => {
   c.beginPath();
   c.moveTo(x - w, y + 400);
@@ -281,97 +74,259 @@ function son(c, { t, k }) {
   water(c, t + 5, 1040, ['#4a62a0', '#20285f', '#0c0e30'], { wave: 26, h: 380, rim: '#8fa8dc' });
   rain(c, t, { a: 0.8 - gone * 0.4, n: 120, slant: 0.4 });
 }
-
-// A sea like a mirror; then the earth takes back its water
-function recede(c, { t, k }) {
-  const down = k(1, 0.6, 8, E.io) * 0.45 + k(2, 0, 7, E.io) * 0.55;
-  const p = pmany([['ash', 0], ['dawn', 0.4], ['green', 1]], k(0, 0, 6) * 0.35 + k(1, 0, 7) * 0.3 + k(2, 0, 6) * 0.35);
-  sky(c, p.sky, V.top, 820);
-  stars(c, t, { n: 50, a: p.star * 0.6, y1: 500 });
-  sunDisc(c, 660, mix(520, 330, down), 56, p.sun);
-  clouds(c, t, p.cloud, { n: 3, y0: 200, y1: 420, s: 0.8, a: 0.9 });
-  const lvl = mix(700, 960, down);
-  const q = K(p);
-  peak(c, 90, 1010, 420, 420, q);
-  peak(c, 850, 1010, 460, 380, q);
-  // Judi: a broad mountain for the ship to rest on
-  c.beginPath();
-  c.moveTo(-40, 1200);
-  c.bezierCurveTo(120, 900, 230, 730, 330, 700);
-  c.lineTo(590, 700);
-  c.bezierCurveTo(700, 740, 800, 920, 960, 1200);
-  c.fillStyle = vg(c, 700, 1200, [p.mid[0], p.mid[1]]);
-  c.fill();
-  line(c, [[180, 790], [260, 728], [330, 702], [590, 702], [670, 736], [740, 810]], 6, p.rim);
-  poly(c, [[590, 700], [640, 800], [600, 900], [680, 1200], [960, 1200], [800, 920], [690, 736]], rgba(p.mid[1], 0.6));
-  for (let i = 0; i < 12; i++) tuft(c, t, 260 + i * 34, 704, 0.5 * k(2, 2 + i * 0.1, 1.4, E.back), i % 2 ? '#8fe07a' : '#3fae78', 4);
-  ark(c, 460, 712 + Math.sin(t) * 3 * (1 - clamp(down * 4)), 0.62, { lit: 1 - down * 0.8 });
-  water(c, t, lvl, p.water, { wave: 2, lines: 14, h: 320, rim: '#ffffff' });
-  if (down < 0.15) group(c, { a: 0.24 * (1 - down * 6), sx: -1, x: 460, y: 712, r: Math.PI }, (g) => { g.translate(-460, -712); ark(g, 460, 712, 0.62, {}); });
-  // streams run off the slopes
-  for (const [x, y] of [[250, 760], [700, 770], [560, 720]]) if (down > 0.3) falls(c, x, y, 14, Math.max(0, lvl - y), t, clamp(down * 2 - 0.6) * (1 - k(2, 5, 3) * 0.6));
-}
-
-// The edge of the deck at dusk
-function plea(c, { t, k }) {
-  const eve = k(0, 0, 6) * 0.3 + k(1, 0, 8) * 0.4 + k(2, 0, 8) * 0.3;
-  const calm = k(3, 0, 4, E.io);
-  const p = pmix('dusk', 'night', eve);
-  sky(c, p.sky, V.top, 700);
-  stars(c, t, { n: 130, a: 0.3 + eve * 0.7, y1: 660, seed: 37 });
-  sunDisc(c, 450, 690 + eve * 100, 70, p.sun, 1 - eve);
-  clouds(c, t, p.cloud, { n: 3, y0: 260, y1: 460, s: 0.9 });
-  // far off, one bare peak stands where the water has begun to go down
-  peak(c, 690, 712, 170, 90, K(p));
-  water(c, t, 700, p.water, { wave: 7 * (1 - calm), h: 380, lines: 26 });
-  c.save();
-  c.translate(450, 1000);
-  c.rotate(Math.sin(t * 0.7) * 0.02 * (1 - calm * 0.7));
-  c.translate(-450, -1000);
-  const M = shade('wood', p, 0.35);
-  const x0 = V.l - 60;
-  const x1 = V.r + 60;
-  rr(c, x0, 1000, x1 - x0, 600, 0, vg(c, 1000, 1400, [M.a, M.d]));
-  for (let i = 0; i < 8; i++) line(c, [[x0, 1040 + i * 40], [x1, 1040 + i * 40]], 4, rgba(M.d, 0.5));
-  for (let x = Math.floor(x0 / 150) * 150; x < x1; x += 150) rr(c, x, 850, 26, 156, 6, lg(c, x, 0, x + 26, 0, [M.r, M.b]));
-  rr(c, x0, 836, x1 - x0, 28, 8, vg(c, 836, 864, [M.r, M.a]));
-  rr(c, x0, 920, x1 - x0, 14, 4, M.b);
-  c.restore();
-  lantern(c, 210, 800, 1.3 + calm * 0.2, t, 1, 260);
-  glow(c, 210, 800, 420, '#ffcf73', 0.3 + 0.3 * calm);
-}
-
-// Peace on a washed earth
-function descend(c, { t, k }) {
-  const out = k(1, 0.4, 8, E.lin);
-  const bow = k(2, 0, 5, E.io);
-  const grow = k(4, 0, 6, E.io);
-  const far = k(5, 0, 3, E.io);
-  if (far < 1) {
-    const p = pmix('green', 'gold', grow * 0.7);
-    const g = back(c, t, p, { seed: 38, y: 760, peaks: 0.9, sun: [180, 300, 54] });
-    motes(c, t, { n: 26, a: bow, y0: 340, y1: 900 });
-    grove(c, t, g, p.leaf, [['round', 60, 0.36], ['cyp', 130, 0.34], ['wide', 850, 0.44]]);
-    ark(c, 330, 850, 0.72, {});
-    front(c, t, p, { y: 900, amp: 16, seed: 5 });
-    const W = [[[540, 970], [650, 1010], [780, 1010], [960, 960]], [[540, 980], [560, 1060], [700, 1130], [900, 1160]], [[530, 980], [440, 1050], [260, 1080], [-60, 1060]], [[530, 985], [470, 1130], [380, 1300]]];
-    W.forEach((L, j) => { const C = curve(L, 14); for (let i = 0; i < C.length * clamp(out * 1.7 - j * 0.2); i += 2) for (const d of [-1, 1]) paw(c, C[i][0] + d * 18, C[i][1] + (i % 4 ? 7 : 0), 0.7, j, C[Math.min(C.length - 1, i + 1)], C[i]); });
-    bloom(c, t, () => 940, { n: 20, seed: 6, d: 120, k: k(1, 0, 4), s: 0.5 });
-    [[640, 0.62], [800, 0.72], [540, 0.5], [880, 0.6], [90, 0.7], [200, 0.6]].forEach(([x, s], i) => { const q = E.back(clamp(grow * 2.4 - i * 0.25)); if (q > 0) house(c, x, 930 + s * 40, 130 * s, 94 * s * q, shade('reed', p, 0.3), { roof: 'reed', win: 0, lit: grow }); });
-  }
-  if (far > 0) group(c, { a: E.soft(far) }, (g) => {
-    const p = P.sand;
-    back(g, t, p, { seed: 40, y: 800, peaks: 0, kind: 'dune', amp: 34, sun: [230, 280, 60] });
-    group(g, { y: (1 - far) * 60 }, (q) => {
-      for (const o of tiles()) for (let i = 0; i < 9; i++) column(q, o + 180 + i * 72, 806 + (i % 2) * 14, 24 + (i % 3) * 5, 250 + 170 * rnd(i + 2), MAT.lime, { cap: 'plain' });
-      town(q, { y: 836, style: 'stone', seed: 60, s: 0.62, p });
-    });
-    front(g, t, p, { y: 930, amp: 40, seed: 11, kind: 'dune' });
-    steps(g, curve([[60, 1200], [260, 1080], [380, 1000], [450, 900]]), k(5, 1, 6, E.lin), { n: 18, s0: 1.2, s1: 0.4 });
-    dust(g, t, { a: 0.6, y0: 780, y1: 1000 });
+// The square of the statues from high above in low sun: five long shadows, and one line of steps coming in.
+function nuhCall(c, { t, k }) {
+  fill(c, '#ffe08a');
+  pattern.checks(c, '#ffdf85', '#ffd56a', 150);
+  const sh = k(0, 0, 2.4);
+  const S = [[180, 250], [430, 330], [690, 230], [280, 560], [620, 580]];
+  S.forEach(([x, y]) => poly(c, [[x - 44, y + 30], [x + 44, y - 30], [x + 44 + 330 * sh, y + 330 * sh], [x - 44 + 330 * sh, y + 400 * sh]], '#a06ad0'));
+  S.forEach(([x, y], i) => {
+    disc(c, x, y, 78, '#e0a05a');
+    disc(c, x, y, 62, '#8a93b8');
+    disc(c, x - 6, y - 8, 46, '#b4bcd8');
+    disc(c, x - 12, y - 14, 22, '#dfe4f4');
+    for (let j = 0; j < 3; j++) disc(c, x - 90 + j * 26, y + 96, 9, i % 2 ? '#ff6f61' : '#38b48b');
   });
+  steps(c, curve([[80, V.bot - 200], [170, 1150], [330, 960], [450, 800], [450, 470]], 10), k(1, 0, 3.4), { n: 30, s0: 2, s1: 1.7, col: '#5b2a86', a: 0.95 });
+  ripples(c, 450, 460, t, '#ffffff', { n: 3, r: 420 * k(2, 0, 2), sq: 1, w: 10, a: 0.9 * k(2) });
 }
-
+// Shutters on every wall, half of them in daylight, half at night. One by one they close.
+function openly(c, { t, k }) {
+  fill(c, '#7fdcf5');
+  poly(c, [[V.r + 30, V.top - 30], [V.r + 30, V.bot + 30], [V.l - 30, V.bot + 30], [V.l - 30, 1300], [V.r + 30, 60]], '#25357f');
+  disc(c, 140, 120, 66, '#ffd23f');
+  moon(c, 800, 1010, 46, 0.4, 1);
+  const shut = k(6, 0, 3);
+  let n = 0;
+  for (let r = 0; r < 5; r++) for (let q = -2; q < 5; q++) {
+    const x = 165 + q * 285;
+    const y = 260 + r * 215;
+    if (x < V.l - 150 || x > V.r + 150) continue;
+    const dark = y - 60 > 1300 - ((x - V.l + 30) / (V.r - V.l + 60)) * 1240;
+    n = Math.round(rnd(r * 7 + q + 9) * 9);
+    const e = 1 - E.io(clamp(shut * 2 - n * 0.1));
+    const body = dark ? '#33479c' : '#ffffff';
+    rr(c, x - 116, y - 96, 232, 176, 18, body);
+    rr(c, x - 60, y - 74, 120, 132, 10, dark ? '#ffc94a' : '#ffb27a');
+    const col = [['#ff6f61', '#d94b52'], ['#2fbf9a', '#1a937c'], ['#ffb13d', '#e08a24']][Math.abs(r + q) % 3];
+    for (const s of [-1, 1]) {
+      const w = 62;
+      const x0 = mix(x + s * 30, x + s * 86, e);
+      rr(c, x0 - (w / 2) * mix(1, 0.62, e), y - 78, w * mix(1, 0.62, e), 140, 6, dark ? dk(col[0], 0.35) : col[0]);
+      for (let j = 0; j < 5; j++) rr(c, x0 - 20 * mix(1, 0.62, e), y - 64 + j * 26, 40 * mix(1, 0.62, e), 10, 5, dark ? dk(col[1], 0.4) : col[1]);
+    }
+  }
+  const w = k(1, 0, 2);
+  line(c, curve([[V.l, 1240], [260, 1000], [430, 860], [640, 640], [V.r, 380]], 12), 14, rgba('#fff3c8', 0.9 * w));
+}
+// The chiefs' wall, crimson and enormous; at its foot, small warm houses.
+function chiefs(c, { t, k }) {
+  fill(c, '#fbe3c0');
+  disc(c, 170, 330, 120, '#ffc46a');
+  const st = 6;
+  for (let i = 0; i < st; i++) {
+    const x = 330 + i * 0 + (st - 1 - i) * 92;
+    const y = V.top - 20 + i * 0;
+    c.fillStyle = ['#8f1838', '#a51f3f', '#ba2847', '#cf3550', '#e0485a', '#ee6068'][i];
+    c.fillRect(x - 0, 120 + (st - 1 - i) * -0 + i * 150, V.r - x + 30, V.bot);
+    c.fillStyle = 'rgba(255,240,200,.55)';
+    c.fillRect(x, 120 + i * 150, V.r - x + 30, 12);
+  }
+  // cushions and cups along the heights
+  for (let i = 0; i < 3; i++) {
+    const x = 812 - i * 92 + 10;
+    const y = 120 + i * 150;
+    const e = k(0, 0.4 + i * 0.3, 0.8, E.back);
+    group(c, { x, y, s: e }, () => {
+      rr(c, -20, -44, 96, 46, 22, ['#ffc94a', '#4ad0c0', '#a884f0'][i]);
+      rr(c, -8, -70, 72, 34, 17, ['#f09a3a', '#2fa89c', '#7a5ad0'][i]);
+    });
+  }
+  for (let i = 0; i < 4; i++) banner(c, 470 + i * 118, 440 + ((i * 97) % 200), 1.1, ['#ffc94a', '#fbe3c0'][i % 2], t);
+  band(c, 1000, V.bot + 20, '#7a2f3f');
+  for (let i = 0; i < 4; i++) {
+    const x = 20 + i * 104;
+    house(c, x, 1010, 92, 66 + (i % 2) * 14, MAT.lime, { roof: 'dome', win: 1, lit: 0.4 + 0.6 * k(2, i * 0.2), seed: i });
+    glow(c, x, 980, 90, '#ffd873', 0.5 * k(2, i * 0.2));
+  }
+}
+// The ship as a drawing: white lines on blue.
+function command(c, { t, k }) {
+  fill(c, '#1f5fd8');
+  for (let x = 450 - Math.ceil((450 - V.l) / 60) * 60; x < V.r; x += 60) line(c, [[x, V.top], [x, V.bot]], x % 300 === 150 ? 3 : 1.5, 'rgba(255,255,255,.2)');
+  for (let y = V.top; y < V.bot; y += 60) line(c, [[V.l, y], [V.r, y]], 1.5, 'rgba(255,255,255,.2)');
+  const g = k(1, 0, 4, E.lin);
+  const part = (P, a, b, w = 7) => {
+    const q = clamp((g - a) / (b - a));
+    if (q <= 0) return;
+    const m = Math.max(1, Math.floor((P.length - 1) * q));
+    line(c, P.slice(0, m + 1), w, '#ffffff');
+  };
+  const hull = curve([[70, 470], [110, 640], [230, 750], [450, 780], [670, 750], [790, 640], [830, 470]], 12);
+  part(hull, 0, 0.35, 11);
+  part(curve([[70, 470], [450, 530], [830, 470]], 16), 0.15, 0.4, 9);
+  for (let i = 1; i < 5; i++) part(curve([[70 + i * 12, 470 + i * 52], [450, 530 + i * 52], [830 - i * 12, 470 + i * 52]], 16), 0.25 + i * 0.05, 0.5 + i * 0.05, 4);
+  for (let i = 0; i < 9; i++) part([[170 + i * 70, 500 + Math.sin(((i + 1) / 10) * Math.PI) * 20], [190 + i * 65, 690 + Math.sin(((i + 1) / 10) * Math.PI) * 80]], 0.4 + i * 0.03, 0.55 + i * 0.03, 4);
+  part([[230, 500], [230, 350], [670, 350], [670, 500]], 0.6, 0.8, 8);
+  part([[190, 350], [290, 270], [610, 270], [710, 350], [190, 350]], 0.7, 0.9, 8);
+  for (let i = 0; i < 4; i++) part([[280 + i * 100, 450], [280 + i * 100, 395], [325 + i * 100, 395], [325 + i * 100, 450], [280 + i * 100, 450]], 0.8, 1, 5);
+  const m = k(2, 0, 1.4);
+  if (m > 0) {
+    for (const [a, b] of [[[70, 860], [830, 860]], [[880, 270], [880, 780]]]) {
+      line(c, [a, [mix(a[0], b[0], m), mix(a[1], b[1], m)]], 4, '#ffe27a');
+      for (const q of [a, b]) disc(c, q[0], q[1], 9 * m, '#ffe27a');
+    }
+  }
+  if (g < 0.02) disc(c, 450, 530, 12, '#ffffff');
+}
+// Planks and nails, close up: the side of the ship laid board by board.
+function building(c, { t, k }) {
+  fill(c, '#5a2a3c');
+  for (let i = -1; i < 7; i++) {
+    line(c, curve([[90 + i * 150, V.top - 20], [60 + i * 150, 420], [110 + i * 150, 900], [200 + i * 150, V.bot]], 8), 46, '#7d3d46');
+  }
+  const n = 11;
+  for (let j = 0; j < n; j++) {
+    const y = 40 + j * 122;
+    const e = j < 5 ? k(0, j * 0.35, 1) : j < 9 ? k(1, (j - 5) * 0.4, 1) : 0;
+    const e2 = Math.max(e, j < 7 ? k(0, 2, 1) * (j < 7) : 0, k(3, (j - 9) * 0.5, 1));
+    if (e2 <= 0.01) continue;
+    const s = j % 2 ? 1 : -1;
+    const dx = (1 - e2) * s * 1100;
+    const col = ['#f0a24f', '#e58c42', '#f7b461', '#d97a3c'][j % 4];
+    c.save();
+    c.translate(dx, 0);
+    const Q = curve([[V.l - 40, y + 30], [250, y - 8], [600, y + 4], [V.r + 40, y + 44]], 10);
+    line(c, Q.map(([x, b]) => [x, b + 10]), 116, 'rgba(50,14,40,.45)', 1, 'butt');
+    line(c, Q, 112, col, 1, 'butt');
+    line(c, Q.map(([x, b]) => [x, b - 46]), 10, lt(col, 0.35), 1, 'butt');
+    for (let q = 0; q < 3; q++) line(c, Q.map(([x, b]) => [x, b - 16 + q * 22 + Math.sin(x / 80 + q + j) * 5]), 3, dk(col, 0.22));
+    for (let i = -1; i < 7; i++) {
+      const x = 80 + i * 150 + j * 4;
+      disc(c, x, y + 10 + 4 * Math.sin(x / 200), 13, '#5a2a3c');
+      disc(c, x - 2, y + 7 + 4 * Math.sin(x / 200), 9, '#dfe6f0');
+    }
+    c.restore();
+  }
+}
+// The oven: water where there should be fire.
+function boarding(c, { t, k }) {
+  const f = k(0, 0, 2.6);
+  fill(c, '#c2412f');
+  pattern.bricks(c, '#cc4d38', { w: 150, h: 74, gap: 8, cols: ['#cc4d38', '#d65a40', '#b93c2d'], seed: 8 });
+  const lvl = mix(1250, 880, f);
+  // the clay oven
+  shapeOf(c, (g) => { g.moveTo(190, 900); g.bezierCurveTo(170, 560, 260, 330, 330, 300); g.lineTo(570, 300); g.bezierCurveTo(640, 330, 730, 560, 710, 900); g.closePath(); }, '#ffd29a');
+  shapeOf(c, (g) => { g.moveTo(500, 300); g.lineTo(570, 300); g.bezierCurveTo(640, 330, 730, 560, 710, 900); g.lineTo(560, 900); g.bezierCurveTo(600, 640, 560, 400, 500, 300); }, '#e89a6a');
+  oval(c, 450, 302, 124, 34, '#7a2432');
+  shapeOf(c, pDome(450, 880, 190, 230), '#7a2432');
+  // water pours over the rim and out of the mouth
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 6 - 0.5) * 2;
+    line(c, curve([[450 + a * 40, 300], [450 + a * 90, 220 - (1 - a * a) * 130 * f], [450 + a * 190, 330], [450 + a * 230, mix(330, 960, f)]], 10), 40 * f, i % 2 ? '#3fc4ee' : '#7fe2f8');
+  }
+  shapeOf(c, pDome(450, 890, 160, 190 * f + 1), '#3fc4ee');
+  pattern.waves(c, ['#1f9fd8', '#1880c4', '#1469ac', '#0f5594'], { h: 80, amp: 16, y0: lvl, t: t * 2 });
+  // two by two
+  const p = k(2, 0, 3.4);
+  for (let i = 0; i < 8; i++) {
+    const e = E.back(clamp(p * 8 - i));
+    if (e > 0) for (const s of [-1, 1]) oval(c, 60 + i * 112 + s * 0, 1062 + s * 20 - i * 3, 24 * e, 13 * e, '#fff3d0', -0.1);
+  }
+}
+// The ship from straight above, a seed in the middle of the turning storm.
+function deluge(c, { t, k }) {
+  const g = k(2, 0, 3);
+  fill(c, '#0c3158');
+  swirl(c, 450, 540, 1400, 14, ['#0f4a7c', '#1666a0', '#0c3a66', '#2284bc'], 1.5, t * 0.09);
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * TAU + t * 0.16;
+    const r = 230 + (i % 4) * 130;
+    line(c, Array.from({ length: 9 }, (_, j) => [450 + Math.cos(a + j * 0.06) * (r + j * 5), 540 + Math.sin(a + j * 0.06) * (r + j * 5)]), 11, i % 2 ? '#d8f6ff' : '#7fd4f0', 0.9);
+  }
+  disc(c, 450, 540, 190, '#2284bc');
+  disc(c, 450, 540, 160, '#1b75ae');
+  const e = k(3, 0, 2);
+  glow(c, 450, 540, 260, '#ffe2a0', 0.5 * e);
+  group(c, { x: 450, y: 540, r: 0.4 + Math.sin(t * 0.7) * 0.08 }, () => {
+    above.boat(c, 0, 0, 270, 130, 0, ['#8a3f3a', '#e08a48', '#b8623c']);
+    rr(c, -34, -70, 68, 140, 8, '#8a2f4a');
+    rr(c, -34, -70, 34, 140, 8, '#b8455a');
+  });
+  rain(c, t, { a: 0.4 + 0.6 * k(0), n: 90, y1: V.bot, col: '#e8f8ff', slant: 0.5 });
+}
+// The mountain cut open: the ship at rest on its top, and the water going down into the earth.
+function recede(c, { t, k }) {
+  const w = k(2, 0, 4);
+  fill(c, ['#ffc6a0', '#ffe8c4']);
+  bars(c, 160, 170, 0.9, '#fff6e6');
+  bars(c, 740, 260, 0.8, '#ffd9bd');
+  const lvl = mix(560, 940, w);
+  band(c, lvl, V.bot + 20, '#38b8c8');
+  for (let x = V.l; x < V.r; x += 90) oval(c, x + Math.sin(t) * 10, lvl + 12, 34, 6, '#a8f0ec');
+  mount(c, 450, 1300, 1150, 860, 'loaf', ['#c97850', '#b0603f', '#e09a6a']);
+  strata(c, [[1000, '#9a4a48', 10, 3], [1130, '#6f3048', 12, 5], [1290, '#48204a', 12, 6]]);
+  // channels that drink the water
+  for (const [x, s] of [[130, 1], [770, -1], [300, 1], [620, -1]]) {
+    line(c, curve([[x, 990], [x + s * 40, 1080], [x + s * 6, 1170], [x + s * 60, 1300]], 10), 34, '#38b8c8', w);
+    for (let i = 0; i < 4; i++) disc(c, x + s * 22, 1010 + ((t * 90 + i * 70) % 270), 8, rgba('#d8fffa', w));
+  }
+  ark(c, 450, 480, 0.62, { t });
+}
+// A lantern over black water, and the lantern again beneath it.
+function plea(c, { t, k }) {
+  const q = k(3, 0, 2.4);
+  fill(c, '#0a1030');
+  disc(c, 450, 330, 380, '#121b4c');
+  disc(c, 450, 330, 270, '#1a2766');
+  band(c, 640, V.bot + 20, '#060a22');
+  const lamp1 = (a, y, s) => group(c, { x: 450, y, sx: 1, s: 1, a }, () => {
+    c.scale(1, s);
+    line(c, [[0, -700], [0, -190]], 8, '#6a5a9a');
+    ring(c, 0, -190, 26, 9, '#e0a04a');
+    poly(c, [[-70, -110], [0, -170], [70, -110]], '#e0a04a');
+    rr(c, -62, -110, 124, 150, 14, '#ffcf6a');
+    rr(c, -40, -92, 80, 114, 10, '#fff2c0');
+    flame(c, 0, 10, 86, t, FIRE, { seed: 2 });
+    rr(c, -76, 36, 152, 24, 10, '#b8743a');
+    for (const x of [-52, 52]) line(c, [[x, -108], [x, 36]], 8, '#b8743a');
+  });
+  glow(c, 450, 420, 420, '#ffb84a', 0.45 + 0.1 * Math.sin(t * 1.4));
+  lamp1(1, 440, 1);
+  inside(c, (g) => g.rect(V.l - 20, 640, V.r - V.l + 40, 1200), () => {
+    lamp1(0.5, 840, -1);
+    for (let i = 0; i < 14; i++) rr(c, 450 - 210 + Math.sin(t * 1.2 + i) * 34 + (i % 3) * 30, 690 + i * 44, 240 + (i % 4) * 50, 12, 6, i % 2 ? '#060a22' : '#0d1436');
+  });
+  for (let i = 0; i < 6; i++) line(c, [[V.l, 660 + i * i * 14], [V.l + 180 + i * 40, 660 + i * i * 14]], 5, '#223070');
+  for (let i = 0; i < 6; i++) line(c, [[V.r, 690 + i * i * 14], [V.r - 170 - i * 36, 690 + i * i * 14]], 5, '#223070');
+  ripples(c, 450, 700, t, '#ffcf6a', { n: 4, r: 420, sq: 0.18, a: 0.3 + 0.6 * q, w: 6 });
+}
+// From inside the ship: the door stands open on a green land.
+function descend(c, { t, k }) {
+  const g = k(0, 0, 2);
+  fill(c, ['#6fd8f0', '#d8f8e0']);
+  bars(c, 330, 330, 0.7, '#ffffff');
+  bars(c, 590, 420, 0.6, '#ffffff');
+  mount(c, 560, 700, 420, 190, 'loaf', ['#6acb8a', '#49b07c', '#a4e4a0']);
+  mount(c, 310, 700, 380, 140, 'loaf', ['#86d88a', '#5cbf80', '#c0f0a4']);
+  band(c, 690, V.bot + 20, '#a4e06a');
+  band(c, 800, V.bot + 20, '#8bd25a');
+  [[250, 720, 'round', 0.7], [640, 730, 'cyp', 0.8], [330, 760, 'cyp', 0.7], [590, 790, 'round', 0.8]].forEach(([x, y, m, s]) => tree(c, m, x, y, s * g, LEAF.green, t));
+  const p = k(3, 0, 3);
+  for (let i = 0; i < 5; i++) {
+    const a = (i - 2) * 0.42;
+    steps(c, [[450, 960], [450 + Math.sin(a) * 150, 830], [450 + Math.sin(a) * 260, 720]], p, { n: 14, s0: 1.4, s1: 0.4, col: '#3f7a3a', a: 0.7 });
+  }
+  frame(c, pRect(190, 200, 520, 780, 26), '#6b2f3a', { rim: '#c9743f', w: 34 });
+  for (let i = 0; i < 9; i++) for (const s of [0, 1]) {
+    const x0 = s ? 728 : V.l - 20;
+    rr(c, x0, V.top + 40 + i * 190, s ? V.r - 728 + 20 : 172 - V.l + 20, 12, 5, '#8a4146');
+  }
+  for (let i = 0; i < 4; i++) line(c, [[V.l, V.top + 40 + i * 60 - 20], [V.r, V.top + 40 + i * 60 - 20]], 8, '#8a4146');
+  poly(c, [[190, 980], [710, 980], [900, V.bot + 20], [0, V.bot + 20]], '#d98a4a');
+  for (let i = 1; i < 7; i++) line(c, [[190 + i * 74, 980], [i * 128, V.bot + 20]], 7, '#b0633c');
+}
 export default {
   'nuh-call': nuhCall,
   'openly-secretly': openly,

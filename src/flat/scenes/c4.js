@@ -1,76 +1,10 @@
 // Chapter 4: ʿAd and Hud. Sand, lofty pillars, and the wind.
-import { band, clamp, cloud, clouds, cmix, disc, dune, dust, E, glow, group, hill, LEAF, lg, line, lmix, mesa, mix, motes, oval, poly, rain, rgba, ring, rnd, rr, sky, stars, TAU, tiles, tree, V, vg, wind } from '../kit.js';
-import { arch, banner, brazier, cliff, colonnade, column, jar, lantern, log, MAT, moon, P, pmany, pmix, shade, steps, sunDisc, tent, tower, town, ziggurat } from '../things.js';
-import { back, bloom, cracks, curve, front, grove, reeds, tuft } from '../lands.js';
-import { falls } from '../worlds.js';
-
-/** Iram: rows of columns above its walls. */
-const iram = (c, t, y, { s = 1, k = 1, p = P.sand, seed = 3, lit = 0, wind: w = 0, hang = 1 } = {}) => {
-  const M = shade('lime', p, 0.4);
-  tiles(1100).forEach((o) => {
-    for (let i = 0; i < 11; i++) {
-      const h = (300 + 210 * rnd(seed + i)) * s;
-      column(c, o + 450 + (i - 5) * 94 * s, y - 30 * s, (30 + 8 * (i % 3)) * s, h, M, { top: clamp(k * 1.8 - Math.abs(i - 5) * 0.13) });
-    }
-    if (hang) for (let i = 0; i < 5; i++) {
-      const x = o + 450 + (i * 2 - 4.4) * 94 * s;
-      const l = 120 * s;
-      poly(c, [[x, y - 250 * s], [x + 50 * s, y - 250 * s], [x + (46 + w * 90) * s, y - 250 * s + l * (1 - w * 0.5) + 6 * Math.sin(t * (2 + w * 9) + i)], [x + (24 + w * 90) * s, y - 250 * s + l * (1.2 - w * 0.6)], [x + (4 + w * 90) * s, y - 250 * s + l * (1 - w * 0.5)]], ['#e8506a', '#7a4fc8', '#2f9fb0'][i % 3]);
-    }
-  });
-  town(c, { y, style: 'stone', seed: seed + 57, s: 0.95 * s, p, lit });
-};
-const dunesAt = (c, t, p, { move = 0, y = 760, sun = [230, 300, 62], seed = 2, sky2 = 1 } = {}) => {
-  if (sky2) { sky(c, p.sky, V.top, y); if (p.star > 0.05) stars(c, t, { a: p.star, y1: y - 100 }); if (sun) sunDisc(c, sun[0], sun[1], sun[2], p.sun, sun[3] ?? 1); clouds(c, t, p.cloud, { n: 2, y0: 200, y1: 330, s: 0.7 }); }
-  dune(c, { y, amp: 44, seed, lit: p.far[0], dark: p.far[1], rim: p.rim, dx: move * 60, step: 380 });
-};
-
-function dunes(c, { t, k }) {
-  const near = k(1, 0, 7, E.io) * 0.55 + k(2, 0, 7, E.io) * 0.45;
-  const p = pmix('dawn', 'sand', k(0, 0, 6) * 0.5 + k(1, 0, 6) * 0.5);
-  dunesAt(c, t, p, { move: t * 0.3 });
-  const rise = k(1, 1, 6, E.io);
-  group(c, { x: 450, y: 800, s: mix(0.42, 0.98, near), oy: 0 }, (g) => { g.translate(-450, -800); g.translate(0, (1 - rise) * 420); iram(g, t, 830, { p }); });
-  dune(c, { y: 860 + near * 30, amp: 62, seed: 5, lit: p.mid[0], dark: p.mid[1], rim: p.rim, dx: t * 6 + near * 160, step: 460 });
-  dune(c, { y: 990 + near * 60, amp: 86, seed: 8, lit: p.near[0], dark: p.near[1], rim: p.rim, dx: t * 11 + near * 380, step: 640 });
-  dust(c, t, { a: 0.6, y0: 740, y1: 1050 });
-}
-
-// A tower on every height, a palace, and spears beyond the crest
-function might(c, { t, k }) {
-  const T2 = k(1, 0.2, 5, E.lin);
-  const pal = k(2, 0.2, 5, E.io);
-  const army = k(3, 0, 5, E.io);
-  const p = pmix('sand', 'gold', k(3, 0, 5));
-  dunesAt(c, t, p, { y: 640, sun: [680, 300, 60], seed: 4 });
-  const L = [[90, 640, 0.6], [260, 610, 0.5], [440, 630, 0.56], [620, 606, 0.5], [800, 640, 0.62], [170, 720, 0.8], [720, 724, 0.85]];
-  hill(c, { y: 690, amp: 36, seed: 3, top: p.mid[0], bot: p.mid[1], rim: p.rim });
-  L.forEach(([x, y, s], i) => tower(c, x, y + 60, 74 * s, 300 * s, shade('red', p, 0.3), E.back(clamp(T2 * 4 - i * 0.42))) || oval(c, x, y + 64, 74 * s, 16 * s, p.mid[0]));
-  // the palace
-  group(c, { y: (1 - pal) * 260, a: clamp(pal * 2) }, (g) => {
-    rr(g, 200, 640, 500, 260, 6, vg(g, 640, 900, ['#ffe6c0', '#d98a7a']));
-    ziggurat(g, 450, 660, 420, 170, shade('lime', p, 0.2), { n: 3 });
-    colonnade(g, [230, 310, 390, 510, 590, 670], 892, 38, 200, shade('lime', p, 0.15), { beam: 1 });
-    arch(g, 450, 892, 86, 150, '#5a2048');
-  });
-  const y = 900;
-  dune(c, { y, amp: 40, seed: 12, lit: p.near[0], dark: p.near[1], rim: p.rim, step: 700 });
-  if (army > 0) {
-    c.save();
-    c.beginPath();
-    c.rect(V.l - 20, 0, V.r - V.l + 40, 1010);
-    c.clip();
-    for (let r = 0; r < 3; r++) for (let i = -3; i < 34; i++) {
-      const x = V.l + ((((i * 46 + r * 17 + t * 34) % (V.r - V.l + 160)) + V.r - V.l + 160) % (V.r - V.l + 160)) - 80;
-      banner(c, x, 1030 + r * 12 + (1 - army) * 200 + 5 * Math.abs(Math.sin(t * 5 + i)), 130 + 34 * rnd(i + r), i % 5 === 0 ? ['#e8506a', '#7a4fc8', '#ffb03a'][r] : null, t);
-    }
-    c.restore();
-    dust(c, t, { a: army, n: 70, y0: 900, y1: 1040, v: 240, r: 9 });
-  }
-  dune(c, { y: 1020, amp: 30, seed: 15, lit: cmix(p.near[0], p.near[1], 0.4), dark: '#3a1448', rim: p.rim, step: 800 });
-}
-
 // A long avenue; every track runs one way but one
+import { band, clamp, clouds, cmix, disc, dk, dune, E, glow, group, lg, line, mix, oval, poly, rgba, ring, rnd, rr, sky, stars, TAU, V, vg } from '../kit.js';
+import { arch, brazier, colonnade, column, house, idol, jar, MAT, P, pmix, shade, sunDisc } from '../things.js';
+import { curve, front } from '../lands.js';
+import { bars, cracked, drop, fill, inside, iso, isoBox, isoHouse, isoLand, leafShape, pattern } from '../views.js';
+
 function brother(c, { t, k }) {
   const go = k(1, 0, 8, E.io);
   const top = k(2, 0, 5, E.io);
@@ -99,7 +33,6 @@ function brother(c, { t, k }) {
   for (let i = 0; i < 46; i++) { const z = 0.8 + rnd(i) * 3; const q = U(z); const x = 450 + (rnd(i + 0.4) - 0.5) * 460 * q.s; if (Math.abs(x - 450) > 40 * q.s) for (const d of [-1, 1]) oval(c, x + d * 9 * q.s, q.y + d * 7 * q.s, 6 * q.s, 13 * q.s, rgba('#8a3f68', 0.4)); }
   for (let i = 0; i < 15 * Math.max(go, top); i++) { const z = 0.85 * 1.13 ** i; const q = U(z); oval(c, 450 + (i % 2 ? 12 : -12) * q.s, q.y, 8 * q.s, 16 * q.s, '#ffffff'); glow(c, 450, q.y, 50 * q.s, '#fff0b0', 0.7); }
 }
-
 // The terrace at sunset, then how small it is under what was made above it
 function strength(c, { t, k }) {
   const out = k(2, 0, 7, E.io);
@@ -134,193 +67,165 @@ function strength(c, { t, k }) {
   });
   if (s >= 0.4) front(c, t, p, { y: 1010 + out * 300, amp: 6, seed: 3, kind: 'flat' });
 }
-
-// The rain stops; the sky stays empty
+/** One pillar, as tall as the picture or taller. */
+const shaftOf = (c, x, w, top, y, [a, b, d]) => {
+  rr(c, x - w / 2, top, w, y - top, 6, a);
+  rr(c, x + w * 0.12, top, w * 0.38, y - top, 6, b);
+  for (const q of [-0.3, -0.12, 0.06]) rr(c, x + w * q, top, w * 0.05, y - top, 4, d);
+  rr(c, x - w * 0.68, top - 6, w * 1.36, w * 0.24, 8, a);
+  rr(c, x - w * 0.6, top + w * 0.18, w * 1.2, w * 0.12, 6, b);
+  rr(c, x - w * 0.7, y - w * 0.22, w * 1.4, w * 0.26, 8, a);
+};
+// Pillars so tall that no picture holds them, on dunes the color of apricots.
+function dunes(c, { t, k }) {
+  fill(c, ['#1748c8', '#3f86f0']);
+  disc(c, 640, 210, 90, '#ffe27a');
+  const r = k(1, 0, 3);
+  [[-90, 900, 0.5, '#ffcf8a'], [140, 900, 0.5, '#ffcf8a']].forEach(() => 0);
+  dune(c, { y: 760, amp: 60, seed: 2, lit: '#ffd9a0', dark: '#f5a968', rim: '#fff0cc', h: 500, dx: t * 4 });
+  [[330, 60, 260], [560, 60, 330], [780, 60, 200], [-160, 60, 240], [1060, 60, 260]].forEach(([x, w, y], i) => shaftOf(c, x, w, mix(800, y, r), 850, ['#fff3da', '#e8c9b0', '#dcb8a0']));
+  dune(c, { y: 900, amp: 56, seed: 5, lit: '#ffb868', dark: '#e07f4a', rim: '#ffe2a8', h: 500, dx: t * 8 });
+  [[120, 150], [690, 170], [-480, 150], [1330, 160]].forEach(([x, w]) => shaftOf(c, x, w, mix(1200, V.top - 80, r), 1130, ['#fffaf0', '#f0cdb4', '#e4bca4']));
+  dune(c, { y: 1110, amp: 60, seed: 9, lit: '#f08a4a', dark: '#b84f42', rim: '#ffc888', h: 500, dx: t * 12 });
+}
+// The whole city from one corner, stacked on its square of rock.
+function might(c, { t, k }) {
+  fill(c, '#26b8b0');
+  pattern.dots(c, '#3cc6bc', 100, 26);
+  const P = iso(450, 330 + Math.sin(t * 0.7) * 6, 62);
+  isoLand(c, P, 7.2, ['#ffd98a', '#e8884e', '#b85a4a', '#7a3448'], { seed: 7, root: 0.8 });
+  const W = ['#fff6e4', '#f0cbb0', '#c98a8a'];
+  const R = ['#ff7a5c', '#d64a4a', '#a02f4c'];
+  const B = [];
+  for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) B.push([0.4 + x * 1.35, 0.4 + y * 1.35, 0.6 + 2.2 * rnd(x * 5 + y + 2), (x + y) % 3 === 0 ? R : W, x * 5 + y]);
+  B.sort((a, b) => a[0] + a[1] - b[0] - b[1]).forEach(([x, y, h, C, i]) => {
+    const pal = i === 12;
+    const e = pal ? k(2, 0, 2) * 0.7 + 0.3 : k(0, 0.1 + rnd(i) * 1.4, 1.4, E.back);
+    const m = i % 4 === 1 ? k(1, rnd(i) * 1.2, 1.2, E.back) : 0;
+    isoHouse(c, P, x, y, 1, 1, (pal ? 3.6 : h) * e, pal ? ['#ffe08a', '#f0a24a', '#c9683f'] : C, { roof: pal ? 'dome' : 'flat', win: 1, lit: k(3) > 0.5 ? '#ff4a3c' : '#ffd873' });
+    if (m > 0.02) isoBox(c, P, x + 0.35, y + 0.35, h * e, 0.3, 0.3, 1.6 * m, ['#ffe9a0', '#ffc94a', '#e08a3a']);
+  });
+  const s = k(3, 0, 1.2);
+  if (s > 0) for (let i = 0; i < 9; i++) { const [x, y] = P(7.4, 0.4 + i * 0.8, 0); line(c, [[x, y + 30], [x, y - 90 * s]], 7, '#7a1f3a'); poly(c, [[x - 12, y - 90 * s], [x, y - 128 * s], [x + 12, y - 90 * s]], '#ffffff'); }
+}
+// Ground cracked like old pottery, from straight above. A few drops, a few shoots; then the drops stop.
 function drought(c, { t, k }) {
-  const dry = 0.86 * (1 - k(4, 1, 9, E.io) * 0.7);
-  const offer = k(4, 0.6, 7, E.io);
-  const p = pmix('green', 'sand', clamp(dry * 1.3));
-  back(c, t, p, { seed: 43, y: 700, peaks: 0.5, pk: 'mesa', cl: dry < 0.9 ? 2 : 0, sun: [450, 290 - dry * 30, 54 + dry * 26] });
-  glow(c, 450, 270, 620, '#ffe0a0', dry * 0.6);
-  iram(c, t, 760, { s: 0.5, p, hang: 0 });
-  hill(c, { y: 790, amp: 18, seed: 6, top: p.near[0], bot: p.near[1], rim: p.rim });
-  // a low river, and what they were promised if they turned back
-  const w = 1 - dry * 0.97;
-  poly(c, [[430, 795], [500, 795], [1130, V.bot + 20], [-280, V.bot + 20]], vg(c, 795, 1230, ['#c98a6a', '#6a2f5a']));
-  if (w > 0.04) poly(c, [[465 - 30 * w, 797], [465 + 32 * w, 797], [430 + 640 * w, V.bot + 20], [430 - 640 * w, V.bot + 20]], vg(c, 797, 1230, ['#d6fff6', '#4fc0d8', '#2a7ab8']));
-  cracks(c, 440, 1010, 420, dry, '#5a1f48', 5, 0.4);
-  cracks(c, 470, 880, 200, clamp(dry * 1.4 - 0.2), '#5a1f48', 9, 0.3);
-  const C = lmix(LEAF.green, LEAF.dry, dry);
-  [['palm', 120, 860, 0.7], ['palm', 230, 950, 0.95], ['palm', 800, 880, 0.75], ['wide', 700, 950, 0.6]].forEach(([kd, x, y, s]) => tree(c, dry > 0.9 && kd === 'wide' ? 'bare' : kd, x, y, s, C, t));
-  for (const [x, y, r] of [[330, 1000, 1.3], [610, 1024, 0.1]]) if (r) jar(c, x, y, 0.7);
-  // what they are offered, if they turn back: showers on the far hills
-  if (offer > 0) { for (const [x, y] of [[180, 420], [330, 380], [700, 400], [840, 440]]) cloud(c, x, y - 40 * (1 - offer), 0.9, '#ffffff', '#9fc0e8', '#ffffff', x, offer); rain(c, t, { a: offer * 0.75, n: 70, y0: 430, y1: 760, slant: 0.1, v: 700 }); for (let i = 0; i < 16; i++) tuft(c, t, V.l + ((i + 0.5) * (V.r - V.l)) / 16, 806 + (i % 3) * 10, 0.6 * E.back(clamp(offer * 2 - rnd(i))), i % 2 ? '#8fe07a' : '#3fae78', 4); }
+  const g = k(2, 0, 2.4);
+  const dry = k(3, 0, 2.4);
+  fill(c, '#6a2f2a');
+  cracked(c, 190, ['#e8a65a', '#dd954c', '#f0b56a', '#d58a48'], { gap: 9, seed: 4 });
+  for (let i = 0; i < 26; i++) {
+    const x = V.l + rnd(i * 3 + 1) * (V.r - V.l);
+    const y = rnd(i * 5 + 2) * 1100;
+    const w = k(1, rnd(i) * 1.6, 0.9, E.back);
+    const q = (t * 0.7 + rnd(i)) % 1;
+    disc(c, x, y, 34 * w * (1 - dry * 0.9), 'rgba(110,40,50,.5)');
+    ring(c, x, y, 60 * q * w, 6, '#7fe2f8', (1 - q) * w * (1 - dry));
+    disc(c, x, y, 13 * w * (1 - dry), '#3fc4ee');
+    if (i % 3 === 0) for (const a of [-2.2, -1.57, -0.9]) leafShape(c, x + 40, y + 20, 56 * g * (1 - dry * 0.55), 15 * g, a, cmix('#4fc46a', '#c98a4a', dry), cmix('#1f8a4a', '#8a4a34', dry));
+  }
 }
-
-// Scorn goes round like a storm of sand; the ground in the middle stays still
+// A hundred tangled ways, and one straight line through all of them.
 function warning(c, { t, k }) {
-  const spin = k(0, 0, 6) * 0.4 + k(1, 0, 4) * 0.6;
-  const calm = k(2, 0, 4, E.io);
-  const leave = k(3, 0, 3, E.io);
-  const p = pmix('gold', 'dusk', k(0, 0, 8) * 0.4 + calm * 0.4);
-  if (leave < 1) {
-    back(c, t, p, { seed: 44, y: 700, peaks: 0, cl: 2, sun: [200, 330, 54] });
-    iram(c, t, 770, { s: 0.72, p, wind: spin * 0.4 });
-    band(c, 764, V.bot + 20, vg(c, 764, 1250, [p.near[0], p.near[1]]));
-    oval(c, 450, 930, 240, 58, rgba('#ffe6b8', 0.3 + 0.4 * calm));
-    oval(c, 450, 930, 180, 42, rgba('#fff2d0', 0.4 + 0.4 * calm));
-    glow(c, 450, 920, 280, '#fff0c0', 0.25 + 0.45 * calm, 0.4);
-    for (let i = 0; i < 90; i++) {
-      const a = t * (1.1 + 0.6 * rnd(i)) + rnd(i + 0.3) * TAU;
-      const lift = rnd(i + 0.6);
-      const R = 290 + lift * 170;
-      const x = 450 + Math.cos(a) * R;
-      const y = 930 - lift * 420 + Math.sin(a) * R * 0.24;
-      c.save();
-      c.globalAlpha = spin * (0.35 + 0.5 * rnd(i + 0.9)) * (1 - leave);
-      c.lineWidth = 5 + 12 * rnd(i + 2);
-      c.lineCap = 'round';
-      c.strokeStyle = ['#ff9a6a', '#d8486a', '#ffcf8a'][i % 3];
-      c.beginPath();
-      c.ellipse(450, 930 - lift * 420, R, R * 0.24, 0, a - 0.34, a);
-      c.stroke();
-      c.restore();
-      if (!i) disc(c, x, y, 1, '#ffffff');
-    }
+  fill(c, '#e83e6f');
+  const C = ['#c92e66', '#ff6d8f', '#a01f5a'];
+  for (let i = 0; i < 9; i++) {
+    const x = V.l + ((i + 0.5) / 9) * (V.r - V.l);
+    const L = [];
+    for (let j = 0; j <= 9; j++) L.push([x + Math.sin(j * 1.9 + i * 2.4) * (150 + 60 * (i % 3)), V.top - 40 + j * 240]);
+    line(c, curve(L, 14), 46, C[i % 3]);
   }
-  if (leave > 0) group(c, { a: E.soft(leave) }, (g) => {
-    const q = P.night;
-    dunesAt(g, t, q, { y: 700, sun: null, seed: 9 });
-    moon(g, 230, 260, 52, 0.6);
-    iram(g, t, 730, { s: 0.34, p: q, lit: 1, hang: 0 });
-    dune(g, { y: 780, amp: 40, seed: 4, lit: q.mid[0], dark: q.mid[1], rim: q.rim });
-    dune(g, { y: 930, amp: 60, seed: 7, lit: q.near[0], dark: q.near[1], rim: q.rim, step: 620 });
-    const W = curve([[470, 760], [560, 820], [430, 880], [560, 960], [820, 1080], [980, 1160]]);
-    const go = k(3, 1.6, 11, E.lin);
-    for (const d of [0, 1, 2]) steps(g, W.map(([x, y], i) => [x + d * 26 * (0.4 + i / W.length), y + d * 8]), clamp(go * 1.2 - d * 0.1), { n: 34, s0: 0.35, s1: 1.2, col: '#c9d4ff', a: 0.8 });
-    const i = Math.min(W.length - 1, Math.floor(go * (W.length - 1)));
-    lantern(g, W[i][0], W[i][1] - 30, mix(0.35, 1.1, go), t, 1, 0);
-  });
+  for (const [x, y] of [[170, 260], [740, 330], [230, 800], [700, 900]]) idol(c, x, y + 90, 90, 170, MAT.dark);
+  const s = k(2, 0, 2.6);
+  if (s > 0) {
+    const e = [mix(V.l - 60, V.r + 60, s), mix(1240, -80, s)];
+    line(c, [[V.l - 60, 1240], e], 96, 'rgba(90,10,60,.35)');
+    line(c, [[V.l - 60, 1230], [e[0], e[1] - 10]], 82, '#fffaf0');
+    line(c, [[V.l - 60, 1230], [e[0], e[1] - 10]], 8, '#ffd23f');
+  }
 }
-
-// A dark cloud over the valleys
+// A cloud like a wall of slate scales sinks over the last strip of yellow sky.
 function cloudScene(c, { t, k }) {
-  const come = k(0, 0.4, 7, E.io) * 0.35 + k(1, 0, 7, E.io) * 0.25 + k(2, 0, 6) * 0.15 + k(3, 0, 6) * 0.1 + k(4, 0, 9) * 0.15;
-  const gust = k(3, 0, 2, E.io);
-  const p = pmix('sand', 'storm', clamp(come * 1.05 - 0.1));
-  sky(c, p.sky, V.top, 760);
-  sunDisc(c, 210, 270, 52, p.sun, 1 - come * 1.2);
-  // the bank of cloud, row on row
-  for (let r = 4; r >= 0; r--) for (let i = 0; i < 8; i++) {
-    const q = clamp(come * 1.7 - r * 0.16);
-    const x = V.r + 260 - q * (V.r - V.l + 420) * (1 - i / 9) + Math.sin(t * 0.5 + i) * 14;
-    if (q > 0) cloud(c, x, 640 - r * 116 + (i % 2) * 40 - q * 20, 1.5 + r * 0.16, '#5f5a8c', '#231f4a', '#9a94c4', r * 5 + i, clamp(q * 3), i % 2 ? 1 : -1);
+  const d = k(0, 0, 3) * 0.7 + 0.3 * k(4, 0, 3);
+  fill(c, '#ffc83a');
+  const y = mix(120, 770, d);
+  for (let i = 0; i < 9; i++) {
+    const x = V.l + ((i + 0.5) / 9) * (V.r - V.l);
+    const h = [130, 190, 150, 210, 120, 180, 140, 200, 150][i];
+    house(c, x, 960, 92, h, MAT.red, { roof: i % 3 ? 'flat' : 'cren', win: 2, seed: i });
   }
-  iram(c, t, 860, { s: 0.86, p, wind: gust * 0.8 });
-  band(c, 854, V.bot + 20, vg(c, 854, 1250, [p.near[0], p.near[1]]));
-  // bowls and jars set out for a rain that is not in it
-  const out = k(1, 0.6, 3, E.back);
-  [[90, 960, 0.9], [230, 990, 1], [380, 970, 0.8], [560, 990, 1], [700, 966, 0.8], [830, 990, 1]].forEach(([x, y, s], i) => { const q = clamp(out * 1.5 - i * 0.08); if (q > 0) group(c, { x, y, s: q, r: gust * (i % 2 ? 0.5 : -0.3) }, (g) => jar(g, 0, 0, s, [['#5fb8c8', '#2a5a94'], ['#ff9a7a', '#a8406a']][i % 2])); });
-  wind(c, t, { a: gust, n: 20, y0: 460, y1: 1020, col: '#d8d0f0', v: -900 });
-  dust(c, t, { a: gust, n: 60, y0: 800, y1: 1040, v: -420, col: '#d8c0d0' });
+  band(c, 950, V.bot + 20, '#c2502f');
+  for (let i = 0; i < 6; i++) jar(c, 90 + i * 145, 1090 + (i % 2) * 40, 1.25 * k(1, 0.2 + i * 0.15, 0.7, E.back), i % 2 ? ['#ffe08a', '#d98a3a'] : ['#7fe0e0', '#2f8aa8']);
+  inside(c, (g) => { g.rect(V.l - 20, V.top - 20, V.r - V.l + 40, y - V.top); for (let x = V.l - 60; x < V.r + 90; x += 90) { g.moveTo(x + 45, y); g.arc(x, y + 14, 45, 0, TAU); } }, () => pattern.scales(c, ['#2c3654', '#3b4870', '#4d5c8a', '#61719f'], 128, V.top - 40 + ((t * 5) % 54), y + 80, t * 14));
 }
-
-// Seven nights and eight days
+// Seven nights and eight days as stripes, and one wind that blows through them all.
 function windScene(c, { t, k }) {
-  const blow = k(0, 0, 3, E.io);
-  const dark = k(1, 0.5, 6, E.lin);
-  const run = k(2, 0.4, 13, E.lin) * 0.94 + k(3, 0, 3) * 0.06;
-  const fall = k(2, 1, 13, E.lin);
-  const ph = run * 15;
-  const p = pmix('ash', 'storm', run > 0 && run < 1 ? 0.35 + 0.5 * (0.5 - 0.5 * Math.cos(ph * Math.PI)) : 0.45);
-  sky(c, p.sky, V.top, 900);
-  clouds(c, t * 30, p.cloud, { n: 7, y0: 120, y1: 420, s: 1.4, seed: 6 });
-  group(c, { x: 450, y: 900, r: 0 }, (g) => {
-    g.translate(-450, -900);
-    const M = shade('lime', p, 0.4);
-    tiles(1000).forEach((o) => { for (let i = 0; i < 9; i++) { const f = E.in(clamp(fall * 3.2 - rnd(i + 2) * 2.2)); group(g, { x: o + 60 + i * 98, y: 880, r: f * 1.5 }, (q) => column(q, 0, 0, 40, 360 + 160 * rnd(i), M, { broken: f > 0 })); } });
-    town(g, { y: 900 + fall * 90, style: 'stone', seed: 60, s: 0.9, p, lit: 1 - dark });
-  });
-  // walls of sand
-  for (let r = 0; r < 4; r++) {
-    const y = mix(1250, [560, 690, 820, 940][r], blow) + 14 * Math.sin(t * 2 + r);
-    hill(c, { y: y + fall * -20, amp: 60, seed: r * 3 + 1, f: 1.6, top: rgba(['#e8c0a0', '#d9a088', '#b87a78', '#7a4a68'][r], 0.62 + r * 0.1), bot: rgba(['#b88a88', '#9a6878', '#6a3f66', '#3a1f4a'][r], 0.7 + r * 0.08), rim: null, dx: -t * (260 + r * 120), h: 500 });
+  const n = 15;
+  const w = (V.r - V.l) / n;
+  for (let i = 0; i < n; i++) {
+    const on = k(2, i * 0.22, 0.6) * 0.75 + 0.25;
+    band(c, 0, 0, '#000');
+    c.fillStyle = cmix('#7b8fa8', i % 2 ? '#1d2a6b' : '#ffd257', on);
+    c.fillRect(V.l + i * w, V.top - 20, w + 1, V.bot - V.top + 40);
+    if (i % 2) disc(c, V.l + (i + 0.5) * w, 90, w * 0.26 * on, '#dfe6ff');
+    else disc(c, V.l + (i + 0.5) * w, 90, w * 0.32 * on, '#ff8f3a');
   }
-  wind(c, t, { a: blow, n: 34, y0: 180, y1: 1020, col: '#fff0e0', v: 1300, w: 6 });
-  dust(c, t, { a: blow, n: 90, y0: 300, y1: 1040, v: 1100, col: '#ffe6cc', r: 6 });
-  // the count: eight days and seven nights
-  const show = k(2, 0, 1.4);
-  for (let i = 0; i < 15; i++) {
-    const a = Math.PI * (1.08 + (0.84 * i) / 14);
-    const x = 450 + Math.cos(a) * 400;
-    const y = 560 + Math.sin(a) * 400;
-    const on = clamp(ph - i + 0.4);
-    c.save();
-    c.globalAlpha = show * mix(0.35, 1, on);
-    if (i % 2) moon(c, x, y, 21, 0.6, 1); else { if (on > 0) glow(c, x, y, 70, '#ffd98a', on); disc(c, x, y, 22, on > 0.5 ? '#ffe38f' : '#d8c8d8'); disc(c, x, y, 14, on > 0.5 ? '#fff6d0' : '#eadfe8'); }
-    c.restore();
+  const b = k(1, 0, 2);
+  for (let i = 0; i < 9; i++) {
+    const x = ((i * 157 + t * 260) % (V.r - V.l + 400)) + V.l - 200;
+    const y = 250 + ((i * 211) % 720);
+    group(c, { x, y, r: t * (0.8 + rnd(i)) + i, a: b }, () => { rr(c, -80, -24, 160, 48, 8, '#fff4e0'); rr(c, -80, 4, 160, 20, 8, '#e0b8a8'); rr(c, -92, -32, 22, 64, 6, '#fff4e0'); });
+  }
+  for (let j = 0; j < 10; j++) {
+    const y = 190 + j * 92;
+    const P = [];
+    for (let i = 0; i <= 26; i++) { const x = V.l - 60 + ((V.r - V.l + 120) * i) / 26; P.push([x, y + Math.sin(x / 130 + j * 1.3 - t * 3) * 36 + Math.sin(x / 57 - t * 4) * 9]); }
+    line(c, P, 34 - (j % 3) * 9, ['#ffffff', '#bfe9ef', '#e3f6f4'][j % 3], 0.35 + 0.55 * k(0, j * 0.1));
   }
 }
-
-// What was left
+// Hollow trunks from straight above, thrown down every way like spilled reeds.
 function trunks(c, { t, k }) {
-  const day = k(0, 0, 8);
-  const pan = k(1, 0, 8, E.io) * 0.5 + k(2, 0, 10, E.io) * 0.5;
-  const p = pmix('ash', 'dawn', day * 0.8);
-  sky(c, p.sky, V.top, 700);
-  sunDisc(c, 660, 560 - day * 90, 60, p.sun);
-  clouds(c, t, p.cloud, { n: 2, y0: 220, y1: 380, s: 0.7 });
-  dune(c, { y: 700, amp: 34, seed: 5, lit: p.far[0], dark: p.far[1], rim: p.rim, dx: pan * 40 });
-  const M = shade('lime', p, 0.3);
-  tiles().forEach((o) => [[140, 760, 26, 60], [330, 744, 22, 44], [560, 750, 26, 86], [800, 766, 30, 50]].forEach(([x, y, w, h]) => column(c, o + x - pan * 40, y, w, h, M, { broken: 1 })));
-  dune(c, { y: 790, amp: 40, seed: 8, lit: p.mid[0], dark: p.mid[1], rim: p.rim, dx: pan * 90, step: 520 });
-  [[250, 850, 40, 130], [660, 862, 46, 100]].forEach(([x, y, w, h]) => column(c, x - pan * 60, y, w, h, M, { broken: 1 }));
-  dune(c, { y: 880, amp: 22, seed: 3, lit: p.near[0], dark: p.near[1], rim: p.rim, dx: pan * 140, step: 700 });
-  const C = [cmix('#e0a06a', p.near[0], 0.2), cmix('#6a3050', p.near[1], 0.2)];
-  tiles().forEach((o) => [[170, 930, 270, 27, -0.05], [520, 960, 320, 31, 0.07], [800, 925, 230, 24, -0.1], [330, 1024, 300, 33, 0.03], [700, 1050, 280, 34, -0.04]].forEach(([x, y, L, r, a]) => { oval(c, o + x - pan * 70, y + r, L * 0.56, 14, rgba(p.near[1], 0.5)); log(c, o + x - pan * 70, y, L, r, a, C); }));
-  wind(c, t, { a: 0.25, n: 6, y0: 760, y1: 980, col: p.rim, v: 160 });
-}
-
-// A green valley the storm never touched
-function saved(c, { t, k }) {
-  const near = k(1, 0, 8, E.io);
-  const pass = k(3, 0, 7, E.lin);
-  const red = k(4, 0, 5, E.io);
-  if (red < 1) {
-    const p = pass > 0 ? pmany([['green', 0], ['gold', 0.3], ['night', 0.55], ['dawn', 0.8], ['green', 1]], pass) : P.green;
-    sky(c, p.sky, V.top, 700);
-    stars(c, t, { a: p.star, y1: 600 });
-    sunDisc(c, 450, 300, 52, p.sun, 1 - p.star);
-    clouds(c, t + pass * 60, p.cloud, { n: 3, y0: 160, y1: 280, s: 0.7 });
-    const M = shade('red', p, 0.35);
-    cliff(c, 270, 640, 520, 900, { ...M, a: cmix(M.a, p.far[0], 0.5), b: cmix(M.b, p.far[1], 0.5) }, 4);
-    falls(c, 455, 560, 34, 310, t);
-    cliff(c, V.l - 40, 290, 330, 1000, M, 2);
-    cliff(c, 620, V.r + 40, 380, 1000, M, 8);
-    const g = front(c, t, p, { y: 870, amp: 20, seed: 5 });
-    grove(c, t, g, p.leaf, [['palm', 80, 0.9], ['round', 190, 0.6], ['palm', 700, 0.76], ['wide', 830, 0.8]]);
-    // the spring
-    const s = 1 + near * 0.12;
-    oval(c, 450, 990, 290 * s, 74 * s, p.rim);
-    oval(c, 450, 992, 276 * s, 66 * s, lg(c, 0, 930, 0, 1060, p.water));
-    for (let i = 0; i < 4; i++) { const q = (t * 0.2 + i / 4) % 1; ring(c, 450, 988, 40 + 200 * q, 5 * (1 - q) + 1, '#ffffff', 1 - q, 0.24); }
-    for (const x of [170, 730]) reeds(c, t, x, 1010, 0.6);
-    tent(c, 175, 905, 0.7 * near, { lit: 0.4 });
-    tent(c, 735, 915, 0.78 * near, { col: ['#3f8a9a', '#1f4a78', '#9fe0d8'], lit: 0.4 });
-    bloom(c, t, () => 1010, { n: 16, d: 70, s: 0.5, seed: 6 });
-    motes(c, t, { n: 24, a: 0.8, y0: 400, y1: 1000 });
-  }
-  if (red > 0) group(c, { a: E.soft(red) }, (g) => {
-    const p = P.dawn;
-    sky(g, p.sky, V.top, 800);
-    sunDisc(g, 450, 620 - 60 * k(4, 2, 8), 64, p.sun);
-    clouds(g, t, p.cloud, { n: 3, y0: 200, y1: 340, s: 0.8 });
-    mesa(g, 450, 850, 420, 190, { lit: '#e88a7a', dark: '#a04a7a', rim: '#ffd8b0' });
-    cliff(g, V.l - 40, 300, 330, 1000, MAT.red, 3);
-    cliff(g, 610, V.r + 40, 290, 1000, MAT.red, 6);
-    front(g, t, P.sand, { y: 880, amp: 18, seed: 2, kind: 'dune' });
-    steps(g, curve([[480, 1230], [380, 1100], [480, 980], [450, 890]]), k(4, 2, 8, E.lin), { n: 18, s0: 1.3, s1: 0.35 });
+  fill(c, '#f7b8a6');
+  pattern.waves(c, ['#f7b8a6', '#f4ab99'], { h: 50, amp: 12, len: 110 });
+  const L = [[150, 180, 0.4], [520, 120, -0.5], [790, 330, 1.2], [330, 420, -0.15], [90, 640, 1.3], [600, 600, 0.35], [820, 760, -0.4], [330, 820, 0.7], [620, 980, -0.2], [120, 1040, -0.6], [860, 1130, 0.9], [420, 1210, 0.2], [-260, 300, 0.5], [-420, 760, -0.3], [-200, 1000, 0.9], [1160, 240, -0.4], [1240, 700, 0.6], [1090, 1000, 0.1]];
+  L.forEach(([x, y, r], i) => {
+    const e = k(1, rnd(i) * 1.6, 1, E.back);
+    if (e <= 0.01) { oval(c, x, y, 90, 26, 'rgba(120,40,60,.12)', r); return; }
+    group(c, { x, y, r: r + (1 - e) * 1.2, a: e }, () => {
+      rr(c, -170 + 14, -44 + 20, 340, 88, 40, 'rgba(120,30,60,.25)');
+      rr(c, -170, -44, 330, 88, 14, ['#8a4a3c', '#a05a42', '#7a3f3a'][i % 3]);
+      for (let j = 0; j < 7; j++) { rr(c, -150 + j * 44, -44, 12, 88, 6, 'rgba(255,210,160,.28)'); rr(c, -138 + j * 44, -44, 7, 88, 4, 'rgba(50,10,40,.25)'); }
+      oval(c, 160, 0, 26, 44, '#e8b07a');
+      oval(c, 162, 0, 18, 34, '#2c1430');
+    });
   });
 }
-
-export default { dunes, might, brother, strength, drought, warning, cloud: cloudScene, wind: windScene, trunks, saved };
+// Lying under the palms, looking up: green all round, and in the middle clean sky and a little soft rain.
+function saved(c, { t, k }) {
+  const g = k(0, 0, 2.6);
+  fill(c, '#8fe8ff');
+  disc(c, 450, 520, 330, '#b8f2ff');
+  bars(c, 450 + Math.sin(t * 0.2) * 40, 500, 0.8, '#ffffff');
+  for (let i = 0; i < 16; i++) { const q = (t * 0.25 + rnd(i)) % 1; const a = rnd(i * 3) * TAU; drop(c, 450 + Math.cos(a) * 480 * q, 520 + Math.sin(a) * 480 * q, 4 + 14 * q, rgba('#3fa8f0', 0.9 * k(1))); }
+  [['#0e7a55', 1200, 13, 0.1, 560], ['#17a066', 1140, 13, 0.34, 500], ['#4cc76a', 1080, 11, 0.02, 430]].forEach(([col, R, n, o, r0], j) => {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU + o + Math.sin(t * 0.5 + i + j) * 0.02;
+      const l = (R - r0) * mix(0.7, 1.25, g);
+      const x = 450 + Math.cos(a) * R;
+      const y = 520 + Math.sin(a) * R;
+      leafShape(c, x, y, l, 86, a + Math.PI, col, j === 2 ? '#b8f07a' : dk(col, 0.3));
+    }
+  });
+}
+export default {
+  dunes,
+  might,
+  brother,
+  strength,
+  drought,
+  warning,
+  cloud: cloudScene,
+  wind: windScene,
+  trunks,
+  saved,
+};

@@ -1,62 +1,10 @@
 // Chapter 5: Thamud and Salih. Red rock, a sign, and three days.
-import { band, clamp, clouds, cmix, disc, dk, dune, dust, E, EMBER, flame, glow, group, hill, LEAF, lg, line, lt, mesa, mix, motes, oval, peak, poly, rgba, ring, rnd, rr, sky, stars, TAU, tiles, tree, V, vg, wind } from '../kit.js';
-import { archPath, cliff, colonnade, facade, field, jar, K, lantern, MAT, moon, P, pmany, pmix, rock, shade, steps, sunDisc } from '../things.js';
-import { cracks, curve, front, tuft } from '../lands.js';
+import { band, clamp, clouds, cmix, disc, dk, dune, dust, E, glow, group, LEAF, lg, line, lt, mesa, mix, oval, peak, poly, rgba, rnd, rr, sky, stars, TAU, tiles, tree, V, vg } from '../kit.js';
+import { archPath, colonnade, facade, house, K, lantern, MAT, P, rock, shade, steps, sunDisc } from '../things.js';
+import { curve, tuft } from '../lands.js';
+import { above, bars, fill, frame, inside, mount, panels, pattern, pDisc, pRough, ripples, shapeOf, strata } from '../views.js';
 
 const RED = MAT.red;
-/** The valley of the rock: two cliffs and homes cut in them. */
-const valley = (c, t, p, { carve = 1, lit = 0, seed = 2, ground = 900, gap = [330, 600], back: bk = 1 } = {}) => {
-  const M = shade(RED, p, 0.4);
-  if (bk) mesa(c, 460, ground - 20, 300, 230, { lit: cmix(M.a, p.far[0], 0.55), dark: cmix(M.b, p.far[1], 0.5), rim: p.rim });
-  cliff(c, V.l - 40, gap[0], 300, ground + 80, M, seed);
-  cliff(c, gap[1], V.r + 40, 350, ground + 80, M, seed + 4);
-  tiles().forEach((o) => {
-    const L = o < 0 ? [[620, 0, 200, 300], [380, 0, 170, 260], [140, 0, 200, 320]] : [[80, 0, 180, 300], [240, 6, 130, 210]];
-    const R = o > 0 ? [[140, 0, 200, 300], [400, 0, 170, 260], [660, 0, 200, 320]] : [[690, 6, 140, 220], [838, 0, 170, 280]];
-    const S = o === 0 ? [...L, ...R] : o < 0 ? L : R;
-    S.forEach(([x, y, w, h], i) => facade(c, o + x, ground + y, w, h, M, { k: clamp(carve * 1.8 - i * 0.2), lit: lit * (i % 5 === 4 ? 0.7 : 1) }));
-  });
-  return M;
-};
-
-// Homes cut straight into the mountain
-function hijr(c, { t, k }) {
-  const cut = k(1, 0.3, 8, E.lin);
-  const plain2 = k(2, 0, 6, E.io);
-  const p = pmix('dawn', 'sand', k(0, 0, 6));
-  sky(c, p.sky, V.top, 860);
-  sunDisc(c, 450, 420 - 60 * k(0, 0, 7), 62, p.sun);
-  clouds(c, t, p.cloud, { n: 3, y0: 170, y1: 320, s: 0.8 });
-  if (plain2 > 0) group(c, { a: plain2 }, (g) => { colonnade(g, [380, 430, 480, 530], 880, 18, 110 * plain2, shade('sand', p, 0.3), { beam: 1 }); });
-  valley(c, t, p, { carve: 0.02 + cut, lit: k(2, 1, 4) * 0.6 });
-  front(c, t, p, { y: 930, amp: 12, seed: 3, kind: 'dune' });
-  // chips of stone fall as the fronts are cut
-  if (cut > 0 && cut < 1) for (let i = 0; i < 40; i++) { const q = (t * 0.9 + rnd(i)) % 1; const x = [80, 240, 690, 838][i % 4] + (rnd(i + 0.5) - 0.5) * 170; rr(c, x + q * 20, 640 + q * 280, 9 * (1 - q * 0.4), 8, 2, i % 2 ? '#ffc49a' : '#c2506a'); }
-  dust(c, t, { a: 0.5, y0: 860, y1: 1020 });
-}
-
-// Springs, palms and heavy fields
-function plenty(c, { t, k }) {
-  const g = k(0, 0, 6, E.io);
-  const more = k(1, 0, 7, E.io);
-  const p = pmix('green', 'gold', k(2, 0, 9) * 0.55);
-  sky(c, p.sky, V.top, 700);
-  sunDisc(c, 640, 300, 56, p.sun);
-  clouds(c, t, p.cloud, { n: 3, y0: 170, y1: 320, s: 0.8 });
-  valley(c, t, p, { ground: 720, seed: 5, gap: [300, 620] });
-  hill(c, { y: 740, amp: 18, seed: 4, top: p.mid[0], bot: p.mid[1], rim: p.rim });
-  const W = curve([[455, 730], [540, 790], [380, 850], [520, 930], [330, 1040], [420, 1400]], 10);
-  for (let i = 1; i < W.length; i++) line(c, [W[i - 1], W[i]], mix(20, 170, (i / W.length) ** 1.4), '#eafff6');
-  for (let i = 1; i < W.length; i++) line(c, [W[i - 1], W[i]], mix(14, 152, (i / W.length) ** 1.4), cmix(p.water[1], p.water[2], i / W.length));
-  for (let i = 0; i < 14; i++) { const q = (rnd(i) + t * 0.06) % 1; const w = W[Math.floor(q * (W.length - 1))]; rr(c, w[0] - 20 + rnd(i + 2) * 40 * q, w[1], 20 + 40 * q, 4, 2, 'rgba(255,255,255,.7)'); }
-  [[90, 780, 0.55], [200, 800, 0.6], [310, 780, 0.46], [640, 790, 0.56], [760, 776, 0.5], [850, 800, 0.62], [60, 900, 0.9], [220, 930, 0.95], [680, 910, 0.85], [840, 940, 1]].forEach(([x, y, s], i) => { const q = E.back(clamp(g * 2.2 - i * 0.12)); if (q > 0) tree(c, 'palm', x, y, s * q, [...p.leaf.slice(0, 4), '#ffb03a'], t); });
-  field(c, t, 1010, { x0: V.l, x1: 250, n: 70, h: 110, dry: 0.75, grow: g });
-  field(c, t, 1010, { x0: 600, x1: V.r + 20, n: 80, h: 120, dry: 0.75, grow: g });
-  // folds for the herds
-  if (more > 0) for (const [x, y, r] of [[640, 860, 90], [300, 866, 70]]) for (let i = 0; i < 13 * more; i++) { const a = -0.3 + (i / 13) * TAU * 0.92; rock(c, x + Math.cos(a) * r, y + Math.sin(a) * r * 0.26, 26, 22, shade('grey', p, 0.3), i); }
-  motes(c, t, { n: 20, a: 0.8, y0: 500, y1: 1000 });
-}
-
 // Brought out of the earth and settled in it: a cut through the ground
 function salih(c, { t, k }) {
   const call2 = k(1, 0.4, 3);
@@ -92,7 +40,6 @@ function salih(c, { t, k }) {
   // water in the deep ground
   for (let i = 0; i < 4; i++) rr(c, V.l + ((i * 330 + t * 8) % (V.r - V.l + 200)) - 100, 902 + (i % 2) * 30, 190, 12, 6, rgba('#7fe0f0', 0.5));
 }
-
 // A hall in the rock, and through its door one great stone
 function doubt(c, { t, k }) {
   const look = k(1, 0.4, 7, E.io) * 0.6 + k(2, 0, 9, E.io) * 0.4;
@@ -132,165 +79,178 @@ function doubt(c, { t, k }) {
     lantern(g, 685, 420, 1.1, t + 2, 1, 200);
   });
 }
-
-/** A camel's print: two broad toes on a soft pad. */
-const pad = (c, x, y, s, r, a = 1, col = '#7a3058') => group(c, { x, y, r, s, a }, (g) => { oval(g, 0, 2, 17, 19, rgba(col, 0.35)); oval(g, -8, -4, 8, 14, rgba(col, 0.75), -0.1); oval(g, 8, -4, 8, 14, rgba(col, 0.75), 0.1); });
-const pads = (c, Pt, k, { n = 16, s0 = 1.2, s1 = 0.5, col } = {}) => { const L = curve(Pt, 14); for (let i = 0; i < n * k; i++) { const u = (i / n) * (L.length - 2); const j = Math.floor(u); const [x, y] = L[j]; const [x2, y2] = L[j + 1]; const r = Math.atan2(y2 - y, x2 - x) + Math.PI / 2; const s = mix(s0, s1, i / n); pad(c, x + (i % 2 ? 20 : -20) * s * Math.cos(r), y + (i % 2 ? 9 : -9) * s, s, r, clamp(n * k - i), col); } };
-
-// A sign no one could deny: only its tracks are shown
-function camel(c, { t, k }) {
-  const come = k(1, 1, 8, E.lin);
-  const green = k(2, 0, 8, E.io);
-  const p = pmix('sand', 'green', green * 0.35);
-  sky(c, p.sky, V.top, 800);
-  sunDisc(c, 220, 280, 56, p.sun);
-  clouds(c, t, p.cloud, { n: 3, y0: 170, y1: 330, s: 0.8 });
-  tiles().forEach((o) => { mesa(c, o + 90, 830, 260, 220, { lit: '#ffb48a', dark: '#c8688a', rim: '#fff0c8' }); mesa(c, o + 840, 830, 240, 260, { lit: '#ffb48a', dark: '#c8688a', rim: '#fff0c8' }); });
-  dune(c, { y: 810, amp: 16, seed: 3, lit: p.mid[0], dark: p.mid[1], rim: p.rim });
-  rock(c, 420, 900, 420, 400, RED, 11);
-  rock(c, 610, 905, 170, 150, shade(RED, P.gold, 0.3), 4);
-  dune(c, { y: 900, amp: 18, seed: 6, lit: p.near[0], dark: p.near[1], rim: p.rim, step: 640 });
-  pads(c, [[930, 905], [800, 930], [640, 960], [470, 990], [330, 1050], [260, 1160]], come, { n: 20, s0: 0.5, s1: 1.7 });
-  dust(c, t, { a: clamp(come * 4) * (1 - come * 0.6), y0: 880, y1: 1040, n: 50 });
-  if (green > 0) for (let i = 0; i < 30; i++) { const x = V.l + rnd(i) * (V.r - V.l); tuft(c, t, x, 960 + rnd(i + 3) * 120, 0.8 * E.back(clamp(green * 2 - rnd(i + 5))), i % 2 ? '#8fe07a' : '#3fae78', 5); }
-}
-
-// One day hers, the next day theirs
-function drink(c, { t, k }) {
-  const d = k(0, 0.6, 8, E.lin) * 2.98 + k(1, 0, 9, E.lin) * 3 + k(2, 0, 10, E.lin) * 0;
-  const day = Math.floor(d + 0.001);
-  const f = d - day;
-  const night = f > 0.8 ? Math.sin(((f - 0.8) / 0.2) * Math.PI) : 0;
-  const hers = day % 2 === 0;
-  const p = pmix('green', 'night', night);
-  const M = shade(RED, p, 0.4);
-  sky(c, p.sky, V.top, 760);
-  stars(c, t, { a: p.star, y1: 600 });
-  sunDisc(c, mix(120, 780, clamp(f / 0.8)), 400 - Math.sin(clamp(f / 0.8) * Math.PI) * 130, 50, p.sun, 1 - night);
-  cliff(c, V.l - 40, 250, 420, 820, M, 3);
-  cliff(c, 690, V.r + 40, 380, 820, M, 9);
-  front(c, t, p, { y: 800, amp: 16, seed: 5 });
-  for (const [x, s] of [[70, 0.8], [830, 0.86], [180, 0.6]]) tree(c, 'palm', x, 830, s, p.leaf, t);
-  // the shared water
-  oval(c, 450, 930, 300, 84, shade('grey', p, 0.3).b);
-  for (let i = 0; i < 22; i++) { const a = (i / 22) * TAU; rock(c, 450 + Math.cos(a) * 290, 944 + Math.sin(a) * 78, 66, 44, shade('grey', p, 0.3), i); }
-  oval(c, 450, 928, 252, 58, lg(c, 0, 870, 0, 990, p.water));
-  for (let i = 0; i < 3; i++) { const q = (t * 0.3 + i / 3) % 1; ring(c, hers ? 330 : 570, 926, 20 + 150 * q, 5 * (1 - q) + 1, '#ffffff', 1 - q, 0.24); }
-  const a = hers ? 1 - night : 1 - night;
-  if (hers) group(c, { a }, (g) => pads(g, [[-20, 1130], [140, 1090], [250, 1030], [300, 1010]], clamp(f * 3), { n: 9, s0: 1.4, s1: 0.8 }));
-  else group(c, { a }, (g) => [[620, 1040, 0.8], [700, 1064, 1], [790, 1040, 0.85], [850, 1080, 1]].forEach(([x, y, s], i) => { const q = E.back(clamp(f * 6 - i * 0.5)); if (q > 0) jar(g, x, y, s * q, [['#5fb8c8', '#2a5a94'], ['#ff9a7a', '#a8406a']][i % 2]); }));
-  // the days, taken in turn
-  for (let i = 0; i < 6; i++) { const on = i <= day && d > 0; const x = 200 + i * 100; const cur = i === day ? 1 : 0; rr(c, x - 36, 150 - cur * 6, 72, 72, 20, on ? (i % 2 ? '#5fc8d8' : '#ffb45a') : 'rgba(255,255,255,.28)'); if (i % 2) jar(c, x, 214 - cur * 6, 0.62, ['#ffffff', '#cfeef4']); else pad(c, x, 190 - cur * 6, 1.15, 0, 1, '#ffffff'); }
-}
-
-// Nine torches in the city; one goes out against her
-function nine(c, { t, k }) {
-  const nineK = k(0, 0.6, 7, E.lin);
-  const go = k(1, 0, 9, E.io);
-  const dawn = k(2, 0, 7, E.io);
-  const doom = k(3, 0, 10, E.io);
-  const p = dawn > 0 ? pmix('night', doom > 0 ? 'ash' : 'dusk', dawn * 0.75) : P.night;
-  sky(c, p.sky, V.top, 760);
-  stars(c, t, { a: 1 - dawn * 0.8, y1: 640 });
-  moon(c, 690, 230, 46, 0.3, 1 - dawn);
-  valley(c, t, p, { ground: 740, seed: 7, gap: [310, 590] });
-  front(c, t, p, { y: 770, amp: 14, seed: 4 });
-  // the water, and tracks beside it that end
-  oval(c, 640, 960, 200, 50, shade('grey', p, 0.4).b);
-  oval(c, 640, 956, 176, 38, lg(c, 0, 920, 0, 1000, p.water));
-  pads(c, [[940, 1130], [830, 1090], [760, 1030], [700, 1020]], 1, { n: 8, s0: 1.3, s1: 0.8, col: '#cfd8ff' });
-  for (let i = 0; i < 9; i++) {
-    const q = E.back(clamp(nineK * 10 - i)) * (1 - dawn);
-    if (q <= 0) continue;
-    const a0 = [70 + (i % 5) * 92, 860 + (i % 2) * 40 + Math.floor(i / 5) * 60];
-    const one = i === 6 ? go : 0;
-    const x = mix(a0[0], 396, one);
-    const y = mix(a0[1], 1040, one);
-    line(c, [[x, y], [x, y - 60 * q]], 8, '#3a1a40');
-    flame(c, x, y - 54 * q, 66 * q, t, EMBER, { halo: '#ff3b4a', seed: i });
+// One house front, cut out of the living rock and filling the picture.
+function hijr(c, { t, k }) {
+  const g = k(1, 0, 3.4);
+  fill(c, '#e2603f');
+  strata(c, [[60, '#ea6d47', 22, 2], [250, '#dc5a3e', 26, 4], [470, '#f07b50', 20, 6], [720, '#d9553c', 26, 8], [960, '#e86a46', 22, 9], [1160, '#c9473a', 20, 3]]);
+  const h = (y0, y1) => mix(1080, y0, clamp(g * 1.4 - (y1 || 0)));
+  const A = '#ffb27a';
+  const D = '#8a2338';
+  if (g > 0.01) {
+    rr(c, 130, h(380), 640, 1080 - h(380), 4, D);
+    rr(c, 150, h(400), 600, 1080 - h(400), 4, '#f08c5c');
+    for (let i = 0; i < 4; i++) { const x = 190 + i * 160; rr(c, x, h(480, 0.2), 60, 1080 - h(480, 0.2), 4, A); rr(c, x + 36, h(480, 0.2), 24, 1080 - h(480, 0.2), 4, '#d9704f'); rr(c, x - 14, h(462, 0.2), 88, 26, 4, '#ffd0a0'); }
+    const e = clamp(g * 2 - 1);
+    if (e > 0) {
+      for (let i = 0; i < 5; i++) { rr(c, 150 + i * 60, 380 - 42 * (i + 1) * e, 60, 42 * (i + 1) * e, 2, A); rr(c, 690 - i * 60, 380 - 42 * (i + 1) * e, 60, 42 * (i + 1) * e, 2, '#e88a5e'); }
+      rr(c, 366, 660, 168, 420, 6, D);
+      rr(c, 386, 690, 128, 390, 4, '#3a0f2a');
+      poly(c, [[346, 660], [450, 580], [554, 660]], '#ffd0a0');
+    }
   }
-  glow(c, mix(160, 396, go), 960, 300, '#ff3b4a', 0.35 * go * (1 - dawn));
-  if (dawn > 0) { wind(c, t, { a: dawn * 0.4, n: 7, y0: 800, y1: 1040, col: '#e8d8e8', v: 200 }); cracks(c, 640, 1010, 360, doom, p.near[1], 6); clouds(c, t, p.cloud, { n: 5, y0: 160, y1: 360, s: 1.2, a: doom, seed: 7 }); }
+  const w = 1 - k(1, 3, 1);
+  for (let i = 0; i < 16; i++) { const x = 160 + rnd(i) * 580; const y = 420 + rnd(i + 9) * 560; line(c, [[x, y], [x + 34, y + 26]], 6, rgba('#8a2338', 0.5 * (1 - g))); }
+  dust(c, t, { a: 0.7 * w, n: 26, y0: 600, y1: 1080, col: '#ffd9a8' });
+  strata(c, [[1080, '#f7a75a', 6, 4]]);
+  const p = k(2, 0, 2, E.back);
+  if (p > 0.01) for (let i = 0; i < 6; i++) house(c, V.l + 40 + ((V.r - V.l) * (i + 0.2)) / 6, 1190, 120 * p, (100 + (i % 3) * 30) * p, MAT.lime, { roof: i % 2 ? 'cren' : 'dome', seed: i });
 }
-
-// Three days counted out
-function three(c, { t, k }) {
-  const d = k(1, 0, 9.5, E.lin) * 2.99;
-  const leave = k(2, 0, 2.4, E.io);
-  const day = Math.min(2, Math.floor(d));
-  const f = d - Math.floor(d);
-  const night = leave > 0 ? 1 : f > 0.62 ? Math.sin(((f - 0.62) / 0.38) * Math.PI * 0.5) : f < 0.1 && d > 1 ? 1 - f * 10 : 0;
-  const base = ['gold', 'dusk', 'ember'][day];
-  const p = pmix(base, 'night', night);
-  sky(c, p.sky, V.top, 860);
-  stars(c, t, { a: Math.max(night, p.star), y1: 640 });
-  sunDisc(c, mix(180, 720, clamp(f / 0.7)), 480 - Math.sin(clamp(f / 0.7) * Math.PI) * 160, 56, p.sun, 1 - night);
-  valley(c, t, p, { ground: 880, seed: 3, lit: Math.max(night, 0.2) });
-  front(c, t, p, { y: 900, amp: 12, seed: 6, kind: 'dune' });
-  const show = k(0, 1, 2);
-  for (let i = 0; i < 3; i++) {
-    const gone = i < day || (i === day && (f > 0.95 || leave > 0)) ? 1 : 0;
-    const x = 350 + i * 100;
-    const cur = !gone && i === day;
-    if (cur) glow(c, x, 210, 90, '#ffd98a', show * 0.8);
+// Fields sewn together like a quilt, with springs for buttons.
+function plenty(c, { t, k }) {
+  fill(c, '#0f6e5c');
+  const X = [-560, -300, -40, 210, 470, 700, 960, 1240, 1500];
+  const Y = [-190, 90, 330, 600, 830, 1100, 1360, 1620, 1850];
+  const C = ['#9fd84a', '#5cc05a', '#ffd84a', '#2f9f62', '#c9e85a', '#f5a83a', '#7ad06a'];
+  for (let j = 0; j < Y.length - 1; j++) for (let i = 0; i < X.length - 1; i++) {
+    const e = k(0, 0.1 * ((i + j) % 6), 1, E.back);
+    const [x0, x1, y0, y1] = [X[i] + 9, X[i + 1] - 9, Y[j] + 9, Y[j + 1] - 9];
+    const q = Math.floor(rnd(i * 7 + j * 13) * 7);
+    const jx = (rnd(i + j) - 0.5) * 40;
+    const Q = [[x0 + jx * 0.4, y0], [x1, y0 + jx * 0.5], [x1 - jx * 0.4, y1], [x0, y1 - jx * 0.5]];
     c.save();
-    c.globalAlpha = show;
-    disc(c, x, 210, 34, gone ? 'rgba(255,255,255,.2)' : ['#ffe08a', '#ff9a5a', '#ff4f5a'][i]);
-    disc(c, x, 210, 22, gone ? 'rgba(255,255,255,.12)' : ['#fff6d0', '#ffd0a0', '#ff9a8a'][i]);
+    c.beginPath(); Q.forEach((p, n) => c[n ? 'lineTo' : 'moveTo'](p[0], p[1])); c.closePath(); c.clip();
+    c.fillStyle = C[q]; c.fillRect(x0 - 30, y0 - 30, x1 - x0 + 60, y1 - y0 + 60);
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const m = (i * 3 + j) % 5;
+    if (m === 0) for (let r = 0; r < 8; r++) rr(c, x0 + 10 + r * 34, y0 - 10, 14, (y1 - y0 + 20) * e, 7, dk(C[q], 0.18));
+    else if (m === 1) [[-62, -50], [54, -60], [-4, 14], [-70, 70], [66, 66]].forEach(([a, b], n) => above.palm(c, cx + a, cy + b, 52 * e, ['#0f7f5a', '#1da36a'], t));
+    else if (m === 2) { shapeOf(c, pRough(cx, cy, 92 * e, 80 * e, i + j, 0.1), '#d8fbff'); shapeOf(c, pRough(cx, cy, 78 * e, 66 * e, i + j, 0.1), '#2fb4e8'); ripples(c, cx, cy, t + i, '#ffffff', { n: 2, r: 60, sq: 0.9, w: 4 }); }
+    else if (m === 3) for (let r = 0; r < 7; r++) rr(c, x0 - 10, y0 + 8 + r * 36, (x1 - x0 + 20) * e, 14, 7, lt(C[q], 0.3));
+    else [[-60, -56], [30, -50], [-20, 30], [66, 40], [-80, 76]].forEach(([a, b]) => above.tree(c, cx + a, cy + b, 32 * e, ['#1f8a55', '#3fb56a', '#c4ee7a']));
     c.restore();
   }
-  if (leave > 0) {
-    const go = k(2, 1, 10, E.lin);
-    const W = curve([[455, 880], [400, 930], [500, 1000], [420, 1090], [560, 1260]]);
-    for (const d2 of [-1, 0, 1]) steps(c, W.map(([x, y], i) => [x + d2 * 28 * (0.3 + i / W.length), y]), clamp(go * 1.2 - Math.abs(d2) * 0.1), { n: 28, s0: 0.35, s1: 1.4, col: '#cfd8ff', a: 0.85 });
-    const j = Math.min(W.length - 1, Math.floor(go * (W.length - 1)));
-    lantern(c, W[j][0], W[j][1] - 20, mix(0.35, 1.2, go), t, 1, 0);
-  }
 }
-
-// One blast
+// The she-camel is known by her tracks: two great soft prints, close up, and the pasture she was given.
+function camel(c, { t, k }) {
+  const g = k(1, 0, 2.6);
+  fill(c, '#f4a64e');
+  pattern.waves(c, ['#f4a64e', '#efa045', '#f7b05c'], { h: 74, amp: 16, len: 190 });
+  shapeOf(c, pRough(790, 260, mix(60, 430, g), mix(60, 520, g), 4, 0.13, 13), '#3f9e4c');
+  shapeOf(c, pRough(800, 250, mix(40, 370, g), mix(40, 450, g), 4, 0.13, 13), '#63c153');
+  for (let i = 0; i < 34; i++) { const a = rnd(i) * TAU; const r = Math.sqrt(rnd(i * 3)) * 350 * g; tuft(c, t, 800 + Math.cos(a) * r, 260 + Math.sin(a) * r * 1.15, 0.7 * g, i % 3 ? '#2f8a44' : '#b8e85a'); }
+  const print = (x, y, s, r) => group(c, { x, y, s, r }, () => {
+    for (const q of [-1, 1]) {
+      shapeOf(c, pRough(q * 52, 10, 58, 104, 3 + q, 0.06, 12), 'rgba(122,40,50,.35)');
+      shapeOf(c, pRough(q * 50, 0, 54, 98, 3 + q, 0.06, 12), '#b85a38');
+      shapeOf(c, pRough(q * 48, 12, 38, 74, 3 + q, 0.06, 12), '#9a4434');
+      poly(c, [[q * 34, -88], [q * 50, -124], [q * 66, -88]], '#9a4434');
+    }
+  });
+  [[250, 980, 1.3, 0.5], [470, 730, 1.05, 0.55], [610, 480, 0.84, 0.5], [740, 280, 0.66, 0.45]].forEach(([x, y, s, r], i) => print(x, y, s * k(0, 0.3 + i * 0.6, 0.6, E.back), r));
+}
+// The well from above, shared like a clock face: one day hers, one day theirs.
+function drink(c, { t, k }) {
+  const day = Math.floor(t / 3.2) % 2;
+  const f = clamp((t % 3.2) / 0.6);
+  const her = day ? 1 - f : f;
+  fill(c, '#fff0d0');
+  poly(c, [[V.l - 30, V.top - 30], [V.r + 30, V.top - 30], [V.l - 30, V.bot + 30]], '#ffcf5a');
+  const A = 0.35 + 0.65 * her;
+  for (let i = 0; i < 9; i++) for (const q of [-1, 1]) oval(c, 60 + i * 44 + q * 13, 90 + i * 36 + (i % 2) * 44, 12, 23, rgba('#b85a38', A), -0.7);
+  for (let i = 0; i < 6; i++) group(c, { a: 1.35 - A }, () => { const x = 840 - i * 60 - (i % 2) * 40; const y = 1050 - i * 6 - (i % 2) * 90; disc(c, x + 8, y + 12, 44, 'rgba(60,20,60,.2)'); disc(c, x, y, 44, i % 2 ? '#e2574c' : '#2f8aa8'); disc(c, x, y, 30, i % 2 ? '#a02f4c' : '#1c5f86'); disc(c, x, y, 21, '#7fe2f8'); });
+  const n = 18;
+  disc(c, 466, 580, 316, 'rgba(90,30,60,.2)');
+  for (let i = 0; i < n; i++) { const a = (i / n) * TAU; group(c, { x: 450 + Math.cos(a) * 262, y: 560 + Math.sin(a) * 262, r: a }, () => { rr(c, -44, -42, 88, 84, 18, ['#a59ab8', '#c4b8d0', '#8f84a8'][i % 3]); rr(c, -40, -38, 60, 30, 12, 'rgba(255,255,255,.35)'); }); }
+  disc(c, 450, 560, 222, '#1c5f86');
+  disc(c, 450, 560, 206, '#2fb4e8');
+  inside(c, pDisc(450, 560, 206), () => { poly(c, [[450 - 300, 560 + 300], [450 + 300, 560 - 300], [450 + 300, 560 + 300]], '#1f97d0'); });
+  ripples(c, 450, 560, t, '#ffffff', { n: 4, r: 200, sq: 1, w: 6 });
+  line(c, [[450 - 146, 560 + 146], [450 + 146, 560 - 146]], 9, '#fff0d0');
+}
+// The sleeping city as a black plan; nine sparks move through its lanes.
+function nine(c, { t, k }) {
+  fill(c, '#3d1030');
+  const s = 150;
+  for (let j = -2; j < 13; j++) for (let i = Math.floor(V.l / s) - 1; i * s < V.r + s; i++) {
+    const w = 116 - rnd(i * 3 + j) * 20;
+    rr(c, i * s + 14, j * 130 + 12, w, 100, 10, ['#150a20', '#1c0d2a', '#0f0718'][Math.abs(i + j * 2) % 3]);
+    if (rnd(i * 7 + j * 5) > 0.7) rr(c, i * s + 40, j * 130 + 40, 24, 24, 4, '#4a2048');
+  }
+  const m = k(1, 0, 3.4);
+  oval(c, 700, 860, 130, 88, '#0f2f5a');
+  oval(c, 700, 860, 104, 66, '#1c5f9a');
+  const g = k(0, 0, 2);
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * TAU + t * 0.15;
+    let x = mix(450 + (rnd(i) - 0.5) * 900, 380 + Math.cos(a) * 140, g);
+    let y = mix(400 + (rnd(i + 5) - 0.5) * 900, 380 + Math.sin(a) * 140, g);
+    if (i === 8) x = 380 + Math.cos(a) * 140 * g;
+    glow(c, x, y, 90, '#ff5a3c', 0.55);
+    disc(c, x, y, 19, '#ff8a3c');
+    disc(c, x, y, 9, '#ffe9a0');
+  }
+  // one more goes out alone
+  if (m > 0) { const P = [mix(380, 640, m), mix(380, 800, m)]; line(c, [[380, 380], [380, mix(380, 800, clamp(m * 2))], [mix(380, 640, clamp(m * 2 - 1)), mix(380, 800, clamp(m * 2))]], 9, '#ff3b4a'); disc(c, m < 0.5 ? 380 : mix(380, 640, m * 2 - 1), m < 0.5 ? mix(380, 800, m * 2) : 800, 22, '#ff3b4a'); P; }
+}
+// Three days, one above another; each with less light than the last.
+function three(c, { t, k }) {
+  const H = [[V.top - 30, 330], [330, 690], [690, V.bot + 30]];
+  const C = [['#ffd45a', '#f29b3a', '#c9622f'], ['#f2704a', '#c23f4a', '#8a2446'], ['#4a2a6a', '#2c1850', '#170c34']];
+  panels(c, H.map(([a, b], i) => [[[V.l - 30, a], [V.r + 30, a - 0], [V.r + 30, b], [V.l - 30, b]], () => {
+    const on = k(0, i * 0.8, 1.2);
+    fill(c, cmix('#241140', C[i][0], on));
+    const y = Math.min(b, a < 0 ? 330 : i === 2 ? 1060 : b);
+    disc(c, 200 + i * 230, y - 150 + i * 30, 86, cmix('#241140', ['#fff3c0', '#ffc07a', '#8a6ab8'][i], on));
+    mount(c, 700 - i * 220, y + 6, 420, 170, 'steps', [cmix('#241140', C[i][1], on), '#1a0c30', cmix('#241140', C[i][2], on)]);
+    band(c, y - 26, b + 10, cmix('#241140', C[i][2], on));
+    house(c, 180 + i * 60, y - 20, 130, 110, [MAT.red, MAT.red, MAT.dark][i], { roof: 'step', lit: i === 2 ? 0 : 1 - i * 0.5, seed: i });
+    if (i === 2) { const s = k(2, 0, 3); steps(c, [[520, 1030], [650, 1000], [790, 940], [V.r + 40, 880]], s, { n: 20, s0: 1.4, s1: 0.8, col: '#ffe9b0', a: 0.95 }); }
+  }]), '#fff0d8', 18);
+}
+// One cry. The rock breaks in every direction at once.
 function blast(c, { t, k }) {
-  const hit = k(1, 0.6, 0.35, E.out);
-  const roll = k(1, 0.6, 5, E.out);
-  const off = k(2, 0, 6, E.lin);
-  const rest = k(3, 0, 9);
-  const sh = hit * (1 - k(1, 2, 5)) * 16;
-  const p = pmix('ash', 'dusk', rest * 0.4);
-  c.translate(Math.sin(t * 47) * sh, Math.cos(t * 39) * sh * 0.7);
-  sky(c, p.sky, V.top, 860);
-  clouds(c, t * 0.4, p.cloud, { n: 5, y0: 150, y1: 420, s: 1.2 });
-  valley(c, t, p, { ground: 880, seed: 3, lit: 1 - Math.max(off * 1.3 - 0.1, hit * 0.4) });
-  front(c, t, p, { y: 900, amp: 12, seed: 6, kind: 'dune' });
-  cracks(c, 455, 960, 640, roll, p.near[1], 8, 0.4);
-  if (roll > 0) {
-    for (const [a, b, s] of [[70, 470, 3], [220, 520, 5], [690, 520, 7], [840, 500, 2], [150, 640, 9], [790, 660, 4]]) cracks(c, a, b, 84, roll, '#3a1038', s, 1);
-    for (let i = 0; i < 5; i++) { const q = clamp(k(1, 0.6 + i * 0.35, 2.6, E.out)); if (q > 0 && q < 1) ring(c, 455, 640, q * 1200, 46 * (1 - q) + 2, i % 2 ? '#ffffff' : '#ffd9c0', (1 - q) * 0.9); }
-    for (let i = 0; i < 34; i++) { const q = clamp(k(1, 0.8 + rnd(i) * 2, 1.8, E.in)); const x = [40, 200, 300, 620, 720, 880][i % 6] + (rnd(i + 0.4) - 0.5) * 120; if (q > 0) rock(c, x, mix(330, 930 + rnd(i + 2) * 60, q), 26 + 34 * rnd(i + 5), 22 + 22 * rnd(i + 6), shade(RED, p, 0.4), i); }
-    dust(c, t, { a: (1 - rest * 0.8), n: 90, y0: 640, y1: 1040, v: 60, col: '#f0d8d0', r: 9 });
-    band(c, 700, 1100, vg(c, 700, 1100, [rgba('#e8d0c8', 0), rgba('#e8d0c8', 0.5 * roll * (1 - rest * 0.7)), rgba('#e8d0c8', 0)]));
+  const b = k(1, 0, 0.7, E.out);
+  const s = Math.sin(t * 40) * 6 * (1 - k(1, 1, 1.6)) * (b > 0 ? 1 : 0);
+  c.translate(s, -s);
+  fill(c, cmix('#8a7a9a', '#1a1022', b));
+  const star = (r, n, o, col) => { const P = []; for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * TAU + o; const q = i % 2 ? r * (0.5 + 0.12 * rnd(i)) : r * (0.8 + 0.5 * rnd(i * 3)); P.push([450 + Math.cos(a) * q, 520 + Math.sin(a) * q * 1.15]); } poly(c, P, col); };
+  star(900 * b, 13, 0.1, '#c22f3c');
+  star(660 * b, 12, 0.3, '#ff7a3c');
+  star(430 * b, 11, 0.5, '#ffd84a');
+  star(220 * b, 9, 0.2, '#ffffff');
+  for (let i = 0; i < 30; i++) {
+    const a = (i / 30) * TAU + rnd(i) * 0.2;
+    const r = mix(40, 420 + rnd(i * 5) * 420, b) + t * 3 * b;
+    group(c, { x: 450 + Math.cos(a) * r, y: 520 + Math.sin(a) * r * 1.15, r: a + t * 0.1 }, () => { const q = 30 + rnd(i * 7) * 46; poly(c, [[-q, -q * 0.5], [q * 0.3, -q * 0.8], [q, 0], [q * 0.2, q * 0.7], [-q * 0.8, q * 0.5]], ['#d9785a', '#b0503f', '#f0a07a'][i % 3]); poly(c, [[q * 0.3, -q * 0.8], [q, 0], [q * 0.2, q * 0.7]], '#6a2a3a'); });
   }
-  c.fillStyle = rgba('#fff4e8', 0.8 * hit * (1 - k(1, 0.8, 1.2)));
-  c.fillRect(V.l - 40, V.top - 40, V.r - V.l + 80, V.bot - V.top + 80);
+  const q = k(2, 0, 2.4);
+  if (q > 0) { for (let i = 0; i < 8; i++) bars(c, V.l + rnd(i) * (V.r - V.l), 900 + i * 60, 1.2, i % 2 ? '#7a6a86' : '#5f5070', q);
+    dust(c, t, { a: q, n: 40, y0: 200, y1: 1100, col: '#ffd9a8' }); }
 }
-
-// The road away; and the houses that still stand open in the rock
+// From inside one of the empty rooms: bright sand, and steps that go away.
 function farewell(c, { t, k }) {
-  const go = k(1, 0, 9, E.lin);
-  const now = k(2, 0, 8, E.io);
-  const p = now > 0 ? pmany([['dusk', 0], ['night', 0.35], ['dawn', 0.7], ['sand', 1]], now) : P.dusk;
-  sky(c, p.sky, V.top, 700);
-  stars(c, t, { a: p.star, y1: 560, dy: now * 300 });
-  sunDisc(c, 240, 420, 56, p.sun, 1 - p.star * 0.8);
-  clouds(c, t + now * 90, p.cloud, { n: 3, y0: 170, y1: 330, s: 0.8 });
-  const M = shade(RED, p, 0.35);
-  cliff(c, 330 - (V.l < 0 ? 500 : 0), V.r + 40, 330, 860, M, 12);
-  [[470, 150, 250], [630, 180, 330], [810, 160, 270]].forEach(([x, w, h], i) => facade(c, x, 830, w, h, M, { lit: 0, steps: 1 }));
-  for (const o of tiles().slice(1)) if (o > 0) facade(c, o + 200, 830, 190, 320, M, {});
-  // sand drifts into the doorways as the ages pass
-  dune(c, { y: 850 - now * 26, amp: 18 + now * 14, seed: 4, lit: p.mid[0], dark: p.mid[1], rim: p.rim });
-  dune(c, { y: 950, amp: 26, seed: 9, lit: p.near[0], dark: p.near[1], rim: p.rim, step: 620 });
-  for (const d of [0, 1, 2]) steps(c, curve([[520 + d * 26, 880], [400 + d * 24, 920], [250 + d * 20, 910], [120 + d * 14, 950], [-60, 980 + d * 20]]), clamp(go * 1.2 - d * 0.1), { n: 22, s0: 0.5, s1: 0.95, a: 0.5 * (1 - now) });
-  wind(c, t, { a: 0.35, n: 7, y0: 700, y1: 960, col: p.rim, v: 200 });
+  fill(c, ['#8fe0ec', '#fff2c8']);
+  disc(c, 560, 360, 60, '#fffbe0');
+  dune(c, { y: 640, amp: 40, seed: 3, lit: '#ffe0a0', dark: '#f0b46a', rim: '#fff6dc', h: 500 });
+  dune(c, { y: 760, amp: 40, seed: 8, lit: '#ffd084', dark: '#e59a58', rim: '#fff0c8', h: 500 });
+  steps(c, curve([[430, 1010], [480, 880], [400, 780], [470, 690], [560, 640]], 10), k(0, 0, 3.4), { n: 26, s0: 1.7, s1: 0.4, col: '#a0503a', a: 0.85 });
+  frame(c, (g) => { g.moveTo(230, 1010); g.lineTo(265, 230); g.lineTo(635, 230); g.lineTo(670, 1010); g.closePath(); }, ['#3a1530', '#5a2238'], { rim: '#b8583f', w: 22, shade: 0.2 });
+  poly(c, [[230, 1010], [670, 1010], [900, V.bot + 20], [60, V.bot + 20]], '#ffb86a');
+  poly(c, [[230, 1010], [60, V.bot + 20], [V.l - 20, V.bot + 20], [V.l - 20, 1200]], '#4a1b34');
+  for (let i = 0; i < 24; i++) { const x = V.l + rnd(i) * (V.r - V.l); const y = V.top + rnd(i * 3) * 1250; if (x > 190 && x < 710 && y > 180) continue; line(c, [[x, y], [x + 40, y + 34]], 7, 'rgba(255,150,110,.16)'); }
+  const w = k(2, 0, 2.4);
+  if (w > 0) dust(c, t, { a: w * 0.6, n: 20, y0: 300, y1: 1000 });
 }
-
-export default { hijr, plenty, salih, doubt, camel, drink, nine, three, blast, farewell };
+export default {
+  hijr,
+  plenty,
+  salih,
+  doubt,
+  camel,
+  drink,
+  nine,
+  three,
+  blast,
+  farewell,
+};
