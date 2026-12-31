@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Stage, useCamera } from './Stage.jsx';
 import { cameraAt, chapterByNumber, chapterScenes, sceneById, verseArabic } from '../lib/story.js';
 import { roman } from '../lib/geo.js';
+import { lazyPage } from '../lib/lazyPage.js';
 
-const GLStage = lazy(() => import('../gl/GLStage.jsx'));
+const GLStage = lazyPage(() => import('../gl/GLStage.jsx'));
 
 /*
  * Contact sheet for reviewing compositions: every beat of a chapter (#/sheet/4) or of one scene

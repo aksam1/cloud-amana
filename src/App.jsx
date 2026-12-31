@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
+import { Component, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useRoute } from './lib/router.js';
 import { getState, markFound } from './lib/store.js';
@@ -8,30 +8,31 @@ import { GeoField, starPath } from './components/Ornaments.jsx';
 import { IS_WEB, registerWorker, watchForUpdate } from './lib/pwa.js';
 import { trackError, track } from './lib/usage.js';
 import { titleFor } from './lib/title.js';
+import { lazyPage } from './lib/lazyPage.js';
 
 // Every page loads on demand, so the home page never waits for the whole story (about 1 MB) to download.
-const Stories = lazy(() => import('./components/Stories.jsx'));
-const Timeline = lazy(() => import('./components/Timeline.jsx'));
-const StoryPage = lazy(() => import('./components/StoryPage.jsx'));
-const Explore = lazy(() => import('./components/Explore.jsx'));
-const Basics = lazy(() => import('./components/Basics.jsx'));
-const ScenePlayer = lazy(() => import('./components/ScenePlayer.jsx'));
-const CampaignMap = lazy(() => import('./components/CampaignMap.jsx'));
-const Sheet = lazy(() => import('./components/Sheet.jsx'));
-const Lesson = lazy(() => import('./components/Lesson.jsx'));
-const Pyramid = lazy(() => import('./components/Pyramid.jsx'));
-const Unit = lazy(() => import('./components/Unit.jsx'));
-const About = lazy(() => import('./components/About.jsx'));
-const Paths = lazy(() => import('./components/Paths.jsx'));
-const Settings = lazy(() => import('./components/Settings.jsx'));
-const Privacy = lazy(() => import('./components/Privacy.jsx'));
-const End = lazy(() => import('./components/End.jsx'));
-const Report = lazy(() => import('./components/Report.jsx'));
-const Contact = lazy(() => import('./components/Contact.jsx'));
-const Abodes = lazy(() => import('./components/Abodes.jsx'));
-const Worth = lazy(() => import('./components/Worth.jsx'));
-const Guide = lazy(() => import('./components/Guide.jsx'));
-const Next = lazy(() => import('./components/Next.jsx'));
+const Stories = lazyPage(() => import('./components/Stories.jsx'));
+const Timeline = lazyPage(() => import('./components/Timeline.jsx'));
+const StoryPage = lazyPage(() => import('./components/StoryPage.jsx'));
+const Explore = lazyPage(() => import('./components/Explore.jsx'));
+const Basics = lazyPage(() => import('./components/Basics.jsx'));
+const ScenePlayer = lazyPage(() => import('./components/ScenePlayer.jsx'));
+const CampaignMap = lazyPage(() => import('./components/CampaignMap.jsx'));
+const Sheet = lazyPage(() => import('./components/Sheet.jsx'));
+const Lesson = lazyPage(() => import('./components/Lesson.jsx'));
+const Pyramid = lazyPage(() => import('./components/Pyramid.jsx'));
+const Unit = lazyPage(() => import('./components/Unit.jsx'));
+const About = lazyPage(() => import('./components/About.jsx'));
+const Paths = lazyPage(() => import('./components/Paths.jsx'));
+const Settings = lazyPage(() => import('./components/Settings.jsx'));
+const Privacy = lazyPage(() => import('./components/Privacy.jsx'));
+const End = lazyPage(() => import('./components/End.jsx'));
+const Report = lazyPage(() => import('./components/Report.jsx'));
+const Contact = lazyPage(() => import('./components/Contact.jsx'));
+const Abodes = lazyPage(() => import('./components/Abodes.jsx'));
+const Worth = lazyPage(() => import('./components/Worth.jsx'));
+const Guide = lazyPage(() => import('./components/Guide.jsx'));
+const Next = lazyPage(() => import('./components/Next.jsx'));
 
 /** Shown until the calligraphy fonts arrive (capped, so a slow network never blocks the story). */
 function Loader() {

@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react';
 import { Stage, useCamera } from './Stage.jsx';
 import { PendingCaption, VerseCaption } from './Captions.jsx';
@@ -20,9 +20,10 @@ import { track } from '../lib/usage.js';
 import { go } from '../lib/router.js';
 import { roman } from '../lib/geo.js';
 import { useTitle } from '../lib/title.js';
+import { lazyPage } from '../lib/lazyPage.js';
 
 // WebGL scenes load their renderer (Three.js) only when one is played.
-const GLStage = lazy(() => import('../gl/GLStage.jsx'));
+const GLStage = lazyPage(() => import('../gl/GLStage.jsx'));
 
 // Can this device draw the 3D scenes at all? Asked once. Without it (an old phone, some in-app browsers, a machine
 // with its graphics turned off) the scene is still told: its words, verses and buttons over its own colours.

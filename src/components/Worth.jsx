@@ -160,6 +160,8 @@ function Quiz({ say, mode, answers, n }) {
   const to = (k) => go(k > ORDERED.length ? '/worth/result' : `/worth/quiz/${k}`);
   const lines = ORDERED.map((x) => ({ f: x, l: lineFor(x, answers) })).filter((x) => x.l.index !== null);
   const verse = f.sources.find((s) => s.ref) || f.sources[0];
+  // the shown source already carries its own name: the line under it names only the others
+  const others = f.sources.filter((s) => s !== verse).map(sourceName).filter(Boolean);
   return (
     <>
       <div className="mt-2 flex items-baseline justify-between gap-3">
@@ -206,7 +208,7 @@ function Quiz({ say, mode, answers, n }) {
             </p>
             <p className={BODY}>{say(f.why)}</p>
             {verse && <Source say={say} source={verse} shown />}
-            <p className="font-body text-[0.98rem] italic text-ivory/60">{f.sources.map((s) => (s.ref ? `Quran ${s.ref}` : s.hadith && hadithData[s.hadith] ? `${hadithData[s.hadith].collection} ${hadithData[s.hadith].number}` : '')).filter(Boolean).join(' · ')}</p>
+            {others.length > 0 && <p className="font-body text-[0.98rem] italic text-ivory/60">Also: {others.join(' · ')}</p>}
             <p className={QUIET}>{say(WEIGHT[q.options[line.index].verdict])}</p>
             {(STATS[f.id] || []).map((s) => (
               <div key={s.text} className="rounded-xl bg-black/30 p-3">
@@ -442,6 +444,9 @@ function Link({ to, label, children }) {
  * English for part of a verse) or `{ hadith }`. Folded behind its reference unless `shown`; a saying given `more`
  * shows its words at once and folds the story around it.
  */
+/** A source's short name, as its caption gives it: "Quran 4:103" or "Sahih al-Bukhari 5027". */
+const sourceName = (s) => (s.ref ? `Quran ${s.ref}` : s.hadith && hadithData[s.hadith] ? `${hadithData[s.hadith].collection} ${hadithData[s.hadith].number}` : '');
+
 function Source({ say, source, shown = false, more }) {
   const [open, setOpen] = useState(shown);
   const a = source.ref ? ayahs[source.ref] : null;

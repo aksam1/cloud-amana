@@ -38,3 +38,18 @@ test('the mirror asks one question at a time, gives the reason for each answer a
   await expect(page.getByRole('heading', { name: 'A mirror for your deeds' })).toBeVisible();
   expect(await saved(page)).toBeNull();
 });
+
+test('an answer names its source once, and lists only the other sources under it', async ({ page }) => {
+  await page.goto('/#/worth/quiz/30');
+  await question(page, 'quran').getByRole('button', { name: 'I read it now and then', exact: true }).click();
+  // one source: its own caption names it, and no second line repeats the name
+  await expect(page.getByText('Sahih al-Bukhari 5027', { exact: true })).toHaveCount(1);
+  await expect(page.getByText(/^Also:/)).toHaveCount(0);
+
+  await page.goto('/#/worth/quiz/23');
+  await question(page, 'prayer').getByRole('button', { name: 'All five, on time', exact: true }).click();
+  // two sources: the one shown, and the other on the "Also" line, each named once
+  const also = page.getByText(/^Also:/);
+  await expect(also).toHaveCount(1);
+  await expect(also).not.toContainText('Quran 4:103');
+});
