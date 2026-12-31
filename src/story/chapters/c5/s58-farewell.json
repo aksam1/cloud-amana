@@ -62,9 +62,8 @@
   ],
   "beats": [
     { "dur": 9000, "ambient": ["wind", "air"], "cam": { "pos": [800, 610, 1250], "look": [800, 600, -4000] },
-      "say": "Salih looked back once at the silent valley he had tried to save." },
-    { "dur": 10000, "ambient": ["desert"], "cam": { "dx": 6000, "from": { "pos": [800, 500, 1150], "look": [800, 560, -3000] }, "pos": [800, 480, 1000], "look": [800, 560, -3000] },
-      "say": "Then he turned away, grieving, and went on with those who believed." },
+      "say": "Salih turned away from them." },
+    { "dur": 10000, "ambient": ["desert"], "cam": { "dx": 6000, "from": { "pos": [800, 500, 1150], "look": [800, 560, -3000] }, "pos": [800, 480, 1000], "look": [800, 560, -3000] } },
     { "dur": 10000, "ambient": ["wind", "echo"], "world": { "cycle": { "period": 1.6, "min": 0.2 } },
       "cam": { "dx": 12000, "from": { "pos": [800, 470, 1200], "look": [800, 520, -3000] }, "pos": [800, 460, 1050], "look": [800, 520, -3000] },
       "say": "Their houses stand empty in the rock to this day, a sign for those who know." },

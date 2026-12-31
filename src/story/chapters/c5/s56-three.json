@@ -8,7 +8,7 @@
   "source": "quran",
   "ayahs": ["11:65"],
   "art": [
-    "The numerals counting the days come from the verse's \"three days\"; the departure by night is imagined from 11:66.",
+    "The numerals counting the days come from the verse's \"three days\"; the departure is imagined; 11:66 tells that they were saved.",
     "Salih and those who believed appear only as steady lights, from behind and far away."
   ],
   "ambient": ["wind", "air"],
@@ -62,11 +62,10 @@
   "beats": [
     { "dur": 9000, "ambient": ["wind", "air"], "cam": { "pos": [800, 520, 1150], "look": [800, 600, -3000] },
       "say": "Salih told them to enjoy their homes for three days, for then it would come." },
-    { "dur": 10000, "ambient": ["wind", "crickets"], "world": { "cycle": { "period": 3, "min": 0.15 } }, "cam": { "pos": [800, 500, 1080], "look": [800, 600, -3000] },
-      "say": "For three days and nights they waited in their houses of stone, still mocking." },
+    { "dur": 10000, "ambient": ["wind", "crickets"], "world": { "cycle": { "period": 3, "min": 0.15 } }, "cam": { "pos": [800, 500, 1080], "look": [800, 600, -3000] } },
     { "dur": 12000, "ambient": ["desert", "crickets"], "world": { "cycle": null, "light": 0.6, "fog": "#1c2030", "rays": 0 },
       "cam": { "dx": 6000, "from": { "pos": [800, 560, 1150], "look": [800, 600, -3000] }, "pos": [800, 540, 1000], "look": [800, 600, -4000] },
-      "say": "On the last night, Salih and those who believed left the valley." },
+      "say": "God saved Salih and those who believed with him, by His mercy." },
     { "dur": 12000, "ambient": ["air"], "world": { "light": 0.85, "fog": "#c8a090", "rays": 0.3 }, "cam": { "pos": [800, 520, 1100], "look": [800, 600, -3000] },
       "verse": { "ref": "11:65", "place": "lower", "en": "But they hamstrung her, so he said, \"Enjoy yourselves in your homes for three days. That is a promise not to be denied.\"" } }
   ]

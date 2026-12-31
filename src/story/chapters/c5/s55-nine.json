@@ -61,9 +61,8 @@
     { "dur": 9000, "ambient": ["crickets", "voices"], "cam": { "pos": [800, 1150, -1200], "look": [800, 1720, -4000] },
       "say": "In the city were nine men who spread corruption and would not set things right." },
     { "dur": 10000, "ambient": ["crickets", "air"], "cam": { "dx": 6000, "from": { "pos": [800, 480, 1150], "look": [800, 560, -3000] }, "pos": [820, 470, 980], "look": [820, 580, -3000] },
-      "say": "They grew tired of the sign and of the one who brought it, and the most wretched of them went out against her." },
-    { "dur": 9000, "ambient": ["wind"], "world": { "light": 0.72, "fog": "#2c3040" }, "cam": { "dx": 6000, "pos": [820, 470, 940], "look": [820, 580, -3000] },
-      "say": "By morning her light was gone from the valley." },
+      "say": "The most wretched of Thamud was sent out against her, and they hamstrung her." },
+    { "dur": 9000, "ambient": ["wind"], "world": { "light": 0.72, "fog": "#2c3040" }, "cam": { "dx": 6000, "pos": [820, 470, 940], "look": [820, 580, -3000] } },
     { "dur": 12000, "ambient": ["air"], "cam": { "dx": 6000, "pos": [820, 460, 900], "look": [820, 570, -3000] },
       "verse": { "ref": "91:11-14", "place": "lower", "en": "Thamud denied [their prophet] by reason of their transgression, When the most wretched of them was sent forth. And the messenger of Allah [Salih] said to them, \"[Do not harm] the she-camel of Allah or [prevent her from] her drink.\" But they denied him and hamstrung her. So their Lord brought down upon them destruction for their sin and made it equal [upon all of them]." } }
   ]

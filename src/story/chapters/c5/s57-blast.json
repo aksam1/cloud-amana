@@ -48,13 +48,12 @@
     { "type": "flash", "show": [1, 2], "fade": 200, "delay": 250, "rise": 120, "dur": 2600, "peak": 0.9, "color": "#fffaf0" }
   ],
   "beats": [
-    { "dur": 8000, "ambient": ["air", "desert"], "cam": { "pos": [800, 470, 900], "look": [800, 560, -5000] },
-      "say": "Then the fourth morning came, still and grey." },
+    { "dur": 8000, "ambient": ["air", "desert"], "cam": { "pos": [800, 470, 900], "look": [800, 560, -5000] } },
     { "dur": 8000, "ambient": ["boom", "storm"], "sfx": [{ "name": "thunder", "at": 200 }, { "name": "rumble", "at": 600 }], "world": { "shake": 3.5, "light": 0.8, "fog": "#c0b4b0", "rays": 0 },
       "cam": { "pos": [800, 470, 860], "look": [800, 560, -5000] },
-      "say": "A single, terrible blast tore through the valley, and the earth shook beneath it." },
+      "say": "Then the blast seized those who had done wrong, and the earth shook." },
     { "dur": 9000, "ambient": ["echo", "air"], "world": { "shake": 0.2, "light": 0.72, "fog": "#a8a4a8", "bloom": 0.4 }, "cam": { "pos": [800, 480, 840], "look": [800, 560, -5000] },
-      "say": "In every carved home, every light went out, and the valley fell silent." },
+      "say": "By morning they lay lifeless in their homes." },
     { "dur": 12000, "ambient": ["air"], "cam": { "pos": [800, 480, 820], "look": [800, 560, -5000] },
       "verse": { "ref": "11:67-68", "place": "lower", "en": "And the shriek seized those who had wronged, and they became within their homes [corpses] fallen prone As if they had never prospered therein. Unquestionably, Thamud denied their Lord; then, away with Thamud." } }
   ]
