@@ -269,23 +269,18 @@ test('places open as the story reaches them, each says so once, and any of them 
   await expect(page.getByRole('button', { name: /^The two abodes/ })).toBeVisible();
 });
 
-test('tapping a level of the pyramid looks closer, and the whole pyramid comes back', async ({ page }) => {
+test('tapping a level of the pyramid climbs to it', async ({ page }) => {
   await page.goto('/#/pyramid');
-  await page.getByRole('button', { name: 'Look closer at Iman' }).dispatchEvent('click');
-  await expect(page.getByRole('heading', { name: /^Iman/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Up to Ihsan' }).click();
-  await expect(page.getByRole('heading', { name: /^Ihsan/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Close and see the whole pyramid' }).click();
   await expect(page.getByRole('button', { name: 'Find where to begin', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /^Iman, What you believe/ }).dispatchEvent('click');
+  await expect(page.getByRole('heading', { name: 'Iman', exact: true, level: 2 })).toBeInViewport();
+  await page.getByRole('button', { name: /^Ihsan, How you worship/ }).dispatchEvent('click');
+  await expect(page.getByRole('heading', { name: 'Ihsan', exact: true, level: 2 })).toBeInViewport();
 });
 
-test('a lesson chosen from the pyramid pop-up starts straight away', async ({ page }) => {
+test('a lesson chosen on the climb up the pyramid starts straight away', async ({ page }) => {
   await page.goto('/#/pyramid');
-  await page.getByRole('button', { name: 'Look closer at Islam' }).dispatchEvent('click');
-  const brief = page.getByRole('dialog');
-  await brief.getByRole('button', { name: 'Zakat', exact: true }).click();
-  await expect(brief.getByRole('heading', { name: 'Zakat' })).toBeVisible();
-  await brief.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.getByRole('link', { name: /^Islam · lesson 3 of 5 Zakat/ }).click();
   await expect(page).toHaveURL(/#\/unit\/zakat/);
   await page.getByRole('button', { name: /I'm exploring Islam/ }).click();
   await expect(page.getByText(/owned a fine garden/)).toBeVisible();

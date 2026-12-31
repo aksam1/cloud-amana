@@ -13,6 +13,10 @@ import { GeoField, Icon, Rule } from './Ornaments.jsx';
 import { ModePicker } from './ModePicker.jsx';
 import InstallInvite from './InstallInvite.jsx';
 import Monument from './Monument.jsx';
+import TourNext from './TourNext.jsx';
+import PYART from '../lib/pyramidArt.js';
+import HADITH from '../data/hadith.json';
+import './pyramid.css';
 import Nav from './Nav.jsx';
 import Sky from './Sky.jsx';
 import GuideBar, { EveryStep, ResumeGuide } from './GuideBar.jsx';
@@ -873,11 +877,33 @@ const STORIES = [
  * The home page. One bold element: the monument at dusk, lit by the last sun, its levels carved in Arabic.
  * Everything around it stays quiet: a headline, one sentence, one main button for where this person is.
  */
+// The pyramid page: the painted pyramid (src/lib/pyramidArt.js), then the climb from the base, level by level, in the
+// order of the hadith of Jibril. Tapping a level climbs to it; every lesson is a card on the way up.
+const PLAIN = { islam: 'What you do', iman: 'What you believe', ihsan: 'How you worship' };
+const MINI = ['#e2b67a', '#5b8bc9', '#fbe7b0'];
+const BRANCH = (
+  <svg className="branch" viewBox="0 0 26 46" aria-hidden="true">
+    <path d="M2 23 C 10 23, 14 10, 26 10" />
+  </svg>
+);
+
+function Mini({ k }) {
+  return (
+    <svg viewBox="0 0 30 24" aria-hidden="true">
+      {[[17, 23], [10, 16], [2, 9]].map((ys, i) => {
+        const w = (y) => 15 * (y / 23) + 0.5;
+        const p = i === 2 ? `15,${ys[0]} ${15 + w(ys[1])},${ys[1]} ${15 - w(ys[1])},${ys[1]}` : `${15 - w(ys[0])},${ys[0]} ${15 + w(ys[0])},${ys[0]} ${15 + w(ys[1])},${ys[1]} ${15 - w(ys[1])},${ys[1]}`;
+        return <polygon key={i} points={p} fill={i <= k ? MINI[i] : 'rgba(176,130,62,.3)'} />;
+      })}
+    </svg>
+  );
+}
+
 function Landing() {
   const { mode } = useMode();
   const say = useSay();
   const c = useClimb();
-  const [selected, setSelected] = useState(null);
+  const still = useReducedMotion();
   const placed = !!c.state.placement;
   const next = suggestion(c.state, c.current);
   // only a lesson left half done: the story has its own page (#/story), and its own Continue on the home page
@@ -902,116 +928,170 @@ function Landing() {
       : { label: 'Find where to begin', href: '/pyramid/placement', note: 'A few private questions. About 3 minutes, and never a grade.' };
   const secondary = placed ? { label: 'Your progress', href: '/pyramid/progress' } : { label: 'Or follow the story in order', href: '/story' };
 
-  const Cta = (
-    <div className="flex flex-col items-center gap-2" role={cta.region ? 'region' : undefined} aria-label={cta.region ? 'Continue where you left off' : undefined}>
-      <button type="button" className="btn-gold" onClick={() => go(cta.href)}>
-        <Icon name="play" className="h-4 w-4" />
-        {cta.label}
-      </button>
-      <p className="max-w-[34ch] text-center font-body text-[1.05rem] italic leading-snug text-ivory/70">{cta.note}</p>
-      <button type="button" className="min-h-[44px] font-body text-[1.08rem] text-gold-hi/90 underline decoration-gold/40 underline-offset-4 hover:decoration-gold-hi" onClick={() => go(secondary.href)}>
-        {secondary.label}
-      </button>
-    </div>
-  );
+  const scroller = useRef(null);
+  const [at, setAt] = useState(0);
+  const [climbing, setClimbing] = useState(false);
+  const [fill, setFill] = useState(0);
+  const labels = useMemo(() => Object.fromEntries(LEVELS.map((l) => [l.id, `${l.title}, ${PLAIN[l.id]}: ${l.units.length} lessons`])), []);
+  const art = useMemo(() => ({ diagram: PYART.diagram(labels), peak: PYART.peak(), strip: Object.fromEntries(LEVELS.map((l) => [l.id, PYART.url(PYART.strip(l.id))])) }), [labels]);
 
-  const [focus, setFocus] = useState(null);
-  // On a phone the pop-up takes the lower half, so the title steps aside and the pyramid rises to meet it.
-  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(max-width: 1023px)').matches);
+  const toLevel = (id) => document.getElementById(`lv-${id}`)?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+  const fromArt = (e) => {
+    const t = e.target.closest?.('.tier');
+    if (!t) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    toLevel(t.dataset.id);
+  };
+
   useEffect(() => {
-    const mq = window.matchMedia?.('(max-width: 1023px)');
-    if (!mq) return undefined;
-    const on = () => setNarrow(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
+    const root = scroller.current;
+    if (!root) return undefined;
+    const seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('seen')), { root, rootMargin: '0px 0px -18% 0px' });
+    root.querySelectorAll('.ev').forEach((e) => seen.observe(e));
+    const where = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setAt(+e.target.dataset.k)), { root, rootMargin: '-30% 0px -60% 0px' });
+    root.querySelectorAll('.level').forEach((e) => where.observe(e));
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const cl = root.querySelector('.climbing');
+        if (!cl) return;
+        const r = cl.getBoundingClientRect();
+        const mid = window.innerHeight / 2;
+        setFill(Math.min(1, Math.max(0, (mid - r.top) / r.height)));
+        setClimbing(r.top < mid && r.bottom > mid);
+      });
+    };
+    root.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      seen.disconnect();
+      where.disconnect();
+      root.removeEventListener('scroll', onScroll);
+    };
   }, []);
-  const fromPyramid = (id) => {
-    setFocus(unitById[id].level);
-    setSelected(id);
-  };
-  const look = (levelId) => {
-    setSelected(null);
-    setFocus(levelId);
-  };
-  const back = () => {
-    const was = focus;
-    setFocus(null);
-    setSelected(null);
-    // keyboard focus returns to the level that was open, not to the top of the page
-    requestAnimationFrame(() => document.querySelector(`[data-level="${was}"]`)?.focus({ preventScroll: true }));
-  };
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && focus && back();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
+
+  const context = HADITH['muslim-8-islam'].context.replace(/ Asked about Islam, he said:/, ' Each level is one of his answers.');
+  const here = LEVELS[at] || LEVELS[0];
 
   return (
-    <div className="thin-scroll relative h-full w-full overflow-y-auto overflow-x-hidden bg-night">
-      {/* ── The monument at dusk: title, the pyramid, one button ── */}
-      <section className="relative isolate overflow-hidden" style={{ background: SKY }}>
-        <Stars />
-        <div className="relative z-10 mx-auto flex w-full max-w-[1100px] flex-col px-5 pt-5 sm:px-10">
-          <header className="flex items-center justify-between gap-6">
-            <a href="#/" onClick={(e) => { e.preventDefault(); go('/'); }} aria-label="Amanah, home" className="inline-flex min-h-[44px] items-center">
-              <span className="font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi">Amanah</span>
-            </a>
-            <div className="sm:w-[580px]">
-              <Nav here="pyramid" />
-            </div>
-          </header>
-
-          <motion.div className="overflow-hidden text-center short:!mt-1" initial={{ opacity: 0, y: 10 }} animate={focus && narrow ? { opacity: 0, height: 0, marginTop: 0 } : { opacity: 1, y: 0, height: 'auto', marginTop: narrow ? 32 : 48 }} transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}>
-            <p className="font-body text-[1.15rem] italic text-gold-hi/80 short:hidden">Islam, Iman and Ihsan</p>
-            <h1 className="mt-1 bg-gradient-to-b from-[#fff1cc] to-[#d9a54e] bg-clip-text font-display text-[clamp(2.4rem,10vw,4.2rem)] font-semibold leading-none tracking-[0.04em] text-transparent [filter:drop-shadow(0_3px_18px_rgba(0,0,0,0.55))] short:text-[1.5rem]">
-              The Pyramid
-            </h1>
-            <p className="mx-auto mt-4 max-w-[36ch] font-body text-[clamp(1.1rem,4.2vw,1.35rem)] leading-snug text-ivory/85 short:hidden">
-              Three levels of faith. Each gold seal is a lesson you can open.
-            </p>
-          </motion.div>
-
-          <motion.div className="relative mx-auto mt-6 w-full max-w-[max(300px,min(640px,calc((100svh-440px)*1.33)))] short:mt-1 short:max-w-[min(380px,calc((100svh-110px)*1.33))]" initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.25, duration: 1.4, ease: 'easeOut' }}>
-            <Monument
-              className={`relative z-10 -mb-6 w-full sm:-mb-10 ${focus ? '[mask-image:radial-gradient(ellipse_70%_75%_at_50%_50%,#000_60%,transparent_100%)]' : ''}`}
-              scenery={false}
-              meters={c.meters}
-              done={c.done}
-              lit={c.lit}
-              peak={c.peak}
-              start={placed ? c.current : undefined}
-              recommended={placed ? next : undefined}
-              selected={selected}
-              onSelect={fromPyramid}
-              focus={focus}
-              onFocus={look}
-            />
-          </motion.div>
+    <div ref={scroller} className="thin-scroll pyr relative h-full w-full overflow-y-auto overflow-x-hidden">
+      <div className="sky" aria-hidden="true" />
+      <div className="pyr-top">
+        <a href="#/" onClick={(e) => { e.preventDefault(); go('/'); }} aria-label="Amanah, home" className="inline-flex min-h-[44px] items-center">
+          <span className="font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi">Amanah</span>
+        </a>
+        <div className="sm:w-[580px]">
+          <Nav here="pyramid" />
         </div>
-        <div className="relative">
-          <Dunes />
-          <div className="h-[64px] sm:h-[92px]" />
-        </div>
-        <div className={`relative bg-[#1d140d] px-5 pb-12 pt-3 ${focus && narrow ? 'invisible' : ''}`} aria-hidden={focus && narrow ? true : undefined}>
-          {Cta}
-          <p className="mx-auto mt-3 text-center font-body text-[1rem] italic text-ivory/55">Tap any part of the pyramid to look closer.</p>
-          <GuideBar className="mx-auto mt-6 max-w-[560px]" />
-        </div>
-      </section>
+      </div>
 
-      <AnimatePresence mode="wait">
-        {focus && <Brief key={`${focus}-${selected || ''}`} focus={focus} unit={selected} c={c} say={say} onLevel={look} onUnit={(id) => setSelected(id)} onClose={back} />}
-      </AnimatePresence>
+      <header className="hero">
+        <p className="kicker">Islam, Iman and Ihsan</p>
+        <h1>The Pyramid</h1>
+        <p className="sub">The three levels of the religion, in the words of the Prophet ﷺ. Start at the base and climb.</p>
+        <div onClick={fromArt} onKeyDown={fromArt} dangerouslySetInnerHTML={{ __html: art.diagram }} />
+        <p className="artnote">The colours are an artist's choice. The three levels are from the hadith of Jibril.</p>
+        <p className="hint">Tap a level to climb to it</p>
+        <div className="pyr-start" role={cta.region ? 'region' : undefined} aria-label={cta.region ? 'Continue where you left off' : undefined}>
+          <button type="button" className="btn-gold" onClick={() => go(cta.href)}>
+            <Icon name="play" className="h-4 w-4" />
+            {cta.label}
+          </button>
+          <p className="max-w-[34ch] text-center font-body text-[1.05rem] italic leading-snug text-ivory/70">{cta.note}</p>
+          <button type="button" className="min-h-[44px] font-body text-[1.08rem] text-gold-hi/90 underline decoration-gold/40 underline-offset-4 hover:decoration-gold-hi" onClick={() => go(secondary.href)}>
+            {secondary.label}
+          </button>
+        </div>
+        <a className="climb" href="#lv-islam" onClick={(e) => { e.preventDefault(); toLevel('islam'); }}>
+          Or climb from the base<span />
+        </a>
+        <GuideBar className="mx-auto mt-6 max-w-[560px] text-left" />
+      </header>
 
       {placed && (
-        <section className="bg-[#1d140d] px-5 pb-6 sm:px-8">
-          <div className="mx-auto max-w-[600px]">
-            <ClimbCard c={c} stale={stale} />
-          </div>
+        <section className="relative mx-auto max-w-[600px] px-5">
+          <ClimbCard c={c} stale={stale} />
         </section>
       )}
 
-      <footer className={`mx-auto max-w-[640px] px-5 pb-32 pt-10 text-center sm:pb-12 ${focus && narrow ? 'invisible' : ''}`}>
+      <div className={`now ${climbing ? 'on' : ''}`} aria-hidden="true">
+        <div>
+          <Mini k={at} />
+          <b>{here.title}</b>
+          <i>{PLAIN[here.id]}</i>
+        </div>
+      </div>
+
+      <div className="climbing">
+        <div className="spine">
+          <div className="fill" style={{ height: `${fill * 100}%` }} />
+        </div>
+        {LEVELS.map((l, k) => (
+          <div key={l.id}>
+            <div className={`level lv-${l.id}`} id={`lv-${l.id}`} data-k={k}>
+              <div className="chop" aria-hidden="true">{k + 1}</div>
+              <div className="step">Level {k + 1} of 3 · {l.units.length} lessons</div>
+              <h2>{l.title}</h2>
+              <p className="plain">{PLAIN[l.id]}</p>
+              <img className="strip" src={art.strip[l.id]} alt="" width="400" height="170" />
+              <div className="plate jibril">
+                <div className="in">
+                  {k === 0 && <p className="ctx">{context}</p>}
+                  <blockquote>“{HADITH[`muslim-8-${l.id}`].en}”</blockquote>
+                  <span className="cite">The Prophet ﷺ, answering Jibril. Sahih Muslim 8</span>
+                </div>
+              </div>
+            </div>
+            {l.units.map((u, i) => {
+              const ready = playable(u.id);
+              const body = (
+                <div className="in">
+                  <span className="num">
+                    {l.title} · lesson {i + 1} of {l.units.length}
+                    {c.done[u.id] && <span className="done">· finished</span>}
+                  </span>
+                  <h3>
+                    {u.title}
+                    <small>{say(u.english)}</small>
+                  </h3>
+                  <p>{say(u.brief)}</p>
+                  <span className="go">{ready ? (c.done[u.id] ? 'Open it again' : 'Open the lesson') : 'Still being written'}</span>
+                </div>
+              );
+              return (
+                <div key={u.id} className={`ev ev-${l.id}`}>
+                  <span className="seal" aria-hidden="true" />
+                  <div className="card">
+                    {BRANCH}
+                    {ready ? (
+                      <a className="plate lesson" href={`#${unitHref(u.id)}`} onClick={(e) => { e.preventDefault(); go(unitHref(u.id)); }}>
+                        {body}
+                      </a>
+                    ) : (
+                      <div className="plate lesson soon">{body}</div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+
+      <section className="peak">
+        <div className="peak-light" aria-hidden="true" />
+        <div dangerouslySetInnerHTML={{ __html: art.peak }} />
+        <h2>At the peak</h2>
+        <p>{inMode('Ihsan is not a grade to reach. It is to worship God as though you see Him, and to know that He sees you.', mode)}</p>
+      </section>
+
+      <TourNext id="pyramid" />
+
+      <footer className="relative mx-auto max-w-[640px] px-5 pb-32 pt-6 text-center sm:pb-12">
         {mode && (
           <div className="flex justify-center">
             <ModePicker />

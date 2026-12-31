@@ -4,7 +4,7 @@
   const TOUR = [
     ['timeline', 'The story of time', '/#/timeline'],
     ['abodes', 'The two abodes', '/#/abodes'],
-    ['pyramid', 'The pyramid, redrawn', '/preview/pyramid/'],
+    ['pyramid', 'The pyramid, redrawn', '/#/pyramid'],
     ['mirror', 'A mirror for your deeds', '/preview/worth/'],
   ];
   const id = document.currentScript.dataset.piece;

@@ -1,6 +1,6 @@
 // The draft's tour of what is new (#/tour): four pieces in a set order, each with a way on to the next and back to
-// all four. The pyramid's redesign and A mirror for your deeds are still standalone prototype pages under
-// /preview/ (public/preview/tour.js gives them the same way on); the story of time and the two abodes are in the app.
+// all four. A mirror for your deeds is still a standalone prototype page under /preview/ (public/preview/tour.js gives
+// it the same way on); the story of time, the two abodes and the pyramid are in the app.
 // Remove with /preview/ before merging.
 export const TOUR = [
   {
@@ -19,7 +19,7 @@ export const TOUR = [
     id: 'pyramid',
     title: 'The pyramid, redrawn',
     line: 'What Muslims believe and do, built level by level from the base.',
-    href: '/preview/pyramid/',
+    href: '#/pyramid',
   },
   {
     id: 'mirror',
