@@ -1,6 +1,6 @@
 // Chapter 6: Ibrahim. The idols, the fire, the valley and the House.
 // A long way west
-import { band, clamp, cmix, disc, dk, E, FIRE, flame, glow, group, LEAF, line, lt, mix, oval, poly, rgba, ring, rnd, rr, sparkle, stars, TAU, tree, V } from '../kit.js';
+import { band, clamp, cmix, disc, dk, E, glow, group, LEAF, line, lt, mix, oval, poly, rgba, ring, rnd, rr, sparkle, stars, TAU, tree, V } from '../kit.js';
 import { basket, idol, MAT, moon, P, steps, tent, town, ziggurat } from '../things.js';
 import { chart, curve, grove, trail } from '../lands.js';
 import { above, contours, drop, fill, frame, inside, leafShape, panels, paper, pattern, pDome, pRough, rays, ribbon, ripples, shapeOf, strata } from '../views.js';
@@ -100,20 +100,22 @@ function broken(c, { t, k }) {
   }
   if (b < 0.9) [[150, 720], [270, 800], [640, 800], [760, 720], [200, 1000], [700, 1000]].forEach(([x, y], i) => group(c, { a: 1 - b * 1.2 }, () => idol(c, x, y, 100, 230, MAT.blue, { seed: i })));
   oval(c, 450, 930, 200, 40, 'rgba(120,60,20,.3)');
-  idol(c, 450, 930, 270, 700, MAT.dark, { gild: 0.6 });
+  poly(c, [[330, 900], [362, 330], [398, 330], [398, 280], [430, 280], [430, 230], [470, 230], [470, 280], [502, 280], [502, 330], [538, 330], [570, 900]], '#4a3a8a');
+  poly(c, [[450, 900], [450, 230], [470, 230], [470, 280], [502, 280], [502, 330], [538, 330], [570, 900]], '#33276a');
+  for (const y of [420, 600, 780]) poly(c, [[357 - (y - 420) * 0.056, y], [543 + (y - 420) * 0.056, y], [545 + (y - 420) * 0.056, y + 34], [355 - (y - 420) * 0.056, y + 34]], '#ffd257');
+  rr(c, 290, 890, 320, 56, 4, '#2a1f58');
 }
-// The largest idol, black against green, ringed with torches and rings of asking that nothing answers.
+// They ask it. The answer is a very large nothing.
 function ask(c, { t, k }) {
+  const q = k(1, 0, 1.4, E.back);
+  const n = k(2, 0, 2);
   fill(c, '#0d6b4a');
-  const q = k(1, 0, 1.6);
-  for (let i = 7; i > 0; i--) disc(c, 450, 470, i * 130 + ((t * 22) % 130) * q, i % 2 ? '#0f7a54' : '#0d6b4a');
-  shapeOf(c, (g) => { g.moveTo(230, 1010); g.lineTo(262, 330); g.bezierCurveTo(270, 60, 630, 60, 638, 330); g.lineTo(670, 1010); g.closePath(); }, '#08261f');
-  for (const y of [360, 620, 860]) rr(c, 262 - (y - 330) * 0.045, y, 376 + (y - 330) * 0.09, 26, 6, '#d9a23a');
-  shapeOf(c, (g) => { g.moveTo(520, 1010); g.lineTo(540, 180); g.bezierCurveTo(600, 200, 634, 250, 638, 330); g.lineTo(670, 1010); g.closePath(); }, 'rgba(80,220,150,.1)');
-  const g = k(0, 0, 2);
-  for (let i = -4; i < 14; i++) { const x = -20 + i * 104; const y = 1010 + Math.abs(i - 4.5) * -14 + 40; line(c, [[x, V.bot], [x, y]], 15, '#06201a'); flame(c, x, y + 10, 120 * g, t, FIRE, { seed: i + 9 }); }
-  const s = k(2, 0, 2);
-  if (s > 0) for (let i = 0; i < 3; i++) disc(c, 400 + i * 50, 240, 11, rgba('#d9a23a', s));
+  pattern.zellige(c, ['#107552', '#0d6b4a', '#118059'], 170);
+  // questions from every side
+  for (let i = 0; i < 9; i++) { const e = k(0, i * 0.16, 0.8, E.back) * (1 - n * 0.55); const x = 60 + i * 98; const y = 1180 - Math.sin((i / 8) * Math.PI) * 40; group(c, { x, y, s: e }, () => { rr(c, -40, -34, 80, 58, 22, ['#ffb52e', '#ff7a5c', '#7fe0c0'][i % 3]); poly(c, [[-8, 20], [18, 20], [i < 4 ? 24 : -18, 48]], ['#ffb52e', '#ff7a5c', '#7fe0c0'][i % 3]); for (let j = 0; j < 3; j++) disc(c, -19 + j * 19, -5, 6, '#0d3a2c'); }); }
+  // the stone they are asked to ask
+  poly(c, [[372, 1050], [388, 820], [412, 820], [412, 790], [434, 790], [434, 762], [466, 762], [466, 790], [488, 790], [488, 820], [512, 820], [528, 1050]], '#0b2f26'); poly(c, [[450, 1050], [450, 762], [466, 762], [466, 790], [488, 790], [488, 820], [512, 820], [528, 1050]], '#071f1a'); for (const y of [870, 950]) rr(c, 388 - (y - 820) * 0.07, y, 124 + (y - 820) * 0.14, 17, 3, '#d9a23a'); rr(c, 340, 1040, 220, 34, 4, '#071f1a');
+  if (q > 0) group(c, { x: 450, y: 730, s: q, r: Math.sin(t * 0.7) * 0.012 }, () => { c.translate(-450, -730); rr(c, 78, 86, 760, 560, 130, 'rgba(0,30,20,.35)'); rr(c, 64, 66, 772, 560, 130, '#ffffff'); poly(c, [[400, 600], [500, 600], [452, 726]], '#ffffff'); for (let i = 0; i < 3; i++) disc(c, 350 + i * 100, 346, 24 * (1 - n) * (0.8 + 0.2 * Math.sin(t * 3 - i)), '#c9d8d0'); });
 }
 // The fire from straight above: a ring of flame, and in its middle cool, still blue.
 function fire(c, { t, k }) {

@@ -111,14 +111,14 @@ function might(c, { t, k }) {
 function drought(c, { t, k }) {
   const g = k(2, 0, 2.4);
   const dry = k(3, 0, 2.4);
-  fill(c, '#6a2f2a');
-  cracked(c, 190, ['#e8a65a', '#dd954c', '#f0b56a', '#d58a48'], { gap: 9, seed: 4 });
+  fill(c, '#3a2a5e');
+  cracked(c, 190, ['#d9cfe4', '#cabfd8', '#e6deee', '#bfb2ce'], { gap: 9, seed: 4 });
   for (let i = 0; i < 26; i++) {
     const x = V.l + rnd(i * 3 + 1) * (V.r - V.l);
     const y = rnd(i * 5 + 2) * 1100;
     const w = k(1, rnd(i) * 1.6, 0.9, E.back);
     const q = (t * 0.7 + rnd(i)) % 1;
-    disc(c, x, y, 34 * w * (1 - dry * 0.9), 'rgba(110,40,50,.5)');
+    disc(c, x, y, 34 * w * (1 - dry * 0.9), 'rgba(70,60,130,.35)');
     ring(c, x, y, 60 * q * w, 6, '#7fe2f8', (1 - q) * w * (1 - dry));
     disc(c, x, y, 13 * w * (1 - dry), '#3fc4ee');
     if (i % 3 === 0) for (const a of [-2.2, -1.57, -0.9]) leafShape(c, x + 40, y + 20, 56 * g * (1 - dry * 0.55), 15 * g, a, cmix('#4fc46a', '#c98a4a', dry), cmix('#1f8a4a', '#8a4a34', dry));

@@ -267,7 +267,7 @@ function reunion(c, { t, k }) {
   for (const q of [-1, 1]) for (let i = 0; i < 5; i++) poly(c, [[450 + q * (170 + i * 90), V.top - 20], [450 + q * (250 + i * 90), V.top - 20], [450 + q * (330 + i * 90 + Math.sin(t * 0.7 + i) * 6), 900], [450 + q * (270 + i * 90), 900]], i % 2 ? '#8a1040' : '#c22a60');
   const n = 11;
   for (let i = 0; i < n; i++) {
-    const w = 210 + i * 62;
+    const w = 420 + i * 44;
     const y = 470 + i * 56;
     rr(c, 450 - w / 2, y, w, 60, 3, i % 2 ? '#ffd98a' : '#ffe9b4');
     rr(c, 450 - w / 2, y + 40, w, 18, 3, i % 2 ? '#d99a4a' : '#e8b060');
@@ -275,7 +275,8 @@ function reunion(c, { t, k }) {
     if (s > 0) sparkle(c, 450, y + 22, 40 * s, '#a8184f', 1, 0);
   }
   band(c, 470 + n * 56, V.bot + 20, '#6a0c36');
-  for (const q of [-1, 0, 1]) { const h = q ? 230 : 330; const x = 450 + q * 74; if (q || true) { rr(c, x - 44, 476 - h, 88, h, 40, q ? '#e8a83a' : '#fff0c4'); rr(c, x - 30, 492 - h, 60, h - 24, 30, q ? '#7a1a8a' : '#c22a60'); } }
+  // two seats for his parents, and his own between them
+  for (const q of [-1, 1, 0]) { const x = 450 + q * 128; const C = q ? ['#ffe2a0', '#7a1a8a'] : ['#fff6dc', '#1f7f8f']; const h = q ? 170 : 200; rr(c, x - 56, 470 - h, 112, h, 6, C[0]); poly(c, [[x - 56, 470 - h], [x, 420 - h], [x + 56, 470 - h]], C[0]); rr(c, x - 38, 488 - h, 76, h - 62, 4, C[1]); rr(c, x - 62, 412, 124, 26, 4, C[1]); rr(c, x - 66, 380, 18, 92, 4, '#e8b060'); rr(c, x + 48, 380, 18, 92, 4, '#e8b060'); }
   const m = k(2, 1, 1.6, E.back);
   if (m > 0) { group(c, { x: 170, y: 300, s: m, r: t * 0.1 }, () => { for (let i = 0; i < 12; i++) onRim(c, 0, 0, 74, (i / 12) * TAU, () => poly(c, [[-14, 0], [0, -36], [14, 0]], '#ffc23f')); disc(c, 0, 0, 74, '#ffc23f'); disc(c, 0, 0, 56, '#ffe27a'); }); group(c, { x: 730, y: 300, s: m }, () => { disc(c, 0, 0, 82, '#f4ecff'); disc(c, 32, -14, 66, '#a8184f'); }); }
   const w = k(1, 0, 1.6, E.back) * (1 - k(2, 0, 1));

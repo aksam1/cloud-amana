@@ -1,21 +1,20 @@
 // Chapter 7: Lut and the cities of the plain. Nothing shameful and no one is pictured.
-// A stretch of road lifted out of the land, with what the robbers left on it.
+// The highway through their land, and what the robbers left on it.
 import { band, clamp, cmix, disc, E, FIRE, flame, glow, group, line, mix, poly, rgba, ring, rnd, rr, TAU, V } from '../kit.js';
 import { coins, house, MAT, P, rock, sack, steps } from '../things.js';
 import { curve } from '../lands.js';
-import { above, bars, contours, fill, inside, iso, isoFace, isoHouse, isoLand, pArch, pDome, rays, ripples, shapeOf } from '../views.js';
+import { above, bars, contours, fill, inside, iso, isoFace, isoHouse, pArch, pDome, rays, ripples, shapeOf } from '../views.js';
 
 function plain(c, { t, k }) {
-  fill(c, '#b3246b');
-  rays(c, 450, 640, 16, ['#bd2f74', '#b3246b'], 0.2);
-  const P = iso(450, 330 + Math.sin(t * 0.8) * 8, 88);
-  isoLand(c, P, 5.2, ['#e8b04a', '#b8662f', '#8a3f3a', '#5a1f3a'], { seed: 5 });
-  isoFace(c, P, [[0, 2.1], [5.2, 2.1], [5.2, 3.3], [0, 3.3]], '#f7d98a');
-  for (let i = 0; i < 6; i++) isoFace(c, P, [[0.3 + i * 0.86, 2.66], [0.7 + i * 0.86, 2.66], [0.7 + i * 0.86, 2.76], [0.3 + i * 0.86, 2.76]], '#d9a24a');
-  [[0.3, 0.3, 1.1], [1.6, 0.4, 1.7], [2.9, 0.3, 1.3], [4.1, 0.5, 0.9], [3.6, 1.2, 0.7], [0.6, 1.2, 0.8]].sort((a, b) => a[0] + a[1] - b[0] - b[1]).forEach(([x, y, h], i) => isoHouse(c, P, x, y, 0.85, 0.7, h * k(0, i * 0.15, 1, E.back), ['#ff8f6a', '#d0503f', '#9a2f48'], { roof: i % 2 ? 'dome' : 'flat' }));
+  fill(c, '#d9a03f');
+  const P = iso(450, 170, 168);
+  for (let i = -4; i < 10; i++) for (let j = -4; j < 10; j++) if ((i + j) % 2 === 0) isoFace(c, P, [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], '#e2ab4b');
+  isoFace(c, P, [[-5, 2.1], [11, 2.1], [11, 3.3], [-5, 3.3]], '#b3246b');
+  for (let i = -5; i < 11; i++) isoFace(c, P, [[i + 0.3, 2.66], [i + 0.8, 2.66], [i + 0.8, 2.76], [i + 0.3, 2.76]], '#ffb0cc');
+  [[0.3, 0.3, 1.1], [1.6, 0.4, 1.7], [2.9, 0.3, 1.3], [4.1, 0.5, 0.9], [3.6, 1.2, 0.7], [0.6, 1.2, 0.8], [-1.2, 0.8, 1.2], [5.4, 0.9, 1.1]].sort((a, b) => a[0] + a[1] - b[0] - b[1]).forEach(([x, y, h], i) => isoHouse(c, P, x, y, 0.85, 0.7, h * k(0, i * 0.15, 1, E.back), ['#fff0d8', '#e8b8a0', '#c07a80'], { roof: i % 2 ? 'dome' : 'flat', lit: '#b3246b' }));
   const s = k(1, 0, 1.4, E.back);
-  if (s > 0) [[1.2, 2.8, 0.6], [2.5, 2.5, 0.52], [3.7, 3, 0.62]].forEach(([x, y, z], i) => { const [a, b] = P(x, y); group(c, { x: a, y: b, r: [1.2, -0.9, 1.4][i] * s, s: z }, () => sack(c, 0, 30, 1, { open: 1 })); coins(c, a + 50, b + 26, 0.5 * s, 5); });
-  [[0.7, 4.4], [2, 4.7], [4.6, 4]].forEach(([x, y], i) => { const [a, b] = P(x, y); rock(c, a, b + 14, 120, 92, MAT.red, i + 2); });
+  if (s > 0) [[1.2, 2.8, 0.6], [2.5, 2.5, 0.52], [3.7, 3, 0.62]].forEach(([x, y, z], i) => { const [a, b] = P(x, y); group(c, { x: a, y: b, r: [1.2, -0.9, 1.4][i] * s, s: z * 1.7 }, () => sack(c, 0, 30, 1, { open: 1 })); coins(c, a + 90, b + 46, 0.9 * s, 5); });
+  [[0.7, 4.4], [2, 4.7], [4.6, 4]].forEach(([x, y], i) => { const [a, b] = P(x, y); rock(c, a, b + 14, 220, 170, MAT.red, i + 2); });
   const m = k(2, 0, 2);
   if (m > 0) { const [a, b] = P(2.6, 2.7, 0); ripples(c, a, b, t, '#fff6e0', { n: 3, r: 420, sq: 0.55, w: 8, a: m }); }
 }
