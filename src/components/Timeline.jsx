@@ -127,7 +127,7 @@ export default function Timeline() {
       <div ref={page} className="tl-page" style={{ '--tone': AGES[age].tone }}>
         <header className="tl-hero">
           <div className="tl-shot">
-            <Scenery id="heavens" beat={4} />
+            <Scenery id="heavens" beat={7} />
           </div>
           <h1>The story of time</h1>
           <p>From the first light to the Last Day. Scroll, and the ages pass.</p>
@@ -145,8 +145,8 @@ export default function Timeline() {
                     }}
                   >
                     <i style={{ background: AGES[k].patina }} />
-                    {AGES[k].short}
                     <small>{n}</small>
+                    {AGES[k].short}
                   </a>
                 </li>
               ))}
