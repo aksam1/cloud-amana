@@ -39,7 +39,7 @@
     {"type": "dust", "box": [-1400, 200, -8000, 3000, 950, 600], "count": 400, "size": 2.6, "color": "#fff0d8", "opacity": 0.2, "wind": [4, -2, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 10000, "ambient": ["wind", "crickets"], "cam": {"pos": [960, 520, 1100], "look": [980, 570, -3000]}, "say": "When the brothers came home without Binyamin, Yaqub turned away from them."},
+    {"dur": 10000, "ambient": ["wind", "crickets"], "cam": {"pos": [960, 520, 1100], "look": [980, 570, -3000]}, "say": "When the brothers came home without him, Yaqub turned away from them."},
     {"dur": 10000, "ambient": ["crickets"], "cam": {"pos": [860, 525, 950], "look": [870, 600, -3000]}, "say": "He grieved for Yusuf until his eyes went white with sorrow, yet he never gave up hope in God's mercy."},
     {"dur": 12000, "ambient": ["crickets", "air"], "cam": {"pos": [900, 522, 1020], "look": [910, 585, -3000]}, "verse": { "ref": "12:86", "place": "sky", "en": "He said, \"I only complain of my suffering and my grief to Allah, and I know from Allah that which you do not know." }}
   ]

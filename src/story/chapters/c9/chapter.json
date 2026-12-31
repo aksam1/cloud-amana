@@ -11,10 +11,10 @@
     { "title": "The Brothers", "from": 102, "to": 105 }
   ],
   "bridge": {
-    "where": "Canaan, then Egypt",
+    "where": "The desert, then Egypt",
     "line": ["Ibrahim", "Ishaq", "Yaqub", "Yusuf"],
     "text": [
-      "Yaqub, known as Jacob, had twelve sons: the twelve tribes of Israel. Yusuf, known as Joseph, is one of the youngest.",
+      "Yaqub, known as Jacob, had twelve sons: the twelve tribes of Israel. Yusuf, known as Joseph, is one of them.",
       "The Quran calls it the best of stories. It ends with Yaqub's family in Egypt, where Musa's story begins."
     ]
   }
