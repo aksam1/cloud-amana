@@ -25,33 +25,33 @@ export function BridgeCard({ chapter, watchFor, onBegin }) {
   return (
     <motion.div
       key="bridge"
-      className="absolute inset-0 z-40 grid place-items-center bg-black/55 px-4 py-6 backdrop-blur-[2px]"
+      className="absolute inset-0 z-40 grid place-items-center bg-night/45 px-4 py-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.8 } }}
       onClick={onBegin}
     >
       <motion.article
-        className="parchment ruled cartouche thin-scroll max-h-[88vh] w-full max-w-[560px] overflow-y-auto px-6 pb-5 pt-5 shadow-[0_30px_70px_-20px_rgba(0,0,0,.9)] sm:px-8"
+        className="parchment ruled cartouche thin-scroll max-h-[88vh] w-full max-w-[560px] overflow-y-auto px-6 pb-5 pt-5 sm:px-8"
         initial={{ y: 18, opacity: 0 }}
         animate={{ y: 0, opacity: 1, transition: { delay: 0.2, duration: 0.7 } }}
         onClick={(e) => e.stopPropagation()}
         aria-labelledby="bridge-title"
       >
-        <p className="font-body text-[0.98rem] italic text-ink-soft">Between the stories</p>
-        <h2 id="bridge-title" className="font-display text-[1.3rem] font-semibold leading-tight text-ink">
+        <p className="font-body text-[0.98rem] text-ink-soft">Between the stories</p>
+        <h2 id="bridge-title" className="font-display text-[1.6rem] font-extrabold leading-tight text-ink">
           Chapter {roman(chapter.number)}, {chapter.title}
         </h2>
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-body text-[0.98rem] text-ink">
           {when && (
             <>
-              <dt className="italic text-ink-soft">When</dt>
+              <dt className="text-ink-soft">When</dt>
               <dd>{when}</dd>
             </>
           )}
           {where && (
             <>
-              <dt className="italic text-ink-soft">Where</dt>
+              <dt className="text-ink-soft">Where</dt>
               <dd>{where}</dd>
             </>
           )}
@@ -60,8 +60,8 @@ export function BridgeCard({ chapter, watchFor, onBegin }) {
           <ol className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-display text-[0.95rem] text-ink" aria-label="Family line">
             {line.map((name, i) => (
               <li key={i} className="flex items-center gap-1.5">
-                {i > 0 && <span aria-hidden="true" className="text-[#8a6a2e]">→</span>}
-                <span className={i === line.length - 1 ? 'font-semibold' : ''}>{name}</span>
+                {i > 0 && <span aria-hidden="true" className="text-bronze">→</span>}
+                <span className={i === line.length - 1 ? 'font-bold' : ''}>{name}</span>
               </li>
             ))}
           </ol>
@@ -72,13 +72,13 @@ export function BridgeCard({ chapter, watchFor, onBegin }) {
           ))}
         </div>
         {watchFor && (
-          <div className="mt-4 rounded-md border border-[#8a6a2e]/40 bg-[#5a3d22]/5 px-3 py-2">
-            <p className="font-body text-[0.95rem] italic text-ink-soft">Watch for</p>
+          <div className="mt-4 rounded-xl border border-parchment-2 bg-parchment-2/70 px-3 py-2">
+            <p className="font-body text-[0.95rem] text-ink-soft">Watch for</p>
             <p className="font-body text-[1.02rem] leading-snug text-ink">{say(watchFor)}</p>
           </div>
         )}
         <div className="mt-4 flex justify-end">
-          <button type="button" className="hud-btn" onClick={onBegin} autoFocus>
+          <button type="button" className="btn-gold" onClick={onBegin} autoFocus>
             Begin
           </button>
         </div>

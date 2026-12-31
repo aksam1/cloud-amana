@@ -4,7 +4,7 @@ import { inMode, useMode } from '../lib/words.js';
 import { go } from '../lib/router.js';
 import { quranLink } from '../lib/site.js';
 import { ABODES, ayat, expandRef, FIRE, hadithById, PARADISE, stopById, stopName, wayBackOf } from '../lib/abodes.js';
-import { stripSvg } from '../lib/abodesArt.js';
+import { ArtCard } from '../flat/Scenery.jsx';
 import { Shell } from './Pyramid.jsx';
 import GuideBar from './GuideBar.jsx';
 import AbodesDiagram from './AbodesDiagram.jsx';
@@ -27,25 +27,25 @@ import './abodes.css';
 
 // Chapter 21, The Day of Judgment: its first and last scenes, played with ?back so it returns here.
 const JUDGMENT = { from: 'earth', to: 'sovereign' };
-const LINK = 'inline-flex min-h-[44px] items-center font-body text-[1.08rem] text-gold-hi/90 underline decoration-gold/40 underline-offset-4 hover:decoration-gold-hi';
-const FOLD = 'inline-flex min-h-[44px] items-center font-body text-[1rem] font-semibold not-italic text-gold-hi/90 underline decoration-gold/40 underline-offset-4 hover:decoration-gold-hi';
+const LINK = 'inline-flex min-h-[44px] items-center font-body text-[1.08rem] text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4 hover:decoration-gold-hi';
+const FOLD = 'inline-flex min-h-[44px] items-center font-body text-[1rem] font-bold text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4 hover:decoration-gold-hi';
 const named = (refs) => (refs.length > 1 ? `${refs.slice(0, -1).join(', ')} and ${refs[refs.length - 1]}` : refs[0]);
 const mixAt = (a, b, k) => `color-mix(in oklab, ${a} ${Math.round((1 - k) * 100)}%, ${b})`;
 
 /** Every stop of the descent, top to bottom, with the sky's colours there and its mark on the gauge. */
 export function descent(mode) {
-  const stops = [{ id: 'throne', kind: 'g', label: 'Above the gardens', top: '#5b6a45', bottom: '#2f4a33' }];
-  stops.push({ id: 'gardens', kind: 'g', label: 'The gardens', top: '#3c5a3a', bottom: '#24402c' });
+  const stops = [{ id: 'throne', kind: 'g', label: 'Above the gardens', top: '#3a2a9a', bottom: '#1f7a7a' }];
+  stops.push({ id: 'gardens', kind: 'g', label: 'The gardens', top: '#23807a', bottom: '#17605f' });
   PARADISE.forEach((l, i) => {
-    stops.push({ id: l.id, kind: 'g', label: `${stopName(stopById[l.id], mode)}, garden ${i + 1} of 7`, top: mixAt('#4a6b3c', '#26404a', i / 6), bottom: mixAt('#2b4a30', '#1b2b3a', i / 6) });
+    stops.push({ id: l.id, kind: 'g', label: `${stopName(stopById[l.id], mode)}, garden ${i + 1} of 7`, top: mixAt('#2a8f78', '#1c5a86', i / 6), bottom: mixAt('#1c6f6a', '#1b3a78', i / 6) });
   });
-  stops.push({ id: 'between', kind: 'b', label: 'Between the two', top: '#24263f', bottom: '#1a1a2c' });
-  ABODES.between.items.forEach((b) => stops.push({ id: b.id, kind: 'b', label: b.title, top: '#22233a', bottom: '#191726' }));
-  stops.push({ id: 'fire', kind: 'f', label: 'The Fire', top: '#2a1616', bottom: '#1e0f0d' });
+  stops.push({ id: 'between', kind: 'b', label: 'Between the two', top: '#33229a', bottom: '#241670' });
+  ABODES.between.items.forEach((b) => stops.push({ id: b.id, kind: 'b', label: b.title, top: '#33229a', bottom: '#241670' }));
+  stops.push({ id: 'fire', kind: 'f', label: 'The Fire', top: '#5a1758', bottom: '#4a1048' });
   FIRE.forEach((l, i) => {
-    stops.push({ id: l.id, kind: 'f', label: `${stopName(stopById[l.id], mode)}, level ${i + 1} of 7`, top: mixAt('#2c1512', '#160707', i / 6), bottom: mixAt('#3a1a10', '#2a0a05', i / 6) });
+    stops.push({ id: l.id, kind: 'f', label: `${stopName(stopById[l.id], mode)}, level ${i + 1} of 7`, top: mixAt('#6a1a55', '#260a38', i / 6), bottom: mixAt('#8a2350', '#430f3c', i / 6) });
   });
-  stops.push({ id: 'end', kind: 'g', label: 'The way back', top: '#1d2a3a', bottom: '#3a3420' });
+  stops.push({ id: 'end', kind: 'g', label: 'The way back', top: '#2a1b80', bottom: '#4a2f9a' });
   return stops.map((s, n) => ({ ...s, n }));
 }
 
@@ -170,7 +170,7 @@ export default function Abodes({ at }) {
 
           <Band id="between" n={nOf.between} title={ABODES.between.title} line="What the Quran places between the Garden and the Fire." tone="b" />
           {ABODES.between.items.map((b, i) => (
-            <section key={b.id} id={`ab-${b.id}`} className="ab-lv" data-stop={nOf[b.id]} style={{ '--accent': '#d9c7ff' }}>
+            <section key={b.id} id={`ab-${b.id}`} className="ab-lv" data-stop={nOf[b.id]} style={{ '--accent': '#cdb8ff' }}>
               <Strip kind="b" i={i} />
               <h3 tabIndex={-1}>{b.title}</h3>
               <p className="ab-dd mt-3">{say(b.line)}</p>
@@ -226,7 +226,7 @@ function Level({ l, n, i, side, mode, say }) {
   const title = curious ? l.en.split(',')[0] : l.name;
   const under = curious ? l.name : l.en;
   return (
-    <section id={`ab-${l.id}`} className="ab-lv" data-stop={n} style={{ '--accent': paradise ? '#bfe3a8' : '#ff9f73' }}>
+    <section id={`ab-${l.id}`} className="ab-lv" data-stop={n} style={{ '--accent': paradise ? '#c6f59a' : '#ffb08a' }}>
       <Strip kind={paradise ? 'g' : 'f'} i={i} />
       <div className="ab-n">
         {paradise ? 'Garden' : 'Level'} {i + 1} of 7
@@ -303,7 +303,7 @@ function Verse({ refId }) {
           Read this verse at quran.com
         </a>
       )}
-      <figcaption className="mt-1 font-body text-[0.98rem] italic text-ivory/60">
+      <figcaption className="mt-1 font-body text-[0.98rem] text-ivory/75">
         Quran {refId}
         {surah ? `, ${surah}` : ''}
       </figcaption>
@@ -317,14 +317,14 @@ function Saying({ id }) {
   if (!h) return null;
   return (
     <figure className="ab-verse ab-saying">
-      {h.context && <p className="font-body text-[1rem] leading-snug text-ivory/65">{h.context}</p>}
+      {h.context && <p className="font-body text-[1rem] leading-snug text-ivory/80">{h.context}</p>}
       <blockquote className="mt-1 font-body text-[1.06rem] leading-snug text-ivory/90">“{h.en}”</blockquote>
       {ar && h.ar && (
         <p lang="ar" dir="rtl" className="quran mt-1 text-[1.3rem] leading-[1.9] text-ivory">
           {h.ar}
         </p>
       )}
-      <figcaption className="mt-1 flex flex-wrap items-center justify-between gap-x-3 font-body text-[0.96rem] italic text-ivory/60">
+      <figcaption className="mt-1 flex flex-wrap items-center justify-between gap-x-3 font-body text-[0.96rem] text-ivory/75">
         <span>
           {h.collection} {h.number}
           {h.narrator ? `, narrated by ${h.narrator}` : ''}
@@ -350,10 +350,9 @@ function Canopy() {
   );
 }
 
-// A painted strip for each level (src/lib/abodesArt.js): landscapes only, never a person, an angel, God or a flame.
+// A strip for each level (src/flat/scenes/c0.js): landscapes only, never a person, an angel, God or a flame.
 function Strip({ kind, i }) {
-  const src = useMemo(() => `data:image/svg+xml;utf8,${encodeURIComponent(stripSvg(kind, i))}`, [kind, i]);
-  return <img className="ab-strip" src={src} alt="" width="400" height="170" decoding="async" />;
+  return <ArtCard art={[`${{ g: 'garden', b: 'between', f: 'fire' }[kind]}-${i}`, 0]} className="ab-strip" />;
 }
 
 // Motes: soft light drifting down through the gardens, embers rising through the Fire, a few stars between.
@@ -392,7 +391,7 @@ function Motes({ kind = 'g', on }) {
         const a = k === 'b' ? 0.35 + 0.3 * Math.sin(tm / 900 + m.p) : 0.5;
         ctx.fillStyle = k === 'f' ? `rgba(255,${120 + Math.round(m.r * 30)},70,${a})` : k === 'g' ? `rgba(255,246,210,${a * 0.8})` : `rgba(220,210,255,${a})`;
         ctx.beginPath();
-        ctx.arc((m.x + sway) * w, m.y * h, m.r, 0, 6.28);
+        ctx.arc((m.x + sway) * w, m.y * h, m.r * 1.6, 0, 6.28);
         ctx.fill();
       }
       raf = requestAnimationFrame(frame);

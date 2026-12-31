@@ -1,14 +1,11 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Stage, useCamera } from './Stage.jsx';
-import { cameraAt, chapterByNumber, chapterScenes, sceneById, verseArabic } from '../lib/story.js';
+import { useEffect, useRef, useState } from 'react';
+import FlatScene from '../flat/FlatScene.jsx';
+import { chapterByNumber, chapterScenes, sceneById, verseArabic } from '../lib/story.js';
 import { roman } from '../lib/geo.js';
-import { lazyPage } from '../lib/lazyPage.js';
-
-const GLStage = lazyPage(() => import('../gl/GLStage.jsx'));
 
 /*
  * Contact sheet for reviewing compositions: every beat of a chapter (#/sheet/4) or of one scene
- * (#/sheet/<sceneId>), each held where its camera move ends. Outlines show where the chronicle and a
+ * (#/sheet/<sceneId>), each held at rest. Outlines show where the chronicle and a
  * lower-third verse will sit on the chosen device (?device=phone; desktop 1024×768 by default), so a
  * subject hiding under the panels is visible at a glance. Tiles mount only while on screen.
  */
@@ -62,27 +59,12 @@ function Tile({ scene, beat, device }) {
   const d = DEVICES[device];
   const box = useRef(null);
   const visible = useInView(box);
-  const cam = useCamera();
-  const end = useMemo(() => cameraAt(scene, beat + 1), [scene, beat]);
-  useEffect(() => {
-    cam.x.set(end.x);
-    cam.y.set(end.y);
-    cam.z.set(end.z);
-    cam.r.set(end.r);
-  }, [cam, end]);
   const bt = scene.beats[beat];
   const tileH = (d.tile * d.h) / d.w;
   return (
     <figure className="m-0 flex flex-col gap-1">
       <div ref={box} className="relative overflow-hidden rounded border border-gold/30 bg-black" style={{ width: d.tile, height: tileH }}>
-        {visible &&
-          (scene.renderer === 'gl' ? (
-            <Suspense fallback={null}>
-              <GLStage scene={scene} beat={beat} still />
-            </Suspense>
-          ) : (
-            <Stage scene={scene} beat={beat} cam={cam} reduced={false} />
-          ))}
+        {visible && <FlatScene scene={scene} beat={beat} start={beat} still />}
         {zones(scene, beat, device).map((z) => (
           <div key={z.name} className="pointer-events-none absolute border border-dashed" style={{ left: `${(z.x / d.w) * 100}%`, top: `${(z.y / d.h) * 100}%`, width: `${(z.w / d.w) * 100}%`, height: `${(z.h / d.h) * 100}%`, borderColor: z.name === 'verse' ? '#7fd3ff' : '#ffcf7f', background: z.name === 'verse' ? 'rgb(127 211 255 / .12)' : 'rgb(255 207 127 / .12)' }} />
         ))}
@@ -107,7 +89,7 @@ export default function Sheet({ id, device = 'desk' }) {
         <h1 className="font-display text-xl text-gold-hi">{chapter ? `Chapter ${roman(chapter.number)} · ${chapter.title}` : 'Contact sheet'}</h1>
         <a className="caps text-xs text-ivory/70 underline" href={`#/sheet/${id}`}>Desktop</a>
         <a className="caps text-xs text-ivory/70 underline" href={`#/sheet/${id}?device=phone`}>Phone</a>
-        <span className="font-body text-sm text-ivory/60">Dashed boxes: chronicle (gold) and verse panel (blue), estimated from the text.</span>
+        <span className="font-body text-sm text-ivory/60">Dashed boxes: words (gold) and verse (blue), estimated from the text.</span>
       </header>
       {scenes.length === 0 && <p className="font-body text-ivory">Nothing to show for “{id}”.</p>}
       {scenes.map((s) => (

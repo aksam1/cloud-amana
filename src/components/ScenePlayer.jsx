@@ -1,13 +1,14 @@
-import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react';
-import { Stage, useCamera } from './Stage.jsx';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import FlatScene from '../flat/FlatScene.jsx';
+import { pictures } from '../flat/scenes/index.js';
 import { PendingCaption, VerseCaption } from './Captions.jsx';
 import { Chronicle } from './Chronicle.jsx';
 import { Icon, SourceBadge } from './Ornaments.jsx';
 import { Toast, useToast } from './Toast.jsx';
 import { BridgeCard } from './Bridge.jsx';
 import { GUIDE_CLOSED } from './GuideBar.jsx';
-import { cameraAt, chapterByNumber, chapterScenes, nextNodeId, nextScene, nodeById, prevScene, sceneById, verseArabic } from '../lib/story.js';
+import { chapterByNumber, chapterScenes, nextNodeId, nextScene, nodeById, prevScene, sceneById, verseArabic } from '../lib/story.js';
 import { captionHoldMs } from '../lib/pacing.js';
 import { ambience } from '../lib/audio.js';
 import { getState, lightNode, markSeen, setLast, setPref, useStore } from '../lib/store.js';
@@ -20,57 +21,7 @@ import { track } from '../lib/usage.js';
 import { go } from '../lib/router.js';
 import { roman } from '../lib/geo.js';
 import { useTitle } from '../lib/title.js';
-import { lazyPage } from '../lib/lazyPage.js';
 
-// WebGL scenes load their renderer (Three.js) only when one is played.
-const GLStage = lazyPage(() => import('../gl/GLStage.jsx'));
-
-// Can this device draw the 3D scenes at all? Asked once. Without it (an old phone, some in-app browsers, a machine
-// with its graphics turned off) the scene is still told: its words, verses and buttons over its own colours.
-let draws3d;
-function canDraw3d() {
-  if (draws3d === undefined) {
-    try {
-      const c = document.createElement('canvas');
-      draws3d = !!(c.getContext('webgl2') || c.getContext('webgl'));
-    } catch {
-      draws3d = false;
-    }
-  }
-  return draws3d;
-}
-
-/** A 3D stage that fails while drawing falls back to the flat one, so the story goes on instead of an error page. */
-class StageGuard extends Component {
-  state = { failed: null };
-  static getDerivedStateFromError(error) {
-    return { failed: error || new Error('stage') };
-  }
-  componentDidCatch(error) {
-    console.error('[amanah] the 3D stage failed; telling the scene in words', error);
-  }
-  render() {
-    const { failed } = this.state;
-    if (!failed) return this.props.children;
-    // a renderer file that could not be downloaded (offline) is the page's to explain, not a drawing failure
-    if (navigator.onLine === false || /dynamically imported|Failed to fetch|Importing a module|ChunkLoad/i.test(String(failed?.message))) throw failed;
-    return this.props.fallback;
-  }
-}
-
-/** The scene without its pictures: its own haze, and one quiet line saying why. */
-function FlatStage({ scene }) {
-  const tint = scene.world?.fog || scene.base || '#1a1630';
-  return (
-    <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 50% 35%, ${tint} 0%, #05060d 78%)` }}>
-      <p className="absolute inset-x-0 top-20 mx-auto max-w-[30rem] px-6 text-center font-body text-[1rem] italic text-ivory/60">
-        This device can&apos;t draw the moving pictures, so the story is told in words.
-      </p>
-    </div>
-  );
-}
-
-const EASE = { inOut: [0.45, 0, 0.25, 1], out: [0.15, 0.6, 0.3, 1], in: [0.6, 0, 0.9, 0.5], linear: 'linear' };
 const TITLE_MS = 2800;
 const WATCH_MS = 6500; // long enough to read the question to watch for
 const PENDING_MS = 6000; // a verse moment still waiting for its text holds only this long, not the verse's reading time
@@ -82,7 +33,7 @@ export default function ScenePlayer({ id, beat, still = false, moment, back, unt
     return (
       <div className="parchment-night grid h-full place-items-center p-6 text-center">
         <div>
-          <h1 className="font-display text-[1.5rem] font-semibold text-gold-hi">That scene does not exist</h1>
+          <h1 className="font-display text-[1.5rem] font-bold text-white">That scene does not exist</h1>
           <p className="mt-2 font-body text-lg text-ivory/80">No scene is called “{id}”. Your progress is safe.</p>
           <button type="button" className="btn-gold mt-6" onClick={() => go('/story')} autoFocus>
             Open your journey
@@ -104,14 +55,13 @@ export default function ScenePlayer({ id, beat, still = false, moment, back, unt
  *   reading the full ayat (or the help sheet) freezes the timer without changing play state.
  */
 /*
- * `still` (#/scene/<id>?beat=n&still) holds one moment for review: paused, no title card, the camera
- * already where that beat ends; `moment` (&t=0–1) holds a WebGL scene's walks and moves part way through.
+ * `still` (#/scene/<id>?beat=n&still) holds one moment for review: paused, no title card;
+ * `moment` (&t=0–1) holds its picture part way through.
  */
 function Player({ scene, start = 0, still = false, moment, back, until }) {
   const state = useStore();
   const prefs = state.prefs;
   const reduced = useReducedMotion();
-  const cam = useCamera();
   const [beat, setBeat] = useState(start);
   const [playing, setPlaying] = useState(!still);
   const [ended, setEnded] = useState(false);
@@ -152,12 +102,12 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
   const inChapter = chapterScenes(scene.chapter);
   const place = { n: inChapter.findIndex((s) => s.id === scene.id) + 1, of: inChapter.length };
   const next = nextScene(scene.id);
-  // while this scene plays, the next WebGL scene paints its opening cards in the background
+  // while this scene plays, the next chapter's pictures are fetched, so the story never waits for them
   useEffect(() => {
-    if (still || next?.renderer !== 'gl' || !canDraw3d()) return undefined;
-    const t = setTimeout(() => import('../gl/GLStage.jsx').then((m) => m.prepaint(next)), 5000);
+    if (still || !next || next.chapter === scene.chapter) return undefined;
+    const t = setTimeout(() => pictures(next.chapter).catch(() => {}), 3000);
     return () => clearTimeout(t);
-  }, [next, still]);
+  }, [next, scene.chapter, still]);
   const prev = prevScene(scene.id);
   // a part that has a lesson opens with the question to watch for (on the bridge page for a chapter's first part)
   const watchFor = still || start !== 0 ? null : watchForAt(scene);
@@ -173,17 +123,12 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
   );
 
   useEffect(() => {
-    const c0 = cameraAt(scene, still ? start + 1 : start);
-    cam.x.set(c0.x);
-    cam.y.set(c0.y);
-    cam.z.set(c0.z);
-    cam.r.set(c0.r);
     if (!back) setLast(scene.id, scene.title); // a scene replayed from a lesson is not where the reader left the story
     lightNode(scene.node);
     if (bridge) return undefined;
     const t = setTimeout(() => setTitleCard(false), watchFor ? WATCH_MS : TITLE_MS);
     return () => clearTimeout(t);
-  }, [scene, cam, start, still, bridge, watchFor]);
+  }, [scene, back, bridge, watchFor]);
 
   // The counts: a scene that starts (never a still, which is a review, not a watching).
   useEffect(() => {
@@ -194,15 +139,6 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
       if (!countedEnd.current) track('scene.leave', scene.id, beatRef.current);
     };
   }, [scene.id, still]);
-
-  // Camera: each beat glides (or cuts) to its framing; skipping ahead interrupts and re-aims.
-  useEffect(() => {
-    const c = b.cam;
-    if (!c) return undefined;
-    const opts = c.cut || reduced || still ? { duration: 0 } : { duration: (c.dur ?? durations[beat]) / 1000, ease: EASE[c.ease || 'inOut'] };
-    const runs = ['x', 'y', 'z', 'r'].filter((k) => c[k] !== undefined).map((k) => animate(cam[k], c[k], opts));
-    return () => runs.forEach((r) => r.stop());
-  }, [b, beat, cam, durations, reduced, still]);
 
   // Sound cues: "sfx": "thunder" | ["a", { "name": "b", "at": 900 }]; "sfxAt" delays plain names.
   useEffect(() => {
@@ -392,18 +328,7 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
 
   return (
     <div className="relative h-full w-full select-none overflow-hidden bg-night">
-      {scene.renderer === 'gl' && !canDraw3d() ? (
-        <FlatStage scene={scene} />
-      ) : scene.renderer === 'gl' ? (
-        <StageGuard key={scene.id} fallback={<FlatStage scene={scene} />}>
-          {/* while the 3D renderer loads, the scene's own haze rather than the black behind it */}
-          <Suspense fallback={<div className="absolute inset-0" style={{ background: scene.world?.fog || scene.base || '#07060a' }} />}>
-            <GLStage scene={scene} beat={beat} start={start} still={still} moment={moment === undefined ? 1 : Number(moment)} reduced={reduced} durations={durations} />
-          </Suspense>
-        </StageGuard>
-      ) : (
-        <Stage scene={scene} beat={beat} cam={cam} reduced={reduced} />
-      )}
+      <FlatScene scene={scene} beat={beat} start={start} still={still} moment={moment === undefined ? 1 : Number(moment)} reduced={!!reduced} playing={!frozen} />
 
       {/* Tap / swipe / wheel surface: the whole picture is a "next" button, with visible buttons as the alternative. */}
       <div
@@ -431,21 +356,21 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
       <AnimatePresence>
         {titleCard && !bridge && (
           <motion.div key="title" className="pointer-events-none absolute inset-0 z-20 grid place-items-center px-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 1.1 } }}>
-            <div className="text-center" style={{ textShadow: '0 2px 24px rgb(0 0 0 / .9)' }}>
-              <p className="font-body text-[1.05rem] italic leading-snug text-gold/90">
+            <div className="w-[min(92vw,34rem)] rounded-[32px] bg-night/85 px-6 py-7 text-center sm:px-10 sm:py-9">
+              <p className="font-body text-[1.05rem] font-bold leading-snug text-gold">
                 Chapter {roman(chapter?.number || 1)}, {chapter?.title}
               </p>
-              <p className="font-body text-[1.05rem] font-semibold leading-snug text-gold-hi">
+              <p className="font-body text-[1rem] font-bold leading-snug text-ivory/85">
                 Scene {place.n} of {place.of}
               </p>
-              <h1 className="font-display text-[clamp(20px,2.7vw,36px)] leading-tight text-ivory">{scene.title}</h1>
+              <h1 className="mt-2 text-balance font-display text-[clamp(30px,4vw,48px)] font-extrabold leading-[1.05] text-white">{scene.title}</h1>
               <div className="mt-4 flex justify-center">
                 <SourceBadge source={scene.source} />
               </div>
-              {scene.source === 'tradition' && <p className="mt-2 font-body text-[1rem] italic text-ivory/80">Based on hadith and classical narrations, not the Quran.</p>}
+              {scene.source === 'tradition' && <p className="mt-2 font-body text-[1rem] text-ivory/80">Based on hadith and classical narrations, not the Quran.</p>}
               {watchFor && (
                 <p className="mx-auto mt-5 max-w-[46ch] font-body text-[1.1rem] leading-snug text-ivory">
-                  <span className="mr-1.5 font-semibold italic text-gold-hi">Watch for:</span>
+                  <span className="mr-1.5 font-bold text-gold-hi">Watch for:</span>
                   {inMode(watchFor, mode)}
                 </p>
               )}
@@ -460,22 +385,22 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
       {!(titleCard && !bridge) && <h1 className="sr-only">{scene.title}</h1>}
 
       {/* Top bar. The shade behind it keeps the scene's number and the buttons readable over a bright sky. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[calc(6rem+env(safe-area-inset-top))] bg-gradient-to-b from-black/70 via-black/45 to-transparent short:h-16" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[calc(6rem+env(safe-area-inset-top))] bg-gradient-to-b from-night/75 via-night/35 to-transparent short:h-16" />
       <div className="pointer-events-none absolute left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] top-[env(safe-area-inset-top)] z-30 flex items-start justify-between gap-3 p-3 sm:p-5 short:p-2">
         <div className="pointer-events-auto flex items-center gap-3">
           <button type="button" className="hud-btn" onClick={() => go(out.to)} aria-label={`${out.name} (Esc)`}>
             <Icon name={back ? 'back' : 'book'} className="h-4 w-4" />
             <span className="hidden sm:inline">{out.label}</span>
           </button>
-          <div className="hidden leading-tight sm:block short:!hidden" style={{ textShadow: '0 1px 8px #000' }}>
-            <div className="font-body text-[0.95rem] italic text-gold/85">
+          <div className="hidden leading-tight sm:block short:!hidden">
+            <div className="font-body text-[0.95rem] text-gold">
               Chapter {roman(chapter?.number || 1)}, {chapter?.title}
             </div>
             <div className="font-display text-[0.86rem] text-ivory">
-              <span className="text-ivory/60">Scene {place.n} of {place.of}:</span> {scene.title}
+              <span className="text-ivory/75">Scene {place.n} of {place.of}:</span> {scene.title}
             </div>
           </div>
-          <div className="font-body text-[1rem] font-semibold tabular-nums text-ivory/85 sm:hidden" style={{ textShadow: '0 1px 8px #000' }}>
+          <div className="font-body text-[1rem] font-bold tabular-nums text-ivory/85 sm:hidden">
             {place.n} of {place.of}
           </div>
         </div>
@@ -505,23 +430,23 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
             <motion.section
               key="guide"
               aria-label="Your guide"
-              className="pointer-events-auto flex flex-col items-end gap-1 self-end rounded-2xl border border-gold/25 bg-black/55 p-3 text-right backdrop-blur-md sm:max-w-[380px]"
+              className="pointer-events-auto flex flex-col items-end gap-1 self-end rounded-3xl bg-card p-3 text-right sm:max-w-[380px]"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
             >
-              <p className="font-body text-[0.98rem] italic leading-snug text-gold/85">Next in your guide: {stopCopy.title}</p>
+              <p className="font-body text-[0.98rem] leading-snug text-gold">Next in your guide: {stopCopy.title}</p>
               <button type="button" className="btn-gold" onClick={followGuide} autoFocus data-tap="primary">
                 <Icon name={stop.kind === 'lesson' ? 'book' : 'next'} className="h-4 w-4" />
                 <span className="max-w-[62vw] whitespace-normal text-left leading-tight sm:max-w-[300px]">{stopCopy.action}</span>
               </button>
               <div className="-mr-2 flex flex-wrap justify-end">
-                <button type="button" className="inline-flex min-h-[44px] items-center rounded-full px-3 font-body text-[1rem] text-ivory/70 hover:bg-ivory/5 hover:text-ivory" onClick={skipGuideStep}>
+                <button type="button" className="inline-flex min-h-[44px] items-center rounded-full px-3 font-body text-[1rem] text-ivory/85 hover:bg-ivory/5 hover:text-ivory" onClick={skipGuideStep}>
                   Skip this step
                 </button>
                 <button
                   type="button"
-                  className="inline-flex min-h-[44px] items-center rounded-full px-3 font-body text-[1rem] text-ivory/70 hover:bg-ivory/5 hover:text-ivory"
+                  className="inline-flex min-h-[44px] items-center rounded-full px-3 font-body text-[1rem] text-ivory/85 hover:bg-ivory/5 hover:text-ivory"
                   onClick={() => {
                     closeGuide();
                     showToast(GUIDE_CLOSED);
@@ -552,8 +477,8 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
             </motion.button>
           )}
         </AnimatePresence>
-        <div className="pointer-events-auto flex items-center justify-between gap-1 rounded-full border border-gold/25 bg-black/45 px-2 py-1.5 backdrop-blur-md sm:justify-end sm:gap-3">
-          <button type="button" className="hud-btn icon border-transparent bg-transparent" onClick={goPrev} disabled={beat === 0 && !prev} aria-label="Previous moment (←)">
+        <div className="pointer-events-auto flex items-center justify-between gap-1 rounded-full bg-card px-2 py-1.5 sm:justify-end sm:gap-3">
+          <button type="button" className="hud-btn icon bg-transparent shadow-none hover:bg-card-2" onClick={goPrev} disabled={beat === 0 && !prev} aria-label="Previous moment (←)">
             <Icon name="prev" className="h-4 w-4" />
           </button>
           {/* On a phone, long scenes squeeze their marks to fit instead of pushing the buttons off screen. */}
@@ -580,10 +505,10 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
               </button>
             ))}
           </div>
-          <button type="button" className="hud-btn icon border-transparent bg-transparent" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause (P)' : 'Play (P)'} disabled={!prefs.auto || ended}>
+          <button type="button" className="hud-btn icon bg-transparent shadow-none hover:bg-card-2" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause (P)' : 'Play (P)'} disabled={!prefs.auto || ended}>
             <Icon name={playing ? 'pause' : 'play'} className="h-4 w-4" />
           </button>
-          <button type="button" className={`hud-btn icon border-transparent bg-transparent ${!prefs.auto && !ended ? 'text-gold-hi' : ''}`} onClick={ended ? (stop ? followGuide : continueOn) : goNext} aria-label={ended ? (stop ? stopCopy.action : 'Continue') : 'Next moment (→)'}>
+          <button type="button" className={`hud-btn icon bg-transparent shadow-none hover:bg-card-2 ${!prefs.auto && !ended ? 'text-gold-hi' : ''}`} onClick={ended ? (stop ? followGuide : continueOn) : goNext} aria-label={ended ? (stop ? stopCopy.action : 'Continue') : 'Next moment (→)'}>
             <Icon name="next" className="h-4 w-4" />
           </button>
         </div>
@@ -591,9 +516,9 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
 
       <AnimatePresence>
         {help && (
-          <motion.div key="help" className="absolute inset-0 z-50 grid place-items-center bg-black/55 p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHelp(false)}>
+          <motion.div key="help" className="absolute inset-0 z-50 grid place-items-center bg-night/85 p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHelp(false)}>
             <div className="parchment ruled cartouche w-[min(92vw,420px)] p-6" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Keyboard shortcuts">
-              <h2 className="font-display text-lg font-semibold text-ink">Moving through the story</h2>
+              <h2 className="font-display text-lg font-bold text-ink">Moving through the story</h2>
               <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 font-body text-[1.05rem] text-ink">
                 {[
                   ['→, Space, click', 'next moment'],
@@ -606,7 +531,7 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
                   ['Swipe', 'next or previous (touch)'],
                 ].map(([k, v]) => (
                   <div key={k} className="contents">
-                    <dt className="font-body text-[0.98rem] font-semibold leading-7 text-ink-soft">{k}</dt>
+                    <dt className="font-body text-[0.98rem] font-bold leading-7 text-ink-soft">{k}</dt>
                     <dd>{v}</dd>
                   </div>
                 ))}
@@ -616,7 +541,7 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
               </button>
               <button
                 type="button"
-                className="mt-3 block min-h-[44px] font-body text-[1rem] text-ink-soft underline decoration-[#8a6a4e] underline-offset-4"
+                className="mt-3 block min-h-[44px] font-body text-[1rem] text-ink-soft underline decoration-bronze/60 decoration-2 underline-offset-4"
                 onClick={() => {
                   setHelp(false);
                   go('/guide');
@@ -627,7 +552,7 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
               {IS_WEB && (
                 <button
                   type="button"
-                  className="mt-1 block min-h-[44px] font-body text-[1rem] text-ink-soft underline decoration-[#8a6a4e] underline-offset-4"
+                  className="mt-1 block min-h-[44px] font-body text-[1rem] text-ink-soft underline decoration-bronze/60 decoration-2 underline-offset-4"
                   onClick={() => {
                     setHelp(false);
                     go(`/report?where=${encodeURIComponent(`${chapter?.title || 'Chapter ' + scene.chapter}, scene ${place.n}: ${scene.title}`)}`);

@@ -20,9 +20,11 @@ let lastFrame = null; // the closing picture of the scene just left, for the ope
 
 /**
  * One scene's moving picture. Each moment of the scene moves the same picture on; with reduced motion the picture
- * rests and moments change with a soft fade.
+ * rests and moments change with a soft fade. It draws nothing while it is scrolled out of sight. `wipe`: the scene
+ * opens in a circle over the picture it follows. `fps`: a calmer pace, for the pictures that decorate a page.
+ * `zoom`, `focus`: a small picture shows the middle of the drawing, larger.
  */
-export default function FlatScene({ scene, beat, start = 0, still = false, moment = 1, reduced = false, playing = true, foot = 1, className = '' }) {
+export default function FlatScene({ scene, beat, start = 0, still = false, moment = 1, reduced = false, playing = true, foot = 1, wipe = true, fps = 0, zoom = 1, focus = 840, className = '' }) {
   const ref = useRef(null);
   const live = useRef(null);
   const [failed, setFailed] = useState(false);
@@ -51,7 +53,8 @@ export default function FlatScene({ scene, beat, start = 0, still = false, momen
     let quality = Math.min(window.devicePixelRatio || 1, 2);
     let slow = 0;
     let spare = null;
-    const from = still ? null : lastFrame;
+    let away = false; // scrolled out of sight
+    const from = still || !wipe ? null : lastFrame;
     const size = () => {
       const r = cv.getBoundingClientRect();
       if (!r.width || !r.height) return;
@@ -62,7 +65,15 @@ export default function FlatScene({ scene, beat, start = 0, still = false, momen
     };
     const frame = (c, u) => {
       fit(cv.width, cv.height, make);
-      draw(c, L.paint || waiting, u, cv.width, cv.height, { foot });
+      const paint = L.paint || waiting;
+      draw(c, zoom === 1 ? paint : (g, v) => closer(g, () => paint(g, v)), u, cv.width, cv.height, { foot });
+    };
+    // a small picture stands closer to its subject (`zoom` times, about the line `focus` in the drawing's own measure)
+    const closer = (g, fn) => {
+      g.translate(450, focus);
+      g.scale(zoom, zoom);
+      g.translate(-450, -focus);
+      fn();
     };
     const show = (now) => {
       if (!cv.width) return;
@@ -102,6 +113,10 @@ export default function FlatScene({ scene, beat, start = 0, still = false, momen
     };
     const loop = (now) => {
       if (gone) return;
+      if (fps && last && now - last < 1000 / fps - 4) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
       const d = last ? Math.min(0.1, (now - last) / 1000) : 0;
       last = now;
       L.ck.t += d;
@@ -111,7 +126,7 @@ export default function FlatScene({ scene, beat, start = 0, still = false, momen
         more = show(now);
         const cost = performance.now() - a;
         // a phone that cannot keep up draws a slightly softer picture instead of a jerky one
-        slow = cost > 24 || d > 0.045 ? slow + 1 : Math.max(0, slow - 0.5);
+        slow = cost > 24 || (!fps && d > 0.045) ? slow + 1 : Math.max(0, slow - 0.5);
         if (slow > 40 && quality > 1) {
           quality = Math.max(1, quality - 0.4);
           slow = 0;
@@ -122,10 +137,10 @@ export default function FlatScene({ scene, beat, start = 0, still = false, momen
         L.paint = null;
         setFailed(true);
       }
-      raf = more && !document.hidden ? requestAnimationFrame(loop) : 0;
+      raf = more && !away && !document.hidden ? requestAnimationFrame(loop) : 0;
     };
     const kick = () => {
-      if (!raf && !gone) {
+      if (!raf && !gone && !away) {
         last = 0;
         raf = requestAnimationFrame(loop);
       }
@@ -136,6 +151,11 @@ export default function FlatScene({ scene, beat, start = 0, still = false, momen
       kick();
     });
     ro.observe(cv);
+    const seen = new IntersectionObserver(([e]) => {
+      away = !e.isIntersecting;
+      kick();
+    });
+    seen.observe(cv);
     size();
     kick();
     pictures(scene.chapter)
@@ -152,15 +172,16 @@ export default function FlatScene({ scene, beat, start = 0, still = false, momen
       gone = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      seen.disconnect();
       document.removeEventListener('visibilitychange', vis);
-      if (!still && !reduced && cv.width) {
+      if (!still && !reduced && wipe && cv.width) {
         lastFrame = make(cv.width, cv.height);
         lastFrame.getContext('2d').drawImage(cv, 0, 0);
         const mine = lastFrame;
         setTimeout(() => lastFrame === mine && (lastFrame = null), 1500);
       }
     };
-  }, [scene, still, moment, reduced, foot]);
+  }, [scene, still, moment, reduced, foot, wipe, fps, zoom, focus]);
 
   return <canvas ref={ref} className={`absolute inset-0 h-full w-full ${className}`} aria-hidden="true" data-failed={failed || undefined} />;
 }

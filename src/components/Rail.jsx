@@ -23,15 +23,15 @@ export default function Rail({ className = '' }) {
             aria-hidden="true"
             className={`absolute left-0 top-0 grid h-[15px] w-[15px] place-items-center rounded-full border ${
               is === 'done'
-                ? 'border-gold-hi bg-[#a5772f] text-[#1a1208]'
+                ? 'border-gold-hi bg-gold text-ink'
                 : is === 'now'
-                  ? 'border-gold-hi bg-gold-hi shadow-[0_0_0_4px_rgba(226,187,104,0.22),0_0_16px_rgba(226,187,104,0.55)]'
-                  : 'border-gold/60 bg-[#0c0b12]'
+                  ? 'border-gold-hi bg-gold-hi shadow-[0_0_0_5px_rgba(255,197,61,0.3)]'
+                  : 'border-line bg-card'
             }`}
           >
             {is === 'done' && <Icon name="check" className="h-2.5 w-2.5" />}
           </span>
-          <span className={`block text-balance ${is === 'now' ? 'font-semibold text-gold-hi' : 'text-ivory/70'}`}>
+          <span className={`block text-balance ${is === 'now' ? 'font-bold text-gold-hi' : 'text-ivory/85'}`}>
             {stepName(step)}
             {is === 'done' && <span className="sr-only"> (done)</span>}
           </span>

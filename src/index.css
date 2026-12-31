@@ -5,31 +5,44 @@
 /* A small, old phone held upright (iPhone SE size): the start screen drops what it can spare. */
 @custom-variant tiny (@media (orientation: portrait) and (max-height: 700px));
 
+/*
+ * The look: flat, bright, round. Deep indigo pages, solid cards one step lighter, big white titles, and one bright
+ * colour per idea. No paper, no thin gold lines, no gloss: a surface is one colour and a button is a solid shape
+ * with a darker foot it sinks onto when pressed. The scenes' own drawing kit (src/flat) uses the same colours.
+ */
 @theme {
-  --font-display: "Cinzel", "Times New Roman", serif;
-  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Outfit", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", "Trebuchet MS", system-ui, sans-serif;
   --font-quran: "Amiri Quran", "Amiri", "Scheherazade New", serif;
   --font-ruqaa: "Aref Ruqaa", "Amiri", serif;
 
-  --color-night: #0b0a0e;
-  --color-ink: #1c140d;
-  --color-ink-soft: #4a3826;
-  --color-parchment: #ecdcb9;
-  --color-parchment-2: #dcc79d;
-  --color-bronze: #a5772f;
-  --color-gold: #e2bb68;
-  --color-gold-hi: #f7e0a3;
-  --color-ivory: #f3e7cc;
-  --color-blood: #8c2617;
-  --color-ember: #e0662c;
-  --color-lapis: #1c2748;
+  --color-night: #170d4d;
+  --color-card: #2a1b80;
+  --color-card-2: #3b29a8;
+  --color-line: #4635b8;
+  --color-ink: #24124f;
+  --color-ink-soft: #594592;
+  --color-parchment: #fff3df;
+  --color-parchment-2: #ffe3ba;
+  --color-bronze: #c93f66;
+  --color-gold: #ffc53d;
+  --color-gold-hi: #ffd968;
+  --color-ivory: #fff9ee;
+  --color-blood: #c81e4a;
+  --color-ember: #ff7a45;
+  --color-lapis: #2f3fb8;
+  --color-coral: #ff6d6a;
+  --color-teal: #1fc7b6;
+  --color-sky: #46b3ff;
+  --color-violet: #8a5cff;
+  --color-leaf: #58c26a;
+  --color-black: #0f0738;
 }
 
 :root {
   color-scheme: dark;
-  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.12 0 0 0 0 0.06 0 0 0 0.55 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
-  --fibers: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.32' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.1 0 0 0 0.28 0'/></filter><rect width='600' height='600' filter='url(%23f)'/></svg>");
   --ease-ink: cubic-bezier(0.45, 0.05, 0.3, 1);
+  --hop: cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
 html,
@@ -42,6 +55,12 @@ body,
    safe-area padding a host puts on the page. */
 #root {
   position: relative;
+}
+
+.italic,
+em,
+i {
+  font-style: normal !important;
 }
 
 body {
@@ -77,9 +96,7 @@ a,
       z-index: 30;
       margin-inline: -1.25rem;
       padding: max(6px, env(safe-area-inset-top)) 0.75rem 6px;
-      border-bottom: 1px solid rgb(226 187 104 / 0.14);
-      background: rgb(7 10 26 / 0.92);
-      backdrop-filter: blur(10px);
+      background: var(--color-night);
     }
     .has-app-bar {
       scroll-padding-top: 4.25rem;
@@ -98,47 +115,35 @@ a,
 
 /* ── Surfaces ─────────────────────────────────────────── */
 
+/* a cream card: solid, very round, sitting on the page */
 .parchment {
   color: var(--color-ink);
   background-color: var(--color-parchment);
-  background-image:
-    radial-gradient(130% 100% at 50% 35%, transparent 50%, rgb(96 62 24 / 0.38) 100%),
-    var(--fibers),
-    var(--noise);
+  border-radius: 24px;
 }
-
+/* a whole page of the night colour */
 .parchment-night {
-  background-color: #15110d;
-  /* a smooth lamp-lit dark: paper grain spread over a whole screen read as smeared, blurry noise */
-  background-image: radial-gradient(120% 90% at 50% 45%, rgb(96 66 30 / 0.42), transparent 72%);
+  background-color: var(--color-night);
 }
-
-/* double ink rule just inside a parchment edge, like a scribe's margin */
+/* these two once drew a scribe's margin and clipped corners; the shape is now the card's own */
 .ruled {
   position: relative;
 }
-.ruled::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  pointer-events: none;
-  border: 1px solid rgb(84 54 20 / 0.55);
-  box-shadow:
-    inset 0 0 0 3px rgb(236 220 185 / 0.35),
-    inset 0 0 0 4px rgb(84 54 20 / 0.3);
-}
-
 .cartouche {
-  clip-path: polygon(
-    16px 0,
-    calc(100% - 16px) 0,
-    100% 16px,
-    100% calc(100% - 16px),
-    calc(100% - 16px) 100%,
-    16px 100%,
-    0 calc(100% - 16px),
-    0 16px
-  );
+  border-radius: 24px;
+}
+/* a solid card on a dark page */
+.slab {
+  border-radius: 22px;
+  background: var(--color-card);
+}
+a.slab,
+button.slab {
+  transition: background 0.18s, transform 0.18s var(--hop);
+}
+a.slab:hover,
+button.slab:hover {
+  background: var(--color-card-2);
 }
 
 /* ── Type ─────────────────────────────────────────────── */
@@ -159,46 +164,60 @@ a,
   text-transform: uppercase;
 }
 .gold-text {
-  background: linear-gradient(180deg, #fff4d2 0%, #eecb7c 48%, #a9752d 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-gold-hi);
+}
+/* titles are bold and round; nothing on the site leans */
+.font-display {
+  letter-spacing: -0.012em;
 }
 
 /* ── Controls ─────────────────────────────────────────── */
 
-.hud-btn {
+/* Every button is a solid shape with a darker foot (`--foot`); pressing it sinks it onto the foot. */
+.hud-btn,
+.btn-gold,
+.btn-poster,
+.btn-ink {
+  --lift: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  line-height: 1.12;
+  box-shadow: 0 var(--lift) 0 var(--foot);
+  transition: background 0.18s, box-shadow 0.12s, transform 0.12s;
+  cursor: pointer;
+}
+.hud-btn:active,
+.btn-gold:active,
+.btn-poster:active,
+.btn-ink:active {
+  --lift: 0px;
+  transform: translateY(3px);
+}
+
+.hud-btn {
+  --foot: #1d1160;
+  --lift: 3px;
   gap: 0.5rem;
   min-width: 44px;
   min-height: 44px;
-  padding: 0 1rem;
-  border-radius: 999px;
-  border: 1px solid rgb(226 187 104 / 0.32);
-  background: rgb(14 11 9 / 0.55);
+  padding: 0 1.1rem;
+  background: var(--color-card-2);
   color: var(--color-ivory);
-  /* every button says its words in sentence case (Cormorant), as the start screen does: never tracked caps */
-  font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1rem;
-  line-height: 1.15;
-  backdrop-filter: blur(6px);
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.12s;
-  cursor: pointer;
 }
 .hud-btn:hover {
-  background: rgb(42 31 20 / 0.78);
-  border-color: rgb(247 224 163 / 0.7);
-}
-.hud-btn:active {
-  transform: scale(0.95);
+  background: #4d3ac6;
 }
 .hud-btn[aria-pressed="true"] {
-  color: var(--color-gold-hi);
-  border-color: var(--color-gold);
-  background: rgb(60 42 18 / 0.7);
+  --foot: #c98a10;
+  color: var(--color-ink);
+  background: var(--color-gold);
 }
 .hud-btn:disabled {
   opacity: 0.4;
@@ -209,95 +228,64 @@ a,
   padding: 0;
 }
 
-.btn-gold {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  min-height: 48px;
-  padding: 0 1.6rem;
-  border-radius: 999px;
-  border: 1px solid #f7e0a3;
-  background: linear-gradient(180deg, #f3d48b 0%, #c8913e 100%);
-  color: #22170b;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1.1rem;
-  line-height: 1.15;
-  box-shadow: 0 0 0 4px rgb(226 187 104 / 0.12), 0 10px 30px -10px rgb(226 187 104 / 0.6);
-  transition: transform 0.12s, box-shadow 0.25s, filter 0.2s;
-  cursor: pointer;
-}
-.btn-gold:hover {
-  filter: brightness(1.07);
-  box-shadow: 0 0 0 6px rgb(226 187 104 / 0.18), 0 14px 36px -10px rgb(226 187 104 / 0.75);
-}
-.btn-gold:active {
-  transform: scale(0.97);
-}
-
-/*
- * The start screen's one button: a plain slab of ivory, like the one button on a film poster. Sentence case
- * (Cormorant, never tracked caps), an arrow that leans on toward where it goes, no gloss.
- */
+.btn-gold,
 .btn-poster {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  min-height: 56px;
-  padding: 0 1.4rem 0 1.6rem;
-  border-radius: 14px;
-  background: #f3e7cc;
-  color: #14100b;
-  font-family: var(--font-body);
-  font-weight: 600; /* the heaviest Cormorant bundled (fonts.css) */
-  font-size: 1.28rem;
-  line-height: 1;
+  --foot: #d98a12;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.7rem;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-size: 1.14rem;
+}
+.btn-gold:hover,
+.btn-poster:hover {
+  background: #ffd460;
+}
+/* the start screen's one button, a size up */
+.btn-poster {
+  --lift: 5px;
+  gap: 0.8rem;
+  min-height: 60px;
+  padding: 0 1.7rem 0 1.9rem;
+  font-size: 1.3rem;
   white-space: nowrap;
-  box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.8);
-  transition: background 0.2s, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-  cursor: pointer;
 }
 .btn-poster .poster-arrow {
-  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.btn-poster:hover {
-  background: #fffaf0;
+  transition: transform 0.25s var(--hop);
 }
 .btn-poster:hover .poster-arrow {
-  transform: translateX(4px);
-}
-.btn-poster:active {
-  transform: scale(0.98);
+  transform: translateX(5px);
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  .btn-poster { min-height: 48px; font-size: 1.15rem; }
+  .btn-poster { min-height: 48px; font-size: 1.12rem; }
 }
 
+/* on a cream card */
 .btn-ink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --foot: #e8bd84;
+  --lift: 3px;
   gap: 0.5rem;
   min-height: 44px;
   padding: 0 1.2rem;
-  border-radius: 999px;
-  border: 1px solid rgb(84 54 20 / 0.45);
+  background: var(--color-parchment-2);
   color: var(--color-ink);
-  font-family: var(--font-body);
-  font-weight: 600;
   font-size: 1rem;
-  line-height: 1.15;
-  transition: background 0.2s, border-color 0.2s;
-  cursor: pointer;
 }
 .btn-ink:hover {
-  background: rgb(84 54 20 / 0.08);
-  border-color: rgb(84 54 20 / 0.8);
+  background: #ffd79c;
+}
+.parchment .hud-btn {
+  --foot: #e8bd84;
+  background: var(--color-parchment-2);
+  color: var(--color-ink);
+}
+.parchment .hud-btn:hover {
+  background: #ffd79c;
 }
 
 :where(button, a, [role="button"], [tabindex]):focus-visible {
-  outline: 2px solid var(--color-gold-hi);
+  outline: 3px solid var(--color-sky);
   outline-offset: 3px;
 }
 .map-node:focus-visible {
@@ -309,27 +297,12 @@ a,
 
 .thin-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgb(84 54 20 / 0.45) transparent;
+  scrollbar-color: rgb(138 92 255 / 0.55) transparent;
 }
 
 } /* end @layer components */
 
 /* ── Stage overlays ───────────────────────────────────── */
-
-.stage-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: var(--fibers), var(--noise);
-  mix-blend-mode: overlay;
-  opacity: 0.32;
-}
-.stage-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 75% 70% at 50% 46%, transparent 55%, rgb(6 4 3 / 0.78) 100%);
-}
 
 .beat-progress {
   transform-origin: left center;
@@ -344,11 +317,11 @@ a,
 
 /* The guide's pointer: a menu item ringed in light, breathing slowly (still, with reduced motion). */
 .guide-spot {
-  box-shadow: 0 0 0 2px #e2bb68, 0 0 18px 2px rgb(226 187 104 / 0.45);
+  box-shadow: 0 0 0 3px var(--color-gold);
   animation: guide-spot 2.4s ease-in-out infinite;
 }
 @keyframes guide-spot {
-  50% { box-shadow: 0 0 0 2px #f3d48c, 0 0 28px 6px rgb(226 187 104 / 0.6); }
+  50% { box-shadow: 0 0 0 7px rgb(255 197 61 / 0.45); }
 }
 
 /* A tab joining the menu (a place the story has just opened) glows in once; the dot says "new here" until visited. */
@@ -356,12 +329,12 @@ a,
   animation: nav-arrive 1.6s ease-out both;
 }
 @keyframes nav-arrive {
-  0% { opacity: 0; transform: scale(0.9); box-shadow: 0 0 0 0 rgb(226 187 104 / 0); }
-  35% { opacity: 1; transform: scale(1); box-shadow: 0 0 22px 4px rgb(226 187 104 / 0.55); }
-  100% { box-shadow: 0 0 0 0 rgb(226 187 104 / 0); }
+  0% { opacity: 0; transform: scale(0.9); box-shadow: 0 0 0 0 rgb(255 197 61 / 0); }
+  35% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 6px rgb(255 197 61 / 0.5); }
+  100% { box-shadow: 0 0 0 0 rgb(255 197 61 / 0); }
 }
 .nav-dot {
-  box-shadow: 0 0 6px 1px rgb(243 212 140 / 0.7);
+  box-shadow: 0 0 0 3px rgb(255 197 61 / 0.3);
 }
 
 /*
@@ -375,159 +348,23 @@ a,
   animation: hook-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at, 0s) forwards;
 }
 @keyframes hook-in {
-  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 .hook-word {
   animation: hook-lit 0.7s ease-out var(--at, 0s) forwards, hook-dim 1.4s ease-in-out var(--off, 0s) forwards;
 }
 @keyframes hook-lit {
-  to { color: #f7e0a3; text-shadow: 0 0 14px rgb(226 187 104 / 0.75); }
+  to { color: var(--color-gold); }
 }
 @keyframes hook-dim {
-  from { color: #f7e0a3; text-shadow: 0 0 14px rgb(226 187 104 / 0.75); }
-  to { color: rgb(243 231 204 / 0.5); text-shadow: none; }
+  from { color: var(--color-gold); }
+  to { color: rgb(255 249 238 / 0.6); }
 }
-.hook-bloom {
-  position: absolute;
-  inset: -110% -18%;
-  pointer-events: none;
-  background: radial-gradient(closest-side, rgb(247 224 163 / 0.34), rgb(226 187 104 / 0.12) 55%, transparent);
-  opacity: 0;
-  animation: hook-bloom 2.8s ease-out var(--at, 0s) forwards;
-}
-@keyframes hook-bloom {
-  0% { opacity: 0; transform: scale(0.45); }
-  45% { opacity: 1; transform: scale(1.08); }
-  100% { opacity: 0.6; transform: scale(1); }
-}
-/*
- * The start screen's poster (Home in Pyramid.jsx): stills from the scenes, one on at a time. The one coming in
- * fades up over 1.8 s while the one leaving fades out under it, and each drifts very slowly closer while it shows.
- * Upright, the still fills the top of the screen (src/assets/poster/*-p.webp, 4:5) and melts into the night below,
- * where the words stand; wide, it fills the screen (*-l.webp, 16:9) and darkens toward the words at the left foot.
- * `.hush` (a first visit) dims it further so the Trust reads over it; `.still` (reduced motion) never moves.
- */
-.poster {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.poster-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.8s ease-in-out;
-}
-.poster-slide.on {
-  opacity: 1;
-  z-index: 1;
-}
-.poster-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform-origin: 50% 40%;
-}
-.poster-slide.on img,
-.poster-slide.off img {
-  animation: poster-drift calc(8s + 2.4s) linear forwards;
-}
-@keyframes poster-drift {
-  from { transform: scale(1.07); }
-  to { transform: scale(1); }
-}
-/* the night closing in: from the left foot when wide, from below when upright */
-.poster::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background:
-    linear-gradient(90deg, rgb(5 6 13 / 0.88) 0%, rgb(5 6 13 / 0.55) 34%, rgb(5 6 13 / 0) 62%),
-    linear-gradient(0deg, rgb(5 6 13 / 0.92) 0%, rgb(5 6 13 / 0.35) 34%, rgb(5 6 13 / 0) 55%),
-    linear-gradient(180deg, rgb(5 6 13 / 0.5) 0%, rgb(5 6 13 / 0) 16%);
-}
-.poster.hush::after {
-  background-color: rgb(5 6 13 / 0.3);
-}
-/*
- * Wide, the words take the left half, so the still is drawn 1.35 screens wide from the left edge: its centre (where
- * every subject stands) lands at about two thirds across, beside the words rather than behind them, and lifted
- * (72%) so the figure of light and the tree stand clear of the footer. A phone turned sideways (under 500 px tall)
- * has too little height between the menu and the footer for that: there the still keeps to the right 55% of the
- * screen at its own height, and its left edge melts into the night.
- */
-@media (orientation: landscape) {
-  .poster-slide img {
-    width: 135%;
-    max-width: none;
-    object-position: 50% 72%;
-    transform-origin: 67% 40%;
-  }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-  .poster-slide {
-    left: 45%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
-  }
-  .poster-slide img {
-    width: 100%;
-    object-position: 50% 50%;
-    transform-origin: 50% 45%;
-  }
-}
-/*
- * Upright, the still is a band across the top 44% that melts into the night where the words begin. A phone
- * (narrower than 2:3) gets the 4:5 still pinned by its foot: every subject (the star arc and the figure of
- * light, the tree, the fire in the sea) sits in the lower half of those frames, so pinning the foot lifts it
- * clear of the words. A tablet held upright gets the wide still, which fits its band almost whole.
- */
-@media (orientation: portrait) {
-  .poster-slide {
-    bottom: auto;
-    height: 44%;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 92%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 92%);
-  }
-  .poster::after {
-    background: linear-gradient(180deg, rgb(5 6 13 / 0.45) 0%, rgb(5 6 13 / 0) 12%);
-  }
-  /* a first visit: the Trust's lines stand on the still here, so it is only a faint sky behind them */
-  .poster.hush::after { background-color: rgb(5 6 13 / 0.62); }
-}
-@media (orientation: portrait) and (max-aspect-ratio: 2/3) {
-  .poster-slide img { object-position: 50% 100%; transform-origin: 50% 60%; }
-}
-/* a small phone (under 700 px tall) has room above the words for a thin band only: the wide still fits it whole */
-@media (orientation: portrait) and (max-height: 700px) {
-  .poster-slide {
-    height: 30%;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
-  }
-  .poster-slide img { object-position: 50% 50%; transform-origin: 50% 50%; }
-}
-/* the caption beside the ticks rises in with each new still */
-.poster-caption {
-  animation: poster-caption 1.2s ease-out both;
-}
-@keyframes poster-caption {
-  from { opacity: 0; transform: translateY(4px); }
-}
-.poster.still .poster-slide { transition: none; }
-.poster.still .poster-slide img { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .poster-slide { transition: none; }
-  .poster-slide img { animation: none !important; }
-  .poster-caption { animation: none; }
-}
+/* The start screen's picture is a live scene (src/flat/Scenery.jsx); its rules are in src/flat/scenery.css. */
 
 .hook-done .hook-in { animation: none; opacity: 1; }
-.hook-done .hook-word { animation: none; color: rgb(243 231 204 / 0.5); }
-.hook-done .hook-bloom { animation: none; opacity: 0.6; }
+.hook-done .hook-word { animation: none; color: rgb(255 249 238 / 0.6); }
 
 /* Arabic revealed right-to-left, the way the pen moves */
 .ink-reveal {
@@ -744,8 +581,7 @@ p.quran.gold-text {
 
 @media (prefers-reduced-motion: reduce) {
   .hook-in { animation: none !important; opacity: 1; }
-  .hook-word { animation: none !important; color: rgb(243 231 204 / 0.5); }
-  .hook-bloom { animation: none !important; opacity: 0.6; }
+  .hook-word { animation: none !important; color: rgb(255 249 238 / 0.6); }
   .twinkle, .flicker, .flame, .bob, .drift, .sway, .spin, .breathe,
   .rise-fade, .smoke, .shake, .halo-pulse, .wiggle, .shimmer, .flutter, .gait, .flap, .guide-spot, .nav-arrive {
     animation: none !important;
@@ -768,14 +604,14 @@ p.quran.gold-text {
     width: 18px;
     height: 18px;
     margin: -9px 0 0 -9px;
-    border: 2px solid rgb(247 224 163 / 0.9);
+    border: 3px solid rgb(255 217 104 / 0.9);
     border-radius: 999px;
-    background: radial-gradient(circle, rgb(247 224 163 / 0.5), transparent 70%);
+    background: rgb(255 217 104 / 0.35);
     pointer-events: none;
     animation: tap-ripple 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   }
   /* pressed in; the three named buttons already press in their own way */
-  button:not(:disabled, .hud-btn, .btn-gold, .btn-poster):active,
+  button:not(:disabled, .hud-btn, .btn-gold, .btn-poster, .btn-ink):active,
   summary:active {
     scale: 0.97;
   }
@@ -797,7 +633,7 @@ p.quran.gold-text {
 @keyframes tap-ripple { to { transform: scale(4.5); opacity: 0; } }
 @keyframes picked { 45% { scale: 1.025; } }
 @keyframes unfold { from { opacity: 0; translate: 0 -6px; } }
-@keyframes answer-right { 30% { scale: 1.035; box-shadow: 0 0 0 6px rgb(127 174 90 / 0.4); } }
+@keyframes answer-right { 30% { scale: 1.035; box-shadow: 0 0 0 6px rgb(88 194 106 / 0.4); } }
 @keyframes answer-wrong { 25% { translate: -7px 0; } 55% { translate: 6px 0; } 80% { translate: -3px 0; } }
 @keyframes worth-pop {
   0% { opacity: 0; translate: 0 8px; scale: 0.6; }
@@ -806,7 +642,7 @@ p.quran.gold-text {
   100% { opacity: 0; translate: 0 -34px; scale: 1; }
 }
 @keyframes worth-stamp { from { opacity: 0; scale: 2.4; } }
-@keyframes worth-ready { 50% { scale: 1.06; box-shadow: 0 0 0 10px rgb(226 187 104 / 0.22); } }
+@keyframes worth-ready { 50% { scale: 1.06; box-shadow: 0 0 0 10px rgb(255 197 61 / 0.3); } }
 
 @media (prefers-reduced-motion: reduce) {
   button[aria-pressed="true"], button[aria-checked="true"], details[open] > :not(summary),

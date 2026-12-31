@@ -19,6 +19,7 @@ import { ModePicker } from './ModePicker.jsx';
 import { Disclaimer, Meter } from './Pyramid.jsx';
 import PyramidArt from './PyramidArt.jsx';
 import Nav from './Nav.jsx';
+import { Banner } from '../flat/Scenery.jsx';
 import { ResumeGuide } from './GuideBar.jsx';
 
 /*
@@ -66,8 +67,8 @@ export default function Unit({ id, step: startStep }) {
 
   if (!u) {
     return (
-      <Frame id={id}>
-        <h1 className="font-display text-[1.45rem] font-semibold leading-tight text-ink">That lesson does not exist</h1>
+      <Frame level={u.level}>
+        <h1 className="font-display text-[1.45rem] font-bold leading-tight text-ink">That lesson does not exist</h1>
         <p className="mt-2 font-body text-[1.1rem] leading-snug text-ink-soft">No pyramid lesson is called “{id}”. Your progress is safe.</p>
         <div className="mt-4 flex flex-wrap justify-end gap-2">
           <button type="button" className="btn-ink" onClick={() => go('/story')}>
@@ -82,9 +83,9 @@ export default function Unit({ id, step: startStep }) {
   }
   if (!data) {
     return (
-      <Frame id={id}>
+      <Frame level={u.level}>
         <Title u={u} />
-        <p className="mt-3 font-body text-[1.1rem] italic text-ink-soft">This lesson path is still being written. Its stone will light once it is ready.</p>
+        <p className="mt-3 font-body text-[1.1rem] text-ink-soft">This lesson path is still being written. Its stone will light once it is ready.</p>
         <div className="mt-4 flex justify-end">
           <button type="button" className="btn-ink" onClick={() => go('/pyramid')}>
             Back to the pyramid
@@ -95,7 +96,7 @@ export default function Unit({ id, step: startStep }) {
   }
   if (!mode) {
     return (
-      <Frame id={id}>
+      <Frame level={u.level}>
         <Title u={u} />
         <h2 className="mt-4 font-display text-[1.15rem] text-ink">First, how would you like to explore?</h2>
         <div className="mt-3">
@@ -125,12 +126,12 @@ export default function Unit({ id, step: startStep }) {
   if (result) return <Done u={u} result={result} mode={mode} see={data?.see} />;
 
   return (
-    <Frame id={id}>
+    <Frame level={u.level}>
       <Title u={u} />
       <ol className="mt-3 grid grid-cols-5 gap-1.5" aria-label="Steps">
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i === at ? 'step' : undefined}>
-            <div className={`h-1.5 rounded-full ${i <= at ? 'bg-[#a5772f]' : 'bg-[#a5772f]/25'}`} />
+            <div className={`h-1.5 rounded-full ${i <= at ? 'bg-ember' : 'bg-parchment-2'}`} />
             <div className={`mt-1 hidden text-center font-body text-[0.92rem] sm:block ${i === at ? 'text-ink' : 'text-ink-soft/75'}`}>{LABEL[s]}</div>
           </li>
         ))}
@@ -144,7 +145,7 @@ export default function Unit({ id, step: startStep }) {
           {step === 'reflection' && <Reflection id={id} data={data} v={v} say={say} reflected={reflected} setReflected={setReflected} onFinish={finish} />}
         </motion.div>
       </AnimatePresence>
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#8a6a4e]/25 pt-3">
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-parchment-2 pt-3">
         <ModePicker tone="parchment" />
         <button type="button" className="inline-flex min-h-[44px] items-center px-2 font-body text-[1rem] text-ink-soft underline-offset-4 hover:underline" onClick={() => go('/pyramid')}>
           Save and leave
@@ -154,20 +155,21 @@ export default function Unit({ id, step: startStep }) {
   );
 }
 
-function Frame({ children }) {
+function Frame({ children, level = null }) {
   return (
-    <div className="thin-scroll relative h-full w-full overflow-y-auto pb-28 sm:pb-10" style={{ background: 'linear-gradient(180deg, #070a1a 0%, #0e1530 34%, #171427 70%, #0b0a0e 100%) fixed' }}>
+    <div className="thin-scroll relative h-full w-full overflow-y-auto bg-night pb-28 sm:pb-10">
+      {level && <Banner art={[`level-${level}`, 0]} />}
       {/* the same header as every pyramid page: the name home, the menu (a tab bar on phones) */}
       <header className="relative z-20 mx-auto flex w-full max-w-[1100px] items-center justify-between gap-6 px-5 pt-[max(8px,env(safe-area-inset-top))] sm:px-10 sm:pt-5">
-        <a href="#/" onClick={(e) => { e.preventDefault(); go('/'); }} aria-label="Amanah, home" className="inline-flex min-h-[44px] items-center font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi">
+        <a href="#/" onClick={(e) => { e.preventDefault(); go('/'); }} aria-label="Amanah, home" className="inline-flex min-h-[44px] items-center font-display text-[1.5rem] font-extrabold text-white">
           Amanah
         </a>
         <div className="sm:w-[580px]">
           <Nav here="pyramid" />
         </div>
       </header>
-      <div className="relative z-10 mx-auto mt-1 w-full max-w-[620px] px-2.5 sm:mt-4 sm:px-4">
-        <article className="parchment ruled cartouche relative px-4 pb-5 pt-5 shadow-[0_30px_70px_-20px_rgba(0,0,0,.9)] sm:px-8">{children}</article>
+      <div className="relative z-10 mx-auto mt-[84px] w-full max-w-[620px] px-2.5 sm:mt-[130px] sm:px-4 short:mt-8">
+        <article className="parchment ruled cartouche relative px-4 pb-5 pt-5 sm:px-8">{children}</article>
       </div>
     </div>
   );
@@ -177,17 +179,17 @@ function Title({ u }) {
   const { mode } = useMode();
   return (
     <header>
-      <div className="font-body text-[0.98rem] italic text-ink-soft">{levelById[u.level].title}</div>
+      <div className="font-body text-[0.98rem] text-ink-soft">{levelById[u.level].title}</div>
       <div className="flex items-baseline gap-3">
-        <h1 className="font-display text-[1.45rem] font-semibold leading-tight text-ink">
-          {u.title} <span className="ml-1 font-body text-[1.1rem] font-normal italic text-ink-soft">{inMode(u.english, mode)}</span>
+        <h1 className="font-display text-[1.45rem] font-bold leading-tight text-ink">
+          {u.title} <span className="ml-1 font-body text-[1.1rem] font-normal text-ink-soft">{inMode(u.english, mode)}</span>
         </h1>
       </div>
     </header>
   );
 }
 
-const H = ({ children }) => <h2 className="mt-4 font-display text-[1.2rem] font-semibold leading-tight text-ink">{children}</h2>;
+const H = ({ children }) => <h2 className="mt-4 font-display text-[1.2rem] font-bold leading-tight text-ink">{children}</h2>;
 function Next({ onClick, children = 'Next', disabled }) {
   return (
     <div className="mt-5 flex justify-end">
@@ -244,8 +246,8 @@ function Choice({ ch, say, choice, setChoice, onNext }) {
             aria-checked={choice === k}
             disabled={choice !== null}
             onClick={() => setChoice(k)}
-            className={`min-h-[50px] rounded-lg border px-4 py-2 text-left font-body text-[1.08rem] text-ink transition-colors ${
-              choice === k ? 'border-[#a5772f] bg-[#a5772f]/15' : 'border-[#8a6a4e]/45 enabled:hover:bg-black/5 disabled:opacity-60'
+            className={`min-h-[50px] rounded-2xl border px-4 py-2 text-left font-body text-[1.08rem] text-ink transition-colors ${
+              choice === k ? 'border-ember bg-parchment-2/70' : 'border-parchment-2 enabled:hover:bg-black/5 disabled:opacity-60'
             }`}
           >
             {say(o.label)}
@@ -254,7 +256,7 @@ function Choice({ ch, say, choice, setChoice, onNext }) {
       </div>
       <div aria-live="polite">
         {choice !== null && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 rounded-md border border-[#a5772f]/40 bg-[#a5772f]/8 px-3 py-2 font-body text-[1.05rem] italic leading-snug text-ink">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 rounded-xl border border-ember/40 bg-parchment-2/70 px-3 py-2 font-body text-[1.05rem] leading-snug text-ink">
             {say(ch.options[choice].feedback)}
           </motion.p>
         )}
@@ -285,7 +287,7 @@ function Teaching({ data, v, say, onNext }) {
   return (
     <section>
       <H>{t.heading[v]}</H>
-      <div className="mt-1 font-body text-[0.98rem] italic text-ink-soft">
+      <div className="mt-1 font-body text-[0.98rem] text-ink-soft">
         {page.title}, {p + 1} of {pages.length}
       </div>
       <div className="mt-2 space-y-3">
@@ -293,10 +295,10 @@ function Teaching({ data, v, say, onNext }) {
         {page.key === 'hadith' && few(t.hadith).map((h, i) => <HadithCard key={h.id} id={h.id} about={say(h.about)} open={i === 0} />)}
         {page.key === 'insights' &&
           few(t.insights).map((x) => (
-            <figure key={x.text} className="rounded-md border border-[#8a6a4e]/35 bg-[#5a3d22]/5 p-3">
+            <figure key={x.text} className="rounded-xl border border-parchment-2 bg-parchment-2/70 p-3">
               <p className="font-body text-[1.08rem] leading-snug text-ink">{say(x.text)}</p>
               <figcaption className="mt-1 flex flex-wrap items-center gap-2">
-                <span className="font-body text-[0.98rem] italic text-ink-soft">
+                <span className="font-body text-[0.98rem] text-ink-soft">
                   {x.who}
                   {x.work ? `, ${x.work}` : ''}
                 </span>
@@ -327,7 +329,7 @@ function Teaching({ data, v, say, onNext }) {
 
 
 // A screen shows little by default: each card gives its point in a line, and its full text when asked for.
-const FOLD = 'mt-1 inline-flex min-h-[44px] items-center font-body text-[1rem] font-semibold text-ink underline decoration-[#8a6a4e] underline-offset-4';
+const FOLD = 'mt-1 inline-flex min-h-[44px] items-center font-body text-[1rem] font-bold text-ink underline decoration-bronze/60 decoration-2 underline-offset-4';
 
 function VerseCard({ refId, about, open: start = false }) {
   const refs = expandRef(refId);
@@ -336,7 +338,7 @@ function VerseCard({ refId, about, open: start = false }) {
   const surah = ayat[0]?.surah;
   const [open, setOpen] = useState(start);
   return (
-    <figure className="rounded-md border border-[#8a6a4e]/35 bg-[#5a3d22]/5 p-3">
+    <figure className="rounded-xl border border-parchment-2 bg-parchment-2/70 p-3">
       <p className="font-body text-[1.06rem] leading-snug text-ink">{about}</p>
       {!open ? null : ready ? (
         <>
@@ -347,13 +349,13 @@ function VerseCard({ refId, about, open: start = false }) {
         </>
       ) : (
         <p className="mt-2 font-body text-[1rem] leading-snug text-ink">
-          <a href={quranLink(refId)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-semibold underline decoration-[#8a6a4e] underline-offset-4">
+          <a href={quranLink(refId)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-bold underline decoration-bronze/60 decoration-2 underline-offset-4">
             Read this verse at quran.com
           </a>
-          <span className="block font-body text-[0.9rem] italic text-ink-soft">Its text will show here once it has been checked against the source.</span>
+          <span className="block font-body text-[0.9rem] text-ink-soft">Its text will show here once it has been checked against the source.</span>
         </p>
       )}
-      <figcaption className="mt-1 flex flex-wrap items-center justify-between gap-x-3 font-body text-[0.98rem] italic text-ink-soft">
+      <figcaption className="mt-1 flex flex-wrap items-center justify-between gap-x-3 font-body text-[0.98rem] text-ink-soft">
         <span>
           Quran {refId}
           {surah ? `, ${surah}` : ''}
@@ -371,7 +373,7 @@ function HadithCard({ id, about, open: start = false }) {
   const [open, setOpen] = useState(start);
   if (!h) return null;
   return (
-    <figure className="rounded-md border border-[#8a6a4e]/35 bg-[#5a3d22]/5 p-3">
+    <figure className="rounded-xl border border-parchment-2 bg-parchment-2/70 p-3">
       <p className="font-body text-[1.06rem] leading-snug text-ink">{about}</p>
       {open && (
         <>
@@ -382,7 +384,7 @@ function HadithCard({ id, about, open: start = false }) {
             </p>
           )}
           <blockquote className="mt-1 font-body text-[1.08rem] leading-snug text-ink">“{h.en}”</blockquote>
-          <p className="mt-1 font-body text-[0.98rem] italic text-ink-soft">
+          <p className="mt-1 font-body text-[0.98rem] text-ink-soft">
             Narrated by {h.narrator}
             {h.also ? `. Also ${h.also}` : ''}
             {h.gradedBy ? `. Graded sahih by ${h.gradedBy}` : ''}
@@ -390,7 +392,7 @@ function HadithCard({ id, about, open: start = false }) {
         </>
       )}
       <figcaption className="mt-1 flex flex-wrap items-center justify-between gap-x-3">
-        <span className="flex flex-wrap items-center gap-2 font-body text-[0.98rem] italic text-ink-soft">
+        <span className="flex flex-wrap items-center gap-2 font-body text-[0.98rem] text-ink-soft">
           {h.collection} {h.number}
         </span>
         <button type="button" className={FOLD} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -421,7 +423,7 @@ function Check({ data, mode, say, firsts, setFirsts, onNext }) {
   return (
     <section>
       <H>Check your understanding</H>
-      <div className="mt-1 font-body text-[0.98rem] italic text-ink-soft">
+      <div className="mt-1 font-body text-[0.98rem] text-ink-soft">
         {i + 1} of {data.check.length}
         {curious && ', as Islam teaches it'}
       </div>
@@ -435,12 +437,12 @@ function Check({ data, mode, say, firsts, setFirsts, onNext }) {
               type="button"
               onClick={() => pick(k)}
               disabled={picked !== null}
-              className={`flex min-h-[50px] items-center justify-between gap-3 rounded-lg border px-4 py-2 text-left font-body text-[1.05rem] text-ink ${
-                state === 'right' ? 'answer-right border-[#3f6b2a] bg-[#3f6b2a]/12' : state === 'wrong' ? 'answer-wrong border-blood/60 bg-blood/8' : 'border-[#8a6a4e]/45 enabled:hover:bg-black/5'
+              className={`flex min-h-[50px] items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left font-body text-[1.05rem] text-ink ${
+                state === 'right' ? 'answer-right border-leaf bg-leaf/20' : state === 'wrong' ? 'answer-wrong border-blood/60 bg-blood/8' : 'border-parchment-2 enabled:hover:bg-black/5'
               }`}
             >
               {say(o)}
-              {state === 'right' && <Icon name="check" className="h-5 w-5 shrink-0 text-[#3f6b2a]" />}
+              {state === 'right' && <Icon name="check" className="h-5 w-5 shrink-0 text-[#1c7a44]" />}
             </button>
           );
         })}
@@ -448,7 +450,7 @@ function Check({ data, mode, say, firsts, setFirsts, onNext }) {
       <div aria-live="polite">
         {picked !== null && (
           <p className="mt-3 font-body text-[1.04rem] leading-snug text-ink">
-            <span className="font-semibold">{right ? (curious ? 'Yes, that is what Islam teaches. ' : 'Yes. ') : 'Not quite, and that is how learning works. '}</span>
+            <span className="font-bold">{right ? (curious ? 'Yes, that is what Islam teaches. ' : 'Yes. ') : 'Not quite, and that is how learning works. '}</span>
             {say(q.why)}
           </p>
         )}
@@ -476,10 +478,10 @@ function Reflection({ id, data, v, say, setReflected, onFinish }) {
         onChange={(e) => setText(e.target.value)}
         onBlur={() => saveJournal(key, text)}
         placeholder="An optional private note, or just think it over."
-        className="mt-3 w-full rounded-lg border border-[#8a6a4e]/45 bg-[#fffaf0]/60 p-3 font-body text-[1.05rem] text-ink placeholder:text-ink-soft/60 focus:border-[#a5772f] focus:outline-none"
+        className="mt-3 w-full rounded-2xl border border-parchment-2 bg-white p-3 font-body text-[1.05rem] text-ink placeholder:text-ink-soft/60 focus:border-ember focus:outline-none"
       />
-      <p className="mt-1 font-body text-[0.9rem] italic text-ink-soft">Only you can see this. It stays on this device.</p>
-      <Rule className="mx-auto mt-4 h-3 w-40 text-[#7a5a2e]" />
+      <p className="mt-1 font-body text-[0.9rem] text-ink-soft">Only you can see this. It stays on this device.</p>
+      <Rule className="mx-auto mt-4 h-3 w-40 text-bronze" />
       <Next
         onClick={() => {
           saveJournal(key, text);
@@ -508,12 +510,12 @@ function Done({ u, result, mode, see }) {
   const guideCopy = guideStep && stepCopy(guideStep, state, (t) => inMode(t, mode));
   const [note, setNote] = useState('');
   return (
-    <Frame>
+    <Frame level={u.level}>
       <Title u={u} />
-      <PyramidArt className="mx-auto mt-2 w-full max-w-[340px] rounded-lg bg-[#0e1a2e]" level={u.level} />
+      <PyramidArt className="mx-auto mt-2 w-full max-w-[340px] rounded-3xl !bg-night px-3 pt-3" level={u.level} />
       <div className="mt-3 text-center">
-        <div className="font-body text-[1.05rem] italic text-ink-soft">Your {u.title} stone</div>
-        <motion.div className="font-display text-[3rem] font-semibold text-[#8a5e1c]" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.7 }}>
+        <div className="font-body text-[1.05rem] text-ink-soft">Your {u.title} stone</div>
+        <motion.div className="font-display text-[3rem] font-bold text-bronze" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.7 }}>
           {best}%
         </motion.div>
       </div>
@@ -527,11 +529,11 @@ function Done({ u, result, mode, see }) {
       <p className="mt-2 font-body text-[0.98rem] text-ink-soft">
         Understanding counts {Math.round(CONFIG.weights.check * 100)}%, your choice and reflection {Math.round((CONFIG.weights.choice + CONFIG.weights.reflection) * 100)}%. Take it again any time to raise your meter.
       </p>
-      {levelDone && <p className="mt-2 font-body text-[1.05rem] italic text-[#8a5e1c]">Every stone of {levelById[u.level].title} is now lit.</p>}
+      {levelDone && <p className="mt-2 font-body text-[1.05rem] text-bronze">Every stone of {levelById[u.level].title} is now lit.</p>}
       {/* Following the guide (src/lib/journey.js), its next step is the way on; the next pyramid lesson stays a choice. */}
       {guideStep ? (
         <div className="mt-5 flex flex-col items-end gap-1 text-right">
-          <p className="font-body text-[1rem] italic text-ink-soft">Next in your guide: {guideCopy.title}</p>
+          <p className="font-body text-[1rem] text-ink-soft">Next in your guide: {guideCopy.title}</p>
           <button type="button" className="btn-gold" onClick={() => go(stepHref(guideStep, getState()))} ref={(el) => el?.focus({ preventScroll: true })} data-tap="primary">
             {guideCopy.action}
             <Icon name="next" className="h-4 w-4" />
@@ -586,7 +588,7 @@ function Done({ u, result, mode, see }) {
       )}
       <div className="mt-2 flex flex-wrap items-center justify-end gap-x-3">
         {note && (
-          <span role="status" className="font-body text-[0.98rem] italic text-ink-soft">
+          <span role="status" className="font-body text-[0.98rem] text-ink-soft">
             {note}
           </span>
         )}

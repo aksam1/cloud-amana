@@ -38,10 +38,10 @@ const Next = lazyPage(() => import('./components/Next.jsx'));
 function Loader() {
   return (
     <div className="parchment-night grid h-full place-items-center" role="status" aria-label="Loading">
-      <GeoField opacity={0.06} />
+      <GeoField />
       <svg viewBox="-60 -60 120 120" className="h-24 w-24" aria-hidden="true">
-        <motion.path d={starPath(52, 0.72)} fill="none" stroke="#e2bb68" strokeWidth="2" initial={{ pathLength: 0, rotate: 0 }} animate={{ pathLength: [0, 1, 1], rotate: 45 }} transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }} />
-        <circle r="6" fill="#e2bb68" />
+        <motion.path d={starPath(40, 0.76)} fill="#ffc53d" strokeLinejoin="round" stroke="#ffc53d" strokeWidth="8" animate={{ rotate: [0, 45], scale: [1, 0.86, 1] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }} />
+        <circle r="15" fill="#170d4d" />
       </svg>
     </div>
   );
@@ -72,9 +72,9 @@ class Recover extends Component {
     const offlineMiss = navigator.onLine === false;
     return (
       <div className="parchment-night grid h-full place-items-center px-6" role="alert">
-        <GeoField opacity={0.06} />
+        <GeoField />
         <div className="parchment cartouche relative z-10 max-w-[440px] px-6 py-6 text-center">
-          <h1 className="font-display text-[1.3rem] font-semibold text-ink">
+          <h1 className="font-display text-[1.3rem] font-bold text-ink">
             {offlineMiss ? "This part isn't saved on this device yet" : 'Something went wrong on this page'}
           </h1>
           <p className="mt-2 font-body text-[1.08rem] leading-snug text-ink-soft">
@@ -130,9 +130,9 @@ class ChunkMiss extends Component {
     const offlineMiss = navigator.onLine === false;
     return (
       <div className="parchment-night grid h-full place-items-center px-6" role="alert">
-        <GeoField opacity={0.06} />
+        <GeoField />
         <div className="parchment cartouche relative z-10 max-w-[440px] px-6 py-6 text-center">
-          <h1 className="font-display text-[1.3rem] font-semibold text-ink">
+          <h1 className="font-display text-[1.3rem] font-bold text-ink">
             {offlineMiss ? "This part isn't saved on this device yet" : 'This part could not be opened'}
           </h1>
           <p className="mt-2 font-body text-[1.08rem] leading-snug text-ink-soft">
@@ -289,7 +289,7 @@ export default function App() {
         </Recover>
         {update && !inScene && (
           <div className="absolute inset-x-0 bottom-24 z-50 flex justify-center px-4 sm:bottom-6" role="status" aria-live="polite">
-            <div className="flex items-center gap-3 rounded-full border border-gold/40 bg-black/80 px-4 py-2 font-body text-[1rem] text-ivory backdrop-blur-md">
+            <div className="flex items-center gap-3 rounded-full border border-line bg-black/80 px-4 py-2 font-body text-[1rem] text-ivory">
               <span>A new version of Amanah is ready</span>
               <button
                 type="button"

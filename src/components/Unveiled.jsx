@@ -15,7 +15,7 @@ export default function Unveiled({ className = '' }) {
   const doors = DOORS.filter((d) => news[d.id]);
   if (!doors.length) return null;
   return (
-    <div className={`flex items-center gap-3 rounded-xl border border-gold/40 bg-[#3c2a12]/45 py-2 pl-4 pr-2 ${className}`}>
+    <div className={`flex items-center gap-3 rounded-2xl border border-line bg-card-2 py-2 pl-4 pr-2 ${className}`}>
       <span className="nav-dot h-2 w-2 shrink-0 rounded-full bg-gold-hi" aria-hidden="true" />
       <p className="min-w-0 flex-1 font-body text-[1.05rem] leading-snug text-ivory/85">
         Ready in Explore: <span className="text-gold-hi">{list(doors.map(name))}</span>.
@@ -25,7 +25,7 @@ export default function Unveiled({ className = '' }) {
       </button>
       <button
         type="button"
-        className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ivory/55 hover:text-ivory"
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ivory/75 hover:text-ivory"
         aria-label="Put this note away"
         onClick={() => markFound(...doors.map((d) => d.id))}
       >

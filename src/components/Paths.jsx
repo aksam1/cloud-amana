@@ -35,7 +35,7 @@ export default function Paths({ id }) {
   if (id && !path) {
     return (
       <Shell here="explore" back="/paths" title="Paths">
-        <h1 className="mt-6 font-body text-[1.6rem] font-semibold text-gold-hi">That path does not exist</h1>
+        <h1 className="mt-6 font-display text-[2rem] font-extrabold leading-tight text-white">That path does not exist</h1>
         <button type="button" className="btn-gold mt-5 self-start" onClick={() => go('/paths')} autoFocus>
           See all the paths
         </button>
@@ -45,9 +45,9 @@ export default function Paths({ id }) {
 
   if (!path) {
     return (
-      <Shell here="explore" back="/explore" title="Paths through the stories" guide>
-        <h1 className="mt-4 font-display text-[1.7rem] font-semibold leading-tight text-gold-hi">Choose a path</h1>
-        <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/75">The same stories, by a different door.</p>
+      <Shell here="explore" back="/explore" title="Paths through the stories" art="paths" guide>
+        <h1 className="mt-4 font-display text-[2.4rem] font-extrabold leading-[1.02] text-white">Choose a path</h1>
+        <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/85">The same stories, by a different door.</p>
         <ul className="mt-5 grid gap-3">
           {PATHS.map((p) => {
             const done = p.stops.filter((st) => watched(st, seen)).length;
@@ -55,11 +55,11 @@ export default function Paths({ id }) {
               <li key={p.id}>
                 <a
                   href={`#/path/${p.id}`}
-                  className="block rounded-xl border border-gold/35 bg-black/30 px-4 py-3 transition-colors hover:border-gold-hi"
+                  className="block rounded-2xl border border-line bg-card px-4 py-3 transition-colors hover:border-gold-hi"
                 >
-                  <span className="block font-body text-[1.25rem] font-semibold text-gold-hi">{p.title}</span>
+                  <span className="block font-body text-[1.25rem] font-bold text-gold-hi">{p.title}</span>
                   <span className="mt-1 block font-body text-[1.05rem] leading-snug text-ivory/80">{say(p.blurb)}</span>
-                  {done > 0 && <span className="mt-1 block font-body text-[0.98rem] italic text-ivory/60">{done} of {p.stops.length} watched</span>}
+                  {done > 0 && <span className="mt-1 block font-body text-[0.98rem] text-ivory/75">{done} of {p.stops.length} watched</span>}
                 </a>
               </li>
             );
@@ -76,9 +76,9 @@ export default function Paths({ id }) {
   const nextUp = path.stops.findIndex((st) => !watched(st, seen));
   return (
     <Shell here="explore" back="/paths" title="Paths through the stories">
-      <h1 className="mt-4 font-display text-[1.7rem] font-semibold leading-tight text-gold-hi">{path.title}</h1>
-      <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/75">{say(path.blurb)}</p>
-      <p className="mt-1 font-body text-[1rem] italic text-ivory/60" role="status">
+      <h1 className="mt-4 font-display text-[2.4rem] font-extrabold leading-[1.02] text-white">{path.title}</h1>
+      <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/85">{say(path.blurb)}</p>
+      <p className="mt-1 font-body text-[1rem] text-ivory/75" role="status">
         {done === path.stops.length ? 'You have watched every stop on this path.' : `${done} of ${path.stops.length} watched`}
       </p>
       <ol className="mt-4 grid gap-2">
@@ -94,19 +94,19 @@ export default function Paths({ id }) {
               <a
                 href={`#${href}`}
                 onClick={() => track('path.start', path.id)}
-                className={`flex items-start gap-3 rounded-xl border px-3 py-3 transition-colors hover:border-gold-hi ${i === nextUp ? 'border-gold/60 bg-[#3c2a12]/45' : 'border-gold/25 bg-black/25'}`}
+                className={`flex items-start gap-3 rounded-2xl border px-3 py-3 transition-colors hover:border-gold-hi ${i === nextUp ? 'border-line bg-card-2' : 'border-line bg-card'}`}
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border font-body text-[1rem] ${seenAll ? 'border-gold-hi bg-[#a5772f] text-[#1a1208]' : 'border-gold/50 text-gold-hi'}`}
+                  className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border font-body text-[1rem] ${seenAll ? 'border-gold-hi bg-gold text-ink' : 'border-line text-gold-hi'}`}
                 >
                   {seenAll ? <Icon name="check" className="h-4 w-4" /> : i + 1}
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-body text-[1.15rem] font-semibold leading-tight text-ivory">{st.title}</span>
-                  <span className="mt-0.5 block font-body text-[1.03rem] leading-snug text-ivory/75">{say(st.line)}</span>
+                  <span className="block font-body text-[1.15rem] font-bold leading-tight text-ivory">{st.title}</span>
+                  <span className="mt-0.5 block font-body text-[1.03rem] leading-snug text-ivory/85">{say(st.line)}</span>
                 </span>
-                <span className="ml-auto shrink-0 whitespace-nowrap pl-1 pt-1 font-body text-[0.96rem] italic text-ivory/55">{minutes(scenes)} min</span>
+                <span className="ml-auto shrink-0 whitespace-nowrap pl-1 pt-1 font-body text-[0.96rem] text-ivory/75">{minutes(scenes)} min</span>
               </a>
             </li>
           );

@@ -9,10 +9,10 @@ import { Shell } from './Pyramid.jsx';
 
 // One line per subject; its detail opens when the reader asks for it.
 const More = ({ title, children }) => (
-  <details className="group border-b border-gold/15">
-    <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 font-body text-[1.2rem] font-semibold text-gold-hi [&::-webkit-details-marker]:hidden">
+  <details className="group border-b border-line">
+    <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 font-body text-[1.2rem] font-bold text-gold-hi [&::-webkit-details-marker]:hidden">
       {title}
-      <span aria-hidden="true" className="font-body text-[1.4rem] font-normal text-gold-hi/70 transition-transform group-open:rotate-45">
+      <span aria-hidden="true" className="font-body text-[1.4rem] font-normal text-gold-hi transition-transform group-open:rotate-45">
         +
       </span>
     </summary>
@@ -34,7 +34,7 @@ export default function About({ missing = false }) {
     return (
       <Shell here="about">
         <div className="my-auto py-10 text-center">
-          <h1 className="font-display text-[1.7rem] font-semibold text-gold-hi">That page does not exist</h1>
+          <h1 className="font-display text-[1.7rem] font-bold text-white">That page does not exist</h1>
           <p className="mx-auto mt-3 max-w-[36ch] font-body text-[1.12rem] leading-snug text-ivory/80">The address may be mistyped, or the page may have moved. Your progress is safe.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             <button type="button" className="btn-gold" onClick={() => go('/')} autoFocus>
@@ -53,12 +53,12 @@ export default function About({ missing = false }) {
   }
 
   return (
-    <Shell here="about" back="/">
-      <h1 className="font-display text-[1.9rem] font-semibold leading-tight text-gold-hi">About Amanah</h1>
+    <Shell here="about" back="/" art="about">
+      <h1 className="font-display text-[2.4rem] font-extrabold leading-[1.02] text-white">About Amanah</h1>
       <P>{say('The stories of the prophets as Islam teaches them, each with one lesson. Free and private. No account needed, no adverts.')}</P>
-      <p className="mt-4 font-body text-[1rem] italic text-ivory/55">
+      <p className="mt-4 font-body text-[1rem] text-ivory/75">
         Tap a line to read more. New here?{' '}
-        <a href="#/guide" onClick={(e) => { e.preventDefault(); go('/guide'); }} className="not-italic text-gold-hi underline decoration-gold/50 underline-offset-4">
+        <a href="#/guide" onClick={(e) => { e.preventDefault(); go('/guide'); }} className="text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4">
           How Amanah works
         </a>{' '}
         shows what is where.
@@ -68,7 +68,7 @@ export default function About({ missing = false }) {
         <ul className="mt-2 list-disc space-y-2 pl-5 font-body text-[1.08rem] leading-snug text-ivory/85">
           <li>
             The Quran is shown in Arabic and in English. The Arabic is the Uthmani text of the{' '}
-            <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" className="text-gold-hi underline decoration-gold/50 underline-offset-4">
+            <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" className="text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4">
               Tanzil Project
             </a>
             . The English is the Sahih International translation.
@@ -81,14 +81,14 @@ export default function About({ missing = false }) {
       </More>
 
       <More title="What you will never see here">
-        <P>{say('God is never depicted, in any form. The prophets appear only as distant figures of light, never with a face. There is no music, and no violence or suffering is shown on screen.')}</P>
+        <P>{say('God is never depicted, in any form. No prophet, angel or person is drawn either: each story is shown by its land, its light and its things. There is no music, and no violence or suffering is shown on screen.')}</P>
       </More>
 
       <More title="Your privacy">
         <P>Your answers, progress and notes are stored only in this browser, on your device. None of them is sent to us or to anyone else. There are no cookies, no adverts and no third-party trackers.</P>
         <P>
           {USAGE_ON ? 'Anonymous counts of what is used are sent, and Settings can turn them off. ' : ''}The{' '}
-          <a href="#/privacy" onClick={(e) => { e.preventDefault(); go('/privacy'); }} className="text-gold-hi underline decoration-gold/50 underline-offset-4">privacy page</a> says it in
+          <a href="#/privacy" onClick={(e) => { e.preventDefault(); go('/privacy'); }} className="text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4">privacy page</a> says it in
           full, and where to back up, restore and delete your progress.
         </P>
         <P>A link to quran.com opens that site, which has its own privacy terms.</P>
@@ -109,7 +109,7 @@ export default function About({ missing = false }) {
       <More title="The two abodes">
         <P>
           {say('Paradise and the Fire, level by level, as the Quran names them: what it says leads to each, and the way back the Quran offers.')}{' '}
-          <a href="#/abodes" onClick={(e) => { e.preventDefault(); go('/abodes'); }} className="text-gold-hi underline decoration-gold/50 underline-offset-4">
+          <a href="#/abodes" onClick={(e) => { e.preventDefault(); go('/abodes'); }} className="text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4">
             Open the two abodes
           </a>
         </P>
@@ -127,7 +127,7 @@ export default function About({ missing = false }) {
         {CONTACT ? (
           <P>
             Please tell us, especially about a verse, a saying or a detail of a story.{' '}
-            <a href={CONTACT} className="text-gold-hi underline decoration-gold/50 underline-offset-4">
+            <a href={CONTACT} className="text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4">
               Contact
             </a>
           </P>
@@ -136,7 +136,7 @@ export default function About({ missing = false }) {
             Please tell us, especially about a verse, a saying or a detail of a story.{' '}
             <button
               type="button"
-              className="min-h-[44px] text-gold-hi underline decoration-gold/50 underline-offset-4"
+              className="min-h-[44px] text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4"
               onClick={() => go('/contact')}
             >
               Contact
@@ -159,7 +159,7 @@ export default function About({ missing = false }) {
         </button>
       </div>
       {note && (
-        <p role="status" className="mt-2 font-body text-[1rem] italic text-ivory/70">
+        <p role="status" className="mt-2 font-body text-[1rem] text-ivory/85">
           {note}
         </p>
       )}

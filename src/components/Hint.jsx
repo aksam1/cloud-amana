@@ -9,20 +9,20 @@ import { go } from '../lib/router.js';
 export default function Hint({ id, children, className = '', guide = true }) {
   const hints = useStore((s) => s.prefs.hints || {});
   if (hints[id] || hints.all) return null;
-  const small = 'min-h-[44px] px-1 font-body text-[1rem] underline decoration-gold/40 underline-offset-4';
+  const small = 'min-h-[44px] px-1 font-body text-[1rem] underline decoration-gold/70 decoration-2 underline-offset-4';
   return (
-    <div role="note" aria-label="Tip" className={`rounded-2xl border border-gold/40 bg-[#0c0b12]/90 px-4 py-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md ${className}`}>
+    <div role="note" aria-label="Tip" className={`rounded-3xl border border-line bg-card-2 px-4 py-2.5 ${className}`}>
       <p className="font-body text-[1.05rem] leading-snug text-ivory/90">{children}</p>
       <div className="mt-1 flex flex-wrap items-center gap-x-4">
         <button type="button" className={`${small} text-gold-hi`} onClick={() => dismissHint(id)}>
           Got it
         </button>
         {guide && (
-          <button type="button" className={`${small} text-ivory/75 hover:text-ivory`} onClick={() => go('/guide')}>
+          <button type="button" className={`${small} text-ivory/85 hover:text-ivory`} onClick={() => go('/guide')}>
             Show me around
           </button>
         )}
-        <button type="button" className={`${small} text-ivory/55 hover:text-ivory`} onClick={() => dismissHint('all')}>
+        <button type="button" className={`${small} text-ivory/75 hover:text-ivory`} onClick={() => dismissHint('all')}>
           No more tips
         </button>
       </div>

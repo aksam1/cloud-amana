@@ -1,0 +1,26 @@
+# The site built from this branch, kept for a few days as a download, so it can be looked at before it is put online.
+name: Preview build
+on:
+  push:
+    branches: [claude/amanah2-flat]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_TARGET: web
+          VITE_SITE_URL: https://amanah-2.netlify.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 5

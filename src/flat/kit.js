@@ -769,7 +769,7 @@ export function mirror(c, fn) {
     for (const [ax, x0] of [[0, -900], [900, 900]]) {
       c.save();
       c.beginPath();
-      c.rect(x0, V.top - 20, 901, V.bot - V.top + 40);
+      c.rect(x0 - 2, V.top - 20, 904, V.bot - V.top + 40); // a hair under the middle, so no seam shows
       c.clip();
       c.translate(ax * 2, 0);
       c.scale(-1, 1);

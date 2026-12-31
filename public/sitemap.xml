@@ -2,7 +2,7 @@
 <!-- Amanah is one page with a hash router (#/map, #/story ...), so search engines see a single address. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://amanah-stories.netlify.app/</loc>
+    <loc>https://amanah-2.netlify.app/</loc>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>

@@ -20,11 +20,11 @@ import { Icon } from './Ornaments.jsx';
  */
 
 const Section = ({ title, children, note }) => (
-  <section className="mt-6 rounded-2xl border border-gold/20 bg-black/25 p-5" aria-labelledby={`s-${title.replace(/\W+/g, '-').toLowerCase()}`}>
-    <h2 id={`s-${title.replace(/\W+/g, '-').toLowerCase()}`} className="font-display text-[1.15rem] font-semibold text-gold-hi">
+  <section className="mt-6 rounded-3xl border border-line bg-card p-5" aria-labelledby={`s-${title.replace(/\W+/g, '-').toLowerCase()}`}>
+    <h2 id={`s-${title.replace(/\W+/g, '-').toLowerCase()}`} className="font-display text-[1.15rem] font-bold text-white">
       {title}
     </h2>
-    {note && <p className="mt-1 font-body text-[1rem] italic leading-snug text-ivory/55">{note}</p>}
+    {note && <p className="mt-1 font-body text-[1rem] leading-snug text-ivory/75">{note}</p>}
     <div className="mt-3">{children}</div>
   </section>
 );
@@ -32,10 +32,10 @@ const Section = ({ title, children, note }) => (
 // A switch that reads as one, and is one button to a keyboard.
 function Switch({ label, on, onChange, hint, disabled = false }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-gold/10 py-2 last:border-0">
+    <div className="flex items-center justify-between gap-4 border-b border-line py-2 last:border-0">
       <span className="min-w-0">
         <span className="block font-body text-[1.1rem] leading-tight text-ivory/90">{label}</span>
-        {hint && <span className="block font-body text-[0.98rem] italic leading-snug text-ivory/55">{hint}</span>}
+        {hint && <span className="block font-body text-[0.98rem] leading-snug text-ivory/75">{hint}</span>}
       </span>
       <button
         type="button"
@@ -176,8 +176,8 @@ export default function Settings() {
   const usageOn = counting && prefs.usage !== false && !blocked && !unanswered;
 
   return (
-    <Shell here="about" back="/">
-      <h1 className="mt-4 font-display text-[1.9rem] font-semibold leading-tight text-gold-hi">Settings</h1>
+    <Shell here="about" back="/" art="settings">
+      <h1 className="mt-4 font-display text-[2.4rem] font-extrabold leading-[1.02] text-white">Settings</h1>
       <p className="mt-2 font-body text-[1.12rem] leading-snug text-ivory/80">Your progress and notes stay on this device.</p>
 
       {/* Your view */}
@@ -253,25 +253,25 @@ export default function Settings() {
             </div>
           )}
 
-          <div className="mt-4 border-t border-gold/10 pt-3">
+          <div className="mt-4 border-t border-line pt-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-body text-[1.1rem] font-semibold text-ivory/90">Keep the whole story on this device</h3>
-              {saved && <span className="font-body text-[1rem] italic text-gold-hi">Saved</span>}
+              <h3 className="font-body text-[1.1rem] font-bold text-ivory/90">Keep the whole story on this device</h3>
+              {saved && <span className="font-body text-[1rem] text-gold-hi">Saved</span>}
             </div>
-            <p className="mt-1 font-body text-[1rem] leading-snug text-ivory/65">
+            <p className="mt-1 font-body text-[1rem] leading-snug text-ivory/80">
               Every scene, so the whole story plays with no connection.
             </p>
             {progress && (
               <div className="mt-2" role="status" aria-live="polite">
                 <div className="h-2 overflow-hidden rounded-full bg-ivory/12">
-                  <div className="h-full bg-gradient-to-r from-[#c99a45] to-[#f7e0a3]" style={{ width: `${progress.total ? Math.round((progress.done / progress.total) * 100) : 0}%` }} />
+                  <div className="h-full bg-gold" style={{ width: `${progress.total ? Math.round((progress.done / progress.total) * 100) : 0}%` }} />
                 </div>
-                <p className="mt-1 font-body text-[0.98rem] text-ivory/70">
+                <p className="mt-1 font-body text-[0.98rem] text-ivory/85">
                   {progress.total ? `${progress.done} of ${progress.total} files` : 'Starting…'}
                 </p>
               </div>
             )}
-            {size > 0 && <p className="mt-1 font-body text-[0.98rem] italic text-ivory/50">Using about {Math.max(1, Math.round(size / 1024 / 1024))} MB on this device.</p>}
+            {size > 0 && <p className="mt-1 font-body text-[0.98rem] text-ivory/70">Using about {Math.max(1, Math.round(size / 1024 / 1024))} MB on this device.</p>}
             <button type="button" className="hud-btn mt-3" onClick={keepEverything} disabled={saving}>
               {saved ? 'Save again' : 'Keep the whole story'}
             </button>
@@ -293,13 +293,13 @@ export default function Settings() {
             Start the story again
           </button>
         </div>
-        <p className="mt-2 font-body text-[0.98rem] italic leading-snug text-ivory/50">
+        <p className="mt-2 font-body text-[0.98rem] leading-snug text-ivory/70">
           A backup is a file you keep. It holds your progress, your private notes and your settings, and nothing else.
         </p>
 
         {/* One press must never clear what has been watched: it asks first, as "Delete my data" does. */}
         {confirmReset && (
-          <div className="mt-4 rounded-xl border border-gold/30 bg-black/40 p-4">
+          <div className="mt-4 rounded-2xl border border-line bg-card p-4">
             <p className="font-body text-[1.05rem] leading-snug text-ivory/90">
               This clears the scenes you have watched and the story lessons you have finished, with their answers. Your
               notes, your settings and your pyramid lessons are kept. It cannot be undone.
@@ -307,7 +307,7 @@ export default function Settings() {
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
-                className="hud-btn border-blood/70 text-[#f0b3a6]"
+                className="hud-btn border-blood/70 text-[#ffa096]"
                 onClick={() => {
                   resetProgress();
                   setConfirmReset(false);
@@ -324,13 +324,13 @@ export default function Settings() {
         )}
 
         {confirmReplace && (
-          <div className="mt-4 rounded-xl border border-gold/30 bg-black/40 p-4">
-            <h3 className="font-display text-[1.1rem] font-semibold text-gold-hi">This backup holds</h3>
+          <div className="mt-4 rounded-2xl border border-line bg-card p-4">
+            <h3 className="font-display text-[1.1rem] font-bold text-white">This backup holds</h3>
             <p className="mt-1 font-body text-[1.05rem] leading-snug text-ivory/85">
               {nOf(countsOf(confirmReplace.state).scenes, 'scene')} watched, {nOf(countsOf(confirmReplace.state).lessons, 'lesson')} finished,{' '}
               {nOf(countsOf(confirmReplace.state).notes, 'private note')}.
             </p>
-            <p className="mt-1 font-body text-[1rem] italic text-ivory/60">Saved on {new Date(confirmReplace.exportedAt || Date.now()).toLocaleDateString()}.</p>
+            <p className="mt-1 font-body text-[1rem] text-ivory/75">Saved on {new Date(confirmReplace.exportedAt || Date.now()).toLocaleDateString()}.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className="btn-gold" onClick={combine}>
                 Combine with this device
@@ -339,13 +339,13 @@ export default function Settings() {
                 Cancel
               </button>
             </div>
-            <button type="button" className="mt-3 block min-h-[44px] text-left font-body text-[1rem] text-gold-hi/85 underline decoration-gold/40 underline-offset-4" onClick={replace}>
+            <button type="button" className="mt-3 block min-h-[44px] text-left font-body text-[1rem] text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4" onClick={replace}>
               Replace this device&rsquo;s progress instead
             </button>
           </div>
         )}
 
-        <div className="mt-5 border-t border-gold/15 pt-4">
+        <div className="mt-5 border-t border-line pt-4">
           {confirmDelete ? (
             <div>
               <p className="font-body text-[1.05rem] leading-snug text-ivory/90">
@@ -355,7 +355,7 @@ export default function Settings() {
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  className="hud-btn border-blood/70 text-[#f0b3a6]"
+                  className="hud-btn border-blood/70 text-[#ffa096]"
                   onClick={() => {
                     deleteAllData();
                     forgetUsage();
@@ -399,7 +399,7 @@ export default function Settings() {
                 else forgetUsage();
               }}
             />
-            <p className="mt-2 font-body text-[1rem] italic leading-snug text-ivory/55">
+            <p className="mt-2 font-body text-[1rem] leading-snug text-ivory/75">
               {blocked
                 ? 'Your browser asks sites not to track, so nothing is sent.'
                 : unanswered
@@ -431,7 +431,7 @@ export default function Settings() {
       </Section>
 
       {note && (
-        <p role="status" className="mt-4 font-body text-[1.05rem] italic text-gold-hi/90">
+        <p role="status" className="mt-4 font-body text-[1.05rem] text-gold-hi">
           {note}
         </p>
       )}

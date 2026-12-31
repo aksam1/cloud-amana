@@ -57,8 +57,8 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
 
   if (state === 'sent') {
     return (
-      <div className="rounded-2xl border border-gold/25 bg-black/25 p-5" role="status">
-        <h3 className="font-display text-[1.15rem] font-semibold text-gold-hi">Thank you</h3>
+      <div className="rounded-3xl border border-line bg-card p-5" role="status">
+        <h3 className="font-display text-[1.15rem] font-bold text-white">Thank you</h3>
         <p className="mt-1 font-body text-[1.08rem] leading-snug text-ivory/85">Your message has been sent. It will be read.</p>
         {onClose && (
           <button type="button" className="hud-btn mt-3" onClick={onClose}>
@@ -70,13 +70,13 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
   }
 
   return (
-    <form className="rounded-2xl border border-gold/25 bg-black/25 p-5" onSubmit={submit}>
-      <h3 className="font-display text-[1.15rem] font-semibold text-gold-hi">{title || 'Report a mistake'}</h3>
-      <p className="mt-1 font-body text-[1.05rem] leading-snug text-ivory/75">
+    <form className="rounded-3xl border border-line bg-card p-5" onSubmit={submit}>
+      <h3 className="font-display text-[1.15rem] font-bold text-white">{title || 'Report a mistake'}</h3>
+      <p className="mt-1 font-body text-[1.05rem] leading-snug text-ivory/85">
         {lead || <>{where ? <>In <span className="text-ivory/90">{where}</span>. </> : null}What would you like to say?</>}
       </p>
 
-      <label className="mt-3 block font-body text-[1rem] text-ivory/70" htmlFor="report-kind">
+      <label className="mt-3 block font-body text-[1rem] text-ivory/85" htmlFor="report-kind">
         What is it about
       </label>
       <select
@@ -84,7 +84,7 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
         name="kind"
         value={which}
         onChange={(e) => setWhich(kindFrom(e.target.value))}
-        className="mt-1 w-full min-h-[44px] rounded-xl border border-gold/30 bg-black/40 px-3 py-2 font-body text-[1.05rem] text-ivory"
+        className="mt-1 w-full min-h-[44px] rounded-2xl border border-line bg-card px-3 py-2 font-body text-[1.05rem] text-ivory"
       >
         {CONTACT_KINDS.map((k) => (
           <option key={k.id} value={k.id} className="bg-black">
@@ -93,7 +93,7 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
         ))}
       </select>
 
-      <label className="mt-3 block font-body text-[1rem] text-ivory/70" htmlFor="report-message">
+      <label className="mt-3 block font-body text-[1rem] text-ivory/85" htmlFor="report-message">
         Your message
       </label>
       <textarea
@@ -104,10 +104,10 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         required
-        className="mt-1 w-full rounded-xl border border-gold/30 bg-black/40 px-3 py-2 font-body text-[1.05rem] text-ivory placeholder:text-ivory/40"
+        className="mt-1 w-full rounded-2xl border border-line bg-card px-3 py-2 font-body text-[1.05rem] text-ivory placeholder:text-ivory/40"
         placeholder={kindHint(which)}
       />
-      <label className="mt-3 block font-body text-[1rem] text-ivory/70" htmlFor="report-email">
+      <label className="mt-3 block font-body text-[1rem] text-ivory/85" htmlFor="report-email">
         Your email, only if you would like a reply (optional)
       </label>
       <input
@@ -118,7 +118,7 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
         autoComplete="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="mt-1 w-full rounded-xl border border-gold/30 bg-black/40 px-3 py-2 font-body text-[1.05rem] text-ivory placeholder:text-ivory/40"
+        className="mt-1 w-full rounded-2xl border border-line bg-card px-3 py-2 font-body text-[1.05rem] text-ivory placeholder:text-ivory/40"
         placeholder="you@example.com"
       />
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -132,16 +132,16 @@ export default function ReportForm({ where = '', onClose, kind = 'question', tit
         )}
       </div>
       {state === 'failed' && (
-        <p role="alert" className="mt-2 font-body text-[1rem] text-[#f0b3a6]">
+        <p role="alert" className="mt-2 font-body text-[1rem] text-[#ffa096]">
           {detail}
         </p>
       )}
-      <p className="mt-3 font-body text-[0.95rem] italic leading-snug text-ivory/50">
+      <p className="mt-3 font-body text-[0.95rem] leading-snug text-ivory/70">
         What you write, the kind, an email if you give one, and the page it is about go to this site&rsquo;s host,
         Netlify, which also notes the sender&rsquo;s internet address and browser to keep out spam. The message is
         deleted once it has been dealt with, and within 90 days at most.
       </p>
-      <p className="mt-1 font-body text-[0.95rem] italic leading-snug text-ivory/50">
+      <p className="mt-1 font-body text-[0.95rem] leading-snug text-ivory/70">
         Please don&rsquo;t include private details. If you&rsquo;re under 13, ask a parent to write for you.
       </p>
     </form>

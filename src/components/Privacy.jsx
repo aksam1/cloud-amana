@@ -7,7 +7,7 @@ import { Shell } from './Pyramid.jsx';
 const P = ({ children }) => <p className="mt-2 font-body text-[1.08rem] leading-snug text-ivory/85">{children}</p>;
 const L = ({ children }) => <li className="font-body text-[1.08rem] leading-snug text-ivory/85">{children}</li>;
 const H = ({ id, children }) => (
-  <h2 id={id} className="font-display text-[1.2rem] font-semibold text-gold-hi">
+  <h2 id={id} className="font-display text-[1.2rem] font-bold text-white">
     {children}
   </h2>
 );
@@ -31,7 +31,7 @@ const H = ({ id, children }) => (
 export default function Privacy() {
   return (
     <Shell here="about" back="/">
-      <h1 className="mt-4 font-display text-[1.9rem] font-semibold leading-tight text-gold-hi">Your privacy</h1>
+      <h1 className="mt-4 font-display text-[2.4rem] font-extrabold leading-[1.02] text-white">Your privacy</h1>
       <p className="mt-2 font-body text-[1.12rem] leading-snug text-ivory/80">
         This page says everything Amanah collects, in plain words. It takes effect on {PRIVACY_EFFECTIVE}, and when it
         changes, that date changes.

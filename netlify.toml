@@ -5,8 +5,7 @@
 # mistake-report form). The artifact build leaves it unset, so that build stays a single page.
 #
 # The Content-Security-Policy (below) names everything the app talks to: its own site (pages, the
-# mistake-report and contact forms, the service worker) and Firestore's REST address for the anonymous
-# counts. Verse links to quran.com are plain links, which a CSP does not limit. Anything new that loads
+# mistake-report and contact forms, the service worker). Verse links to quran.com are plain links, which a CSP does not limit. Anything new that loads
 # or sends from another address must be added there, and to the privacy page in the same commit.
 
 [build]
@@ -16,15 +15,9 @@
 [build.environment]
   NODE_VERSION = "22"
   VITE_TARGET = "web"
-  VITE_SITE_URL = "https://amanah-stories.netlify.app"
-  # The Firebase web app's public values (a Firebase web API key is not a secret: it only says
-  # which project to talk to, and firestore.rules decides what that project allows). They are
-  # safe to commit. The counts go to Firestore; nothing else uses Firebase yet.
-  VITE_FIREBASE_API_KEY = "AIzaSyCW8gim_Tcs-4Nv8WSwjax-g5llpCtvDsE"
-  VITE_FIREBASE_AUTH_DOMAIN = "amanah-stories.netlify.app"
-  VITE_FIREBASE_PROJECT_ID = "amanah-stories"
-  VITE_FIREBASE_APP_ID = "1:1007526430443:web:985be940922daff53d20ae"
-  VITE_FIREBASE_GOOGLE = "0"
+  VITE_SITE_URL = "https://amanah-2.netlify.app"
+  # This is the flat, colourful version of the site, on an address of its own. It sends no usage counts: the VITE_FIREBASE_*
+  # values are left out, which switches them off (src/lib/firebaseConfig.js), so it never writes to the main site's records.
 
 # Hashed assets never change; the shell and the worker always do.
 [[headers]]
@@ -60,4 +53,4 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     X-Frame-Options = "DENY"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"

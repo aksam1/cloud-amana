@@ -53,18 +53,18 @@ export default function Basics() {
     go('/next');
   };
   return (
-    <Shell back="/" title="Three basics" stars>
-      <h1 className="mt-4 font-display text-[1.8rem] font-semibold leading-tight text-gold-hi">Three things Muslims believe</h1>
+    <Shell back="/" title="Three basics" art="basics">
+      <h1 className="mt-4 font-display text-[2.4rem] font-extrabold leading-[1.02] text-white">Three things Muslims believe</h1>
       <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/80">Tap each one. Then the stories will make sense.</p>
 
       <ul className="mt-5 grid gap-3">
         {BASICS.map((b, k) => (
-          <li key={b.id} className={`rounded-2xl border bg-black/30 ${open === b.id ? 'border-gold-hi' : 'border-gold/35'}`}>
+          <li key={b.id} className={`rounded-3xl border bg-card ${open === b.id ? 'border-gold-hi' : 'border-line'}`}>
             <button type="button" aria-expanded={open === b.id} onClick={() => tap(b.id)} className="flex min-h-[56px] w-full items-center gap-3 px-4 py-2 text-left">
-              <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border font-display text-[1.05rem] ${read.has(b.id) ? 'border-gold-hi bg-gold/25 text-gold-hi' : 'border-gold/45 text-gold-hi'}`}>
+              <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border font-display text-[1.05rem] ${read.has(b.id) ? 'border-gold-hi bg-gold/25 text-white' : 'border-line text-white'}`}>
                 {read.has(b.id) ? <Icon name="check" className="h-4 w-4" /> : k + 1}
               </span>
-              <span className="font-body text-[1.25rem] font-semibold leading-tight text-gold-hi">{b.title}</span>
+              <span className="font-body text-[1.25rem] font-bold leading-tight text-gold-hi">{b.title}</span>
               {read.has(b.id) && <span className="sr-only"> (read)</span>}
             </button>
             {open === b.id && (
@@ -74,7 +74,7 @@ export default function Basics() {
                   {b.verses.map((v) => v.ar).join(' ')}
                 </p>
                 <p className="mt-2 font-body text-[1.08rem] leading-snug text-ivory/85">{b.verses.map((v) => v.en).join(' ')}</p>
-                <a href={quranLink(b.ref)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-body text-[1rem] italic text-ivory/65 underline decoration-gold/30 underline-offset-4 hover:text-ivory">
+                <a href={quranLink(b.ref)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-body text-[1rem] text-ivory/80 underline decoration-gold/70 decoration-2 underline-offset-4 hover:text-ivory">
                   Quran {b.ref}, {b.verses[0].surah}
                 </a>
               </div>

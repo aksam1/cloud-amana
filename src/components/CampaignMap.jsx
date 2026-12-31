@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useMotionValueEvent } from 'motion/react';
 import { buildWorld } from '../lib/mapWorld.js';
+import { buildLand } from '../lib/mapArt.js';
 import { chapterForNode, eraById, expandRef, ayah, nodeScenes, timeline } from '../lib/story.js';
 import { getState, lightNode, setPref, useStore } from '../lib/store.js';
 import { closeGuide, guiding, nextStep, stepCopy, stepHref } from '../lib/journey.js';
@@ -11,237 +12,147 @@ import { Icon, Rule, starPath } from './Ornaments.jsx';
 import Hint from './Hint.jsx';
 
 const world = buildWorld(timeline);
-const ARABIC_FONT = '"Aref Ruqaa", Amiri, serif';
+const land = buildLand(world);
 
-/** The strata of time: five bands of rock, the thread of light, and the ground of each age. */
+const tint = (c, k) => ({ round: ['#58c26a', '#8fe37f'], cypress: ['#2f9a7a', '#5fd09a'], pink: ['#ff7aa8', '#ffb0c8'] })[c][k];
+/** One small thing standing on a hill, its foot at 0,0. */
+function Thing({ kind, layer }) {
+  switch (kind) {
+    case 'round':
+    case 'pink':
+      return (
+        <>
+          <rect x="-3" y="-30" width="6" height="32" rx="3" fill="#7a3b5e" />
+          <circle cy="-44" r="24" fill={tint(kind, 0)} />
+          <circle cx="-6" cy="-49" r="15" fill={tint(kind, 1)} />
+        </>
+      );
+    case 'cypress':
+      return (
+        <>
+          <rect x="-2.5" y="-14" width="5" height="16" fill="#7a3b5e" />
+          <path d="M0 -92 C 17 -58 17 -26 0 -10 C -17 -26 -17 -58 0 -92Z" fill={tint(kind, 0)} />
+          <path d="M-2 -82 C -13 -54 -12 -30 -2 -16Z" fill={tint(kind, 1)} />
+        </>
+      );
+    case 'palm':
+      return (
+        <>
+          <path d="M0 0 Q7 -34 0 -66" stroke="#8a4a5e" strokeWidth="7" fill="none" strokeLinecap="round" />
+          <g fill="none" strokeWidth="8" strokeLinecap="round" stroke="#3fae7a">
+            <path d="M0 -66 q-20 -12 -36 8 M0 -66 q20 -12 36 8 M0 -66 q-14 -22 -32 -16 M0 -66 q14 -22 32 -16" />
+          </g>
+          <path d="M0 -66 q-20 -12 -36 8 M0 -66 q14 -22 32 -16" fill="none" stroke="#8fe37f" strokeWidth="3" strokeLinecap="round" />
+        </>
+      );
+    case 'house':
+      return (
+        <>
+          <rect x="-34" y="-40" width="42" height="42" rx="3" fill="#fff0d8" />
+          <rect x="-4" y="-58" width="38" height="60" rx="3" fill="#ffd9a8" />
+          <rect x="22" y="-58" width="12" height="60" rx="3" fill="#d98a7a" />
+          <path d="M-26 2 v-18 a8 8 0 0 1 16 0 v18Z" fill="#7a3b5e" />
+          <rect x="4" y="-44" width="9" height="11" rx="4" fill="#7a3b5e" />
+        </>
+      );
+    case 'tower':
+      return (
+        <>
+          <rect x="-15" y="-88" width="30" height="90" rx="3" fill="#ffe3b8" />
+          <rect x="5" y="-88" width="10" height="90" rx="3" fill="#d98a7a" />
+          <path d="M-20 -86 v-14 h9 v7 h7 v-7 h8 v7 h7 v-7 h9 v14Z" fill="#fff0d8" />
+          <rect x="-8" y="-64" width="8" height="12" rx="4" fill="#7a3b5e" />
+        </>
+      );
+    case 'tent':
+      return (
+        <>
+          <path d="M-42 2 L0 -48 L42 2Z" fill="#ff6d6a" />
+          <path d="M0 -48 L42 2 H20Z" fill="#c23c6a" />
+          <path d="M-11 2 L0 -26 L11 2Z" fill="#4a1a5e" />
+        </>
+      );
+    case 'peak':
+      return (
+        <>
+          <path d="M-84 4 L-8 -112 L74 4Z" fill={layer.light} />
+          <path d="M-8 -112 L74 4 H14 L2 -40 L-14 -62Z" fill={layer.foot} />
+          <path d="M-8 -112 L-28 -82 L-14 -88 L-6 -76 L6 -92Z" fill="#fff9ee" />
+        </>
+      );
+    default: // rock
+      return (
+        <>
+          <path d="M-60 4 L-30 -70 L-6 -44 L18 -96 L58 4Z" fill={layer.light} opacity=".55" />
+          <path d="M18 -96 L58 4 H16 L4 -44Z" fill={layer.foot} />
+        </>
+      );
+  }
+}
+
+/** The land of the map: flat hills from the first night down to the Last Day, and the names of the ages. */
 const Terrain = memo(function Terrain() {
-  const { W, H } = world;
-  const s = world.scenery;
+  const { W } = world;
   return (
     <g>
       <defs>
-        <linearGradient id="strata" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3a2a18" stopOpacity="0.34" />
-          <stop offset="1" stopColor="#3a2a18" stopOpacity="0.1" />
+        <linearGradient id="map-night" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#150b48" />
+          <stop offset="1" stopColor="#4a2cb4" />
         </linearGradient>
-        <linearGradient id="thread" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f7e0a3" stopOpacity="0.85" />
-          <stop offset="0.5" stopColor="#c9993f" stopOpacity="0.6" />
-          <stop offset="1" stopColor="#8a6a3a" stopOpacity="0.35" />
-        </linearGradient>
-        <radialGradient id="origin" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#fff3cd" stopOpacity="0.95" />
-          <stop offset="0.4" stopColor="#f7d98a" stopOpacity="0.4" />
-          <stop offset="1" stopColor="#f7d98a" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="hour" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#f2b8a0" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#f2b8a0" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      {/* the strata: one band of rock for each age, lit from above and deepening as it goes down */}
-      <defs>
-        {world.regions.map((g) => (
-          <linearGradient key={g.id} id={`band-${g.id}`} x1="0" y1="0" x2="0" y2="1">
-            {g.id === 'creation' ? (
-              <>
-                <stop offset="0" stopColor="#070a1c" stopOpacity="0.97" />
-                <stop offset="0.55" stopColor="#141c3e" stopOpacity="0.9" />
-                <stop offset="1" stopColor={g.tone} stopOpacity="0.75" />
-              </>
-            ) : (
-              <>
-                <stop offset="0" stopColor={g.tone} stopOpacity="0.32" />
-                <stop offset="0.7" stopColor={g.tone} stopOpacity="0.6" />
-                <stop offset="1" stopColor="#1e140b" stopOpacity="0.62" />
-              </>
-            )}
+        {land.layers.map((l) => (
+          <linearGradient key={l.id} id={`h-${l.id}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={l.fill} />
+            <stop offset="1" stopColor={l.foot} />
           </linearGradient>
         ))}
-        <linearGradient id="ledge" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#120b05" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#120b05" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="flank" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#120b05" stopOpacity="0.5" />
-          <stop offset="0.14" stopColor="#120b05" stopOpacity="0" />
-          <stop offset="0.86" stopColor="#120b05" stopOpacity="0" />
-          <stop offset="1" stopColor="#120b05" stopOpacity="0.5" />
-        </linearGradient>
       </defs>
-      {world.regions.map((g) => (
-        <rect key={g.id} x="0" y={g.y0} width={W} height={g.y1 - g.y0} fill={`url(#band-${g.id})`} />
+      <rect width={W} height="1100" fill="url(#map-night)" />
+      {land.stars.map((st, i) => (
+        <circle key={i} cx={st.x.toFixed(0)} cy={st.y.toFixed(0)} r={st.s.toFixed(1)} fill={st.c} />
       ))}
-
-      {/* the bedding of the rock: wavy layers, alternately catching the light and holding shadow */}
-      {world.bedding.map((lines, i) => (
-        <g key={`bed-${i}`}>
-          {lines.map((l, k) => (
-            <path key={k} d={l.d} fill="none" stroke={l.light ? '#f4e4bc' : '#1e140b'} strokeWidth={l.w} opacity={i === 0 ? l.o * 0.5 : l.o} />
-          ))}
+      {/* the worlds and swirls of the Creation */}
+      <g strokeLinecap="round" fill="none">
+        <g transform="translate(330 250)">
+          <path d="M-120 20 C -90 -70 60 -90 100 -20 C 120 30 40 60 0 40 C -30 24 -20 -10 14 -8" stroke="#8a5cff" strokeWidth="26" />
+          <path d="M-96 8 C -66 -52 50 -66 78 -16" stroke="#c0a4ff" strokeWidth="8" />
         </g>
-      ))}
-
-      {/* the flanks of the cliff fall into shadow, so the thread reads as the lit middle */}
-      <rect x="0" y="0" width={W} height={H} fill="url(#flank)" />
-
-      {/* ── The Creation: seven heavens opening out of one point of light ─── */}
-      <g>
-        {s.heavens.map((h, i) => (
-          <ellipse key={i} cx={s.origin.x} cy={s.origin.y} rx={h.rx} ry={h.ry} fill="none" stroke="#e8d9a8" strokeWidth={1.6 - i * 0.12} opacity={h.o} />
-        ))}
-        {s.rays.map((r, i) => {
-          const rad = (r.a * Math.PI) / 180;
-          return (
-            <line
-              key={i}
-              x1={s.origin.x}
-              y1={s.origin.y}
-              x2={s.origin.x + Math.cos(rad) * r.len}
-              y2={s.origin.y + Math.sin(rad) * r.len * 0.7}
-              stroke="#f7d98a"
-              strokeWidth={r.w}
-              opacity="0.22"
-              strokeLinecap="round"
-            />
-          );
-        })}
-        <circle cx={s.origin.x} cy={s.origin.y} r="86" fill="url(#origin)" />
-        <circle cx={s.origin.x} cy={s.origin.y} r="9" fill="#fff6d8" />
-        <circle cx={s.origin.x} cy={s.origin.y} r="20" fill="none" stroke="#f7d98a" strokeWidth="1.2" opacity="0.6" />
-        <circle cx={s.origin.x} cy={s.origin.y} r="34" fill="none" stroke="#f7d98a" strokeWidth="0.9" opacity="0.4" />
+        <g transform="translate(1390 210) scale(-.9 .9)">
+          <path d="M-120 20 C -90 -70 60 -90 100 -20 C 120 30 40 60 0 40 C -30 24 -20 -10 14 -8" stroke="#ff6fae" strokeWidth="24" />
+          <path d="M-96 8 C -66 -52 50 -66 78 -16" stroke="#ffc0dc" strokeWidth="7" />
+        </g>
       </g>
-
-      {/* the stars of the first night */}
-      {s.stars.map((st, i) => (
-        <circle key={i} cx={st.x.toFixed(0)} cy={st.y.toFixed(0)} r={st.s.toFixed(1)} fill="#e8d9a8" opacity={st.o} />
-      ))}
-
-      {/* the swirls of the waters, before the earth was made */}
-      {s.swirls.map((w, i) => (
-        <path key={i} d={w.d} fill="none" stroke="#6f8a92" strokeWidth="1.6" strokeLinecap="round" opacity={w.o} />
-      ))}
-
-      {/* ── The garden: the loam of the first ground, its roots, its trees ── */}
-      {s.loam.lines.map((l, i) => (
-        <path key={`l-${i}`} d={l.d} fill="none" stroke="#4c6a3a" strokeWidth="1.3" opacity={l.o} />
-      ))}
-      {s.loam.roots.map((r, i) => (
-        <path key={`r-${i}`} d={r.d} fill="none" stroke="#3d5530" strokeWidth="1.1" opacity={r.o} strokeLinecap="round" />
-      ))}
-      {s.trees.map((t, i) => (
-        <g key={`t-${i}`} transform={`translate(${t.x.toFixed(0)} ${t.y.toFixed(0)}) scale(${t.s.toFixed(2)})`} opacity="0.62">
-          <path d="M0,0 L0,-16" stroke="#3b2a18" strokeWidth="2.2" />
-          {t.kind === 'round' ? (
-            <circle cx="0" cy="-26" r="12" fill="#4f5a2c" fillOpacity="0.6" stroke="#3b2a18" strokeWidth="1.2" />
-          ) : (
-            <path d="M0,-14 C-9,-24 -7,-40 0,-48 C7,-40 9,-24 0,-14 Z" fill="#4f5a2c" fillOpacity="0.55" stroke="#3b2a18" strokeWidth="1.2" />
-          )}
+      {[[610, 130, 34, '#ffc53d', '#f08a3a'], [1130, 330, 46, '#46b3ff', '#2f5fd8'], [170, 470, 26, '#1fc7b6', '#137f9a'], [1560, 470, 32, '#ff8a5c', '#c93f66']].map(([x, y, r, a, b]) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <circle r={r} fill={a} />
+          <path d={`M${r * 0.3} ${-r * 0.954} A${r} ${r} 0 0 1 ${-r * 0.3} ${r * 0.954} A${r * 1.25} ${r * 1.25} 0 0 0 ${r * 0.3} ${-r * 0.954}Z`} fill={b} />
         </g>
       ))}
 
-      {/* ── The cities of the prophets: brick courses, towers, rivers ──────── */}
-      {s.courses.courses.map((c, i) => (
-        <path key={`c-${i}`} d={c.d} fill="none" stroke="#8a6a3a" strokeWidth="1.4" opacity={c.o} />
-      ))}
-      {s.courses.towers.map((t, i) => (
-        <g key={`tw-${i}`} transform={`translate(${t.x.toFixed(0)} ${t.y.toFixed(0)})`} opacity="0.4">
-          {t.ziggurat ? (
-            <path
-              d={`M${-t.w / 2},0 L${-t.w / 2.6},${-t.h * 0.42} L${-t.w / 4.4},${-t.h * 0.42} L${-t.w / 4.6},${-t.h * 0.78} L${-t.w / 8},${-t.h * 0.78} L${-t.w / 9},${-t.h} L${t.w / 9},${-t.h} L${t.w / 8},${-t.h * 0.78} L${t.w / 4.6},${-t.h * 0.78} L${t.w / 4.4},${-t.h * 0.42} L${t.w / 2.6},${-t.h * 0.42} L${t.w / 2},0 Z`}
-              fill="#7a5a34"
-              fillOpacity="0.55"
-              stroke="#3b2a18"
-              strokeWidth="1.3"
-            />
-          ) : (
-            <>
-              <path d={`M${-t.w / 2},0 L${-t.w / 2},${-t.h} L${t.w / 2},${-t.h} L${t.w / 2},0 Z`} fill="#8a6a3a" fillOpacity="0.45" stroke="#3b2a18" strokeWidth="1.3" />
-              {Array.from({ length: Math.max(2, Math.round(t.w / 34)) }, (_, k) => {
-                const n = Math.max(2, Math.round(t.w / 34));
-                const bw = t.w / n;
-                return <rect key={k} x={-t.w / 2 + k * bw + bw * 0.2} y={-t.h - 9} width={bw * 0.6} height="9" fill="#8a6a3a" fillOpacity="0.5" stroke="#3b2a18" strokeWidth="1" />;
-              })}
-            </>
-          )}
-        </g>
-      ))}
-      {s.groves.map((t, i) => (
-        <g key={`g-${i}`} transform={`translate(${t.x.toFixed(0)} ${t.y.toFixed(0)}) scale(${t.s.toFixed(2)})`} opacity="0.45">
-          <path d="M0,0 L0,-14" stroke="#3b2a18" strokeWidth="2" />
-          <circle cx="0" cy="-22" r="10" fill="#4f5a2c" fillOpacity="0.5" stroke="#3b2a18" strokeWidth="1.1" />
-        </g>
-      ))}
-      {s.rivers.map((r, i) => (
-        <g key={`rv-${i}`}>
-          <path d={r.d} fill="none" stroke="#6f8a92" strokeOpacity="0.3" strokeWidth="16" strokeLinecap="round" />
-          <path d={r.d} fill="none" stroke="#3f5a66" strokeOpacity="0.5" strokeWidth="2.2" strokeLinecap="round" />
-        </g>
-      ))}
-      {s.sea && (
-        <g opacity="0.45">
-          <ellipse cx={s.sea.x} cy={s.sea.y} rx={s.sea.rx} ry={s.sea.ry} fill="#6f8a92" fillOpacity="0.22" stroke="#3f5a66" strokeWidth="1.4" />
-          {Array.from({ length: 7 }, (_, i) => (
-            <path
-              key={i}
-              d={`M${(s.sea.x - s.sea.rx * 0.6 + i * 26).toFixed(0)},${(s.sea.y + (i % 2 ? 8 : -8)).toFixed(0)} q12,-9 24,0 t24,0`}
-              fill="none"
-              stroke="#3f5a66"
-              strokeWidth="1.3"
-            />
+      {land.layers.map((l) => (
+        <g key={l.id}>
+          {l.things.map((q, i) => (
+            <g key={i} transform={`translate(${q.x.toFixed(0)} ${q.y.toFixed(0)}) scale(${q.s.toFixed(2)})`}>
+              <Thing kind={q.kind} layer={l} />
+            </g>
           ))}
-        </g>
-      )}
-
-      {/* ── Arabia: the dunes and the palms of the valleys ─────────────────── */}
-      {s.dunes.map((d, i) => (
-        <path key={`d-${i}`} d={d.d} fill="none" stroke="#8a6a3a" strokeOpacity={d.o} strokeWidth="1.5" />
-      ))}
-      {s.palms.map((p, i) => (
-        <g key={`p-${i}`} transform={`translate(${p.x.toFixed(0)} ${p.y.toFixed(0)}) scale(${p.s.toFixed(2)})`} stroke="#3b2a18" fill="none" strokeWidth="1.6" opacity="0.5">
-          <path d="M0,0 Q3,-16 0,-30" />
-          <path d="M0,-30 q-12,-4 -20,6 M0,-30 q12,-4 20,6 M0,-30 q-8,-10 -18,-8 M0,-30 q8,-10 18,-8" />
+          <path d={l.d} fill={`url(#h-${l.id})`} />
+          <path d={l.rim} fill="none" stroke={l.light} strokeWidth="5" opacity=".7" />
         </g>
       ))}
-
-      {/* ── The last day: the ground opening, and the fire beneath it ─────── */}
-      {s.embers.map((e, i) => (
-        <circle key={`e-${i}`} cx={e.x.toFixed(0)} cy={e.y.toFixed(0)} r={e.s.toFixed(1)} fill="#e08a4a" opacity={e.o} />
+      {/* the last day: light in the cracks of the ground */}
+      {world.scenery.cracks.map((c, i) => (
+        <path key={`cr-${i}`} d={c.d} fill="none" stroke="#ff8a4a" strokeWidth={(c.w * 2.2).toFixed(1)} strokeLinecap="round" strokeLinejoin="round" />
       ))}
-      {s.cracks.map((c, i) => (
-        <path key={`cr-${i}`} d={c.d} fill="none" stroke="#5a1c14" strokeWidth={c.w.toFixed(1)} opacity={c.o} strokeLinecap="round" />
+      {world.scenery.embers.map((e, i) => (
+        <circle key={`e-${i}`} cx={e.x.toFixed(0)} cy={e.y.toFixed(0)} r={(e.s * 1.8).toFixed(1)} fill="#ffb870" />
       ))}
-
-      {/* the ground line between one age and the next: the edge of the rock */}
-      {world.ground.map((g, i) =>
-        i === 0 ? null : (
-          <g key={`g-${g.id}`}>
-            <rect x="0" y={g.y} width={W} height="46" fill="url(#ledge)" />
-            <path d={g.d} fill="none" stroke="#f4e4bc" strokeWidth="2" opacity="0.32" transform="translate(0 -2)" />
-            <path d={g.d} fill="none" stroke="#1e140b" strokeWidth="2.4" opacity="0.6" />
-          </g>
-        ),
-      )}
-
-      {/* the thread: one line of light from the first seal to the last */}
-      {world.segs.map((seg) => (
-        <path key={`t-${seg.from}-${seg.to}`} d={seg.d} fill="none" stroke="url(#thread)" strokeWidth="3.4" strokeLinecap="round" opacity="0.7" />
-      ))}
-
-      {/* the Hour, at the end of the thread */}
-      <g>
-        <circle cx={world.nodes.at(-1).x} cy={world.nodes.at(-1).y} r="120" fill="url(#hour)" />
-      </g>
 
       {/* the era names, in the left margin */}
       {world.regions.map((g) => (
-        <g key={`${g.id}-name`}>
-          <text x="56" y={g.cy} fontFamily="Cormorant Garamond, serif" fontSize="40" fontStyle="italic" fontWeight="600" fill="#f4e4bc" opacity="0.6" transform={`rotate(-90 56 ${g.cy})`}>
-            {g.title}
-          </text>
-          <line x1="30" y1={g.y0} x2={W - 30} y2={g.y0} stroke="#3b2a18" strokeWidth="1" opacity="0.28" />
-        </g>
+        <text key={`${g.id}-name`} x="66" y={g.cy} textAnchor="middle" fontFamily="var(--font-display)" fontSize="44" fontWeight="800" fill="#fff" transform={`rotate(-90 66 ${g.cy})`}>
+          {g.title}
+        </text>
       ))}
     </g>
   );
@@ -266,7 +177,7 @@ function MapNode({ n, st, selected, igniting, onSelect, zk = 1 }) {
   const ls = clamp(14 / (19 * zk), 1, 2.4);
   const hit = clamp(24 / zk, 40, 56);
   const soon = !st.ready;
-  const seal = soon ? (st.lit ? '#d8c08e' : '#cdb98f') : 'url(#bronze)';
+  const seal = soon ? '#b9a8e0' : st.complete ? '#ffc53d' : '#ff6d6a';
   const status = soon ? 'marked in time' : st.complete ? 'watched' : st.seen ? `${st.seen} of ${st.scenes.length} scenes watched` : `${st.scenes.length} scenes`;
   return (
     <g
@@ -286,44 +197,42 @@ function MapNode({ n, st, selected, igniting, onSelect, zk = 1 }) {
           onSelect(n.id);
         }
       }}
-      opacity={soon && !st.lit ? 0.62 : 1}
     >
       <circle r={hit} fill="transparent" />
-      <circle r="66" className="node-focus" fill="none" stroke="#f7e0a3" strokeWidth="3" opacity="0" />
-      {st.lit && <circle r="62" fill="url(#halo)" className={st.ready && !st.complete ? 'halo-pulse' : undefined} />}
+      <circle r="66" className="node-focus" fill="none" stroke="#46b3ff" strokeWidth="7" opacity="0" />
+      {st.lit && st.ready && !st.complete && <circle r="58" fill="#fff" opacity=".45" className="halo-pulse" />}
       {igniting && (
         <g>
-          <motion.circle r={30} fill="none" stroke="#f7e0a3" strokeWidth="5" initial={{ r: 30, opacity: 1 }} animate={{ r: 170, opacity: 0 }} transition={{ duration: 1.6, ease: 'easeOut' }} />
+          <motion.circle r={30} fill="none" stroke="#fff" strokeWidth="9" initial={{ r: 30, opacity: 1 }} animate={{ r: 170, opacity: 0 }} transition={{ duration: 1.6, ease: 'easeOut' }} />
           {Array.from({ length: 12 }, (_, i) => (
-            <motion.line key={i} x1="0" y1="0" x2="0" y2="-120" stroke="#f7e0a3" strokeWidth="3" transform={`rotate(${i * 30})`} initial={{ pathLength: 0, opacity: 1 }} animate={{ pathLength: 1, opacity: 0 }} transition={{ duration: 1.4, ease: 'easeOut' }} />
+            <motion.line key={i} x1="0" y1="0" x2="0" y2="-120" stroke="#ffd968" strokeWidth="8" strokeLinecap="round" transform={`rotate(${i * 30})`} initial={{ pathLength: 0, opacity: 1 }} animate={{ pathLength: 1, opacity: 0 }} transition={{ duration: 1.4, ease: 'easeOut' }} />
           ))}
         </g>
       )}
       <motion.g whileHover={{ scale: 1.08 }} animate={selected ? { scale: 1.1 } : { scale: 1 }} style={{ transformBox: 'fill-box', transformOrigin: '50% 50%' }}>
-        {selected && <circle r="48" fill="none" stroke="#24180e" strokeWidth="1.6" strokeDasharray="4 6" />}
-        {st.ready && st.frac > 0 && !st.complete && <circle r="43" fill="none" stroke="#b8862b" strokeWidth="4" strokeDasharray={`${st.frac * 270} 400`} transform="rotate(-90)" strokeLinecap="round" />}
-        <circle r="36" fill={seal} stroke="#3b2a18" strokeWidth="2" />
-        <path d={starPath(31, 0.72)} fill="none" stroke={soon ? '#7a6447' : '#3b2a18'} strokeWidth="1.6" />
-        <circle r="14" fill={st.complete ? '#f3d48b' : st.lit ? '#2a1d12' : '#8a7452'} />
-        {st.complete && <path d="M-7,0 L-2,5 L8,-6" stroke="#2a1d12" strokeWidth="2.6" fill="none" strokeLinecap="round" />}
-        {st.lit && !st.complete && <circle r="5" fill={st.ready ? '#f3d48b' : '#cdb98f'} />}
+        {selected && <circle r="52" fill="#fff" />}
+        <circle r="43" fill="#170d4d" />
+        {st.ready && st.frac > 0 && !st.complete && <circle r="41" fill="none" stroke="#ffc53d" strokeWidth="9" strokeDasharray={`${st.frac * 257.6} 400`} transform="rotate(-90)" strokeLinecap="round" />}
+        <circle r="34" fill={seal} />
+        <path d={starPath(22, 0.72)} fill="#fff9ee" />
+        {st.complete && <path d="M-9,0 L-3,7 L10,-8" stroke="#24124f" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+        {st.lit && !st.complete && <circle r="7" fill={soon ? '#8a72c8' : '#ff6d6a'} />}
       </motion.g>
       {/* the name sits beside the seal, not below it: in the crowded centuries two
           seals can be level with one another, and a label underneath would land on
           the next seal down. The name is also kept off the thread — it lies outward
           from the seal, away from the centre line, so it never crosses the light.
-          The ink is light with a dark halo: the same label has to read on the pale
-          sandstone band and on the deep red-brown and green bands below it. */}
+          White on a dark edge, so the same label reads on every colour of hill. */}
       <g transform={`translate(${n.side === 'left' ? -52 : 52} 0) scale(${ls})`}>
         <text
           y="-2"
           textAnchor={n.side === 'left' ? 'end' : 'start'}
-          fontFamily="Cormorant Garamond, serif"
-          fontSize="19"
-          fill="#f7e7c4"
-          fontWeight="700"
-          stroke="#150e07"
-          strokeWidth="3.4"
+          fontFamily="var(--font-display)"
+          fontSize="20"
+          fill="#fff"
+          fontWeight="800"
+          stroke="#24124f"
+          strokeWidth="5"
           paintOrder="stroke"
           strokeLinejoin="round"
         >
@@ -333,12 +242,12 @@ function MapNode({ n, st, selected, igniting, onSelect, zk = 1 }) {
           <text
             y="16"
             textAnchor={n.side === 'left' ? 'end' : 'start'}
-            fontFamily="Cormorant Garamond, serif"
+            fontFamily="var(--font-body)"
             fontSize="16"
-            fontStyle="italic"
-            fill="#ecd9b4"
-            stroke="#150e07"
-            strokeWidth="3"
+            fontWeight="800"
+            fill="#ffe9a6"
+            stroke="#24124f"
+            strokeWidth="4.4"
             paintOrder="stroke"
             strokeLinejoin="round"
           >
@@ -373,15 +282,15 @@ function Dossier({ n, st, onClose, seen }) {
       <button type="button" onClick={onClose} className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full text-ink-soft hover:bg-black/5" aria-label="Close">
         <Icon name="close" className="h-4 w-4" />
       </button>
-      <div className="pr-10 font-body text-[0.98rem] italic text-ink-soft">{era?.title}</div>
-      <h2 className="font-display text-[1.35rem] font-semibold leading-tight text-ink">{n.title}</h2>
-      {n.alt && <div className="font-body text-[1.05rem] italic text-ink-soft">{n.alt}</div>}
-      {n.date && <div className="mt-1 font-body text-[0.98rem] italic text-ink-soft">{n.date}</div>}
+      <div className="pr-10 font-body text-[0.98rem] text-ink-soft">{era?.title}</div>
+      <h2 className="font-display text-[1.35rem] font-bold leading-tight text-ink">{n.title}</h2>
+      {n.alt && <div className="font-body text-[1.05rem] text-ink-soft">{n.alt}</div>}
+      {n.date && <div className="mt-1 font-body text-[0.98rem] text-ink-soft">{n.date}</div>}
       <p className="mt-3 font-body text-[1.12rem] leading-snug text-ink">{n.summary}</p>
 
       {planned?.bridge && (
-        <details className="mt-3 rounded-md border border-[#8a6a4e]/30 bg-[#5a3d22]/5 px-3 py-2">
-          <summary className="flex min-h-[44px] cursor-pointer items-center font-body text-[1.02rem] font-semibold text-ink">Before this story, chapter {roman(planned.number)}</summary>
+        <details className="mt-3 rounded-xl border border-parchment-2 bg-parchment-2/70 px-3 py-2">
+          <summary className="flex min-h-[44px] cursor-pointer items-center font-body text-[1.02rem] font-bold text-ink">Before this story, chapter {roman(planned.number)}</summary>
           {planned.bridge.where && <p className="mt-2 font-body text-[0.98rem] leading-snug text-ink-soft">{planned.bridge.where}</p>}
           {planned.bridge.line?.length > 0 && <p className="mt-1 font-display text-[0.92rem] text-ink">{planned.bridge.line.join(' → ')}</p>}
           {(planned.bridge.text || []).map((t, i) => (
@@ -402,8 +311,8 @@ function Dossier({ n, st, onClose, seen }) {
                   <p lang="ar" className="quran text-[1.35rem] text-ink">
                     {a.ar}
                   </p>
-                  <p className="font-body text-[1rem] italic leading-snug text-ink">
-                    “{a.en}” <span className="whitespace-nowrap not-italic text-ink-soft">({ref})</span>
+                  <p className="font-body text-[1rem] leading-snug text-ink">
+                    “{a.en}” <span className="whitespace-nowrap text-ink-soft">({ref})</span>
                   </p>
                 </div>
               )
@@ -412,17 +321,17 @@ function Dossier({ n, st, onClose, seen }) {
         </div>
       )}
 
-      <Rule className="mx-auto my-4 h-3 w-40 text-[#7a5a2e]" />
+      <Rule className="mx-auto my-4 h-3 w-40 text-bronze" />
 
       {st.ready ? (
         <>
           <ol className="space-y-1">
             {st.scenes.map((s, i) => (
               <li key={s.id}>
-                <button type="button" onClick={() => go(`/scene/${s.id}`)} className="flex min-h-[44px] w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-black/5">
+                <button type="button" onClick={() => go(`/scene/${s.id}`)} className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left hover:bg-black/5">
                   <span className="w-6 shrink-0 font-body text-[0.98rem] tabular-nums text-ink-soft">{i + 1}</span>
                   <span className="flex-1 font-body text-[1.04rem] leading-tight text-ink">{s.title}</span>
-                  {seen[s.id] && <Icon name="check" className="h-4 w-4 text-[#8a6a2e]" />}
+                  {seen[s.id] && <Icon name="check" className="h-4 w-4 text-bronze" />}
                 </button>
               </li>
             ))}
@@ -433,8 +342,8 @@ function Dossier({ n, st, onClose, seen }) {
           </button>
         </>
       ) : (
-        <div className="rounded-md border border-[#8a6a4e]/40 bg-[#5a3d22]/5 p-4">
-          <div className="font-body text-[1.02rem] font-semibold text-ink">Marked in time</div>
+        <div className="rounded-xl border border-parchment-2 bg-parchment-2/70 p-4">
+          <div className="font-body text-[1.02rem] font-bold text-ink">Marked in time</div>
           <p className="mt-1 font-body text-[1.04rem] leading-snug text-ink">
             This stop is marked in its place in time. Its story is not told in scenes.
           </p>
@@ -443,7 +352,7 @@ function Dossier({ n, st, onClose, seen }) {
 
       {/* a page beyond the scenes that belongs to this stop (timeline.json `see`: { label, to }) */}
       {n.see && (
-        <button type="button" className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-[#8a6a4e]/50 px-3 py-2 font-body text-[1.05rem] text-ink hover:bg-black/5" onClick={() => go(n.see.to)}>
+        <button type="button" className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-parchment-2 px-3 py-2 font-body text-[1.05rem] text-ink hover:bg-black/5" onClick={() => go(n.see.to)}>
           {n.see.label}
           <Icon name="next" className="h-4 w-4" />
         </button>
@@ -674,7 +583,7 @@ export default function CampaignMap({ query = {} }) {
   const arrivalSeg = arrival && world.segs.find((s) => s.from === arrival.from && s.to === arrival.to);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#1a140e]">
+    <div className="relative h-full w-full overflow-hidden bg-night">
       <div
         ref={viewport}
         className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing"
@@ -683,48 +592,27 @@ export default function CampaignMap({ query = {} }) {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        <motion.div className="parchment absolute left-0 top-0 origin-top-left" style={{ width: world.W, height: world.H, transform }}>
+        <motion.div className="absolute left-0 top-0 origin-top-left" style={{ width: world.W, height: world.H, transform }}>
           <svg width={world.W} height={world.H} viewBox={`0 0 ${world.W} ${world.H}`} className="absolute inset-0" role="group" aria-label="The map of time">
-            <defs>
-              <radialGradient id="bronze" cx="0.38" cy="0.32" r="0.8">
-                <stop offset="0" stopColor="#f3d48b" />
-                <stop offset="0.55" stopColor="#b8862b" />
-                <stop offset="1" stopColor="#6b4a17" />
-              </radialGradient>
-              <radialGradient id="halo">
-                <stop offset="0" stopColor="#ffe9a8" stopOpacity="0.85" />
-                <stop offset="1" stopColor="#ffe9a8" stopOpacity="0" />
-              </radialGradient>
-              <radialGradient id="fog">
-                <stop offset="0" stopColor="#efe2c4" stopOpacity="0.9" />
-                <stop offset="1" stopColor="#efe2c4" stopOpacity="0" />
-              </radialGradient>
-            </defs>
             <Terrain />
 
             {world.segs.map((s) => {
               const done = store.lit[s.from] && store.lit[s.to];
               return done ? (
                 <g key={`${s.from}-${s.to}`}>
-                  <path d={s.d} fill="none" stroke="#2a1d12" strokeWidth="6" strokeLinecap="round" />
-                  <path d={s.d} fill="none" stroke="#c9993f" strokeWidth="2" strokeLinecap="round" />
+                  <path d={s.d} fill="none" stroke="#24124f" strokeWidth="20" strokeLinecap="round" />
+                  <path d={s.d} fill="none" stroke="#ffc53d" strokeWidth="11" strokeLinecap="round" />
                 </g>
               ) : (
-                <path key={`${s.from}-${s.to}`} d={s.d} fill="none" stroke="#5a4630" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" opacity="0.6" />
+                <path key={`${s.from}-${s.to}`} d={s.d} fill="none" stroke="#fff" strokeWidth="9" strokeDasharray="1 24" strokeLinecap="round" opacity="0.9" />
               );
             })}
             {arrivalSeg && (
               <g>
-                <motion.path d={arrivalSeg.d} fill="none" stroke="#2a1d12" strokeWidth="6" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.2, delay: 0.5, ease: 'easeInOut' }} />
-                <motion.path d={arrivalSeg.d} fill="none" stroke="#f3d48b" strokeWidth="2.4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.2, delay: 0.5, ease: 'easeInOut' }} />
+                <motion.path d={arrivalSeg.d} fill="none" stroke="#24124f" strokeWidth="20" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.2, delay: 0.5, ease: 'easeInOut' }} />
+                <motion.path d={arrivalSeg.d} fill="none" stroke="#ffc53d" strokeWidth="11" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.2, delay: 0.5, ease: 'easeInOut' }} />
               </g>
             )}
-
-            {world.nodes
-              .filter((n) => n.i > frontier + 1)
-              .map((n) => (
-                <ellipse key={`fog-${n.id}`} cx={n.x} cy={n.y} rx="150" ry="118" fill="url(#fog)" opacity="0.75" />
-              ))}
 
             {world.nodes.map((n) => (
               <MapNode key={n.id} n={n} st={states[n.id]} zk={zk} selected={selected === n.id} igniting={arrival?.lit && arrival.to === n.id} onSelect={select} />
@@ -733,8 +621,6 @@ export default function CampaignMap({ query = {} }) {
         </motion.div>
       </div>
 
-      <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 160px 40px rgb(20 13 7 / .75)' }} />
-
       {/* Top bar */}
       <div className="pointer-events-none absolute left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] top-[env(safe-area-inset-top)] z-20 flex items-start justify-between gap-3 p-3 sm:p-5">
         {/* the way out leads back along the line, to the journey (Escape too), never sideways */}
@@ -742,17 +628,17 @@ export default function CampaignMap({ query = {} }) {
           <Icon name="book" className="h-5 w-5" />
           <span className="hidden sm:inline">Journey</span>
         </button>
-        {/* the page's name: a cartouche from md up, read aloud only on a phone */}
+        {/* the page's name: a card from md up, read aloud only on a phone */}
         <div className="parchment cartouche pointer-events-none text-center max-md:sr-only md:px-6 md:py-2">
-          <h1 className="font-display text-[1rem] font-semibold text-ink">The map of time</h1>
-          <p className="font-body text-[0.95rem] italic leading-tight text-ink-soft">From the Creation to the Last Day</p>
+          <h1 className="font-display text-[1rem] font-bold text-ink">The map of time</h1>
+          <p className="font-body text-[0.95rem] leading-tight text-ink-soft">From the Creation to the Last Day</p>
         </div>
         <div className="pointer-events-auto flex gap-2">
           {/* Sound, with its state written on it (not an icon alone), on every screen size. */}
           <button type="button" className="hud-btn" aria-pressed={sound} onClick={toggleSound} title="Ambient sound">
             <Icon name={sound ? 'soundOn' : 'soundOff'} className="h-[18px] w-[18px]" />
             <span>Sound</span>
-            <span className={sound ? 'text-gold-hi' : 'text-ivory/60'} aria-hidden="true">
+            <span className={sound ? 'text-gold-hi' : 'text-ivory/75'} aria-hidden="true">
               {sound ? 'on' : 'off'}
             </span>
           </button>
@@ -781,7 +667,7 @@ export default function CampaignMap({ query = {} }) {
       {/* The rail of time: the five eras, tappable. On a wide screen it reads downward like the thread itself; on a
           phone it is one row along the foot, under the thumb and off the map's seals */}
       <nav
-        className={`absolute right-[max(8px,env(safe-area-inset-right))] top-1/2 z-20 flex -translate-y-1/2 flex-col items-end gap-1.5 transition-opacity max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:translate-y-0 max-sm:flex-row max-sm:items-stretch max-sm:gap-0.5 max-[359px]:!gap-0 max-sm:overflow-x-auto max-sm:bg-gradient-to-t max-sm:from-[#0b0a0e]/90 max-sm:to-transparent max-sm:px-1.5 max-[359px]:!px-0.5 max-sm:pb-[max(10px,env(safe-area-inset-bottom))] max-sm:pt-2 sm:right-[max(16px,env(safe-area-inset-right))] ${sel ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'}`}
+        className={`absolute right-[max(8px,env(safe-area-inset-right))] top-1/2 z-20 flex -translate-y-1/2 flex-col items-end gap-1.5 transition-opacity max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:translate-y-0 max-sm:flex-row max-sm:items-stretch max-sm:gap-0.5 max-[359px]:!gap-0 max-sm:overflow-x-auto max-sm:bg-night max-sm:px-1.5 max-[359px]:!px-0.5 max-sm:pb-[max(10px,env(safe-area-inset-bottom))] max-sm:pt-2 sm:right-[max(16px,env(safe-area-inset-right))] ${sel ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'}`}
         aria-label="Eras"
       >
         {world.regions.map((g) => {
@@ -834,7 +720,7 @@ export default function CampaignMap({ query = {} }) {
           <motion.div key="list" className="parchment ruled cartouche thin-scroll absolute bottom-3 left-3 right-3 top-20 z-40 overflow-y-auto p-6 sm:left-6 sm:right-auto sm:w-[380px]" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} role="dialog" aria-label="All events">
             {timeline.eras.map((e) => (
               <section key={e.id} className="mb-4">
-                <h3 className="mb-1 font-body text-[1rem] font-semibold italic text-ink-soft">{e.title}</h3>
+                <h3 className="mb-1 font-body text-[1rem] font-bold text-ink-soft">{e.title}</h3>
                 <ul>
                   {world.nodes
                     .filter((n) => n.era === e.id)
@@ -842,10 +728,10 @@ export default function CampaignMap({ query = {} }) {
                       const st = states[n.id];
                       return (
                         <li key={n.id}>
-                          <button type="button" className="flex min-h-[44px] w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-black/5" onClick={() => select(n.id)}>
-                            <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${st.complete ? 'bg-[#b8862b]' : st.ready ? 'border-2 border-[#b8862b]' : 'bg-[#bfae8a]'}`} />
+                          <button type="button" className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left hover:bg-black/5" onClick={() => select(n.id)}>
+                            <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${st.complete ? 'bg-gold' : st.ready ? 'bg-coral' : 'bg-parchment-2'}`} />
                             <span className="flex-1 font-body text-[1.05rem] leading-tight text-ink">{n.title}</span>
-                            <span className="font-body text-[0.92rem] italic tabular-nums text-ink-soft">{st.ready ? `${st.seen} of ${st.scenes.length}` : 'marked in time'}</span>
+                            <span className="font-body text-[0.92rem] tabular-nums text-ink-soft">{st.ready ? `${st.seen} of ${st.scenes.length}` : 'marked in time'}</span>
                           </button>
                         </li>
                       );

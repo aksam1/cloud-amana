@@ -9,6 +9,9 @@ import { go } from '../lib/router.js';
 import { quranLink } from '../lib/site.js';
 import { roman } from '../lib/geo.js';
 import { GeoField, Icon, Rule } from './Ornaments.jsx';
+import { Banner } from '../flat/Scenery.jsx';
+import { CHAPTERS } from '../lib/pyramid.js';
+import { scenesOf } from '../lib/sceneIndex.js';
 import { useTitle } from '../lib/title.js';
 import { ModePicker } from './ModePicker.jsx';
 
@@ -53,14 +56,14 @@ export default function Lesson({ chapter, part, then }) {
   }
 
   return (
-    <Shell>
-      <h1 className="font-body text-[1rem] italic text-ink-soft">
+    <Shell scene={sceneOfPart(chapter, part)}>
+      <h1 className="font-body text-[1rem] text-ink-soft">
         The lesson for chapter {roman(chapter)}, {partTitle}
       </h1>
 
       {!mode ? (
         <div className="mt-3">
-          <h2 className="font-display text-[1.3rem] font-semibold leading-tight text-ink">Before the lesson: how would you like to explore?</h2>
+          <h2 className="font-display text-[1.3rem] font-bold leading-tight text-ink">Before the lesson: how would you like to explore?</h2>
           <p className="mt-1 font-body text-[1rem] text-ink-soft">You can switch at any time.</p>
           <div className="mt-4">
             <ModePicker full tone="parchment" />
@@ -70,7 +73,7 @@ export default function Lesson({ chapter, part, then }) {
         <>
           <ol className="mt-2 flex gap-1.5" aria-label="Lesson steps">
             {steps.map((s, i) => (
-              <li key={s} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-[#a5772f]' : 'bg-[#a5772f]/25'}`} aria-current={i === step ? 'step' : undefined}>
+              <li key={s} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-ember' : 'bg-parchment-2'}`} aria-current={i === step ? 'step' : undefined}>
                 <span className="sr-only">{labelOf(s, mode)}</span>
               </li>
             ))}
@@ -83,7 +86,7 @@ export default function Lesson({ chapter, part, then }) {
               {at === 'reflect' && <Reflect data={data} mode={mode} lessonKey={key} onDone={finish} />}
             </motion.div>
           </AnimatePresence>
-          <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#8a6a4e]/25 pt-3">
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-parchment-2 pt-3">
             <ModePicker tone="parchment" />
             <button type="button" className="inline-flex min-h-[44px] items-center px-2 font-body text-[1rem] text-ink-soft underline-offset-4 hover:underline" onClick={() => go(onward)}>
               Skip for now
@@ -99,17 +102,23 @@ const LABELS = { remember: 'Remember', lesson: 'The lesson', carry: 'Carry it', 
 /** An exploring reader is not remembering their own faith: that step is named for what it is. */
 const labelOf = (id, mode) => (mode === 'curious' && id === 'remember' ? 'The story' : LABELS[id]);
 
-function Shell({ children }) {
+// the page opens on the last scene of the part the lesson closes
+const sceneOfPart = (chapter, part) => {
+  const p = CHAPTERS.find((c) => c.number === Number(chapter))?.parts?.[Number(part)];
+  return scenesOf(Number(chapter)).find((s) => s.order === p?.to) || scenesOf(Number(chapter))[0];
+};
+
+function Shell({ children, scene = null }) {
   return (
-    <main className="parchment-night thin-scroll relative grid h-full w-full place-items-center overflow-y-auto px-2.5 py-3 sm:px-4 sm:py-8">
-      <GeoField opacity={0.06} size={140} />
-      <article className="parchment ruled cartouche relative z-10 w-full max-w-[600px] px-4 pb-5 pt-5 shadow-[0_30px_70px_-20px_rgba(0,0,0,.9)] sm:px-8">{children}</article>
+    <main className="parchment-night thin-scroll relative grid h-full w-full place-items-center overflow-y-auto px-2.5 pb-4 pt-[132px] sm:px-4 sm:pb-8 sm:pt-[190px] short:pt-14">
+      {scene ? <Banner art={[scene.id, 1]} /> : <GeoField />}
+      <article className="parchment ruled cartouche relative z-10 w-full max-w-[600px] px-4 pb-5 pt-5 sm:px-8">{children}</article>
     </main>
   );
 }
 
 function Heading({ children }) {
-  return <h2 className="mt-4 font-display text-[1.35rem] font-semibold leading-tight text-ink">{children}</h2>;
+  return <h2 className="mt-4 font-display text-[1.35rem] font-bold leading-tight text-ink">{children}</h2>;
 }
 
 function Next({ onClick, children = 'Next' }) {
@@ -149,7 +158,7 @@ function Remember({ data, mode, lessonKey: key, chapter, part, here, onDone }) {
   return (
     <section aria-labelledby="q">
       <Heading>{mode === 'curious' ? 'As Muslims tell it' : 'Remember'}</Heading>
-      <p className="mt-1 font-body text-[0.98rem] italic text-ink-soft">
+      <p className="mt-1 font-body text-[0.98rem] text-ink-soft">
         Question {i + 1} of {data.questions.length}
         {mode === 'curious' && ', about the story you just saw'}
       </p>
@@ -165,21 +174,21 @@ function Remember({ data, mode, lessonKey: key, chapter, part, here, onDone }) {
               type="button"
               disabled={right}
               onClick={() => choose(k)}
-              className={`flex min-h-[48px] items-center justify-between gap-3 rounded-lg border px-4 py-2 text-left font-body text-[1.05rem] text-ink transition-colors ${
-                state === 'right' ? 'answer-right border-[#3f6b2a] bg-[#3f6b2a]/12' : state === 'wrong' ? 'answer-wrong border-blood/70 bg-blood/8' : 'border-[#8a6a4e]/45 hover:bg-black/5'
+              className={`flex min-h-[48px] items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left font-body text-[1.05rem] text-ink transition-colors ${
+                state === 'right' ? 'answer-right border-leaf bg-leaf/20' : state === 'wrong' ? 'answer-wrong border-blood/70 bg-blood/8' : 'border-parchment-2 hover:bg-black/5'
               }`}
             >
               {inMode(o, mode)}
-              {state === 'right' && <Icon name="check" className="h-5 w-5 shrink-0 text-[#3f6b2a]" />}
+              {state === 'right' && <Icon name="check" className="h-5 w-5 shrink-0 text-[#1c7a44]" />}
             </button>
           );
         })}
       </div>
       <div aria-live="polite">
-        {right && <p className="mt-3 font-body text-[1.04rem] font-semibold text-ink">{mode === 'curious' ? 'Yes, that is how Muslims tell it.' : 'Yes, you remembered it.'}</p>}
+        {right && <p className="mt-3 font-body text-[1.04rem] font-bold text-ink">{mode === 'curious' ? 'Yes, that is how Muslims tell it.' : 'Yes, you remembered it.'}</p>}
         {picked !== null && !right && (
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <p className="font-body text-[1rem] italic text-ink-soft">Not quite. Try again, or watch that moment once more.</p>
+            <p className="font-body text-[1rem] text-ink-soft">Not quite. Try again, or watch that moment once more.</p>
             {replay && (
               <button type="button" className="btn-ink" onClick={() => go(`${replay}&back=${encodeURIComponent(here)}`)}>
                 <Icon name="play" className="h-3.5 w-3.5" />
@@ -200,19 +209,19 @@ function Verse({ refId }) {
   if (!a)
     return (
       <p className="mt-3 font-body text-[1rem] leading-snug text-ink">
-        <a href={quranLink(refId)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-semibold underline decoration-[#8a6a4e] underline-offset-4">
+        <a href={quranLink(refId)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-bold underline decoration-bronze/60 decoration-2 underline-offset-4">
           Quran {refId}: read this verse at quran.com
         </a>
-        <span className="block font-body text-[0.9rem] italic text-ink-soft">Its text will show here once it has been checked against the source.</span>
+        <span className="block font-body text-[0.9rem] text-ink-soft">Its text will show here once it has been checked against the source.</span>
       </p>
     );
   return (
-    <figure className="mt-3 rounded-md border border-[#8a6a4e]/35 bg-[#5a3d22]/5 p-3">
+    <figure className="mt-3 rounded-xl border border-parchment-2 bg-parchment-2/70 p-3">
       <p lang="ar" className="quran text-[1.6rem] leading-[1.9] text-ink">
         {a.ar}
       </p>
       <figcaption className="mt-1 font-body text-[1.02rem] leading-snug text-ink">
-        {a.en} <span className="whitespace-nowrap text-[0.92rem] italic text-ink-soft">{a.surah} {refId}</span>
+        {a.en} <span className="whitespace-nowrap text-[0.92rem] text-ink-soft">{a.surah} {refId}</span>
       </figcaption>
     </figure>
   );
@@ -239,12 +248,12 @@ function Carry({ data, onDone }) {
       <Heading>Carry it with you</Heading>
       <p className="mt-1 font-body text-[1.05rem] text-ink-soft">{data.carry.title}</p>
       {a ? (
-        <figure className="mt-3 rounded-md border border-[#8a6a4e]/35 bg-[#5a3d22]/5 p-3">
+        <figure className="mt-3 rounded-xl border border-parchment-2 bg-parchment-2/70 p-3">
           <p lang="ar" className={`quran text-[1.7rem] leading-[1.9] text-ink transition-[filter] duration-500 ${hide ? 'blur-[7px]' : ''}`}>
             {a.ar}
           </p>
           <figcaption className="mt-1 font-body text-[1.02rem] leading-snug text-ink">
-            {a.en} <span className="whitespace-nowrap text-[0.92rem] italic text-ink-soft">{a.surah} {data.carry.ref}</span>
+            {a.en} <span className="whitespace-nowrap text-[0.92rem] text-ink-soft">{a.surah} {data.carry.ref}</span>
           </figcaption>
         </figure>
       ) : (
@@ -278,17 +287,17 @@ function Reflect({ data, mode, lessonKey: key, onDone }) {
         onChange={(e) => setText(e.target.value)}
         onBlur={() => saveJournal(key, text)}
         placeholder="Write a few words, or just think it over."
-        className="mt-3 w-full rounded-lg border border-[#8a6a4e]/45 bg-[#fffaf0]/60 p-3 font-body text-[1.05rem] text-ink placeholder:text-ink-soft/60 focus:border-[#a5772f] focus:outline-none"
+        className="mt-3 w-full rounded-2xl border border-parchment-2 bg-white p-3 font-body text-[1.05rem] text-ink placeholder:text-ink-soft/60 focus:border-ember focus:outline-none"
       />
-      <p className="mt-1 font-body text-[0.9rem] italic text-ink-soft">Only you can see this. It stays on this device.</p>
+      <p className="mt-1 font-body text-[0.9rem] text-ink-soft">Only you can see this. It stays on this device.</p>
       <p className="mt-2 font-body text-[0.95rem] text-ink-soft">Finishing this lesson lights more of the Messengers stone on your pyramid.</p>
       {mode === 'muslim' && data.act && (
-        <div className="mt-4 rounded-md border border-[#a5772f]/50 bg-[#a5772f]/8 px-3 py-2">
-          <div className="font-body text-[0.95rem] italic text-ink-soft">This week</div>
+        <div className="mt-4 rounded-xl border border-ember/50 bg-parchment-2/70 px-3 py-2">
+          <div className="font-body text-[0.95rem] text-ink-soft">This week</div>
           <p className="font-body text-[1.08rem] leading-snug text-ink">{inMode(data.act, mode)}</p>
         </div>
       )}
-      <Rule className="mx-auto mt-4 h-3 w-40 text-[#7a5a2e]" />
+      <Rule className="mx-auto mt-4 h-3 w-40 text-bronze" />
       <Next
         onClick={() => {
           saveJournal(key, text);

@@ -39,9 +39,8 @@ function Star({ x, y, lit, label }) {
   return (
     <g>
       <title>{label}</title>
-      {lit && <circle cx={x} cy={y} r="17" fill="#f6d68c" opacity="0.14" />}
-      {lit && <circle cx={x} cy={y} r="9" fill="#f6d68c" opacity="0.3" />}
-      <circle cx={x} cy={y} r={lit ? 4.6 : 2.4} fill={lit ? '#fff1cc' : '#e9e4d6'} opacity={lit ? 1 : 0.4} />
+      {lit && <circle cx={x} cy={y} r="13" fill="#ffc53d" opacity="0.28" />}
+      <circle cx={x} cy={y} r={lit ? 7 : 4} fill={lit ? '#ffc53d' : '#6a58d0'} />
     </g>
   );
 }
@@ -57,23 +56,23 @@ export default function Sky({ learned = {}, done = {}, className = '' }) {
   const groups = chapters.map((_, i) => STORY_STARS.filter((s) => s.group === i));
   return (
     <figure className={className}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Your sky: ${lit} of ${total} stars lit`} className="block w-full rounded-2xl border border-gold/20" style={{ background: 'radial-gradient(120% 90% at 50% 0%, #121a3a 0%, #0a0d1f 55%, #07080f 100%)' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Your sky: ${lit} of ${total} stars lit`} className="block w-full rounded-3xl bg-card">
         {/* the thread of the story, from the creation onward */}
-        <polyline points={chapters.map((_, i) => `${centre(i).x},${centre(i).y}`).join(' ')} fill="none" stroke="#f6d68c" strokeOpacity="0.1" strokeWidth="1" strokeDasharray="2 7" />
+        <polyline points={chapters.map((_, i) => `${centre(i).x},${centre(i).y}`).join(' ')} fill="none" stroke="#6a58d0" strokeWidth="3" strokeDasharray="1 9" strokeLinecap="round" />
         {groups.map((g, i) => {
           const all = g.length > 1 && g.every((s) => learned[s.key]);
-          return g.length > 1 ? <polygon key={i} points={g.map((s) => `${s.x},${s.y}`).join(' ')} fill="none" stroke="#f6d68c" strokeOpacity={all ? 0.6 : 0.14} strokeWidth="1.2" /> : null;
+          return g.length > 1 ? <polygon key={i} points={g.map((s) => `${s.x},${s.y}`).join(' ')} fill="none" stroke={all ? '#ffc53d' : '#4635b8'} strokeWidth="3" strokeLinejoin="round" /> : null;
         })}
         {STORY_STARS.map((s) => (
           <Star key={s.key} x={s.x} y={s.y} lit={!!learned[s.key]} label={`${s.title}${learned[s.key] ? ', lit' : ''}`} />
         ))}
         {/* the pyramid's own constellation */}
-        <polygon points={`${W / 2},268 ${W / 2 - 138},410 ${W / 2 + 138},410`} fill="none" stroke="#f6d68c" strokeOpacity="0.14" strokeWidth="1" />
+        <polygon points={`${W / 2},268 ${W / 2 - 138},410 ${W / 2 + 138},410`} fill="none" stroke="#4635b8" strokeWidth="3" strokeLinejoin="round" />
         {UNIT_STARS.map((u) => (
           <Star key={u.id} x={u.x} y={u.y} lit={!!done[u.id]} label={`${u.title}, ${u.level}${done[u.id] ? ', lit' : ''}`} />
         ))}
       </svg>
-      <figcaption className="mt-2 font-body text-[1.05rem] leading-snug text-ivory/75">
+      <figcaption className="mt-2 font-body text-[1.05rem] leading-snug text-ivory/85">
         <span className="text-gold-hi">
           {lit} of {total} stars lit.
         </span>{' '}

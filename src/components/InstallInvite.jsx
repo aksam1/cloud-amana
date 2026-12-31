@@ -56,7 +56,7 @@ export default function InstallInvite({ where = '' }) {
   };
 
   return (
-    <div className="mt-4 w-full max-w-[420px] rounded-2xl border border-gold/25 bg-black/35 p-4 text-left" role="note">
+    <div className="mt-4 w-full max-w-[420px] rounded-3xl border border-line bg-card p-4 text-left" role="note">
       <p className="font-body text-[1.08rem] leading-snug text-ivory/85">
         {canInstall() ? 'You can keep Amanah on this device, like an app.' : 'To keep Amanah on this device: Share, then Add to Home Screen.'}
       </p>

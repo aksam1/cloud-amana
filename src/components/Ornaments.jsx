@@ -1,4 +1,4 @@
-// Shared ornament: 8-point star (khatam), geometric field, rules, badges and icons.
+// Shared small shapes: the 8-point star (khatam), a field of stars, a divider, badges and icons.
 
 export function starPath(r = 30, inner = 0.76) {
   // Two overlapping squares = the classic eight-pointed khatam outline.
@@ -11,48 +11,43 @@ export function starPath(r = 30, inner = 0.76) {
   return `M${pts.join(' L')} Z`;
 }
 
-/** Repeating star-and-cross lattice; used on the loader and title backgrounds. */
-export function GeoField({ opacity = 0.12, color = '#e2bb68', size = 120, className = '' }) {
+// where the stars stand: fixed, so a page never shifts between two drawings of it
+const scatter = (n) => Math.abs(Math.sin(n) * 43758.5453) % 1;
+const FIELD = Array.from({ length: 54 }, (_, i) => ({ x: scatter(i * 12.9898 + 1) * 100, y: scatter(i * 78.233 + 2) * 100, r: i % 9 === 0 ? 5 : i % 3 === 0 ? 3.4 : 2.2, c: ['#fff9ee', '#ffd968', '#b9a2ff'][i % 3], o: 0.35 + ((i * 13) % 50) / 100 }));
+
+/** A few round stars over a dark page. A star is a zero-length stroke, so it stays round on any shape of screen. */
+export function GeoField({ opacity = 1, className = 'absolute inset-0 h-full w-full' }) {
   return (
-    <svg className={`absolute inset-0 h-full w-full ${className}`} aria-hidden="true">
-      <defs>
-        <pattern id="geo-field" width={size} height={size} patternUnits="userSpaceOnUse">
-          <g transform={`translate(${size / 2} ${size / 2})`} fill="none" stroke={color} strokeWidth="1">
-            <path d={starPath(size * 0.34, 0.72)} />
-            <rect x={-size * 0.18} y={-size * 0.18} width={size * 0.36} height={size * 0.36} transform="rotate(45)" />
-            <circle r={size * 0.06} />
-          </g>
-          <g fill="none" stroke={color} strokeWidth="1">
-            <path d={`M0,0 L${size * 0.16},${size * 0.16} M${size},0 L${size * 0.84},${size * 0.16} M0,${size} L${size * 0.16},${size * 0.84} M${size},${size} L${size * 0.84},${size * 0.84}`} />
-          </g>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#geo-field)" opacity={opacity} />
+    <svg className={`pointer-events-none ${className}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" opacity={opacity}>
+      {FIELD.map((f, i) => (
+        <path key={i} d={`M${f.x.toFixed(2)} ${f.y.toFixed(2)}h0`} stroke={f.c} strokeWidth={f.r} strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity={f.o} />
+      ))}
     </svg>
   );
 }
 
-/** Ink divider with a star at its centre. */
-export function Rule({ className = '', color = 'currentColor' }) {
+/** A small break between two parts of a page: three round dots. */
+export function Rule({ className = '' }) {
   return (
-    <svg viewBox="0 0 240 14" className={className} aria-hidden="true">
-      <path d="M4,7 C60,5 90,8 106,7 M134,7 C150,6 180,9 236,7" stroke={color} strokeWidth="1.2" fill="none" strokeLinecap="round" />
-      <path d={starPath(6, 0.6)} transform="translate(120 7)" fill={color} />
+    <svg viewBox="0 0 60 14" className={className} aria-hidden="true">
+      <circle cx="14" cy="7" r="4" fill="#ff6d6a" />
+      <circle cx="30" cy="7" r="4" fill="#ffc53d" />
+      <circle cx="46" cy="7" r="4" fill="#1fc7b6" />
     </svg>
   );
 }
 
 const SOURCE = {
-  quran: { label: 'Quran', tone: 'bg-[#6b4a14] text-[#f7e0a3] border-[#c99a45]' },
-  tradition: { label: 'Tradition', tone: 'bg-[#3d2c22] text-[#e8cfae] border-[#8a6a4e]' },
-  mixed: { label: 'Quran + tradition', tone: 'bg-[#4d3418] text-[#f1d8a8] border-[#a98348]' },
-  hadith: { label: 'Quran + sahih hadith', tone: 'bg-[#4d3418] text-[#f1d8a8] border-[#a98348]' },
+  quran: { label: 'Quran', tone: 'bg-gold text-ink' },
+  tradition: { label: 'Tradition', tone: 'bg-[#ffb59c] text-ink' },
+  mixed: { label: 'Quran + tradition', tone: 'bg-[#8fe3d9] text-ink' },
+  hadith: { label: 'Quran + sahih hadith', tone: 'bg-[#8fe3d9] text-ink' },
 };
 
 export function SourceBadge({ source = 'quran', className = '' }) {
   const s = SOURCE[source] || SOURCE.quran;
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-body text-[0.9rem] font-semibold leading-tight ${s.tone} ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-body text-[0.9rem] font-bold leading-tight ${s.tone} ${className}`}>
       <svg viewBox="-8 -8 16 16" className="h-2.5 w-2.5" aria-hidden="true">
         <path d={starPath(7.5, 0.62)} fill="currentColor" />
       </svg>
@@ -89,7 +84,7 @@ const ICONS = {
 export function Icon({ name, className = 'h-5 w-5', filled = false }) {
   const solid = filled || name === 'play' || name === 'pause' || name === 'next' || name === 'prev';
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill={solid ? 'currentColor' : 'none'} stroke={solid ? 'none' : 'currentColor'} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill={solid ? 'currentColor' : 'none'} stroke={solid ? 'none' : 'currentColor'} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
       <path d={ICONS[name]} />
     </svg>
   );

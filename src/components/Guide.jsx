@@ -69,9 +69,9 @@ const END = MOMENTS.length - 1;
 // the same sky every time: [x, y, size] in a 160 × 90 frame
 const STARS = [[9, 12, 0.7], [18, 30, 0.45], [27, 8, 0.6], [35, 22, 0.4], [46, 13, 0.75], [54, 31, 0.45], [62, 6, 0.55], [71, 19, 0.7], [79, 9, 0.4], [87, 26, 0.6], [95, 14, 0.5], [104, 5, 0.65], [112, 24, 0.4], [121, 11, 0.7], [130, 29, 0.45], [138, 7, 0.55], [147, 18, 0.65], [153, 33, 0.4], [14, 44, 0.35], [41, 41, 0.4], [67, 45, 0.35], [99, 40, 0.4], [126, 46, 0.35]];
 const SKY = [
-  ['#04050c', '#0d1226', '#151a33'],
-  ['#080b1c', '#2a1c33', '#a0602e'],
-  ['#35557f', '#9fa5a6', '#e8c27a'],
+  ['#150b48', '#2c1a86', '#5a35c4'],
+  ['#3a2394', '#c9538f', '#ffa36a'],
+  ['#46b3ff', '#a8e4f0', '#ffeab0'],
 ];
 
 /**
@@ -83,7 +83,7 @@ function Practice({ at, onNext, onPrev, reduce }) {
   const ease = reduce ? 'none' : 'opacity 0.9s ease, transform 0.9s ease';
   return (
     <div className="mt-5">
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-gold/30 bg-night">
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-line bg-night">
         <svg viewBox="0 0 160 90" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             {SKY.map((c, i) => (
@@ -94,15 +94,15 @@ function Practice({ at, onNext, onPrev, reduce }) {
               </linearGradient>
             ))}
             <radialGradient id="guide-sun">
-              <stop offset="0.45" stopColor="#fff3d0" />
-              <stop offset="0.6" stopColor="#f1cf86" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#f1cf86" stopOpacity="0" />
+              <stop offset="0.6" stopColor="#ffe08a" />
+              <stop offset="0.6" stopColor="#ffe08a" stopOpacity="0.35" />
+              <stop offset="1" stopColor="#ffe08a" stopOpacity="0.2" />
             </radialGradient>
           </defs>
           {SKY.map((_, i) => (
             <rect key={i} width="160" height="90" fill={`url(#guide-sky-${i})`} style={{ opacity: i <= at ? 1 : 0, transition: ease }} />
           ))}
-          <g style={{ opacity: [1, 0.45, 0][at], transition: ease }} fill="#f4ecd8">
+          <g style={{ opacity: [1, 0.45, 0][at], transition: ease }} fill="#fff9ee">
             {STARS.map(([x, y, r]) => (
               <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
             ))}
@@ -110,7 +110,9 @@ function Practice({ at, onNext, onPrev, reduce }) {
           <g style={{ transform: `translateY(${[34, 18, 0][at]}px)`, transition: ease }}>
             <circle cx="80" cy="60" r="20" fill="url(#guide-sun)" />
           </g>
-          <path d="M0 72 Q18 66 36 70 T76 68 T118 71 T160 66 V90 H0 Z" fill="#07060a" />
+          <path d="M0 66 L20 52 L34 62 L52 46 L72 64 L92 50 L112 65 L130 53 L160 68 V90 H0Z" fill="#8a4ab8" />
+          <path d="M0 70 Q18 64 36 68 T76 66 T118 69 T160 64 V90 H0 Z" fill="#3f8f8f" />
+          <path d="M0 78 Q30 72 62 77 T160 74 V90 H0 Z" fill="#1f2a78" />
         </svg>
         {/* the whole picture moves the practice on, as in a scene; the buttons below are the same, for every hand */}
         <div
@@ -126,12 +128,12 @@ function Practice({ at, onNext, onPrev, reduce }) {
             else if (Math.abs(dx) < 8 && Math.abs(e.clientY - s.y) < 8) onNext();
           }}
         />
-        <p className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-4 pb-3 font-body text-[1.12rem] leading-snug text-ivory [text-shadow:0_1px_10px_#000]" aria-live="polite">
+        <p className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-4 pb-3 font-body text-[1.12rem] leading-snug text-ivory" aria-live="polite">
           {MOMENTS[at]}
         </p>
       </div>
       <div className="mt-2 flex items-center justify-center gap-2">
-        <button type="button" className="hud-btn icon border-transparent bg-transparent" onClick={onPrev} disabled={at === 0} aria-label="Previous moment (←)">
+        <button type="button" className="hud-btn icon bg-transparent shadow-none" onClick={onPrev} disabled={at === 0} aria-label="Previous moment (←)">
           <Icon name="prev" className="h-4 w-4" />
         </button>
         <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -139,7 +141,7 @@ function Practice({ at, onNext, onPrev, reduce }) {
             <span key={i} className={`h-1.5 rounded-full transition-all ${i === at ? 'w-5 bg-gold-hi' : i < at ? 'w-1.5 bg-gold' : 'w-1.5 bg-ivory/30'}`} />
           ))}
         </div>
-        <button type="button" className={`hud-btn icon border-transparent bg-transparent ${at < END ? 'text-gold-hi' : ''}`} onClick={onNext} disabled={at === END} aria-label="Next moment (→)">
+        <button type="button" className={`hud-btn icon bg-transparent shadow-none ${at < END ? 'text-gold-hi' : ''}`} onClick={onNext} disabled={at === END} aria-label="Next moment (→)">
           <Icon name="next" className="h-4 w-4" />
         </button>
       </div>
@@ -150,12 +152,12 @@ function Practice({ at, onNext, onPrev, reduce }) {
 /** The verse as a scene cites it: the English, and its reference, which opens the Arabic in place. */
 function Verse({ open, onOpen }) {
   return (
-    <figure className="mt-5 rounded-xl border border-gold/30 bg-black/35 px-4 py-4">
+    <figure className="mt-5 rounded-2xl border border-line bg-card px-4 py-4">
       <blockquote className="font-body text-[1.12rem] leading-snug text-ivory/90">{TRUST.en}</blockquote>
       <figcaption className="mt-2">
         <button
           type="button"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/50 bg-[#3c2a12]/50 px-4 font-body text-[1.02rem] italic text-gold-hi hover:border-gold-hi"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-card-2 px-4 font-body text-[1.02rem] text-gold-hi hover:border-gold-hi"
           aria-expanded={open}
           aria-controls="guide-arabic"
           onClick={onOpen}
@@ -168,9 +170,9 @@ function Verse({ open, onOpen }) {
         <p lang="ar" dir="rtl" className="quran mt-3 text-[1.45rem] leading-[1.95] text-ivory">
           {TRUST.ar}
         </p>
-        <p className="mt-1 font-body text-[0.95rem] italic text-ivory/55">
+        <p className="mt-1 font-body text-[0.95rem] text-ivory/75">
           {TRUST.surah}, Sahih International.{' '}
-          <a href={quranLink(TRUST.ref)} target="_blank" rel="noopener noreferrer" className="underline decoration-gold/30 underline-offset-4 hover:text-ivory">
+          <a href={quranLink(TRUST.ref)} target="_blank" rel="noopener noreferrer" className="underline decoration-gold/70 decoration-2 underline-offset-4 hover:text-ivory">
             Read it at quran.com
           </a>
         </p>
@@ -185,8 +187,8 @@ const QUESTION = { ask: 'In Quran 33:72, who took on the Trust?', options: ['The
 function Question({ picked, onPick }) {
   const right = picked === QUESTION.answer;
   return (
-    <div className="mt-5 rounded-xl border border-gold/30 bg-black/35 px-4 py-4">
-      <p id="guide-question" className="font-body text-[1.15rem] font-semibold leading-snug text-ivory">
+    <div className="mt-5 rounded-2xl border border-line bg-card px-4 py-4">
+      <p id="guide-question" className="font-body text-[1.15rem] font-bold leading-snug text-ivory">
         {QUESTION.ask}
       </p>
       <div className="mt-3 grid gap-2" role="group" aria-labelledby="guide-question">
@@ -200,18 +202,18 @@ function Question({ picked, onPick }) {
               aria-pressed={picked === k}
               data-tap="on"
               onClick={() => onPick(k)}
-              className={`flex min-h-[48px] items-center justify-between gap-3 rounded-lg border px-4 py-2 text-left font-body text-[1.08rem] transition-colors ${
-                state === 'right' ? 'answer-right border-[#7fae5a] bg-[#3f6b2a]/30 text-ivory' : state === 'wrong' ? 'answer-wrong border-blood/70 bg-blood/15 text-ivory/80' : 'border-gold/35 text-ivory/90 hover:border-gold-hi disabled:opacity-60'
+              className={`flex min-h-[48px] items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left font-body text-[1.08rem] transition-colors ${
+                state === 'right' ? 'answer-right border-leaf bg-leaf/25 text-ivory' : state === 'wrong' ? 'answer-wrong border-blood/70 bg-blood/15 text-ivory/80' : 'border-line text-ivory/90 hover:border-gold-hi disabled:opacity-60'
               }`}
             >
               {o}
-              {state === 'right' && <Icon name="check" className="h-5 w-5 shrink-0 text-[#9fd07a]" />}
+              {state === 'right' && <Icon name="check" className="h-5 w-5 shrink-0 text-[#8fe8a0]" />}
             </button>
           );
         })}
       </div>
       {picked !== null && !right && (
-        <p className="mt-3 font-body text-[1rem] italic text-ivory/70" role="status">
+        <p className="mt-3 font-body text-[1rem] text-ivory/85" role="status">
           Not quite: the heavens, the earth and the mountains declined it. Try again.
         </p>
       )}
@@ -226,12 +228,12 @@ function Way({ title, line, onClick, main = false, autoFocus = false }) {
   return (
     <button
       type="button"
-      className={`w-full rounded-xl border px-4 py-3 text-left transition-colors hover:border-gold-hi ${main ? 'border-gold-hi/70 bg-[#3c2a12]/55' : 'border-gold/35 bg-black/30'}`}
+      className={`w-full rounded-2xl border px-4 py-3 text-left transition-colors hover:border-gold-hi ${main ? 'border-gold-hi/70 bg-card-2' : 'border-line bg-card'}`}
       onClick={onClick}
       autoFocus={autoFocus}
       data-tap={main ? 'primary' : undefined}
     >
-      <span className="flex items-center gap-2 font-body text-[1.2rem] font-semibold text-gold-hi">
+      <span className="flex items-center gap-2 font-body text-[1.2rem] font-bold text-gold-hi">
         {main && <Icon name="play" className="h-4 w-4" />}
         {title}
       </span>
@@ -261,18 +263,18 @@ function CountsChoice() {
     setAnswer(yes ? 'yes' : 'no');
   };
   return (
-    <section aria-labelledby="counts-q" className="mt-4 rounded-2xl border border-gold/30 bg-[#2a1d0c]/60 p-4">
+    <section aria-labelledby="counts-q" className="mt-4 rounded-3xl border border-line bg-card p-4">
       <h3 id="counts-q" className="font-body text-[1.1rem] text-ivory">Share anonymous counts?</h3>
       {answer ? (
-        <p className="mt-1 font-body text-[1rem] italic text-ivory/70" role="status">
+        <p className="mt-1 font-body text-[1rem] text-ivory/85" role="status">
           {answer === 'yes' ? 'Thank you.' : 'Nothing will be counted.'} You can change this in Settings.
         </p>
       ) : (
         <>
-          <p className="mt-1 font-body text-[1rem] leading-snug text-ivory/70">
+          <p className="mt-1 font-body text-[1rem] leading-snug text-ivory/85">
             Which pages and stories are opened, never what you answer or write, and nothing about who you are. Nothing is
             counted unless you say yes.{' '}
-            <a href="#/privacy" onClick={(e) => { e.preventDefault(); go('/privacy'); }} className="text-gold-hi underline decoration-gold/50 underline-offset-4">
+            <a href="#/privacy" onClick={(e) => { e.preventDefault(); go('/privacy'); }} className="text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4">
               What is counted
             </a>
           </p>
@@ -285,7 +287,7 @@ function CountsChoice() {
               <button
                 key={label}
                 type="button"
-                className="min-h-[44px] rounded-full border border-gold/50 bg-[#3c2a12]/50 px-4 font-body text-[1.02rem] text-gold-hi hover:border-gold-hi"
+                className="min-h-[44px] rounded-full border border-line bg-card-2 px-4 font-body text-[1.02rem] text-gold-hi hover:border-gold-hi"
                 onClick={() => choose(yes)}
               >
                 {label}
@@ -311,7 +313,7 @@ function Start({ up }) {
   return (
     <>
       <StepTitle>{step ? 'That is all you need' : 'Where would you like to start?'}</StepTitle>
-      <p className="mt-1 font-body text-[1.1rem] text-ivory/70">
+      <p className="mt-1 font-body text-[1.1rem] text-ivory/85">
         {step ? 'From here the guide takes you through everything in order, one step at a time.' : 'That is all you need. The rest you will find as you go.'}
       </p>
       {step && <Rail className="mt-5" />}
@@ -330,7 +332,7 @@ function Start({ up }) {
         <SoundChoice />
       </div>
       <CountsChoice />
-      <p className="mt-4 font-body text-[1rem] italic text-ivory/55">
+      <p className="mt-4 font-body text-[1rem] text-ivory/75">
         {step ? 'You can close the guide whenever you like and pick it up again from Home, Journey or Settings.' : 'The guide waits on the home page, in Journey and in Settings.'}
       </p>
     </>
@@ -352,7 +354,7 @@ export const PLACES = [
 /** A place's round seal: an icon from the set, or the two abodes' diamond (one shape above, one below). */
 function Seal({ icon }) {
   return (
-    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-gold/50 bg-[radial-gradient(circle,#3c2a12_0%,#120d0a_80%)] text-gold-hi shadow-[0_0_24px_rgba(226,187,104,0.18)]" aria-hidden="true">
+    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line bg-card-2 text-gold-hi shadow-[0_0_24px_rgba(226,187,104,0.18)]" aria-hidden="true">
       {icon === 'diamond' ? (
         <svg viewBox="-12 -12 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M0 -10 L8 0 L0 10 L-8 0 Z" />
@@ -368,17 +370,17 @@ function Seal({ icon }) {
 function All() {
   return (
     <>
-      <h1 className="font-body text-[1.75rem] font-semibold leading-tight text-gold-hi">What is where</h1>
+      <h1 className="font-display text-[2.2rem] font-extrabold leading-[1.05] text-white">What is where</h1>
       <ul className="mt-4 grid gap-3">
         {PLACES.map((s) => (
-          <li key={s.id} className="flex gap-3 rounded-xl border border-gold/25 bg-black/25 p-3">
+          <li key={s.id} className="flex gap-3 rounded-2xl border border-line bg-card p-3">
             <Seal icon={s.icon} />
             <div className="min-w-0">
-              <h2 className="font-body text-[1.2rem] font-semibold text-gold-hi">{s.title}</h2>
+              <h2 className="font-display text-[1.2rem] font-bold text-white">{s.title}</h2>
               <p className="font-body text-[1.05rem] leading-snug text-ivory/85">{s.line}</p>
-              <p className="mt-1 font-body text-[1rem] italic text-ivory/60">{s.where}</p>
+              <p className="mt-1 font-body text-[1rem] text-ivory/75">{s.where}</p>
               {s.open && (
-                <button type="button" className="min-h-[44px] font-body text-[1.05rem] text-gold-hi underline decoration-gold/40 underline-offset-4" onClick={() => go(s.open.to)}>
+                <button type="button" className="min-h-[44px] font-body text-[1.05rem] text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4" onClick={() => go(s.open.to)}>
                   {s.open.label}
                 </button>
               )}
@@ -423,13 +425,13 @@ function StepTitle({ children }) {
     ref.current?.focus({ preventScroll: true });
   }, []);
   return (
-    <h1 ref={ref} id="guide-title" tabIndex={-1} className="font-body text-[1.75rem] font-semibold leading-tight text-gold-hi outline-none">
+    <h1 ref={ref} id="guide-title" tabIndex={-1} className="font-display text-[2.2rem] font-extrabold leading-[1.05] text-white outline-none">
       {children}
     </h1>
   );
 }
 
-const LINK = 'min-h-[44px] text-ivory/65 underline decoration-ivory/25 underline-offset-4 hover:text-ivory';
+const LINK = 'min-h-[44px] text-ivory/80 underline decoration-ivory/25 underline-offset-4 hover:text-ivory';
 
 export default function Guide({ step }) {
   const reduce = useReducedMotion();
@@ -521,7 +523,7 @@ export default function Guide({ step }) {
         <section aria-labelledby="guide-title" className="mt-4">
           <div className="flex items-center justify-between gap-3">
             <Dots at={at} />
-            <span className="font-body text-[1rem] italic text-ivory/55" aria-live="polite">
+            <span className="font-body text-[1rem] text-ivory/75" aria-live="polite">
               {s ? `Step ${at + 1} of ${TOUR.length}` : 'Ready to begin'}
             </span>
           </div>
@@ -550,7 +552,7 @@ export default function Guide({ step }) {
                       }}
                     />
                   )}
-                  <p className={`mt-4 flex items-start gap-2 font-body text-[1.08rem] ${ok ? 'text-gold-hi' : 'text-ivory/75'}`} role="status">
+                  <p className={`mt-4 flex items-start gap-2 font-body text-[1.08rem] ${ok ? 'text-gold-hi' : 'text-ivory/85'}`} role="status">
                     <Icon name={ok ? 'check' : 'target'} className="mt-1 h-4 w-4 shrink-0 text-gold-hi" />
                     <span>{ok ? s.done : s.todo}</span>
                   </p>

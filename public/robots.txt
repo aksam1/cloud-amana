@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amanah-stories.netlify.app/sitemap.xml
+Sitemap: https://amanah-2.netlify.app/sitemap.xml

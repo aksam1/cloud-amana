@@ -3,17 +3,16 @@ import { motion } from 'motion/react';
 import { verseArabic, verseAyah } from '../lib/story.js';
 import { quranLink } from '../lib/site.js';
 
-// Voices are told apart by colour and motion, never by a drawn face:
-// divine speech is gold light; Iblis smoulders; Qabil's words shake; Habil's are still and white.
+// Voices are told apart by colour alone, never by a drawn face: divine speech is gold on the deep indigo card.
 const VOICES = {
-  divine: { ar: 'gold-text', en: 'text-[#f6e7c4]', shadow: '0 0 34px rgb(246 214 140 / .35)' },
-  angels: { ar: 'text-[#eef3ff]', en: 'text-[#dfe6f6]', shadow: '0 0 26px rgb(210 225 255 / .5)' },
-  iblis: { ar: 'text-[#ffa983]', en: 'text-[#f6cdb6]', shadow: '0 0 18px rgb(190 40 10 / .75), 0 2px 3px #000' },
-  whisper: { ar: 'text-[#c9b3c4]', en: 'text-[#d9c9d4] italic', shadow: '0 0 22px rgb(60 30 50 / .9)' },
-  qabil: { ar: 'text-[#ff6b4a]', en: 'text-[#f6b8a0]', shadow: '0 0 18px rgb(220 40 20 / .75)', shake: true },
-  habil: { ar: 'text-white', en: 'text-[#f4f1ea]', shadow: '0 0 26px rgb(255 255 255 / .5)' },
-  people: { ar: 'text-[#fff0d0]', en: 'text-[#f6e9cc]', shadow: '0 0 24px rgb(255 220 160 / .45)' },
-  plain: { ar: 'text-[#f3e3bd]', en: 'text-[#efe3c8]', shadow: '0 2px 14px rgb(0 0 0 / .7)' },
+  divine: { ar: 'text-gold-hi', en: 'text-ivory' },
+  angels: { ar: 'text-[#bfe4ff]', en: 'text-ivory' },
+  iblis: { ar: 'text-[#ffa57d]', en: 'text-[#ffe4d6]' },
+  whisper: { ar: 'text-[#d9c0ff]', en: 'text-[#f0e6ff]' },
+  qabil: { ar: 'text-[#ff9a92]', en: 'text-[#ffe2df]' },
+  habil: { ar: 'text-white', en: 'text-ivory' },
+  people: { ar: 'text-[#ffe3a6]', en: 'text-ivory' },
+  plain: { ar: 'text-[#ffe9c4]', en: 'text-ivory' },
 };
 
 const FIT_MIN = 0.66; // a long verse on a phone is never set smaller than this share of its usual size
@@ -40,7 +39,7 @@ export function VerseCaption({ verse, tone, dock, pen = false, onCrowded }) {
   if (!a) return null;
   const v = VOICES[verse.style || 'divine'] || VOICES.divine;
   const place = verse.place || 'sky';
-  const lower = place === 'lower' || tone === 'parchment';
+  const cream = tone === 'parchment';
   const ar = verseArabic(verse);
   const revealMs = verse.showAr === false ? 900 : Math.min(3200, 900 + ar.length * 32);
   const arWords = ar.split(' ');
@@ -92,29 +91,28 @@ export function VerseCaption({ verse, tone, dock, pen = false, onCrowded }) {
     <motion.figure
       ref={box}
       data-verse
-      className={`pointer-events-none absolute inset-x-0 z-20 mx-auto w-[min(92vw,880px)] px-4 text-center ${PLACE[place] || PLACE.sky}`}
+      className={`pointer-events-none absolute inset-x-0 z-20 mx-auto w-[min(100vw,880px)] px-3 text-center ${PLACE[place] || PLACE.sky}`}
       style={dock ? { '--dock': `${dock}px` } : undefined}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8, transition: { duration: 0.6 } }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
     >
-      <div className={lower ? `parchment ruled cartouche px-6 sm:px-10 ${fit < 1 ? 'py-3' : 'py-5'}` : 'relative'}>
-        {!lower && <div className="absolute -inset-x-20 -inset-y-12 -z-10" style={{ background: 'radial-gradient(ellipse at center, rgb(6 5 4 / .74) 0%, rgb(6 5 4 / .5) 42%, transparent 72%)' }} />}
+      <div className={`${cream ? 'parchment' : 'rounded-[24px] bg-night/90'} px-5 sm:px-10 ${fit < 1 ? 'py-3' : 'py-4 sm:py-5'}`}>
         {verse.who && (
-          <figcaption className={`mb-2 font-body text-[1rem] italic ${lower ? 'text-ink-soft' : 'text-[#e9d5a6]/90'}`}>
+          <figcaption className={`mb-2 font-body text-[1rem] ${cream ? 'text-ink-soft' : 'text-gold'}`}>
             {verse.who}
           </figcaption>
         )}
         {/* showAr: false when the same words are already written into the scene as calligraphy */}
         {verse.showAr !== false && (
-          <div className={v.shake && !lower ? 'shake' : undefined}>
+          <div>
             <p
               lang="ar"
               dir={pen ? 'rtl' : undefined}
               // docked in the lower third, the verse sets smaller so it keeps to one line and the scene above stays clear
-              className={`quran ${pen ? '' : 'ink-reveal'} ${place === 'lower' ? 'text-[clamp(22px,2.4vw,40px)]' : 'text-[clamp(24px,3.2vw,50px)]'} ${lower ? 'text-ink' : v.ar}`}
-              style={{ '--dur': `${revealMs}ms`, textShadow: lower ? 'none' : v.shadow, ...(fit < 1 ? { fontSize: `calc(${arSize} * ${fit})`, lineHeight: 1.85 } : null) }}
+              className={`quran ${pen ? '' : 'ink-reveal'} ${place === 'lower' ? 'text-[clamp(22px,2.4vw,40px)]' : 'text-[clamp(24px,3.2vw,50px)]'} ${cream ? 'text-ink' : v.ar}`}
+              style={{ '--dur': `${revealMs}ms`, ...(fit < 1 ? { fontSize: `calc(${arSize} * ${fit})`, lineHeight: 1.85 } : null) }}
             >
               {pen
                 ? arWords.map((w, i) => (
@@ -131,8 +129,8 @@ export function VerseCaption({ verse, tone, dock, pen = false, onCrowded }) {
         )}
         <motion.blockquote
           // (on a wide screen a long verse's translation spreads wider before it shrinks much)
-          className={`mx-auto mt-1 font-body text-[clamp(17px,1.55vw,24px)] leading-snug ${fit < 1 ? 'max-w-[60ch] sm:max-w-[84ch]' : 'max-w-[60ch]'} ${lower ? 'text-ink' : v.en}`}
-          style={{ textShadow: lower ? 'none' : '0 1px 10px rgb(0 0 0 / .85)', ...(fit < 1 ? { fontSize: `calc(clamp(17px,1.55vw,24px) * ${Math.max(fit, window.innerWidth >= 640 ? 0.92 : 0.84)})` } : null) }}
+          className={`mx-auto mt-1 font-body text-[clamp(17px,1.55vw,24px)] leading-snug ${fit < 1 ? 'max-w-[60ch] sm:max-w-[84ch]' : 'max-w-[60ch]'} ${cream ? 'text-ink' : v.en}`}
+          style={{ ...(fit < 1 ? { fontSize: `calc(clamp(17px,1.55vw,24px) * ${Math.max(fit, window.innerWidth >= 640 ? 0.92 : 0.84)})` } : null) }}
           initial={pen ? false : { opacity: 0, y: 6 }}
           animate={pen ? undefined : { opacity: 1, y: 0 }}
           transition={{ delay: enStart, duration: 1.1 }}
@@ -148,7 +146,7 @@ export function VerseCaption({ verse, tone, dock, pen = false, onCrowded }) {
             : `“${verse.en}”`}
         </motion.blockquote>
         <motion.div
-          className={`mt-2 font-body text-[0.95rem] italic ${lower ? 'text-ink-soft' : 'text-[#d9c08a]/90'}`}
+          className={`mt-2 font-body text-[0.95rem] ${cream ? 'text-ink-soft' : 'text-gold'}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: pen ? enStart + enWords.length * 0.09 : (revealMs / 1000) * 0.8, duration: 1 }}
@@ -178,10 +176,10 @@ export function PendingCaption({ pending, dock }) {
         href={quranLink(pending.ref)}
         target="_blank"
         rel="noopener noreferrer"
-        className="pointer-events-auto inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-full border border-gold/45 bg-black/60 px-5 py-2 font-body text-[1.05rem] leading-tight text-[#f6e7c4] backdrop-blur-sm"
+        className="pointer-events-auto inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-full border border-line bg-card px-5 py-2 font-body text-[1.05rem] leading-tight text-ivory"
       >
         <span>Quran {pending.ref.replace('-', '–')}</span>
-        <span className="italic text-[#f6e7c4]/85">Read this verse at quran.com</span>
+        <span className="text-ivory/85">Read this verse at quran.com</span>
       </a>
     </motion.figure>
   );

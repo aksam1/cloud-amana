@@ -1,131 +1,440 @@
-/* The pyramid page (#/pyramid, Pyramid.jsx Landing): the painted pyramid and the climb, in the style of
-   the approved prototype. Everything is scoped to .pyr. */
-.pyr{--lapis:#0e1a2e;--bronze:#b0823e;--gold:#f0cd86;--verdi:#4e8c7e;--lacquer:#8e2b23;--ivory:#efe6d2;--soft:rgba(239,230,210,.74);--faint:rgba(239,230,210,.5);--line:rgba(176,130,62,.4);--x:24px;--reach:22px;position:relative;isolation:isolate;background:var(--lapis);color:var(--ivory);font:19px/1.5 var(--font-body)}
-.pyr h1,.pyr h2,.pyr h3{font-family:var(--font-display);font-weight:400}
-.pyr blockquote{margin:0}
-.pyr .cite{display:block;margin-top:6px;font:italic 500 15px var(--font-body);color:var(--bronze)}
-.pyr{background:radial-gradient(1px 1px at 12% 18%,#fffa 50%,transparent 51%) 0 0/240px 240px,radial-gradient(1px 1px at 64% 42%,#fff7 50%,transparent 51%) 0 0/310px 310px,radial-gradient(1.4px 1.4px at 38% 70%,#fff8 50%,transparent 51%) 0 0/370px 370px,linear-gradient(var(--lapis),#121b34 40%,#18203a 75%,#1d1830);background-attachment:local}
-.pyr .pyr-top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1100px;margin:0 auto;padding:20px 20px 0}
-.pyr .now{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:15;display:flex;justify-content:center;padding:6px 12px;opacity:0;transition:opacity .4s;pointer-events:none}
-.pyr .now.on{opacity:1}
-.pyr .pyr-start{position:relative;margin:22px auto 0;display:flex;flex-direction:column;align-items:center;gap:8px}
-.pyr .lesson.soon{opacity:.75}
-.pyr .lesson .done{margin-left:6px;color:var(--gold);font-style:normal}
-@media(min-width:820px){.pyr{--x:36px;--reach:40px}}
-@media(prefers-reduced-motion:reduce){.pyr *{animation:none!important;transition:none!important}.pyr .tier{opacity:1;transform:none}.pyr .card{opacity:1;transform:none}.pyr .branch path{stroke-dashoffset:0}}
-/* ---------- the pyramid ---------- */
-.pyr .hero{position:relative;padding:8px 22px 0;text-align:center}
-.pyr .kicker{margin:6px 0 0;font:italic 500 17px "Cormorant Garamond",serif;color:var(--bronze);letter-spacing:.04em}
-.pyr .hero h1{margin:2px 0 0;font-size:clamp(46px,14vw,84px);line-height:.95;color:#fbf3dd;text-shadow:0 3px 30px #000}
-.pyr .hero .sub{margin:10px auto 0;max-width:30ch;color:var(--soft)}
-.pyr .mono{position:relative;display:block;width:min(100%,460px);margin:12px auto 0;overflow:visible}
-.pyr .tier{cursor:pointer;opacity:0;transform:translateY(26px);animation:py-rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.pyr .tier[data-id=iman]{animation-delay:.25s}
-.pyr .tier[data-id=ihsan]{animation-delay:.5s}
-@keyframes py-rise{to{opacity:1;transform:none}}
-.pyr .tier .lit,.pyr .tier .shade{transition:filter .35s}
-.pyr .tier:hover .lit,.pyr .tier.on .lit{filter:brightness(1.12)}
-.pyr .tier.on .rim{opacity:1}
-.pyr .tier .rim{opacity:0;transition:opacity .35s}
-.pyr .tier text{pointer-events:none}
-.pyr .hint{position:relative;margin:4px 0 0;font:italic 500 16px "Cormorant Garamond",serif;color:var(--faint)}
-.pyr .climb{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 0;color:var(--gold);font-size:18px;font-weight:600;text-decoration:none;min-height:44px}
-.pyr .climb span{display:block;width:3px;height:48px;background:linear-gradient(var(--bronze),transparent);border-radius:3px;animation:py-grow 2.4s ease-in-out infinite;transform-origin:top}
-@keyframes py-grow{0%{transform:scaleY(.2)}60%,100%{transform:scaleY(1)}}
+/* The pyramid page (#/pyramid, Pyramid.jsx Landing) and the pyramid picture elsewhere. Everything is scoped to .pyr. */
+.pyr {
+  --x: 26px;
+  --reach: 22px;
+  --tone: #ff6d6a;
+  position: relative;
+  isolation: isolate;
+  background: var(--color-night);
+  color: var(--color-ivory);
+  font: 600 18px/1.45 var(--font-body);
+}
+.pyr h1,
+.pyr h2,
+.pyr h3,
+.pyr .py-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.012em;
+}
+.pyr .py-sub {
+  font-family: var(--font-body);
+  font-weight: 800;
+}
+.pyr blockquote {
+  margin: 0;
+}
+.pyr .pyr-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: max(8px, env(safe-area-inset-top)) 20px 0;
+}
 
-/* where you are while you climb: a small pyramid that fills tier by tier */
-.pyr .now{position:sticky;top:64px;z-index:15;display:flex;justify-content:center;padding:6px 12px;opacity:0;transition:opacity .4s;pointer-events:none}
-.pyr .now.on{opacity:1}
-.pyr .now div{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:8px;background:rgba(14,26,46,.88);border:1px solid var(--line);backdrop-filter:blur(8px)}
-.pyr .now svg{width:30px;height:24px}
-.pyr .now b{font:400 15px Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.04em}
-.pyr .now i{font-style:italic;font-size:16px;color:var(--soft)}
+/* ── the pyramid ── */
+.pyr .hero {
+  position: relative;
+  padding: 8px 22px 0;
+  text-align: center;
+}
+.pyr .kicker {
+  margin: 6px 0 0;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--color-gold);
+}
+.pyr .hero h1 {
+  margin: 2px 0 0;
+  font-size: clamp(44px, 13vw, 76px);
+  line-height: 0.95;
+  color: #fff;
+}
+.pyr .hero .sub {
+  margin: 10px auto 0;
+  max-width: 32ch;
+  color: rgb(255 249 238 / 0.85);
+}
+.pyr .mono {
+  position: relative;
+  display: block;
+  width: min(100%, 470px);
+  margin: 12px auto 0;
+  overflow: visible;
+}
+.pyr .tier {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: py-rise 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  transition: transform 0.25s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.pyr .tier[data-id='iman'] {
+  animation-delay: 0.16s;
+}
+.pyr .tier[data-id='ihsan'] {
+  animation-delay: 0.32s;
+}
+@keyframes py-rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.92);
+  }
+}
+.pyr .tier:hover {
+  transform: translateY(-4px);
+}
+.pyr .tier .rim {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pyr .tier:focus-visible .rim,
+.pyr .tier.on .rim {
+  opacity: 1;
+}
+.pyr .tier text {
+  pointer-events: none;
+}
+.pyr .py-star {
+  animation: py-star 2.6s ease-in-out var(--d) infinite alternate;
+}
+@keyframes py-star {
+  from {
+    opacity: 0.35;
+  }
+}
+.pyr .hint,
+.pyr .artnote {
+  position: relative;
+  margin: 6px auto 0;
+  max-width: 36ch;
+  font-size: 15.5px;
+  color: rgb(255 249 238 / 0.72);
+}
+.pyr .pyr-start {
+  position: relative;
+  margin: 22px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.pyr .climb {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  min-height: 44px;
+  color: var(--color-gold-hi);
+  font-weight: 800;
+  text-decoration: none;
+}
+.pyr .climb span {
+  display: block;
+  width: 10px;
+  height: 44px;
+  background: radial-gradient(circle, var(--color-gold) 4px, transparent 4.6px) 0 0 / 10px 15px;
+  animation: py-drop 1.2s linear infinite;
+}
+@keyframes py-drop {
+  to {
+    background-position: 0 15px;
+  }
+}
 
-.pyr .climbing{position:relative;max-width:620px;margin:0 auto;padding:6vh 12px 14vh 6px}
-.pyr .spine{position:absolute;top:0;bottom:0;left:calc(6px + var(--x));width:8px;margin-left:-4px;border-radius:4px;background:linear-gradient(#5a3f1c,#3b2a14);box-shadow:inset 2px 0 0 rgba(255,255,255,.18),inset -2px 0 0 rgba(0,0,0,.4)}
-.pyr .fill{position:absolute;inset:0 0 auto;height:0;border-radius:3px;background:linear-gradient(90deg,#7a5524,#f0cd86 50%,#7a5524);box-shadow:0 0 16px #f0cd8666}
-.pyr .level{position:relative;margin:4vh 0 7vh;padding-left:calc(var(--x) * 2 + 6px)}
-.pyr .chop{position:absolute;left:var(--x);top:2px;width:42px;height:42px;margin-left:-21px;border-radius:7px;background:var(--lacquer);box-shadow:inset 0 0 0 2px #c0473a,0 0 0 4px var(--lapis);display:grid;place-items:center;font:400 20px Cinzel,Georgia,serif;color:#fbe3c8}
-.pyr .level .step{font:italic 500 16px "Cormorant Garamond",serif;color:var(--bronze)}
-.pyr .level h2{margin:0;font-size:clamp(38px,11vw,60px);line-height:1;color:#fbf3dd}
-.pyr .level .plain{margin:6px 0 0;font-style:italic;color:var(--soft);font-size:20px}
-.pyr .plate{position:relative;margin-top:18px;background:linear-gradient(170deg,#2a2018,#150f0b 60%);border-radius:2px 18px 2px 18px;overflow:hidden;box-shadow:0 2px 0 rgba(240,205,134,.18) inset,0 0 0 1px rgba(176,130,62,.45) inset,0 10px 28px rgba(0,0,0,.55)}
-.pyr .plate::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--verdi),var(--bronze))}
-.pyr .plate .in{padding:16px 18px 16px}
-.pyr .jibril blockquote{font-size:20px;font-style:italic;color:#fbf3dd;line-height:1.45}
-.pyr .jibril .ctx{margin:0 0 8px;font-size:15.5px;color:var(--faint);line-height:1.35}
-.pyr .ev{position:relative;display:grid;grid-template-columns:calc(var(--x) * 2) minmax(0,1fr);align-items:center;margin:0 0 4.5vh;margin-left:-6px}
-.pyr .seal{grid-column:1;justify-self:center;z-index:2;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b4a24,#1d150c 70%);border:3px solid var(--bronze);box-shadow:0 3px 6px #000a;transition:background .5s,transform .5s,box-shadow .5s}
-.pyr .ev.seen .seal{background:radial-gradient(circle at 35% 30%,#f6dca2,#b0823e 55%,#6b4a24)}
-.pyr .card{grid-column:2;position:relative;opacity:.3;transform:translateY(24px) scale(.94);transform-origin:left center;transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.pyr .ev.seen .card{opacity:1;transform:none}
-.pyr .branch{position:absolute;top:50%;left:calc(-1 * var(--reach) - 2px);width:calc(var(--reach) + 4px);height:46px;margin-top:-23px;overflow:visible}
-.pyr .branch path{fill:none;stroke:var(--bronze);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:70;stroke-dashoffset:70;transition:stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)}
-.pyr .ev.seen .branch path{stroke-dashoffset:0}
-.pyr .lesson{display:block;text-decoration:none;color:inherit}
-.pyr .lesson .in{padding:13px 16px 14px}
-.pyr .lesson .num{font:italic 500 15px "Cormorant Garamond",serif;color:var(--bronze)}
-.pyr .lesson h3{margin:0;font-size:24px;line-height:1.1;color:#fbf3dd}
-.pyr .lesson h3 small{font:italic 500 17px "Cormorant Garamond",serif;color:var(--gold);margin-left:8px}
-.pyr .lesson p{margin:6px 0 0;color:var(--soft);font-size:17.5px;line-height:1.4}
-.pyr .lesson .go{display:inline-block;margin-top:8px;font-weight:600;font-size:17px;color:var(--gold);text-decoration:underline;text-decoration-color:rgba(240,205,134,.4);text-underline-offset:4px}
-.pyr .peak{text-align:center;padding:2vh 22px 18vh;max-width:560px;margin:0 auto}
-.pyr .peak h2{margin:0;font-size:clamp(28px,8vw,42px);color:#fbf3dd;line-height:1.05}
-.pyr .peak p{color:var(--soft)}
-.pyr .fine{font-size:15px;font-style:italic;color:var(--faint)}
+/* where the reader is while climbing: a small pyramid that fills level by level */
+.pyr .now {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  padding: 6px 12px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.pyr .now.on {
+  opacity: 1;
+}
+.pyr .now div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 999px;
+  background: var(--color-card-2);
+}
+.pyr .now svg {
+  width: 30px;
+  height: 24px;
+}
+.pyr .now b {
+  font: 800 16px var(--font-display);
+  color: #fff;
+}
+.pyr .now i {
+  font-size: 15.5px;
+  color: rgb(255 249 238 / 0.85);
+}
+@media (min-width: 640px) {
+  .pyr .now {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
 
-/* the painted pyramid (art.js): the site's lettering, set on the stone */
-.pyr .hero h1{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(32px,8.6vw,51px);line-height:1;margin-top:4px;letter-spacing:.04em;background:linear-gradient(#fff1cc,#d9a54e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.pyr .py-name{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:21px;letter-spacing:2.2px;paint-order:stroke}
-.pyr .py-name-sm{font-size:15px;letter-spacing:1.6px}
-.pyr .py-sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:15px;paint-order:stroke}
-.pyr .py-sub-sm{font-size:12.5px}
-.pyr .py-dark{fill:#3a220c;stroke:rgba(255,240,205,.45);stroke-width:2.4px}
-.pyr .py-dark-sub{fill:#4a2e12;stroke:rgba(255,240,205,.4);stroke-width:2px}
-.pyr .py-light{fill:#fff3d2;stroke:rgba(8,20,48,.55);stroke-width:2.4px}
-.pyr .py-light-sub{fill:#dce7f8;stroke:rgba(8,20,48,.5);stroke-width:2px}
-.pyr .mono{width:min(100%,470px);margin-top:4px}
-/* the climb in the same night: each level keeps the colours of its stone, blended, with the light growing upward */
-.pyr .climbing{background:linear-gradient(180deg,transparent 0,rgba(201,146,82,.10) 14%,rgba(201,146,82,.06) 30%,rgba(46,85,148,.16) 42%,rgba(46,85,148,.12) 60%,rgba(240,205,134,.10) 74%,rgba(255,236,190,.12) 88%,rgba(255,236,190,0) 100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.pyr .spine{background:linear-gradient(#7a4e26,#5a3616 30%,#1e3a72 42%,#152c58 62%,#8a6a2c 76%,#d9b062);box-shadow:inset 1px 0 0 rgba(255,244,214,.35),inset -1px 0 0 rgba(0,0,0,.4)}
-.pyr .fill{background:linear-gradient(90deg,rgba(255,236,190,.4),#fff4d6 50%,rgba(255,236,190,.4));box-shadow:0 0 14px rgba(255,226,160,.55)}
-.pyr .level .strip{display:block;width:100%;height:auto;aspect-ratio:40/17;margin:16px 0 4px;border-radius:10px;border:1px solid rgba(240,205,134,.55);box-shadow:0 0 0 3px rgba(12,9,6,.75),0 0 0 4px rgba(240,205,134,.3),0 26px 44px -18px #000}
-.pyr .level h2{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.04em;background:linear-gradient(#fff6dc,#e2b67a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pyr .lv-iman h2{background-image:linear-gradient(#f4f0ff,#a9c3ec)}
-.pyr .lv-ihsan h2{background-image:linear-gradient(#fffdf2,#f3cf83)}
-.pyr .level h2::after{content:'';display:block;width:140px;height:1.5px;margin-top:12px;background:linear-gradient(90deg,currentColor,rgba(240,205,134,0));color:#f0cd86;opacity:.8}
-.pyr .lv-iman h2::after{color:#9dbbe8}
-.pyr .lv-ihsan h2::after{color:#fbe7b0}
-.pyr .lv-islam .chop{background:linear-gradient(#f1d49b,#b47a44);box-shadow:inset 0 0 0 1.5px #fff0c8,0 0 0 4px var(--lapis);color:#3a210b}
-.pyr .lv-iman .chop{background:linear-gradient(#3f6fb0,#142c58);box-shadow:inset 0 0 0 1.5px #e9c37c,0 0 0 4px var(--lapis);color:#fff3d2}
-.pyr .lv-ihsan .chop{background:linear-gradient(#fffdf2,#e2b56a);box-shadow:inset 0 0 0 1.5px #fffbe9,0 0 0 4px var(--lapis),0 0 18px rgba(255,226,160,.6);color:#4a3412}
-.pyr .ev-islam .plate{background:linear-gradient(170deg,#2e2216,#17100a 60%)}
-.pyr .ev-iman .plate,.pyr .lv-iman .plate{background:linear-gradient(170deg,#16284e,#0b1630 60%)}
-.pyr .ev-ihsan .plate,.pyr .lv-ihsan .plate{background:linear-gradient(170deg,#2f2614,#17120a 60%);box-shadow:0 2px 0 rgba(255,236,190,.25) inset,0 0 0 1px rgba(240,205,134,.6) inset,0 0 26px -8px rgba(255,226,160,.35),0 10px 28px rgba(0,0,0,.55)}
-.pyr .lv-islam .plate::before,.pyr .ev-islam .plate::before{background:linear-gradient(90deg,#f1d49b,#b47a44)}
-.pyr .lv-iman .plate::before,.pyr .ev-iman .plate::before{background:linear-gradient(90deg,#5b8bc9,#e9c37c)}
-.pyr .lv-ihsan .plate::before,.pyr .ev-ihsan .plate::before{background:linear-gradient(90deg,#fffbe9,#f3cf83)}
-.pyr .ev-islam .seal{border-color:#d9a868}
-.pyr .ev-iman .seal{border-color:#5b8bc9}
-.pyr .ev-ihsan .seal{border-color:#f3cf83}
-.pyr .ev-iman.seen .seal{background:radial-gradient(circle at 35% 30%,#cfe0ff,#3f6fb0 55%,#142c58)}
-.pyr .ev-ihsan.seen .seal{background:radial-gradient(circle at 35% 30%,#fffdf2,#f3cf83 55%,#b07a2a)}
-.pyr .ev-iman .branch path{stroke:#5b8bc9}
-.pyr .ev-ihsan .branch path{stroke:#f3cf83}
-.pyr .lesson h3{font-family:Cinzel,Georgia,serif;font-weight:500;font-size:21px;letter-spacing:.02em}
-/* the end: the light of the peak */
-.pyr .peak{position:relative;padding-top:10vh}
-.pyr .peak-light{position:absolute;left:50%;top:-4vh;width:min(520px,120vw);height:60vh;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(246,214,148,.24),rgba(243,207,131,.09) 50%,rgba(243,207,131,0) 100%)}
-.pyr .peak h2{position:relative;font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.04em;background:linear-gradient(#fffdf2,#f3cf83);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pyr .peak p{position:relative}
-.pyr .peak-art{position:relative;display:block;width:120px;height:110px;margin:0 auto 18px}
-.pyr .artnote{position:relative;margin:2px auto 0;max-width:34ch;font:italic 500 15px "Cormorant Garamond",Georgia,serif;color:var(--faint)}
-.pyr .tier:hover polygon:first-of-type,.pyr .tier.on polygon:first-of-type{filter:brightness(1.08)}
-.pyr .now{position:fixed;left:0;right:0;top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
+/* ── the climb: one thick path that fills, a numbered stop for each level, a card for each lesson ── */
+.pyr .climbing {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 6vh 16px 12vh 6px;
+}
+.pyr .spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(6px + var(--x));
+  width: 12px;
+  margin-left: -6px;
+  border-radius: 6px;
+  background: var(--color-card);
+}
+.pyr .fill {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  border-radius: 6px;
+  background: linear-gradient(#ff6d6a, #3f7bff 55%, #ffc53d);
+}
+.pyr .lv-islam,
+.pyr .ev-islam {
+  --tone: #ff6d6a;
+  --deep: #5a1f7c;
+}
+.pyr .lv-iman,
+.pyr .ev-iman {
+  --tone: #5b97ff;
+  --deep: #243a9e;
+}
+.pyr .lv-ihsan,
+.pyr .ev-ihsan {
+  --tone: #ffc53d;
+  --deep: #5c3390;
+}
+.pyr .level {
+  position: relative;
+  margin: 4vh 0 6vh;
+  padding-left: calc(var(--x) * 2 + 8px);
+}
+.pyr .chop {
+  position: absolute;
+  left: var(--x);
+  top: 2px;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  border-radius: 50%;
+  border: 5px solid var(--color-night);
+  background: var(--tone);
+  display: grid;
+  place-items: center;
+  font: 800 20px var(--font-display);
+  color: var(--color-ink);
+}
+.pyr .level .step {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--tone);
+}
+.pyr .level h2 {
+  margin: 0;
+  font-size: clamp(42px, 12vw, 64px);
+  line-height: 1;
+  color: #fff;
+}
+.pyr .level .plain {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: rgb(255 249 238 / 0.85);
+}
+.pyr .strip {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 40/17;
+  margin: 16px 0 14px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.pyr .plate {
+  position: relative;
+  border-radius: 24px;
+  background: var(--deep);
+}
+.pyr .plate .in {
+  padding: 16px 20px 18px;
+}
+.pyr .jibril blockquote {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #fff;
+}
+.pyr .jibril .ctx {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: rgb(255 249 238 / 0.85);
+}
+.pyr .cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-gold-hi);
+}
+.pyr .ev {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--x) * 2) minmax(0, 1fr);
+  align-items: center;
+  margin: 0 0 20px -6px;
+}
+.pyr .seal {
+  grid-column: 1;
+  justify-self: center;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 5px solid var(--color-night);
+  background: var(--color-line);
+  transition: background 0.4s, transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.pyr .ev.seen .seal {
+  background: var(--tone);
+  transform: scale(1.12);
+}
+.pyr .card {
+  grid-column: 2;
+  position: relative;
+  opacity: 0.3;
+  transform: translateX(26px) scale(0.95);
+  transform-origin: left center;
+  transition: opacity 0.45s, transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.pyr .ev.seen .card {
+  opacity: 1;
+  transform: none;
+}
+.pyr .lesson {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.pyr a.lesson:hover {
+  transform: translateY(-3px);
+}
+.pyr .lesson .in {
+  padding: 14px 20px 16px;
+}
+.pyr .lesson.soon {
+  background: var(--color-card);
+}
+.pyr .lesson .num {
+  font-size: 15px;
+  font-weight: 700;
+  color: rgb(255 249 238 / 0.82);
+}
+.pyr .lesson .done {
+  margin-left: 6px;
+  color: #8fe8a0;
+}
+.pyr .lesson h3 {
+  margin: 2px 0 0;
+  font-size: 23px;
+  line-height: 1.12;
+  color: #fff;
+}
+.pyr .lesson h3 small {
+  margin-left: 8px;
+  font: 700 17px var(--font-body);
+  color: var(--color-gold-hi);
+}
+.pyr .lesson p {
+  margin: 6px 0 0;
+  font-size: 17px;
+  line-height: 1.4;
+  color: rgb(255 249 238 / 0.88);
+}
+.pyr .lesson .go {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--tone);
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+.pyr .lesson.soon .go {
+  padding: 0;
+  background: none;
+  color: rgb(255 249 238 / 0.72);
+}
+.pyr .peak {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 6vh 22px 14vh;
+  text-align: center;
+}
+.pyr .peak h2 {
+  margin: 0;
+  font-size: clamp(32px, 9vw, 46px);
+  line-height: 1.05;
+  color: #fff;
+}
+.pyr .peak p {
+  color: rgb(255 249 238 / 0.88);
+}
+.pyr .peak-art {
+  display: block;
+  width: 150px;
+  height: 122px;
+  margin: 0 auto 14px;
+}
+@media (min-width: 820px) {
+  .pyr {
+    --x: 38px;
+  }
+}
 
-.pyr .now{bottom:calc(74px + env(safe-area-inset-bottom))}
-@media(min-width:640px){.pyr .now{bottom:max(14px,env(safe-area-inset-bottom))}}
-.pyr.pyr-art{background:none;isolation:isolate;overflow:hidden}
-.pyr.pyr-art .mono{width:100%;margin:0 auto}
-.pyr.pyr-art .tier.on polygon:first-of-type{filter:brightness(1.18)}
-.pyr.pyr-art .tier.on .rim{opacity:.5}
+/* the same pyramid as a picture on another page: a lesson's end, the reflection's result, Progress */
+.pyr.pyr-art {
+  background: none;
+}
+.pyr.pyr-art .mono {
+  width: 100%;
+  margin: 0 auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pyr * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pyr .card {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -11,13 +11,13 @@ import { VERDICTS, answeredCount, appraise, asked, factorById, factorsIn, lineFo
 import { Icon } from './Ornaments.jsx';
 import { Disclaimer, Shell } from './Pyramid.jsx';
 
-const H1 = 'font-display text-[1.9rem] font-semibold leading-tight text-gold-hi tiny:text-[1.55rem]';
-const H2 = 'font-display text-[1.35rem] font-semibold leading-tight text-gold-hi';
+const H1 = 'font-display text-[1.9rem] font-bold leading-tight text-white tiny:text-[1.55rem]';
+const H2 = 'font-display text-[1.35rem] font-bold leading-tight text-white';
 const BODY = 'font-body text-[1.12rem] leading-snug text-ivory/85';
-const QUIET = 'font-body text-[1.02rem] italic leading-snug text-ivory/65';
-const CARD = 'rounded-2xl border border-gold/30 bg-black/30 p-4';
-const LINK = 'inline-flex min-h-[44px] min-w-[44px] items-center font-body text-[1rem] font-semibold text-gold-hi underline decoration-gold/40 underline-offset-4';
-const tone = (n) => (n > 0 ? 'text-[#9fd89a]' : n < 0 ? 'text-[#ff9a85]' : 'text-ivory/55');
+const QUIET = 'font-body text-[1.02rem] leading-snug text-ivory/80';
+const CARD = 'rounded-3xl border border-line bg-card p-4';
+const LINK = 'inline-flex min-h-[44px] min-w-[44px] items-center font-body text-[1rem] font-bold text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4';
+const tone = (n) => (n > 0 ? 'text-[#8fe8a0]' : n < 0 ? 'text-[#ffa096]' : 'text-ivory/75');
 
 /** A number that runs to its new value (at once with reduced motion). `from` is where it starts when first shown. */
 function useCount(target, from = target) {
@@ -59,7 +59,7 @@ export default function Worth({ route }) {
   const n = Number.parseInt(id, 10);
   const props = { say, mode, answers };
   return (
-    <Shell here="worth" stars>
+    <Shell here="worth" art="worth">
       {sub === 'quiz' && n >= 1 && n <= ORDERED.length ? (
         <Quiz {...props} n={n} />
       ) : sub === 'quiz' ? (
@@ -122,7 +122,7 @@ function Landing({ say, answers }) {
   const done = answeredCount(answers);
   return (
     <div className="flex min-h-[60svh] flex-col justify-center">
-      <h1 className="mt-3 font-display text-[clamp(2.2rem,10vw,3.2rem)] font-semibold leading-[1.02] text-gold-hi">A mirror for your deeds</h1>
+      <h1 className="mt-3 font-display text-[clamp(2.2rem,10vw,3.2rem)] font-bold leading-[1.02] text-white">A mirror for your deeds</h1>
       <p className={`mt-3 max-w-[34ch] ${BODY}`}>{say('Not your money or your looks. Thirty quick questions, each one weighed by a verse or a sahih saying. A score to reflect on: only God knows what any deed is worth.')}</p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button type="button" className="btn-gold" onClick={() => go(`/worth/quiz/${done ? firstOpen(answers) : 1}`)}>
@@ -167,16 +167,16 @@ function Quiz({ say, mode, answers, n }) {
   return (
     <>
       <div className="mt-2 flex items-baseline justify-between gap-3">
-        <p className="font-body text-[1.05rem] italic text-gold/85">
+        <p className="font-body text-[1.05rem] text-gold">
           {n} of {ORDERED.length}
         </p>
-        <p className="relative font-body text-[1rem] text-ivory/65">
+        <p className="relative font-body text-[1rem] text-ivory/80">
           Your score{' '}
-          <span className="font-display text-[1.5rem] font-semibold text-gold-hi" data-testid="worth-score">
+          <span className="font-display text-[1.5rem] font-bold text-white" data-testid="worth-score">
             {fmt(shown)}
           </span>
           {pop && (
-            <motion.span key={pop.key} className={`absolute -top-5 right-0 font-display text-[1.1rem] font-semibold ${tone(pop.diff)}`} data-testid="worth-pop" initial={{ opacity: 1, y: 0 }} animate={{ opacity: 0, y: -18 }} transition={{ duration: 1.1 }} aria-hidden="true">
+            <motion.span key={pop.key} className={`absolute -top-5 right-0 font-display text-[1.1rem] font-bold ${tone(pop.diff)}`} data-testid="worth-pop" initial={{ opacity: 1, y: 0 }} animate={{ opacity: 0, y: -18 }} transition={{ duration: 1.1 }} aria-hidden="true">
               {signed(pop.diff)}
             </motion.span>
           )}
@@ -189,7 +189,7 @@ function Quiz({ say, mode, answers, n }) {
       </div>
 
       <section className="mt-5" id={`q-${f.id}`} aria-labelledby="q-ask">
-        <h1 id="q-ask" className="font-display text-[1.45rem] font-semibold leading-snug text-ivory">
+        <h1 id="q-ask" className="font-display text-[1.45rem] font-bold leading-snug text-ivory">
           {say(q.ask)}
         </h1>
         <div className="mt-4 grid gap-2" role="group" aria-labelledby="q-ask">
@@ -205,27 +205,27 @@ function Quiz({ say, mode, answers, n }) {
 
         {line.index !== null && (
           <motion.div ref={why} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className={`mt-4 grid gap-3 ${CARD}`}>
-            <p className={`font-body text-[1.15rem] font-semibold ${tone(line.points)}`}>
+            <p className={`font-body text-[1.15rem] font-bold ${tone(line.points)}`}>
               {line.verdict === 'unscored' ? say(line.say) : `${signed(line.points)}, ${say(verdictText(line.say, mode))}`}
             </p>
             <p className={BODY}>{say(f.why)}</p>
             {verse && <Source say={say} source={verse} shown />}
-            {others.length > 0 && <p className="font-body text-[0.98rem] italic text-ivory/60">Also: {others.join(' · ')}</p>}
+            {others.length > 0 && <p className="font-body text-[0.98rem] text-ivory/75">Also: {others.join(' · ')}</p>}
             <p className={QUIET}>{say(WEIGHT[q.options[line.index].verdict])}</p>
             {(STATS[f.id] || []).map((s) => (
-              <div key={s.text} className="rounded-xl bg-black/30 p-3">
+              <div key={s.text} className="rounded-2xl bg-card p-3">
                 <p className="font-body text-[1.05rem] text-ivory">
-                  <b className="font-display text-[1.25rem] text-gold-hi">{s.v}%</b> {s.text}
+                  <b className="font-display text-[1.25rem] text-white">{s.v}%</b> {s.text}
                 </p>
                 <div className="mt-2 h-[6px] rounded-full bg-ivory/10">
                   <motion.div className="h-full rounded-full bg-gold/70" initial={{ width: 0 }} animate={{ width: `${s.v}%` }} transition={{ duration: still ? 0 : 0.9 }} />
                 </div>
-                <p className="mt-1 font-body text-[0.92rem] italic text-ivory/55">{s.note}</p>
+                <p className="mt-1 font-body text-[0.92rem] text-ivory/75">{s.note}</p>
               </div>
             ))}
             {f.facts?.length > 0 && (
-              <div className="rounded-xl border border-gold/35 bg-gold/[0.07] p-3" role="note" aria-label="Did you know?">
-                <p className="font-display text-[1rem] font-semibold tracking-[0.04em] text-gold-hi">Did you know?</p>
+              <div className="rounded-2xl border border-line bg-gold/[0.07] p-3" role="note" aria-label="Did you know?">
+                <p className="font-display text-[1rem] font-bold text-white">Did you know?</p>
                 <div className="grid gap-2">
                   {f.facts.map((s) => (
                     <Source key={s.ref || s.hadith} say={say} source={s} shown />
@@ -250,10 +250,10 @@ function Quiz({ say, mode, answers, n }) {
       <section className={`mt-6 ${CARD}`} aria-label="The record">
         <button type="button" className="flex min-h-[44px] w-full items-center justify-between gap-3 text-left font-body text-[1.05rem] text-ivory/80" aria-expanded={record} onClick={() => setRecord(!record)}>
           <span>{lines.length ? `${lines.length} answered so far` : 'Nothing counted yet'}</span>
-          <span className="font-semibold text-gold-hi underline decoration-gold/40 underline-offset-4">{record ? 'Hide' : 'The record'}</span>
+          <span className="font-bold text-gold-hi underline decoration-gold/70 decoration-2 underline-offset-4">{record ? 'Hide' : 'The record'}</span>
         </button>
         {record && (
-          <ul className="mt-1 divide-y divide-gold/15">
+          <ul className="mt-1 divide-y divide-line">
             {lines.map(({ f: x, l }) => (
               <li key={x.id} className="flex justify-between gap-3 py-1.5 font-body text-[1.02rem] text-ivory/85">
                 <span>{say(x.label)}</span>
@@ -287,24 +287,24 @@ function Result({ say, answers }) {
   ];
   return (
     <div className="text-center">
-      <p className="mt-3 font-body text-[1.05rem] italic text-gold/85">{done < ORDERED.length ? `So far: ${done} of ${ORDERED.length} answered` : 'Every question counted'}</p>
-      <h1 className="font-display text-[clamp(3.2rem,16vw,4.6rem)] font-semibold leading-none text-gold-hi">
+      <p className="mt-3 font-body text-[1.05rem] text-gold">{done < ORDERED.length ? `So far: ${done} of ${ORDERED.length} answered` : 'Every question counted'}</p>
+      <h1 className="font-display text-[clamp(3.2rem,16vw,4.6rem)] font-bold leading-none text-white">
         <span className="sr-only">Your reflection score: </span>
         {fmt(shown)}
       </h1>
       <p className={QUIET}>your reflection score, from your own answers</p>
-      <span className="mt-3 inline-block -rotate-3 rounded-md border-2 border-[#ff9a85]/70 px-3 py-0.5 font-display text-[1rem] font-semibold uppercase tracking-[0.12em] text-[#ff9a85]/85">Not for sale</span>
+      <span className="mt-3 inline-block -rotate-3 rounded-xl border-2 border-[#ffa096]/70 px-3 py-0.5 font-display text-[1rem] font-bold uppercase text-[#ffa096]/85">Not for sale</span>
       <div className="mt-5 grid grid-cols-2 gap-2 text-left">
         {rows.map(([v, label, s]) => (
           <div key={label} className={CARD}>
-            <b className={`block font-display text-[1.6rem] ${s > 0 ? 'text-[#9fd89a]' : 'text-[#ff9a85]'}`}>{v}</b>
-            <span className="font-body text-[1rem] leading-snug text-ivory/75">{label}</span>
+            <b className={`block font-display text-[1.6rem] ${s > 0 ? 'text-[#8fe8a0]' : 'text-[#ffa096]'}`}>{v}</b>
+            <span className="font-body text-[1rem] leading-snug text-ivory/85">{label}</span>
           </div>
         ))}
       </div>
       <p className={`mx-auto mt-4 max-w-[40ch] ${QUIET}`}>{say('These points are a mirror to reflect with, not a count of your deeds or your rank with God. Only He knows what any deed is worth, and He multiplies for whom He wills. (Quran 2:261, 53:32)')}</p>
       <section className={`mt-5 text-left ${CARD}`} aria-label="A story for you">
-        <p className="font-body text-[0.98rem] italic text-gold/85">A story for you</p>
+        <p className="font-body text-[0.98rem] text-gold">A story for you</p>
         <h2 className={H2}>{st[1]}</h2>
         <p className={`mt-1 ${BODY}`}>{say(st[2])}</p>
         <Link to={`/unit/${st[0]}`}>Open its lesson</Link>
@@ -354,15 +354,15 @@ function Why({ say, mode, answers, factor }) {
       <p className={`mt-2 ${BODY}`}>{say(factor.why)}</p>
 
       <section className={`mt-3 ${CARD}`} aria-label="How it is scored">
-        <p className="font-body text-[1.02rem] italic text-gold/85">{say(q.ask)}</p>
-        <ul className="mt-1 divide-y divide-gold/15">
+        <p className="font-body text-[1.02rem] text-gold">{say(q.ask)}</p>
+        <ul className="mt-1 divide-y divide-line">
           {q.options.map((o, i) => {
             const v = VERDICTS[o.verdict];
             return (
-              <li key={i} className={`flex items-baseline justify-between gap-3 py-2 ${line.index === i ? 'font-semibold' : ''}`}>
+              <li key={i} className={`flex items-baseline justify-between gap-3 py-2 ${line.index === i ? 'font-bold' : ''}`}>
                 <span>
                   <span className="block font-body text-[1.1rem] leading-snug text-ivory">{say(o.text)}</span>
-                  <span className={`block font-body text-[0.98rem] italic ${tone(v.points)}`}>
+                  <span className={`block font-body text-[0.98rem] ${tone(v.points)}`}>
                     {say(verdictText(o.say || v.say, mode))}
                     {line.index === i ? ' (your answer)' : ''}
                   </span>
@@ -399,7 +399,7 @@ function How({ say, mode }) {
       <p className={`mt-2 ${BODY}`}>
         {say('Each answer adds where a verse or sahih saying says God loves, praises or is pleased with it. It takes away only where one says He dislikes, hates, does not like or forbids it. Nothing is counted for a question you skip.')}
       </p>
-      <ul className={`mt-3 divide-y divide-gold/15 ${CARD}`}>
+      <ul className={`mt-3 divide-y divide-line ${CARD}`}>
         {Object.entries(VERDICTS).map(([id, v]) => (
           <li key={id} className="flex justify-between gap-3 py-2 font-body text-[1.1rem] text-ivory">
             <span>{say(verdictText(v.say, mode))}</span>
@@ -415,14 +415,14 @@ function How({ say, mode }) {
 
 /** An answer's button: once chosen it takes the colour of what it counts, and the others step back. */
 const answer = (on, points, done) =>
-  `min-h-[48px] rounded-xl border px-4 py-2 text-left font-body text-[1.12rem] leading-snug transition-colors ${
+  `min-h-[48px] rounded-2xl border px-4 py-2 text-left font-body text-[1.12rem] leading-snug transition-colors ${
     on
       ? points > 0
-        ? 'border-[#9fd89a] bg-[#3f6b2a]/35 text-ivory'
+        ? 'border-leaf bg-leaf/25 text-ivory'
         : points < 0
-          ? 'border-[#ff9a85] bg-blood/35 text-ivory'
+          ? 'border-[#ffa096] bg-blood/35 text-ivory'
           : 'border-gold-hi bg-gold/20 text-ivory'
-      : `bg-black/30 hover:border-gold-hi ${done ? 'border-gold/20 text-ivory/65' : 'border-gold/30 text-ivory/85'}`
+      : `bg-card hover:border-gold-hi ${done ? 'border-line text-ivory/80' : 'border-line text-ivory/85'}`
   }`;
 
 function Link({ to, label, children }) {
@@ -468,9 +468,9 @@ function Source({ say, source, shown = false, more }) {
       )}
       {open && h && (
         <div className="mt-2">
-          {h.context && <p className="font-body text-[1.04rem] leading-snug text-ivory/70">{h.context}</p>}
+          {h.context && <p className="font-body text-[1.04rem] leading-snug text-ivory/85">{h.context}</p>}
           <blockquote className="mt-1 font-body text-[1.1rem] leading-snug text-ivory">“{h.en}”</blockquote>
-          <p className="mt-1 font-body text-[0.98rem] italic text-ivory/60">
+          <p className="mt-1 font-body text-[0.98rem] text-ivory/75">
             Narrated by {h.narrator}
             {h.also ? `. Also in ${h.also}` : ''}
             {h.gradedBy ? `. Graded sahih by ${h.gradedBy}` : ''}
@@ -478,7 +478,7 @@ function Source({ say, source, shown = false, more }) {
         </div>
       )}
       <figcaption className="flex flex-wrap items-center justify-between gap-x-3">
-        <span className="font-body text-[0.98rem] italic text-ivory/60">
+        <span className="font-body text-[0.98rem] text-ivory/75">
           {name}
         </span>
         {!shown && (

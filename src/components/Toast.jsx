@@ -22,7 +22,7 @@ export function Toast({ message }) {
     <div className="pointer-events-none absolute inset-x-0 top-16 z-50 flex justify-center px-4 sm:top-20" role="status" aria-live="polite">
       <AnimatePresence>
         {message && (
-          <motion.div key={message.id} className="rounded-full border border-gold/40 bg-black/70 px-4 py-2 font-body text-[1rem] text-ivory backdrop-blur-md" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}>
+          <motion.div key={message.id} className="rounded-full bg-ivory px-5 py-2.5 font-body text-[1rem] font-bold text-ink" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}>
             {message.text}
           </motion.div>
         )}

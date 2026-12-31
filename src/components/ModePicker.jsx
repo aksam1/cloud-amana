@@ -17,14 +17,14 @@ export function ModePicker({ full = false, tone = 'night' }) {
             onClick={() => setMode(id)}
             aria-pressed={mode === id}
             data-tap="on"
-            className={`rounded-xl border px-4 py-3 text-left transition-colors ${
+            className={`rounded-3xl border-2 px-5 py-4 text-left transition-colors ${
               ink
-                ? `border-[#8a6a4e]/50 hover:bg-black/5 ${mode === id ? 'bg-[#5a3d22]/10' : ''}`
-                : `border-gold/40 bg-black/30 hover:border-gold-hi ${mode === id ? 'border-gold-hi bg-[#3c2a12]/70' : ''}`
+                ? `border-parchment-2 hover:bg-black/5 ${mode === id ? 'bg-parchment-2/70' : ''}`
+                : `bg-card hover:border-gold ${mode === id ? 'border-gold bg-card-2' : 'border-transparent'}`
             }`}
           >
-            <div className={`font-display text-[1.05rem] font-semibold ${ink ? 'text-ink' : 'text-gold-hi'}`}>{m.pick}</div>
-            <div className={`mt-1 font-body text-[0.98rem] leading-snug ${ink ? 'text-ink-soft' : 'text-ivory/75'}`}>{m.blurb}</div>
+            <div className={`font-display text-[1.2rem] font-bold ${ink ? 'text-ink' : 'text-white'}`}>{m.pick}</div>
+            <div className={`mt-1 font-body text-[0.98rem] leading-snug ${ink ? 'text-ink-soft' : 'text-ivory/85'}`}>{m.blurb}</div>
           </button>
         ))}
       </div>
@@ -35,11 +35,11 @@ export function ModePicker({ full = false, tone = 'night' }) {
     <button
       type="button"
       onClick={() => setMode(other)}
-      className={`flex min-h-[44px] items-center gap-2 font-body text-[1rem] ${ink ? 'text-ink-soft hover:text-ink' : 'text-ivory/75 hover:text-ivory'}`}
+      className={`flex min-h-[44px] items-center gap-2 font-body text-[1rem] ${ink ? 'text-ink-soft hover:text-ink' : 'text-ivory/85 hover:text-ivory'}`}
       aria-label={`Viewing as: ${MODES[mode].short}. Switch to ${MODES[other].short}`}
     >
       {MODES[mode].short}
-      <span className={`underline underline-offset-4 ${ink ? 'text-ink-soft/80 decoration-[#8a6a4e]/50' : 'text-gold-hi/80 decoration-gold/40'}`}>Switch</span>
+      <span className={`underline underline-offset-4 ${ink ? 'text-ink-soft/80 decoration-bronze/60 decoration-2' : 'text-gold-hi decoration-gold/70 decoration-2'}`}>Switch</span>
     </button>
   );
 }

@@ -58,10 +58,10 @@ export default function StoryPage() {
     });
 
   return (
-    <Shell here="story" stars guide="plain">
-      <h1 className="mt-2 font-display text-[1.8rem] font-semibold leading-tight text-gold-hi">Your journey</h1>
+    <Shell here="story" art="story" guide="plain">
+      <h1 className="mt-2 font-display text-[clamp(2.6rem,11vw,3.6rem)] font-extrabold leading-none text-white">Your journey</h1>
       <p className="mt-2 text-pretty font-body text-[1.1rem] leading-snug text-ivory/80">Every step in order, from the first light to the Last Day. Follow it, or open any step you like.</p>
-      <p className="mt-1 font-body text-[1rem] italic text-ivory/60" role="status">
+      <p className="mt-1 font-body text-[1rem] text-ivory/75" role="status">
         {watched} of {SCENES.length} scenes watched, {lessons} of {STORY_PARTS.length} lessons
       </p>
       {/* While the guide is on, its card above is the way on; without it, the story's own next scene is. */}
@@ -71,7 +71,7 @@ export default function StoryPage() {
           {all ? 'Watch again from the beginning' : started ? 'Continue the story' : 'Start at the beginning'}
         </button>
       )}
-      {!guided && started && !all && <p className="mt-2 font-body text-[1.02rem] italic text-ivory/65">{whereInStory(up)}</p>}
+      {!guided && started && !all && <p className="mt-2 font-body text-[1.02rem] text-ivory/80">{whereInStory(up)}</p>}
       <ResumeGuide className="-ml-3 mt-2 self-start" />
       <Unveiled className="mt-5" />
       <a
@@ -80,14 +80,14 @@ export default function StoryPage() {
           e.preventDefault();
           go('/timeline');
         }}
-        className="mt-5 flex min-h-[60px] items-center gap-3 rounded-xl border border-gold/35 bg-black/25 px-4 py-3 text-left hover:border-gold/60"
+        className="mt-5 flex min-h-[60px] items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 text-left hover:border-line"
       >
         <Icon name="map" className="h-5 w-5 shrink-0 text-gold" />
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-[1.05rem] font-semibold text-gold-hi">The story of time</span>
-          <span className="block font-body text-[1rem] italic leading-snug text-ivory/70">Every age and prophet on one scroll, oldest first.</span>
+          <span className="block font-display text-[1.05rem] font-bold text-white">The story of time</span>
+          <span className="block font-body text-[1rem] leading-snug text-ivory/85">Every age and prophet on one scroll, oldest first.</span>
         </span>
-        <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold/80" />
+        <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold" />
       </a>
       <a
         href="#/explore"
@@ -95,14 +95,14 @@ export default function StoryPage() {
           e.preventDefault();
           go('/explore');
         }}
-        className="mt-3 flex min-h-[60px] items-center gap-3 rounded-xl border border-gold/35 bg-black/25 px-4 py-3 text-left hover:border-gold/60"
+        className="mt-3 flex min-h-[60px] items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 text-left hover:border-line"
       >
         <Icon name="pyramid" className="h-5 w-5 shrink-0 text-gold" />
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-[1.05rem] font-semibold text-gold-hi">Other ways in</span>
-          <span className="block font-body text-[1rem] italic leading-snug text-ivory/70">The pyramid, the two abodes, the mirror for your deeds, the map and the paths.</span>
+          <span className="block font-display text-[1.05rem] font-bold text-white">Other ways in</span>
+          <span className="block font-body text-[1rem] leading-snug text-ivory/85">The pyramid, the two abodes, the mirror for your deeds, the map and the paths.</span>
         </span>
-        <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold/80" />
+        <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold" />
       </a>
 
       <ol className="mt-6 grid gap-2" aria-label="Every step, in order">
@@ -135,18 +135,18 @@ const LINKED = 'relative before:absolute before:-top-[9px] before:left-[34px] be
 /** A group of steps: a row that opens to them. */
 function Fold({ id, mark, title, line, here, open, onToggle, children }) {
   return (
-    <li className={`${LINKED} rounded-xl border ${here ? 'border-gold/55 bg-[#3c2a12]/30' : 'border-gold/25 bg-black/25'}`}>
+    <li className={`${LINKED} rounded-2xl border ${here ? 'border-line bg-card-2' : 'border-line bg-card'}`}>
       <h2>
         <button type="button" aria-expanded={open} aria-controls={`steps-${id}`} onClick={onToggle} className="flex min-h-[60px] w-full items-center gap-3 px-4 py-3 text-left">
           <Mark done={mark === 'done'}>{mark}</Mark>
           <span className="min-w-0 flex-1">
-            <span className="block font-body text-[1.18rem] font-semibold leading-tight text-gold-hi">{title}</span>
-            <span className="block font-body text-[0.98rem] italic text-ivory/60">
+            <span className="block font-body text-[1.18rem] font-bold leading-tight text-gold-hi">{title}</span>
+            <span className="block font-body text-[0.98rem] text-ivory/75">
               {line}
               {here ? ', you are here' : ''}
             </span>
           </span>
-          <Icon name="chevron" className={`h-5 w-5 shrink-0 text-gold/70 transition-transform ${open ? 'rotate-180' : ''}`} />
+          <Icon name="chevron" className={`h-5 w-5 shrink-0 text-gold transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
       </h2>
       {open && (
@@ -165,11 +165,11 @@ function Chapter({ c, state, marks, here, open, onToggle }) {
   const scenes = scenesOf(c.number);
   if (!scenes.length) {
     return (
-      <li className={`${LINKED} flex items-center gap-3 rounded-xl border border-gold/15 px-4 py-3`}>
+      <li className={`${LINKED} flex items-center gap-3 rounded-2xl border border-line px-4 py-3`}>
         <Mark quiet>{c.number}</Mark>
         <span className="min-w-0">
-          <span className="block font-body text-[1.12rem] leading-tight text-ivory/60">{c.title}</span>
-          <span className="block font-body text-[0.98rem] italic text-ivory/45">Marked on the story of time, not told in scenes.</span>
+          <span className="block font-body text-[1.12rem] leading-tight text-ivory/75">{c.title}</span>
+          <span className="block font-body text-[0.98rem] text-ivory/70">Marked on the story of time, not told in scenes.</span>
         </span>
       </li>
     );
@@ -206,7 +206,7 @@ function Part({ c, p, i, titled, scenes, state, marks }) {
   const open = learned || seen[last.id] || marks.here === lesson;
   return (
     <section className="mt-2 first:mt-0" aria-label={p.title}>
-      {titled && <h3 className="relative pb-1 pl-12 pr-2 pt-2 font-body text-[1.02rem] italic text-gold/80">{p.title}</h3>}
+      {titled && <h3 className="relative pb-1 pl-12 pr-2 pt-2 font-body text-[1.02rem] text-gold">{p.title}</h3>}
       <ol className="grid gap-0.5">
         {list.map((s) => (
           <Row key={s.id} id={`scene:${s.id}`} href={`#/scene/${s.id}`} mark={scenes.indexOf(s) + 1} done={!!seen[s.id]} doneWord="watched" marks={marks}>
@@ -259,16 +259,16 @@ function Row({ id, href, mark, square = false, done, doneWord = 'done', ready = 
   const here = id === marks.here;
   const other = !here && id === marks.other;
   const word = here ? marks.label : other ? marks.otherLabel : tag || (done && doneWord === 'done' ? 'Done' : null);
-  const look = here ? 'border-gold/60 bg-[#3c2a12]/55 hover:border-gold-hi' : `border-transparent ${href ? 'hover:bg-black/30' : ''}`;
-  const tone = here || ready ? 'font-semibold text-gold-hi' : href ? 'text-ivory' : 'text-ivory/50';
+  const look = here ? 'border-line bg-card-2 hover:border-gold-hi' : `border-transparent ${href ? 'hover:bg-card-2' : ''}`;
+  const tone = here || ready ? 'font-bold text-gold-hi' : href ? 'text-ivory' : 'text-ivory/70';
   const Tag = href ? 'a' : 'div';
   return (
     <li className="relative">
-      <Tag {...(href ? { href, 'aria-current': here ? 'step' : undefined } : {})} className={`flex min-h-[48px] items-center gap-3 rounded-lg border px-2 py-2 transition-colors ${look}`}>
+      <Tag {...(href ? { href, 'aria-current': here ? 'step' : undefined } : {})} className={`flex min-h-[48px] items-center gap-3 rounded-2xl border px-2 py-2 transition-colors ${look}`}>
         <span
           aria-hidden="true"
-          className={`grid h-7 w-7 shrink-0 place-items-center border font-body text-[0.9rem] ${square ? 'rounded-md' : 'rounded-full'} ${
-            done ? 'border-gold-hi bg-[#a5772f] text-[#1a1208]' : here || ready ? 'border-gold-hi bg-[#1d150b] text-gold-hi' : 'border-gold/40 bg-[#0d0b10] text-ivory/70'
+          className={`grid h-7 w-7 shrink-0 place-items-center border font-body text-[0.9rem] ${square ? 'rounded-xl' : 'rounded-full'} ${
+            done ? 'border-gold-hi bg-gold text-ink' : here || ready ? 'border-gold-hi bg-night text-gold-hi' : 'border-line bg-night text-ivory/85'
           } ${here ? 'shadow-[0_0_0_4px_rgba(226,187,104,0.18),0_0_18px_rgba(226,187,104,0.45)]' : ''}`}
         >
           {done ? <Icon name="check" className="h-3.5 w-3.5" /> : mark}
@@ -276,9 +276,9 @@ function Row({ id, href, mark, square = false, done, doneWord = 'done', ready = 
         <span className={`min-w-0 flex-1 font-body text-[1.06rem] leading-snug ${tone}`}>
           {children}
           {done && <span className="sr-only"> ({doneWord})</span>}
-          {note && <span className="block text-[0.96rem] font-normal italic text-ivory/60">{note}</span>}
+          {note && <span className="block text-[0.96rem] font-normal text-ivory/75">{note}</span>}
         </span>
-        {word && <span className={`shrink-0 font-body text-[0.94rem] italic ${here ? 'text-gold-hi' : 'text-ivory/60'}`} aria-hidden={word === 'Done' ? true : undefined}>{word}</span>}
+        {word && <span className={`shrink-0 font-body text-[0.94rem] ${here ? 'text-gold-hi' : 'text-ivory/75'}`} aria-hidden={word === 'Done' ? true : undefined}>{word}</span>}
       </Tag>
     </li>
   );
@@ -301,7 +301,7 @@ function Mark({ done = false, quiet = false, children }) {
     <span
       aria-hidden="true"
       className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border font-display text-[1.02rem] ${
-        quiet ? 'border-gold/20 text-ivory/40' : done ? 'border-gold-hi bg-[#a5772f] text-[#1a1208]' : 'border-gold/50 bg-[#0d0b10] text-gold-hi'
+        quiet ? 'border-line text-ivory/55' : done ? 'border-gold-hi bg-gold text-ink' : 'border-line bg-night text-gold-hi'
       }`}
     >
       {done ? <Icon name="check" className="h-4 w-4" /> : children}
