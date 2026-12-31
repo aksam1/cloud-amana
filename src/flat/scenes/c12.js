@@ -1,8 +1,8 @@
 // Chapter 12: Musa and Pharaoh. The court, the festival, the signs, the sea.
-import { band, clamp, cloud, clouds, cmix, disc, dk, dune, E, glow, group, lg, line, mix, oval, poly, rgba, ring, rnd, rr, sky, sparkle, stars, TAU, V, vg, water } from '../kit.js';
+import { band, clamp, cloud, clouds, cmix, disc, dk, dune, E, flame, glow, group, lg, line, mix, oval, poly, ring, rnd, rr, sky, sparkle, stars, TAU, V, vg, water } from '../kit.js';
 import { banner, MAT, P, rock, staff, steps, sunDisc } from '../things.js';
 import { curve, front } from '../lands.js';
-import { above, bars, fill, hall, inside, leafShape, panels, pattern, pRect, pRough, rays, ripples, shapeOf, strata } from '../views.js';
+import { above, bars, contours, fill, hall, inside, leafShape, panels, pArch, pattern, pRect, rays, ripples, shapeOf } from '../views.js';
 
 const splitWalls = (c, t, k, { deep = ['#6fd8f0', '#2a86c8', '#14306f'], fall = 0 } = {}) => {
   for (const d of [-1, 1]) {
@@ -101,43 +101,44 @@ function festival(c, { t, k }) {
 }
 // The magicians' own staffs, laid down side by side, every one pointing the same way.
 function believe(c, { t, k }) {
-  const d = k(0, 0, 3);
+  // a whole field of reeds, and every one of them bows
+  const d = k(0, 0.4, 3);
   const p = k(1, 0, 2.4);
   fill(c, '#0f5a3f');
   pattern.scales(c, ['#0f5a3f', '#13674a'], 120);
-  let n = 0;
-  for (let j = 0; j < 6; j++) for (let i = -9; i < 17; i++) {
-    const x = 40 + i * 92 + (j % 2) * 46;
-    if (x < V.l - 60 || x > V.r + 60) continue;
-    n++;
-    const y = 60 + j * 226;
-    const e = E.out(clamp(d * 2.4 - rnd(n) * 1.3));
-    const w = [20, 28, 16, 24][n % 4]; group(c, { x, y, r: (1 - e) * (rnd(n * 3) - 0.5) * 5 + (rnd(n * 7) - 0.5) * 0.24 }, () => { rr(c, -w / 2 + 9, -80, w, 186, 9, 'rgba(0,30,20,.4)'); poly(c, [[-w / 2, -96], [w / 2 - 3, -90], [w / 2 + 2, 92], [-w / 2 - 2, 96]], ['#c98a4a', '#a8683a', '#e0a860'][n % 3]); poly(c, [[-w / 2, -96], [-w / 2 + 7, -95], [-w / 2 + 5, 95], [-w / 2 - 2, 96]], '#f2cd92'); disc(c, 2, -30 + 70 * rnd(n), 5, '#6a3a22'); });
-  }
+  for (let j = 0; j < 7; j++) { const y = 150 + j * 170; for (let i = -9; i < 18; i++) {
+    const x = i * 84 + (j % 2) * 42 - 60;
+    if (x < V.l - 200 || x > V.r + 60) continue;
+    const q = clamp(d * 1.7 - 0.7 * rnd(i * 3 + j * 7));
+    const b = E.io(q) * (1.45 + 0.5 * rnd(i * 5 + j)) + Math.sin(t * 1.1 + i * 0.5 + j) * 0.05; const L = 180 + 80 * rnd(i * 11 + j * 3); const P = [[x, y + 40 * rnd(i + j * 7)]];
+    for (let m = 1; m <= 9; m++) { const a = -1.57 + b * (m / 9); P.push([P[m - 1][0] + Math.cos(a) * (L / 9), P[m - 1][1] + Math.sin(a) * (L / 9)]); }
+    line(c, P.map(([u, v]) => [u + 6, v + 8]), 13, 'rgba(0,30,20,.3)'); line(c, P, 13, ['#e0a860', '#c98a4a', '#f2cd92'][(i * 2 + j + 40) % 3]);
+    const [u, v] = P[9]; for (const s of [-0.35, 0, 0.35]) leafShape(c, u, v, 58, 13, -1.57 + b + s, '#ffe6b0');
+  } }
   if (p > 0) for (let i = -8; i < 18; i++) poly(c, [[i * 100, V.top - 20], [i * 100 + 100, V.top - 20], [i * 100 + 50, V.top + 330 * p + 20 * (i % 2)]], '#c2202f');
 }
 // The tower of baked brick, up through one sky after another, and still sky above it.
 function towerScene(c, { t, k }) {
   const g = k(0, 0, 5, E.lin);
   const out = k(1, 0, 3);
-  const Y = (y) => mix(y, 640 + (y - 640) * 0.56, out);
-  [['#0b1040', -400], ['#1a2470', -60], ['#2f4fae', 170], ['#4f8ad8', 400], ['#8fc4ee', 640], ['#ffe2b8', 900]].forEach(([col, y], i) => band(c, i ? Y(y) : V.top - 20, V.bot + 20, col));
-  stars(c, t, { n: 90, y1: Y(300), a: 0.4 + 0.6 * out });
-  if (out > 0) for (let i = 0; i < 4; i++) sparkle(c, 150 + i * 190, 60 + (i % 2) * 70, 24 * out, '#ffffff');
-  bars(c, 180, Y(520), 0.9, '#ffffff'); bars(c, 740, Y(600), 0.8, '#e8f4ff'); bars(c, 690, Y(330), 0.7, '#a8c8f0');
-  const s = mix(1, 0.56, out);
-  const n = 20;
-  for (let j = 0; j < Math.ceil(n * (0.25 + 0.75 * g)); j++) {
-    const w = (330 - j * 9.5) * s;
-    const y = Y(1010) - (j + 1) * 48 * s;
-    rr(c, 450 - w / 2, y, w, 49 * s, 3, j % 2 ? '#e2683f' : '#d0563a');
-    rr(c, 450 + w * 0.16, y, w * 0.34, 49 * s, 3, j % 2 ? '#b8442f' : '#a83a2c');
-    for (let i = 0; i < 6; i++) rr(c, 450 - w / 2 + ((i + (j % 2) * 0.5) * w) / 6, y, 4 * s, 48 * s, 0, 'rgba(90,20,30,.4)');
-    if (j % 5 === 2) rr(c, 450 - 20 * s, y + 6 * s, 34 * s, 42 * s, 14 * s, '#5a1a2a');
-    if (j % 5 === 4) rr(c, 450 - w / 2 - 14 * s, y, w + 28 * s, 13 * s, 4, '#ffc07a');
-  }
-  strata(c, [[Y(1000), '#a8452f', 6, 2], [1120, '#7a2c2c', 8, 4]]);
-  for (let i = 0; i < 7; i++) rr(c, 60 + i * 34 + (i % 2) * 6, Y(985) - (i % 3) * 22, 32, 20, 3, '#ff9f6a');
+  // what he ordered: clay, a kiln, bricks by the row; and over it all a sky no brick will reach
+  const Y0 = mix(560, 800, out);
+  [['#0b1040', -900], ['#1a2470', -560], ['#2f4fae', -330], ['#4f8ad8', -170], ['#8fc4ee', -60]].forEach(([col, y], i) => band(c, i ? Y0 + y * mix(0.55, 1, out) : V.top - 20, V.bot + 20, col));
+  stars(c, t, { n: 90, y1: Y0 - 400, a: 0.3 + 0.7 * out });
+  if (out > 0) for (let i = 0; i < 4; i++) sparkle(c, 150 + i * 190, 40 + (i % 2) * 90, 24 * out, '#ffffff');
+  bars(c, 170, Y0 - 230, 0.9, '#ffffff'); bars(c, 720, Y0 - 330, 0.8, '#a8c8f0');
+  group(c, { x: 450, y: Y0, s: mix(1, 0.62, out) }, () => {
+    rr(c, -2600, 0, 5200, 1900, 0, '#c9603a'); rr(c, -2600, 0, 5200, 18, 0, '#e88a54');
+    // the kiln
+    shapeOf(c, (q) => { q.moveTo(-250, 40); q.bezierCurveTo(-250, -240, -120, -330, -56, -340); q.lineTo(56, -340); q.bezierCurveTo(120, -330, 250, -240, 250, 40); q.closePath(); }, '#8a3a2c');
+    shapeOf(c, (q) => { q.moveTo(40, 40); q.lineTo(20, -340); q.lineTo(56, -340); q.bezierCurveTo(120, -330, 250, -240, 250, 40); q.closePath(); }, '#6a2a26');
+    for (let j = 0; j < 6; j++) for (let i = -3; i < 3; i++) if (Math.abs(i + 0.5) < 3.2 - j * 0.4) rr(c, i * 62 + (j % 2) * 24 - 10, -50 - j * 44, 48, 22, 5, 'rgba(255,170,120,.18)');
+    rr(c, -76, -372, 152, 40, 8, '#a84a34');
+    shapeOf(c, pArch(0, 40, 190, 210), '#2a0f1a');
+    for (let i = 0; i < 5; i++) flame(c, -58 + i * 29, 36, 90 + 30 * (i % 2), t, undefined, { seed: i, a: 0.4 + 0.6 * k(0, 0, 1.2) });
+    // bricks laid out in rows
+    for (let j = 0; j < 5; j++) for (let i = -9; i < 9; i++) { const e = E.back(clamp(g * 6 - j - Math.abs(i) * 0.12 + 0.6)); if (e <= 0) continue; const w = 92 + j * 17; const x = i * (w + 16) + (j % 2) * 40; const y = 92 + j * 84; rr(c, x, y + 22, w * e, 40, 5, '#8a3626'); rr(c, x, y, w * e, 42, 5, ['#ff9f6a', '#f08a54', '#ffb27e'][Math.abs(i * 2 + j) % 3]); }
+  });
   // one voice in the crowd below
   const v = k(2, 0, 1.4);
   if (v > 0) ripples(c, 250, 1110, t, '#fff0c0', { n: 4, r: 330, sq: 0.5, w: 8, a: v });
@@ -176,40 +177,40 @@ function plagues(c, { t, k }) {
 }
 // The biggest moon there is, and across the bottom of it a line of loaded bundles, going.
 function exodus(c, { t, k }) {
-  const g = k(1, 0, 6, E.lin);
-  fill(c, '#1f2452');
-  const m = k(0, 0, 2.6);
-  const y = mix(700, 460, m);
-  disc(c, 450, y, 430, '#ffe9a0'); disc(c, 450, y, 430, 'rgba(255,255,255,.1)');
-  for (const [a, b, r] of [[-150, -170, 70], [120, -60, 96], [-60, 110, 60], [190, 160, 46], [-240, 40, 40], [40, -260, 40]]) { disc(c, 450 + a, y + b, r, '#f5d67f'); disc(c, 450 + a + 7, y + b + 8, r * 0.86, '#fbe093'); }
-  const G = (x) => 860 + 40 * Math.sin(x / 210) + 14 * Math.sin(x / 70);
-  c.beginPath(); c.moveTo(V.l - 20, V.bot + 20); for (let x = V.l - 20; x <= V.r + 30; x += 20) c.lineTo(x, G(x)); c.lineTo(V.r + 30, V.bot + 20); c.closePath(); c.fillStyle = '#12132f'; c.fill();
-  strata(c, [[1010, '#0c0c22', 26, 5]]);
-  for (let i = 0; i < 16; i++) {
-    const x = mix(V.l - 200, V.r + 200, (i / 16 + g * 0.25 + t * 0.004) % 1);
-    const yy = G(x) + 6 + Math.abs(Math.sin(t * 3 + i)) * -5;
-    group(c, { x, y: yy, a: clamp(k(1, i * 0.1, 0.8)), s: 0.95 }, () => { const D = '#12132f'; if (i % 3 === 0) { rr(c, -44, -64, 88, 42, 6, D); disc(c, -26, -16, 19, D); disc(c, 26, -16, 19, D); disc(c, -26, -16, 9, '#f5d67f'); disc(c, 26, -16, 9, '#f5d67f'); shapeOf(c, pRough(0, -84, 44, 32, i, 0.1, 10), D); } else if (i % 3 === 1) { line(c, [[0, 4], [0, -126]], 9, D); shapeOf(c, pRough(18, -112, 26, 25, i, 0.1, 9), D); } else { shapeOf(c, pRough(0, -30, 36, 34, i, 0.12, 10), D); poly(c, [[-13, -60], [0, -84], [13, -60]], D); } });
-  }
-  steps(c, [[V.r - 40, 1150], [450, 1070], [60, 1120]].reverse(), g, { n: 26, s0: 1.2, s1: 1.2, col: '#3a3f7a', a: 0.9 });
+  // from above, in the dark: from every door a line of steps, and all the lines become one road to the sea
+  const g = k(1, 0, 6.5, E.lin);
+  fill(c, '#170f33');
+  contours(c, 450, 640, 900, 860, ['#1d1440', '#170f33', '#1d1440', '#170f33'], 5, 0.12);
+  shapeOf(c, (q) => { q.moveTo(V.l - 30, V.top - 40); q.lineTo(V.r + 30, V.top - 40); q.lineTo(V.r + 30, 60); q.bezierCurveTo(700, 150, 560, 40, 450, 96); q.bezierCurveTo(330, 150, 160, 60, V.l - 30, 120); q.closePath(); }, '#0b3a5c');
+  line(c, curve([[V.l - 30, 128], [160, 80], [330, 146], [450, 104], [560, 60], [720, 130], [V.r + 30, 70]], 12), 9, 'rgba(150,210,240,.45)');
+  const D = []; for (let j = 0; j < 3; j++) for (let i = -4; i < 9; i++) D.push([80 + i * 185 + (j % 2) * 92, 860 + j * 130, i, j]);
+  D.forEach(([x, y, i, j]) => {
+    if (x < V.l - 160 || x > V.r + 160) return;
+    const u = (x - 450) / 450;
+    const e = 16 * Math.sin(i * 2 + j); const P = curve([[x, y - 40], [520 + u * 300, 720], [560 + u * 130, 580], [480 + u * 60 + e, 440], [350 + e * 1.6, 330], [330 + e * 2, 220], [440 + e * 2, 110]], 8);
+    line(c, P, 26, 'rgba(150,130,240,.10)');
+    steps(c, P, clamp(0.12 + g * 1.2 - rnd(i * 3 + j) * 0.2), { n: 21, s0: 0.95, s1: 0.8, col: '#c4b4ff', a: 0.9 });
+  });
+  D.forEach(([x, y, i, j]) => { if (x < V.l - 160 || x > V.r + 160) return; above.house(c, x, y, 104, 88, (rnd(i + j * 5) - 0.5) * 0.3, ['#4a3a86', '#2a1f5a', '#0d0822']); });
 }
 // Below the surface: one great wheel sinking slowly out of the light.
 function closes(c, { t, k }) {
-  const d = k(1, 0, 5, E.lin);
-  fill(c, ['#2fd0d0', '#0f8fa8', '#0a4a70', '#08254a']);
-  for (let i = 0; i < 6; i++) poly(c, [[120 + i * 130, V.top - 20], [180 + i * 130, V.top - 20], [90 + i * 190 + Math.sin(t * 0.4 + i) * 30, 1150], [-60 + i * 190 + Math.sin(t * 0.4 + i) * 30, 1150]], rgba('#d6fff4', 0.13 * (1 - d * 0.6)));
-  const w = k(0, 0, 2);
-  pattern.waves(c, ['rgba(255,255,255,.5)', 'rgba(47,208,208,1)'], { h: 24, amp: 11, y0: V.top - 10, y1: V.top + 40, t: t * 2 });
-  const y = mix(180, 620, Math.max(d, w * 0.3)) + Math.sin(t * 0.6) * 10;
-  group(c, { x: 450 + Math.sin(t * 0.3) * 18, y, r: 0.4 + d * 0.8 + t * 0.03 }, () => {
-    c.scale(1, 0.86);
-    ring(c, 0, 0, 270, 58, '#7a3f2f'); ring(c, 0, 0, 286, 13, '#ffd257'); ring(c, 0, 0, 246, 9, '#b0643f');
-    for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU; if (i === 4) { line(c, [[0, 0], [Math.cos(a) * 130, Math.sin(a) * 130]], 34, '#8f4c36'); continue; } line(c, [[0, 0], [Math.cos(a) * 252, Math.sin(a) * 252]], 34, '#8f4c36'); line(c, [[Math.cos(a) * 60, Math.sin(a) * 60], [Math.cos(a) * 226, Math.sin(a) * 226]], 10, '#c9824a'); }
-    disc(c, 0, 0, 62, '#ffd257'); disc(c, 0, 0, 40, '#b8743a'); disc(c, 0, 0, 16, '#3a1f2a');
-  });
-  for (let i = 0; i < 26; i++) { const q = (t * (0.08 + 0.08 * rnd(i)) + rnd(i * 3)) % 1; const r = 7 + 20 * rnd(i * 7); ring(c, 200 + rnd(i * 5) * 500 + Math.sin(t + i) * 16, mix(1100, V.top, q), r, 4, '#d6fff4', 0.8 * (0.4 + 0.6 * w)); }
-  const s = k(2, 0, 2);
-  strata(c, [[1090, '#0a3a5a', 26, 3], [1200, '#072a48', 20, 6]]);
-  [[150, 1100, 0.7], [740, 1110, -0.5], [620, 1150, 1.2]].forEach(([x, yy, r], i) => { c.globalAlpha = clamp(s + 0.3); line(c, [[x, yy], [x + Math.cos(-r) * 150, yy - Math.abs(Math.sin(r)) * 150]], 11, '#2f7a94'); c.globalAlpha = 1; });
+  const s = k(1, 0, 3.2);
+  const q = k(2, 0, 2.4);
+  fill(c, ['#ffd9b0', '#ffb59a']);
+  // two walls of water lean in, meet, and lie flat again
+  const W = (d, o, col, foam) => {
+    const X = (x) => 450 + d * x;
+    const L = mix(330, -60, s) + o;
+    const H = mix(150, 330, s) + o * 0.5 + q * 90;
+    const P = [[V.r + 60, V.bot], [V.r + 60, H + 120], [L + 330, H + 20], [L + 160, H - 40], [L + 20, H + 20], [L - 60, H + 130], [L - 40, H + 190], [L + 40, H + 210], [L + 90, H + 300], [L + 60 - 170 * s, 900], [L - 20 - 160 * s, 1200], [L - 220 * s, V.bot]].map(([x, y]) => [x === V.r + 60 ? (d > 0 ? V.r + 60 : V.l - 60) : X(x), y]);
+    const C = curve(P.slice(1, -1), 8);
+    poly(c, [P[0], ...C, P[P.length - 1]], col);
+    if (foam) { const F = C.slice(8, 52); line(c, F, 30, '#ffffff'); F.forEach(([x, y], i) => { if (i % 3 === 0) disc(c, x - d * 14, y + 8, 22 + 12 * Math.sin(i * 2 + t * 2), '#ffffff'); }); }
+  };
+  { W(-1, 70, '#0a5f86', 0); W(1, 90, '#0a5f86', 0); W(-1, 0, '#1492b4', 1); W(1, 20, '#0f7fa4', 1); }
+  if (s > 0.6) for (let i = 0; i < 26; i++) { const a = -Math.PI * rnd(i); const r = 380 * (s - 0.6) * 2.5 * (0.4 + 0.6 * rnd(i * 3)) * (1 - q * 0.6); disc(c, 450 + Math.cos(a) * r, 420 + Math.sin(a) * r, (8 + 22 * rnd(i * 5)) * (1 - q), '#ffffff'); }
+  if (q > 0) for (let i = 0; i < 7; i++) { const y = 700 + i * 96; line(c, curve([[V.l - 20, y], [150, y + 16 * Math.sin(t + i)], [450, y - 16 * Math.sin(t + i)], [750, y + 16 * Math.sin(t + i + 1)], [V.r + 20, y]], 8), 12, '#7fd4e4', 0.6 * q); }
 }
 // The beach from above: foam, wet sand, dry sand; and a chain somebody has stopped wearing.
 function shore(c, { t, k }) {

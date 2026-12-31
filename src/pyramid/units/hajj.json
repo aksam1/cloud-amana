@@ -20,7 +20,7 @@
         {
           "label": "Agree and put it off for a few more years.",
           "points": 0,
-          "feedback": "Life changes fast, and being able to go is a blessing. The teaching explains why scholars urge not to delay."
+          "feedback": "Life changes fast, and being able to go is a blessing. The teaching shows who it is a duty for."
         },
         {
           "label": "Go, and prepare by learning its rites and settling your debts first.",
@@ -105,13 +105,8 @@
     ],
     "insights": [
       {
-        "who": "From the verses",
-        "text": "Hajj is due once in a lifetime from every adult Muslim who is able, in health and means (3:97). It happens in the month of Dhul-Hijjah, and its rites retrace Ibrahim, Hajar and Ismail: circling the House, walking between Safa and Marwa as Hajar ran, and standing at Arafat.",
-        "status": "draft"
-      },
-      {
-        "who": "From the verses",
-        "text": "On Hajj, millions dress alike in simple white cloth. King and labourer stand side by side, a picture of everyone being equal before God.",
+        "who": "From the Quran and hadith",
+        "text": "Hajj is owed to God by whoever is able to make the journey (3:97), in well-known months (2:197). The Prophet ﷺ was asked if it was due every year, and he did not make it so (Muslim 1337). Pilgrims circle the House and walk between Safa and Marwa (2:158), where Hajar once ran.",
         "status": "draft"
       }
     ]
@@ -132,12 +127,12 @@
       "q": "Who is Hajj a duty for?",
       "options": [
         "Every person every year",
-        "Every adult Muslim once in a lifetime, if able",
+        "Whoever is able to make the journey",
         "Only people living in Makkah",
         "Only scholars"
       ],
       "answer": 1,
-      "why": "Hajj is due once in a lifetime from those able to make the journey (3:97)."
+      "why": "Hajj is owed to God by whoever is able to find a way to the House (3:97)."
     },
     {
       "q": "What do the hills of Safa and Marwa recall?",
@@ -163,7 +158,7 @@
     }
   ],
   "reflection": {
-    "muslim": "If you could stand at Arafat tomorrow, what would you ask God for? Is there anything stopping you from asking Him today?",
+    "muslim": "If you could stand before the House tomorrow, what would you ask God for? Is there anything stopping you from asking Him today?",
     "curious": "What does it say about people that millions answer a call made thousands of years ago? What would you travel that far for?"
   }
 }

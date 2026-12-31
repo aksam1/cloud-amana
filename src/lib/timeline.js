@@ -1,5 +1,5 @@
 // The story of time (#/timeline, src/components/Timeline.jsx): the five ages and every event on the scroll, oldest
-// first. Only a few dates are shown, all estimates; the order follows src/story/timeline.json.
+// first. No date is given, because neither the Quran nor a sahih hadith gives one; the order follows src/story/timeline.json.
 // Lines restate the scenes' own narration and use "God", like the scenes. timeline.test.js checks every scene exists.
 export const AGES = {
   creation: { short: 'Creation', name: 'Creation', line: 'Before time, then the heavens and the earth', tone: '#6a4bff', patina: '#8a6bff' },
@@ -12,7 +12,7 @@ export const AGES = {
 // [id, age, title, when, line, more, first scene, picture: the scene and its moment (src/flat/Scenery.jsx), or null for quiet desert]
 // `when` is left empty where the time is not known for sure: no date line is shown for that event.
 export const EVENTS = [
-  ['earth', 'creation', 'The Heavens and the Earth', '≈ 4.54 billion years ago', 'The heavens and the earth were one, then parted.', 'The earth is created, and the sky is raised above it.', 'heavens', ['heavens', 3]],
+  ['earth', 'creation', 'The Heavens and the Earth', '', 'The heavens and the earth were one, then parted.', 'The earth is created, and the sky is raised above it.', 'heavens', ['heavens', 3]],
   ['jinn', 'creation', 'The Jinn', '', 'The jinn are made from smokeless fire.', 'Iblis was one of them, as the Quran says.', 'jinn', ['jinn', 1]],
   ['adam', 'adam', 'Adam and Hawwa', '', 'The first humans, made to be stewards on earth.', 'The khalifah, the Garden, the whisper, repentance and the descent to earth.', 'khalifah', ['khalifah', 3]],
   ['humanity', 'adam', 'Adam’s family on earth', '', 'The first home, and the first wrong between brothers.', 'The two sons of Adam, the crow, and many men and women spread across the earth.', 'covenant', ['first-home', 1]],
@@ -30,21 +30,21 @@ export const EVENTS = [
   ['shuayb', 'prophets', 'Prophet Shuʿayb', '', 'Sent to Madyan, who cheated on the scales.', 'He calls them to give full measure and fair weight.', 'madyan', ['madyan', 1]],
   ['musa', 'prophets', 'Prophet Musa', '', 'He stands before Pharaoh, and the sea parts.', 'Given the Torah, he leads the Children of Israel out of Egypt.', 'pharaoh', ['sea', 3]],
   ['harun', 'prophets', 'Prophet Harun', '', 'Musa’s brother and helper.', 'He is left with the people while Musa goes up the mountain.', 'calf', ['springs', 2]],
-  ['dhulkifl', 'prophets', 'Prophet Dhul-Kifl', '', 'Named in the Quran among the patient.', 'Who he was is discussed among scholars.', 'kifl', ['kifl', 1]],
+  ['dhulkifl', 'prophets', 'Prophet Dhul-Kifl', '', 'Named in the Quran among the patient.', 'The Quran names him with Ismail and Idris (21:85).', 'kifl', ['kifl', 1]],
   ['dawud', 'prophets', 'Prophet Dawud', '', 'A king and prophet, given the Zabur.', 'The mountains and the birds praised God with him.', 'tabut', ['psalms', 1]],
   ['sulayman', 'prophets', 'Prophet Sulayman', '', 'Dawud’s son, known for his wisdom.', 'He understood the speech of birds and ants, and judged with care.', 'field', ['kingdom', 1]],
   ['ilyas', 'prophets', 'Prophet Ilyas', '', 'He turns his people from the idol Baʿl.', 'Counted in the Quran among the messengers.', 'baal', ['baal', 1]],
   ['alyasa', 'prophets', 'Prophet Al-Yasaʿ', '', 'Named among the outstanding.', 'Counted in the Quran among the best.', 'yasa', ['yasa', 1]],
-  ['yunus', 'prophets', 'Prophet Yunus', '', 'He leaves in anger, and calls out from the dark.', 'Swallowed by the whale, he repents, and is cast on the shore under a gourd plant.', 'leaving', ['gourd', 2]],
+  ['yunus', 'prophets', 'Prophet Yunus', '', 'He leaves in anger, and calls out from the dark.', 'Swallowed by a great fish, he repents, and is cast on the shore under a gourd plant.', 'leaving', ['gourd', 2]],
   ['zakariya', 'prophets', 'Prophet Zakariya', '', 'An old man who prays for a son.', 'Guardian of Maryam, and father of Yahya.', 'vow', ['mihrab', 1]],
   ['yahya', 'prophets', 'Prophet Yahya', '', 'Given wisdom while still a child.', 'A contemporary of Isa, gentle to his parents.', 'yahya', ['yahya', 1]],
-  ['isa', 'prophets', 'Prophet Isa', '≈ 4 BCE', 'Born to Maryam, and given the Injil.', 'He speaks from the cradle, and God raises him up to Himself.', 'jibril', ['palm', 1]],
+  ['isa', 'prophets', 'Prophet Isa', '', 'Born to Maryam, and given the Injil.', 'He speaks from the cradle, and God raises him up to Himself.', 'jibril', ['palm', 1]],
   ['wisdom', 'prophets', 'Stories of wisdom', '', 'The cave, Dhul-Qarnayn, Luqman and more.', 'The People of the Cave, the two gardens, the man who slept a hundred years, Luqman’s advice and the town by the sea.', 'cave', ['cave', 1]],
-  ['mawlid', 'messenger', 'The birth of the Prophet ﷺ', '570 CE', 'The final messenger is born in Mecca.', 'From the line of Ismail: the messenger Ibrahim had prayed for.', null, null],
-  ['revelation', 'messenger', 'The first revelation', '610 CE', 'The first words of the Quran, in the Cave of Hira.', 'The first words revealed: recite in the name of your Lord who created (96:1).', null, null],
-  ['wafat', 'messenger', 'The passing of the Prophet ﷺ', '632 CE', 'He passes away in Medina.', 'The Quran calls him the Messenger of God and last of the prophets (33:40).', null, null],
+  ['mawlid', 'messenger', 'The birth of the Prophet ﷺ', '', 'The final messenger is born in Mecca.', 'From the line of Ismail: the messenger Ibrahim had prayed for.', null, null],
+  ['revelation', 'messenger', 'The first revelation', '', 'The first words of the Quran, in the Cave of Hira.', 'The first words revealed: recite in the name of your Lord who created (96:1).', null, null],
+  ['wafat', 'messenger', 'The passing of the Prophet ﷺ', '', 'He passes away in Medina.', 'The Quran calls him the Messenger of God and last of the prophets (33:40).', null, null],
   ['minor', 'lastday', 'The minor signs', 'Before the Hour', 'Small signs that come before the end.', 'Lamps going out, one by one.', 'lamps', ['lamps', 1]],
-  ['major', 'lastday', 'The major signs', 'Near the Hour', 'The great signs, among them Isa’s return.', 'Light coming down at dawn.', 'dawn', ['dawn', 1]],
+  ['major', 'lastday', 'The major signs', 'Near the Hour', 'The great signs, among them Isa’s return.', 'Isa comes down by a white minaret, and the sun rises from the west.', 'dawn', ['dawn', 1]],
   ['judgment', 'lastday', 'The Day of Judgment', 'The Hour', 'Every soul is shown what it carried of the Trust.', 'The earth is levelled, and all are gathered.', 'earth', ['moths', 1]],
 ];
 

@@ -30,7 +30,7 @@
         {
           "label": "Stop volunteering: if your intention isn't perfect, why bother?",
           "points": 0,
-          "feedback": "Scholars warn that quitting good deeds for fear of showing off is a trap too. Fix the intention, keep the deed."
+          "feedback": "The answer isn't to drop the good deed. Fix the intention, and keep the deed."
         },
         {
           "label": "Ask not to be photographed.",
@@ -56,7 +56,7 @@
         {
           "label": "Stop volunteering: if your motives aren't pure, what's the point?",
           "points": 0,
-          "feedback": "Giving up good deeds isn't the answer. Islam says: fix the intention, keep the deed."
+          "feedback": "Giving up good deeds isn't the answer. Fix the intention, and keep the deed."
         },
         {
           "label": "Ask not to be photographed.",
@@ -107,11 +107,6 @@
       {
         "who": "From the verses",
         "text": "Of Adam's two sons, God accepted the offering of one, and the Quran gives the reason: God only accepts from the righteous, those who fear Him (5:27). Sincerity means doing a deed for God alone, not for praise, money or image.",
-        "status": "draft"
-      },
-      {
-        "who": "From the hadith",
-        "text": "Intention can turn ordinary things into worship: eating to stay strong, sleeping to rise for prayer, working to support a family, when done with God in mind (Bukhari 1).",
         "status": "draft"
       }
     ]

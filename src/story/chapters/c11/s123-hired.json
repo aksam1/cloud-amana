@@ -3,11 +3,11 @@
   "chapter": 11,
   "order": 123,
   "node": "musa",
-  "title": "Ten Years in Madyan",
+  "title": "The Years in Madyan",
   "arabic": "عشر سنين في مدين",
   "source": "quran",
   "ayahs": ["28:26"],
-  "art": ["Whether he was the prophet Shu'ayb is not told, so he is not named.", "That Musa served the longer term is Ibn Abbas's answer in Sahih al-Bukhari 2684.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
+  "art": ["Whether he was the prophet Shu'ayb is not told, so he is not named.", "That he completed the term is from 28:29; which of the two he completed is not told here.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["herd", "wind"],
   "base": "#d8c0a0",
   "captions": "parchment",
@@ -33,7 +33,7 @@
   ],
   "beats": [
     {"dur": 11000, "ambient": ["wind", "voices"], "cam": {"pos": [880, 530, 700], "look": [900, 720, -3000]}, "say": "One of the sisters came back, walking shyly: my father invites you, to reward you. The old man offered Musa one of his daughters in marriage, for eight years of work, or ten if he chose."},
-    {"dur": 12000, "ambient": ["herd", "wind"], "cam": {"pos": [960, 525, 900], "look": [980, 680, -3000]}, "say": "Musa served the full ten years, tending the flocks across the hills of Madyan."},
+    {"dur": 12000, "ambient": ["herd", "wind"], "cam": {"pos": [960, 525, 900], "look": [980, 680, -3000]}, "say": "Musa completed the term he had agreed to in Madyan."},
     {"dur": 12000, "ambient": ["herd", "air"], "cam": {"pos": [920, 525, 860], "look": [940, 690, -3000]}, "verse": { "ref": "28:26", "place": "sky", "en": "One of the women said, \"O my father, hire him. Indeed, the best one you can hire is the strong and the trustworthy.\"" }}
   ]
 }

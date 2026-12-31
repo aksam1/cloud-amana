@@ -1,7 +1,7 @@
 // Chapter 2: from Adam's children to the first idols.
 // A high summit above the clouds at daybreak
-import { band, clamp, cloudSea, cmix, disc, E, FIRE, flame, flower, glow, group, line, mix, motes, oval, peak, poly, rgba, ring, rnd, rr, sky, stars, TAU, V } from '../kit.js';
-import { basket, book, jar, K, lantern, pmany } from '../things.js';
+import { band, clamp, cloudSea, cmix, disc, E, flower, glow, group, line, mix, motes, oval, peak, poly, rgba, ring, rnd, rr, sky, stars, TAU, V } from '../kit.js';
+import { K, pmany } from '../things.js';
 import { curve } from '../lands.js';
 import { domes, HEAVENS } from '../worlds.js';
 import { above, drop, fill, inside, leafShape, pArch, pattern, rays, ripples, shapeOf, upTo } from '../views.js';
@@ -124,7 +124,6 @@ function righteous(c, { t, k }) {
     shapeOf(c, pArch(x, y, 172, 264), cmix('#131b57', '#ffc94a', on));
     inside(c, pArch(x, y, 172, 264), () => {
       band(c, y - 70, y, cmix('#101648', '#ff9f43', on));
-      [() => flame(c, x, y - 40, 90, t, FIRE, { a: on, seed: i }), () => book(c, x, y - 30, 0.42), () => jar(c, x, y - 6, 0.8), () => basket(c, x, y - 10, 0.6), () => lantern(c, x, y - 90, 0.8, t, on, 120)][i]();
       line(c, [[x, y - 270], [x, y]], 9, '#f3e2ff');
       line(c, [[x - 90, y - 110], [x + 90, y - 110]], 9, '#f3e2ff');
     });

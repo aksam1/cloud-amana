@@ -124,6 +124,21 @@ const fire = (i) => (c, { t }) => {
   for (let k = 0; k < 34; k++) { const q = (rnd(k + i * 3) + t * (0.05 + 0.05 * rnd(k))) % 1; disc(c, V.l + rnd(k + 0.4) * (V.r - V.l) + 14 * Math.sin(t + k), 1000 - q * 620, 3 + 4 * rnd(k + 0.7), k % 3 ? '#ff9a50' : '#ffe0a0', Math.sin(q * Math.PI)); }
 };
 
+// the seven gates (15:44): seven dark openings in one wall of rock, all the same height
+function gates(c, { t }) {
+  sky(c, ['#2a0a3c', '#6a1248', '#b83038'], V.top, 900);
+  const w = 118;
+  band(c, 640, V.bot + 20, '#4a1038'); band(c, 640, 664, '#ff8a4a');
+  for (let i = -5; i <= 5; i++) { const x = 450 + i * w; if (Math.abs(i) <= 3) { arch(c, x, 960, 88, 210, '#ffb347'); arch(c, x, 960, 70, 196, '#1a0620'); arch(c, x, 960, 44, 120 + 8 * Math.sin(t + i), '#7a1a3a'); } else cracks(c, x, 860, 120, 1, '#ff9a4a', i + 9); }
+  band(c, 960, V.bot + 20, '#260820'); band(c, 960, 974, '#d8462f');
+}
+// the lowest depths (4:145): rock closing in, layer under layer, down to the dark
+function depths(c, { t }) {
+  band(c, V.top - 20, V.bot + 20, '#5a1444');
+  ['#4a1038', '#3a0c30', '#2a0828', '#1a051e', '#0c0212'].forEach((col, i) => { const y = 470 + i * 96; const r = 560 - i * 104; c.beginPath(); c.moveTo(450 - r, V.top - 20); c.lineTo(450 - r + 20, y); c.lineTo(450 - r * 0.5, y + 70); c.lineTo(450 + r * 0.45, y + 60); c.lineTo(450 + r - 20, y - 10); c.lineTo(450 + r, V.top - 20); c.closePath(); c.fillStyle = col; c.fill(); });
+  for (let k = 0; k < 26; k++) { const q = (rnd(k) + t * 0.05) % 1; disc(c, 450 + (rnd(k + 0.4) - 0.5) * 800, 1000 - q * 620, 3 + 4 * rnd(k + 0.7), '#ff9a50', Math.sin(q * Math.PI) * 0.8); }
+}
+
 // ── the pyramid's levels: the same pillars on each, as many as the level has parts ──
 const PILLAR = { islam: ['#ff8a5c', '#ffd2a8', '#c9446a', 5], iman: ['#3f7bff', '#bfe0ff', '#2a3fb0', 6], ihsan: ['#ffc53d', '#fff0b8', '#e08a2a', 1] };
 const pillars = (id) => (c, { t }) => {
@@ -155,6 +170,8 @@ export default {
   'between-1': near(1.5, 860, wallDoor),
   'between-2': near(1.7, 800, heights),
   ...many('fire', 7, (i) => near(1.8, 860, fire(i))),
+  'fire-7': near(1.15, 850, gates),
+  'fire-8': near(1.3, 760, depths),
   'level-islam': near(1.7, 760, pillars('islam')),
   'level-iman': near(1.7, 760, pillars('iman')),
   'level-ihsan': near(1.7, 760, pillars('ihsan')),

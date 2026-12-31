@@ -3,7 +3,7 @@
 import { band, clamp, disc, dk, E, FIRE, flame, flower, LEAF, line, mix, oval, poly, ring, rnd, rr, stars, TAU, tree, V } from '../kit.js';
 import { P, steps } from '../things.js';
 import { curve } from '../lands.js';
-import { bars, fill, frame, leafShape, mount, pattern, pRough, shapeOf } from '../views.js';
+import { bars, contours, fill, frame, leafShape, mount, pattern, pRough, shapeOf } from '../views.js';
 
 function claybirds(c, { t, k }) {
   const f = k(1, 0, 3.4);
@@ -37,11 +37,10 @@ function helpers(c, { t, k }) {
   const r = mix(150, 236, g);
   const X = 450; const Y = 540;
   const C = ['#e2474c', '#ffb52e', '#2fa38a', '#2f6fd8', '#8a4ac0', '#ff8a5c'];
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU + 0.13; const e = i === 0 ? 1 : E.out(clamp(g * 12 - i + 1)); if (e <= 0) continue; const p = [X + Math.cos(a) * mix(r, 440, e), Y + Math.sin(a) * mix(r, 500, e)]; line(c, [[X + Math.cos(a) * r + 8, Y + Math.sin(a) * r + 14], [p[0] + 8, p[1] + 14]], 9, 'rgba(120,80,20,.25)'); line(c, [[X + Math.cos(a) * r, Y + Math.sin(a) * r], p], 11, C[i % 6]); if (e > 0.9) { disc(c, p[0] + 5, p[1] + 8, 25, 'rgba(120,80,20,.3)'); disc(c, p[0], p[1], 25, C[i % 6]); disc(c, p[0] - 5, p[1] - 6, 9, '#ffffff'); } }
-  const P = (R) => Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * TAU + 0.13; return [X + Math.cos(a) * R, Y + Math.sin(a) * R]; });
-  poly(c, P(r).map(([x, y]) => [x + 18, y + 28]), 'rgba(120,80,20,.3)');
-  const Q = P(r);
-  for (let i = 0; i < 12; i++) { poly(c, [[X, Y], Q[i], Q[(i + 1) % 12]], i % 2 ? '#ffffff' : '#1f8f9a'); poly(c, [[mix(X, Q[i][0], 0.8), mix(Y, Q[i][1], 0.8)], Q[i], Q[(i + 1) % 12], [mix(X, Q[(i + 1) % 12][0], 0.8), mix(Y, Q[(i + 1) % 12][1], 0.8)]], i % 2 ? '#ffd257' : '#e2474c'); }
+  // ropes from every side, past the edge of the picture: how many there were is not told
+  const N = 27; for (let i = 0; i < N; i++) { const a = (i / N) * TAU + (rnd(i) - 0.5) * 0.14; const e = i % 9 === 4 ? 1 : E.out(clamp(g * 1.8 - rnd(i * 3) * 0.8)); if (e <= 0) continue; const p = [X + Math.cos(a) * mix(r, 1500, e), Y + Math.sin(a) * mix(r, 1500, e)]; const w = 9 + 9 * rnd(i * 7); line(c, [[X + Math.cos(a) * r + 8, Y + Math.sin(a) * r + 14], [p[0] + 8, p[1] + 14]], w, 'rgba(120,80,20,.25)'); line(c, [[X + Math.cos(a) * r, Y + Math.sin(a) * r], p], w, C[(i * 5) % 6]); for (let j = 0; j < 30 * e; j++) { const q = r + 20 + j * 44; if (q > mix(r, 1500, e)) break; line(c, [[X + Math.cos(a) * q - Math.sin(a) * w * 0.4, Y + Math.sin(a) * q + Math.cos(a) * w * 0.4], [X + Math.cos(a) * (q + 12) + Math.sin(a) * w * 0.4, Y + Math.sin(a) * (q + 12) - Math.cos(a) * w * 0.4]], 3, 'rgba(255,255,255,.55)'); } }
+  disc(c, X + 18, Y + 28, r, 'rgba(120,80,20,.3)');
+  contours(c, X, Y, r, r, ['#e2474c', '#ffd257', '#1f8f9a', '#ffffff', '#1f8f9a', '#ffffff', '#1f8f9a'], 2, 0.02);
   disc(c, X, Y, 30, '#ffd257'); disc(c, X, Y, 15, '#7a3a2a');
 }
 // A table with no end, dressed for a festival, coming down out of the clouds.

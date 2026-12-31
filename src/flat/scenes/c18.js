@@ -200,18 +200,17 @@ function aftermath(c, { t, k }) {
 // The sky of the great stars, set out like a chart: gold on green, turning.
 function boy(c, { t, k }) {
   const g = k(1, 0, 4, E.lin);
-  fill(c, '#0f3f38');
-  const X = 450; const Y = 540; const G = '#e8c46a';
-  for (let i = 0; i < 60; i++) disc(c, V.l + rnd(i) * (V.r - V.l), V.top + rnd(i * 3) * 1500, 2 + 3 * rnd(i * 5), 'rgba(232,196,106,.6)');
-  for (const [r, w] of [[430, 6], [404, 2.5], [290, 4], [150, 4], [136, 2]]) ring(c, X, Y, r, w, G);
-  c.save(); c.translate(X, Y); c.rotate(t * 0.02);
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; line(c, [[Math.cos(a) * 290, Math.sin(a) * 290], [Math.cos(a) * 404, Math.sin(a) * 404]], 2.5, G); for (let j = 1; j < 6; j++) line(c, [[Math.cos(a + j * 0.0873) * 404, Math.sin(a + j * 0.0873) * 404], [Math.cos(a + j * 0.0873) * 424, Math.sin(a + j * 0.0873) * 424]], 2, G); const P = Array.from({ length: 4 + (i % 3) }, (_, j) => { const b = a + 0.07 + (j / 5) * 0.4; const r = 312 + 78 * rnd(i * 7 + j); return [Math.cos(b) * r, Math.sin(b) * r]; }); line(c, P, 2, G, 0.8); P.forEach(([x, y], j) => disc(c, x, y, 5 + 4 * rnd(i + j), '#fff4cc')); }
-  c.rotate(-t * 0.05);
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; const e = i % 2 ? 1 : 0.3 + 0.7 * g; poly(c, [[Math.cos(a - 0.1) * 156, Math.sin(a - 0.1) * 156], [Math.cos(a) * mix(160, 278, e), Math.sin(a) * mix(160, 278, e)], [Math.cos(a + 0.1) * 156, Math.sin(a + 0.1) * 156]], i % 2 ? G : '#f0855a'); }
-  c.restore();
-  disc(c, X, Y, 120, '#145048');
+  fill(c, ['#0a2f3f', '#0f4a48']);
+  // the sky with its great stars, big and small, off every edge
+  for (let i = 0; i < 90; i++) disc(c, V.l + rnd(i) * (V.r - V.l), V.top + rnd(i * 3) * 1500, 2 + 4 * rnd(i * 5), 'rgba(232,196,106,.6)');
+  const S = [[170, 130, 150, 9], [660, 40, 100, 7], [760, 330, 175, 11], [60, 520, 110, 8], [250, 850, 165, 10], [700, 830, 120, 9], [470, 1080, 100, 7], [870, 640, 80, 8], [420, 300, 66, 7], [40, 1080, 90, 9], [-250, 260, 160, 10], [-420, 700, 130, 9], [1160, 220, 150, 9], [1330, 640, 170, 11], [1090, 960, 110, 8]];
+  S.forEach(([x, y, R, n], i) => {
+    if (x < V.l - 200 || x > V.r + 200) return;
+    const e = 0.55 + 0.45 * k(0, i * 0.12, 1.4, E.back);
+    group(c, { x, y, r: t * 0.03 * (i % 2 ? 1 : -1) + i, s: e }, () => { for (const [q, col, o] of [[1, i % 3 ? '#e8a23a' : '#f0855a', 0], [0.8, '#ffd873', Math.PI / n], [0.5, '#fff4cc', 0]]) poly(c, Array.from({ length: n * 2 }, (_, j) => { const a = (j / (n * 2)) * TAU + o; const r = R * q * (j % 2 ? 0.46 : 1); return [Math.cos(a) * r, Math.sin(a) * r]; }), col); });
+  });
   // when the hadith begins, green leaves in the middle: healed, by God's leave
-  if (g > 0) for (const a of [-2.2, -1.57, -0.94]) leafShape(c, X, Y + 56, 116 * g, 32 * g, a, '#7fe08a', '#2f8a4a'); else sparkle(c, X, Y, 70, '#fff4cc', 1, t * 0.1);
+  if (g > 0) { disc(c, 450, 580, 150 * Math.min(1, g * 2), '#145048'); for (const a of [-2.3, -1.57, -0.84]) leafShape(c, 450, 660, 160 * g, 44 * g, a, '#7fe08a', '#2f8a4a'); }
 }
 // Every lamp on the plain, seen from above. One goes out at the center; then all of them are alight.
 function lordScene(c, { t, k }) {

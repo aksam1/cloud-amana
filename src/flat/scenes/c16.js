@@ -1,9 +1,9 @@
 // Chapter 16: Maryam, Zakariya and Yahya. Told by rooms, light and growing things.
 // One closed bud on one tall stem; then it opens.
-import { band, clamp, cmix, disc, dk, E, glow, group, lg, line, mix, oval, poly, rgba, ring, rnd, rr, TAU, V } from '../kit.js';
+import { band, clamp, cmix, disc, E, group, lg, line, mix, oval, poly, rgba, ring, rnd, rr, sparkle, TAU, V } from '../kit.js';
 import { P } from '../things.js';
 import { curve } from '../lands.js';
-import { above, fill, inside, leafShape, onRim, pArch, pattern, pDome, shapeOf } from '../views.js';
+import { above, fill, inside, leafShape, onRim, pArch, pattern, shapeOf } from '../views.js';
 
 function vow(c, { t, k }) {
   const o = k(1, 0, 3.4);
@@ -22,25 +22,30 @@ function mihrab(c, { t, k }) {
   fill(c, '#0f8f9a');
   pattern.zellige(c, ['#ffffff', '#1f5fb8', '#ffb52e'], 132);
   shapeOf(c, pArch(450, 1060, 600, 960), '#fff6e2'); shapeOf(c, pArch(450, 1060, 540, 900), '#c94f2f'); shapeOf(c, pArch(450, 1060, 490, 850), '#7a2438');
-  inside(c, pArch(450, 1060, 490, 850), () => { for (let i = 0; i < 9; i++) poly(c, [[450, 210], [450 + (i - 4.5) * 120, 1060], [450 + (i - 4) * 120, 1060]], 'rgba(255,180,120,.09)'); glow(c, 450, 700, 330, '#ffb84a', 0.35 + 0.35 * k(1, 0, 2)); });
-  const g = k(0, 0.4, 3);
-  const F = [['#ffb52e', 46], ['#e2283f', 50], ['#8fd44a', 44], ['#ff7a3c', 52], ['#a84ac0', 40]];
-  for (let r = 5; r >= 0; r--) for (let i = 0; i <= 5 - Math.floor(r * 0.8); i++) { const n = 6 - Math.floor(r * 0.8); const x = 450 + (i - (n - 1) / 2) * 74; const y = 880 - r * 58; const e = E.back(clamp(g * 3 - r * 0.32 - i * 0.05)); if (e <= 0) continue; const [col, R] = F[(i * 2 + r * 3) % 5]; disc(c, x, y, R * e, col); disc(c, x + R * 0.2, y + R * 0.2, R * 0.72 * e, dk(col, 0.1)); disc(c, x - R * 0.1, y - R * 0.1, R * 0.7 * e, col); disc(c, x - R * 0.34, y - R * 0.36, R * 0.2 * e, '#ffffff'); if ((i + r) % 2) leafShape(c, x, y - R * 0.9, 46 * e, 14 * e, -0.6, '#4fb05a'); }
-  shapeOf(c, (q) => { q.moveTo(210, 880); q.lineTo(690, 880); q.bezierCurveTo(660, 1040, 560, 1050, 450, 1050); q.bezierCurveTo(340, 1050, 240, 1040, 210, 880); q.closePath(); }, '#ffffff');
-  for (let i = 0; i < 9; i++) poly(c, [[250 + i * 50, 940], [270 + i * 50, 912], [290 + i * 50, 940], [270 + i * 50, 968]], '#1f5fb8');
-  rr(c, 196, 864, 508, 32, 14, '#dfe8f6');
+  inside(c, pArch(450, 1060, 490, 850), () => { for (let i = 0; i < 9; i++) poly(c, [[450, 210], [450 + (i - 4.5) * 120, 1060], [450 + (i - 4) * 120, 1060]], 'rgba(255,180,120,.09)'); });
+  // provision, under a cloth: what it was is not told
+  const g = 0.45 + 0.55 * k(0, 0.4, 2.4, E.back);
+  const T = (q) => { const h = 330 * g; const b = Math.sin(t * 0.8) * 4; q.moveTo(222, 1040); q.bezierCurveTo(240, 1040 - h * 0.7, 300, 1040 - h * 0.86, 372, 1040 - h * 0.92 + b); q.bezierCurveTo(430, 1040 - h * 1.12 + b, 500, 1040 - h * 1.1 + b, 548, 1040 - h * 0.9 + b); q.bezierCurveTo(620, 1040 - h * 0.84, 664, 1040 - h * 0.6, 678, 1040); for (let i = 0; i < 8; i++) q.quadraticCurveTo(678 - i * 57 - 28, 1074, 678 - (i + 1) * 57, 1040); q.closePath(); };
+  shapeOf(c, T, '#ffb52e');
+  inside(c, T, () => { for (let j = 0; j < 7; j++) line(c, curve([[200, 1010 - j * 62], [330, 974 - j * 62], [450, 1000 - j * 62], [570, 974 - j * 62], [700, 1010 - j * 62]], 8), 20, j % 2 ? '#e2474c' : '#fff0c8'); for (const x of [312, 408, 520, 604]) line(c, curve([[450 + (x - 450) * 0.4, 700], [x, 860], [x + (x - 450) * 0.16, 1070]], 8), 9, 'rgba(120,40,20,.28)'); });
+  const d = k(1, 0, 2);
+  if (d > 0) for (let i = 0; i < 9; i++) sparkle(c, 250 + rnd(i * 3) * 400, 380 + rnd(i * 7) * 270, (16 + 16 * rnd(i)) * d, '#ffd98a', 0.5 + 0.5 * Math.sin(t * 2 + i), 0);
   rr(c, 150, 1050, 600, 60, 8, '#fff6e2'); band(c, 1110, V.bot + 20, '#0b6a78');
 }
 // The whole city asleep in the dark, and one window that is not.
 function nightprayer(c, { t, k }) {
+  // by daylight: a pale wall with leaf shade moving on it, a shutter closed, and a word too quiet to be heard outside
   const g = k(1, 0, 3);
-  fill(c, '#0c0716');
-  for (let j = 0; j < 9; j++) { const y = 90 + j * 128; for (let i = -9; i < 20; i++) { const w = 104; const x = i * w + (j % 2) * 52 - 20; if (x < V.l - w || x > V.r + w) continue; const h = 100 + 130 * rnd(i * 3 + j * 11); rr(c, x, y - h + 130, w + 2, h + 40, 3, cmix('#241742', '#0c0716', j / 9 + 0.12 * rnd(i + j))); if (rnd(i * 5 + j) > 0.45) rr(c, x + 36, y - h + 168, 26, 38, 12, '#0c0716'); } }
-  band(c, 1100, V.bot + 20, '#0c0716');
-  const [x, y] = [500, 640];
-  for (const [r, a] of [[300, 0.07], [190, 0.1], [100, 0.16]]) disc(c, x, y, r * (0.6 + 0.4 * g), rgba('#ffb84a', a * (0.4 + 0.6 * g)));
-  shapeOf(c, pDome(x, y + 62, 84, 134), '#ffcf5a'); shapeOf(c, pDome(x, y + 62, 60, 114), '#fff2b8'); line(c, [[x, y - 60], [x, y + 62]], 6, '#c97f2a'); line(c, [[x - 40, y + 4], [x + 40, y + 4]], 6, '#c97f2a');
-  if (g > 0) for (let i = 0; i < 9; i++) { const q = (t * 0.09 + i / 9) % 1; disc(c, x + Math.sin(q * 9 + i) * 26, y - 80 - q * 560, 6 * (1 - q) + 2, rgba('#ffe9a8', g * (1 - q))); }
+  fill(c, ['#f4ead8', '#ead9c4']);
+  for (let i = 0; i < 90; i++) { const x = V.l - 40 + rnd(i) * (V.r - V.l + 80); const y = V.top + rnd(i * 3) * 1500; const a = 0.6 + rnd(i * 5) * 1.1; if (Math.abs(x - 450) < 250 && y > 330 && y < 860 && i % 3) continue; leafShape(c, x + Math.sin(t * 0.7 + i) * 9, y, 100 + 90 * rnd(i * 7), 20 + 16 * rnd(i * 9), a, i % 3 ? 'rgba(120,140,110,.26)' : 'rgba(120,140,110,.16)'); }
+  for (const [a, b] of [[[V.l - 20, -60], [380, 210]], [[V.r + 20, 120], [560, 250]], [[V.l - 20, 940], [200, 1010]]]) line(c, curve([a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 40], b], 10), 16, 'rgba(120,140,110,.24)');
+  rr(c, 282 + 16, 380 + 22, 336, 420, 14, 'rgba(90,70,50,.22)');
+  rr(c, 282, 380, 336, 420, 14, '#ffffff');
+  for (const d of [0, 1]) { const x = 306 + d * 146; rr(c, x, 404, 142, 372, 6, '#3f7f7a'); for (let j = 0; j < 10; j++) { rr(c, x + 16, 424 + j * 34, 110, 24, 4, '#2c625f'); rr(c, x + 16, 424 + j * 34, 110, 9, 4, '#69aaa2'); } }
+  rr(c, 442, 566, 16, 60, 6, '#ffd257');
+  rr(c, 262, 796, 376, 34, 8, '#d8c4a8');
+  if (g > 0) for (let j = 0; j < 3; j++) { const y = 470 + j * 102; const P = Array.from({ length: 22 }, (_, i) => [600 + i * 9 * g, y - i * 5 + Math.sin(i * 0.7 - t * 2 + j) * (3 + i * 0.5)]); line(c, P, 9, '#c9654a', g * (0.9 - j * 0.2)); disc(c, ...P[21], 9 * g, '#c9654a'); }
+  band(c, 1090, V.bot + 20, '#c9a27c'); band(c, 1090, 1110, '#b48a64');
 }
 // Three nights without a word: three moons, and nothing else moves.
 function tidings(c, { t, k }) {

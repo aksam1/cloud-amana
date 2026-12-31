@@ -12,18 +12,14 @@ describe('the map of time', () => {
     expect(parseDate('Times uncertain')).toBeNull();
   });
 
-  it('fills the undated nodes between the dated ones', () => {
+  it('gives no year on the map, and fills an undated node between dated ones', () => {
     const bp = fillDates(timeline.nodes);
     expect(bp.every((v) => Number.isFinite(v))).toBe(true);
-    // the jinn sit between the Earth and Adam
-    const byId = Object.fromEntries(timeline.nodes.map((n, i) => [n.id, bp[i]]));
-    expect(byId.jinn).toBeGreaterThan(byId.adam);
-    expect(byId.jinn).toBeLessThan(byId.earth);
-    // humanity comes after the descent, so it is nearer in time than Adam;
-    // Idris is nearer still, and Nuh nearer than Idris
-    expect(byId.humanity).toBeLessThan(byId.adam);
-    expect(byId.idris).toBeLessThan(byId.humanity);
-    expect(byId.nuh).toBeLessThan(byId.idris);
+    // no node carries a year: neither the Quran nor a sahih hadith gives one
+    expect(timeline.nodes.every((n) => parseDate(n.date) == null)).toBe(true);
+    const some = fillDates([{ id: 'a', date: '≈ 3000 BCE' }, { id: 'b' }, { id: 'c', date: '570 CE' }]);
+    expect(some[1]).toBeLessThan(some[0]);
+    expect(some[1]).toBeGreaterThan(some[2]);
   });
 
   it('keeps the order of the timeline', () => {

@@ -1,8 +1,8 @@
 // Chapter 5: Thamud and Salih. Red rock, a sign, and three days.
-import { band, clamp, clouds, cmix, disc, dk, dune, dust, E, glow, group, LEAF, lg, line, lt, mesa, mix, oval, peak, poly, rgba, rnd, rr, sky, stars, TAU, tiles, tree, V, vg } from '../kit.js';
-import { archPath, colonnade, facade, house, K, lantern, MAT, P, rock, shade, steps, sunDisc } from '../things.js';
+import { band, clamp, clouds, cmix, disc, dk, dune, dust, E, glow, group, LEAF, lg, line, lt, mesa, mix, oval, peak, poly, rgba, rnd, rr, sky, sparkle, stars, TAU, tiles, tree, V, vg } from '../kit.js';
+import { archPath, colonnade, facade, house, K, lantern, MAT, P, shade, steps, sunDisc } from '../things.js';
 import { curve, tuft } from '../lands.js';
-import { above, bars, fill, frame, inside, mount, panels, pattern, pDisc, pRough, ripples, shapeOf, strata } from '../views.js';
+import { above, bars, fill, frame, inside, mount, panels, pArch, pattern, pDisc, pRough, ripples, shapeOf, strata } from '../views.js';
 
 const RED = MAT.red;
 // Brought out of the earth and settled in it: a cut through the ground
@@ -56,8 +56,9 @@ function doubt(c, { t, k }) {
     peak(g, 330, 850, 200, 130, K(p));
     peak(g, 590, 850, 200, 100, K(p));
     band(g, 840, 900, vg(g, 840, 900, p.mid));
-    rock(g, 450, 866, 170, 170, shade(RED, p, 0.15), 6);
-    glow(g, 450, 790, 170, '#ff9a72', 0.3 + 0.3 * look);
+    // nothing out there yet: only the way, and a star
+    poly(g, [[436, 842], [464, 842], [560, 900], [340, 900]], rgba('#ffb08a', 0.35));
+    sparkle(g, 450, 560, 30, '#fff0c0', 0.5 + 0.5 * look, t * 0.1);
     g.restore();
     const M = shade(RED, p, 0.3);
     g.save();
@@ -202,7 +203,9 @@ function three(c, { t, k }) {
     fill(c, cmix('#241140', C[i][0], on));
     const y = Math.min(b, a < 0 ? 330 : i === 2 ? 1060 : b);
     disc(c, 200 + i * 230, y - 150 + i * 30, 86, cmix('#241140', ['#fff3c0', '#ffc07a', '#8a6ab8'][i], on));
-    mount(c, 700 - i * 220, y + 6, 420, 170, 'steps', [cmix('#241140', C[i][1], on), '#1a0c30', cmix('#241140', C[i][2], on)]);
+    // homes cut into a rock
+    const X = 690 - i * 220; mount(c, X, y + 6, 440, 210, 'loaf', [cmix('#241140', C[i][1], on), '#1a0c30', cmix('#241140', C[i][2], on)]);
+    for (const [dx, h] of [[-90, 66], [0, 96], [92, 60]]) { shapeOf(c, pArch(X + dx, y - 24, 50, h), '#1a0c30'); if (i < 2 && dx) shapeOf(c, pArch(X + dx, y - 24, 30, h - 18), cmix('#1a0c30', '#ffd873', on * (1 - i * 0.5))); }
     band(c, y - 26, b + 10, cmix('#241140', C[i][2], on));
     house(c, 180 + i * 60, y - 20, 130, 110, [MAT.red, MAT.red, MAT.dark][i], { roof: 'step', lit: i === 2 ? 0 : 1 - i * 0.5, seed: i });
     if (i === 2) { const s = k(2, 0, 3); steps(c, [[520, 1030], [650, 1000], [790, 940], [V.r + 40, 880]], s, { n: 20, s0: 1.4, s1: 0.8, col: '#ffe9b0', a: 0.95 }); }

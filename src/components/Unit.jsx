@@ -26,7 +26,7 @@ import { ResumeGuide } from './GuideBar.jsx';
  * One unit of the pyramid, in five steps, one per screen:
  *   1 Story      a scene from the chronicle (played with ?back= so it returns here)
  *   2 Choice     a real-life situation: what would you do?
- *   3 Teaching   the Quran, a hadith, and scholars' insight, each referenced (three short pages)
+ *   3 Teaching   the Quran, a hadith, and a closer look at them, each referenced (three short pages)
  *   4 Check      3–5 questions on what was just taught (first answers count; never called a test)
  *   5 Reflection one private prompt and an optional note
  * then the stone's meter. #/unit/<id>?step=<name> opens at a step (the story returns to "choice").
@@ -272,7 +272,7 @@ function Teaching({ data, v, say, onNext }) {
   const pages = [
     t.quran?.length && { key: 'quran', title: 'The Quran' },
     t.hadith?.length && { key: 'hadith', title: 'The Sunnah' },
-    t.insights?.length && { key: 'insights', title: 'Insight from the scholars' },
+    t.insights?.length && { key: 'insights', title: 'A closer look' },
   ].filter(Boolean);
   const [p, setP] = useState(0);
   const [all, setAll] = useState(false); // a page opens with two cards; the rest come when asked for

@@ -1,6 +1,6 @@
 // Chapter 1: the beginning. No one is pictured: a story is told by its light, its land and its things.
 // the first ten were drawn in moments of their own: this lines those up with the scene's moments
-import { band, clamp, cloud, cmix, disc, dk, E, FIRE, flame, flower, glow, group, hill, LEAF, lg, line, mix, motes, oval, peak, poly, rgba, ridgeY, ring, rnd, rr, sky, sparkle, stars, TAU, tree, V, vg } from '../kit.js';
+import { band, clamp, cloud, cmix, disc, dk, E, FIRE, flame, flower, glow, group, hill, LEAF, leaf, lg, line, mix, motes, oval, peak, poly, rgba, ridgeY, ring, rnd, rr, sky, sparkle, stars, TAU, tree, V, vg } from '../kit.js';
 import { altar, house, jar, MAT, mound, P, pmix } from '../things.js';
 import { back, curve, front, globe, trail } from '../lands.js';
 import { domes, eden, HEAVENS, planet, smoke } from '../worlds.js';
@@ -314,12 +314,11 @@ function firstHome(c, { t, k }) {
   disc(c, 450 - Math.cos(q - 1) * 430, 560 - Math.sin(q - 1) * 430, 40, '#5a6bd8');
   const P = iso(450, 380 + Math.sin(t * 0.8) * 8, 104);
   isoLand(c, P, 4.4, ['#7fd86a', '#d98a5a', '#a85a52', '#6e3a4c'], { seed: 3 });
-  const s = k(0, 0, 2);
   isoFace(c, P, [[1.7, 0], [2.3, 0], [2.6, 1.5], [2.1, 2.6], [2.8, 4.4], [2.1, 4.4], [1.5, 2.7], [2, 1.5]], '#3fc0e8');
   poly(c, [P(2.8, 4.4), P(2.1, 4.4), P(2.1, 4.4, -0.5), P(2.8, 4.4, -0.5)], '#6fd8f4');
-  isoFace(c, P, [[2.9, 2.6], [4.2, 2.6], [4.2, 4.1], [2.9, 4.1]], '#c98a52');
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const [x, y] = P(3.05 + i * 0.32, 2.8 + j * 0.34); const e = k(4, 0.2 + (i + j) * 0.12, 0.8, E.back) * 0.9 + 0.1; line(c, [[x, y], [x, y - 34 * e]], 7, '#3a9a4a'); disc(c, x, y - 36 * e, 9 * e, '#ffd24a'); }
-  [[0.4, 0.4, 1.5, 'cone'], [1.1, 0.5, 1.2, 'cone'], [3.4, 0.5, 1.5, 'round'], [4, 1.2, 1.2, 'round'], [0.5, 1.6, 1.3, 'round'], [3.1, 1.6, 1, 'round'], [0.6, 3, 1.5, 'palm'], [1.2, 3.8, 1.2, 'palm']].forEach(([x, y, z, m], i) => isoTree(c, P, x, y, z * k(0, 0.2 + i * 0.15, 0.9, E.back), ['#4cbf6a', '#1f8a66', '#8a4a3e'], m, t));
+  isoFace(c, P, [[2.95, 2.5], [4.25, 2.6], [4.2, 4.15], [3.05, 4.05]], '#93e47c');
+  for (let i = 0; i < 16; i++) { const [x, y] = P(3.05 + rnd(i) * 1.05, 2.65 + rnd(i * 3) * 1.3); leaf(c, x, y, 0.4 + 0.2 * rnd(i * 7), '#4fb565', -1.57); }
+  [[0.4, 0.4, 1.5, 'cone'], [1.1, 0.5, 1.2, 'cone'], [3.4, 0.5, 1.5, 'round'], [4, 1.2, 1.2, 'round'], [0.5, 1.6, 1.3, 'round'], [3.1, 1.6, 1, 'round'], [0.6, 3, 1.5, 'palm'], [1.2, 3.8, 1.2, 'palm'], [3.7, 3.4, 1.3, 'round']].forEach(([x, y, z, m], i) => isoTree(c, P, x, y, z * (i === 8 ? 0.2 + 0.8 * k(4, 0.2, 1.4, E.back) : k(0, 0.2 + i * 0.15, 0.9, E.back)), ['#4cbf6a', '#1f8a66', '#8a4a3e'], m, t));
 }
 // The valley as a bird would have it: one river, and paths that keep on branching from it.
 function children(c, { t, k }) {

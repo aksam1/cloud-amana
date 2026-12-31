@@ -7,7 +7,7 @@
   "arabic": "نزول عيسى",
   "source": "hadith",
   "ayahs": [],
-  "art": ["The Quran calls Isa, known as Jesus, a sign of the Hour (43:61); that verse is the one shown here.", "That Isa will come down at dawn at a white minaret to the east of Damascus, his hands on the wings of two angels, and that drops fall like pearls when he lowers his head, is from the hadith of Sahih Muslim 2937.", "It is a sahih hadith, not Quran, and it is named as such here.", "Nothing else the hadith describes is shown and nothing is said about it.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
+  "art": ["The Quran calls Isa, known as Jesus, a sign of the Hour (43:61); that verse is the one shown here.", "That Isa will come down at a white minaret to the east of Damascus, his hands on the wings of two angels, and that drops like pearls scatter when he raises his head, is from the hadith of Sahih Muslim 2937.", "It is a sahih hadith, not Quran, and it is named as such here.", "Nothing else the hadith describes is shown and nothing is said about it.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "air"],
   "base": "#161a24",
   "captions": "parchment",
@@ -36,7 +36,7 @@
   ],
   "beats": [
     {"dur": 12000, "ambient": ["wind", "air"], "cam": {"pos": [800, 500, 1150], "look": [800, 560, -3000]}, "say": "The Quran calls Isa, known as Jesus, a sign of the Hour."},
-    {"dur": 12000, "ambient": ["wind", "air"], "cam": {"pos": [860, 470, 1000], "look": [880, 470, -3000]}, "say": "The Prophet Muhammad ﷺ said that he will come down at dawn by a white minaret east of Damascus, his hands on the wings of two angels, and that when he lowers his head, drops fall like pearls."},
+    {"dur": 12000, "ambient": ["wind", "air"], "cam": {"pos": [860, 470, 1000], "look": [880, 470, -3000]}, "say": "The Prophet Muhammad ﷺ said that he will come down by a white minaret east of Damascus, his hands on the wings of two angels. When he lowers his head, drops fall from it, and when he raises it, drops like pearls scatter."},
     {"dur": 12000, "ambient": ["wind", "air"], "cam": {"pos": [800, 520, 1100], "look": [800, 600, -3000]}, "verse": {"ref": "43:61", "ar": [0, 10], "place": "sky", "en": "And indeed, Jesus will be [a sign for] knowledge of the Hour, so be not in doubt of it, and follow Me. This is a straight path."}}
   ]
 }

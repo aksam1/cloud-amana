@@ -131,7 +131,7 @@ export default function Timeline() {
           </div>
           <h1>The story of time</h1>
           <p>From the first light to the Last Day. Scroll, and the ages pass.</p>
-          <p className="tl-note">The stories are shown in order, most without a date, because their times are not known for sure. The few dates shown are estimates.</p>
+          <p className="tl-note">No dates are shown, because neither the Quran nor a sahih hadith gives them.</p>
           <nav aria-label="The five ages">
             <ol className="tl-ages">
               {counts.map(([k, n]) => (

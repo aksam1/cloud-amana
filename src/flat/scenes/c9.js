@@ -3,7 +3,7 @@
 import { band, clamp, cmix, disc, E, FIRE, flame, glow, group, line, mix, oval, poly, rgba, ring, rnd, rr, sparkle, TAU, V } from '../kit.js';
 import { P, shirt } from '../things.js';
 import { curve } from '../lands.js';
-import { bars, drop, fill, inside, iso, isoFace, leafShape, onRim, paper, pattern, pDisc, pDome, pRough, rays, shapeOf } from '../views.js';
+import { bars, contours, drop, fill, inside, iso, isoFace, leafShape, onRim, paper, pattern, pDisc, pDome, pRough, rays, shapeOf } from '../views.js';
 
 function household(c, { t, k }) {
   fill(c, '#a8d85a');
@@ -124,20 +124,16 @@ function banquet(c, { t, k }) {
   pattern.checks(c, '#7ad8c8', '#8ce2d4', 90);
   disc(c, 466, 566, 400, 'rgba(10,90,100,.25)');
   disc(c, 450, 540, 400, '#fff4e4');
-  ring(c, 450, 540, 372, 7, '#ff8f7a');
-  disc(c, 450, 540, 120, '#ff8f7a');
-  for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; disc(c, 450 + Math.cos(a) * 70, 540 + Math.sin(a) * 70, 24, i % 2 ? '#8f3fa8' : '#a85ac4'); disc(c, 450 + Math.cos(a) * 34, 540 + Math.sin(a) * 34, 24, i % 2 ? '#a85ac4' : '#8f3fa8'); }
-  const n = 7;
+  ring(c, 450, 540, 378, 7, '#ff8f7a');
+  // knives, one at every place all round the cloth
+  contours(c, 450, 540, 150, 150, ['#ff8f7a', '#fff4e4', '#c94f7a', '#ffd257'], 3, 0.01);
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU + t * 0.02; leafShape(c, 450 + Math.cos(a) * 52, 540 + Math.sin(a) * 52, 92, 20, a, i % 2 ? '#2456a8' : '#1f8f8a'); }
+  const n = 19;
   const s = k(1, 0.6, 1);
   for (let i = 0; i < n; i++) {
     const a = (i / n) * TAU + 0.2;
-    const e = k(0, 0.2 + i * 0.16, 0.8, E.back);
-    group(c, { x: 450 + Math.cos(a) * 262, y: 540 + Math.sin(a) * 262, r: a + Math.PI / 2, s: e }, () => {
-      disc(c, 0, 0, 82, '#2456a8'); disc(c, 0, 0, 70, '#ffffff'); disc(c, 0, 0, 52, '#e6edf8');
-      disc(c, -6, 4, 38, '#ff9a2e'); disc(c, -14, -6, 14, '#ffc46a');
-      if (i % 2) { disc(c, -6, 4, 32, '#ffd88a'); for (let j = 0; j < 8; j++) line(c, [[-6, 4], [-6 + Math.cos(j * 0.785) * 30, 4 + Math.sin(j * 0.785) * 30]], 4, '#ff9a2e'); }
-      group(c, { x: 70 + s * (20 + rnd(i) * 40), y: 10 + s * rnd(i + 5) * 50, r: s * (rnd(i + 2) - 0.5) * 3 }, () => { rr(c, -9, 6, 18, 60, 8, '#7a3a44'); poly(c, [[-9, 6], [9, 6], [9, -66], [-2, -80], [-9, -60]], '#9fb0cc'); poly(c, [[2, 6], [9, 6], [9, -66], [2, -74]], '#dfe8f6'); });
-    });
+    const e = k(0, 0.2 + i * 0.09, 0.8, E.back);
+    group(c, { x: 450 + Math.cos(a) * (270 + s * (rnd(i) - 0.5) * 70), y: 540 + Math.sin(a) * (270 + s * (rnd(i) - 0.5) * 70), r: a + Math.PI / 2 + s * (rnd(i + 2) - 0.5) * 2.6, s: e * 1.12 }, () => { rr(c, -11 + 6, 10, 24, 74, 10, 'rgba(120,70,40,.22)'); rr(c, -12, 4, 24, 74, 11, i % 2 ? '#7a3a44' : '#2456a8'); disc(c, 0, 58, 5, '#ffd257'); poly(c, [[-12, 6], [12, 6], [12, -74], [-2, -92], [-12, -66]], '#8fa2c4'); poly(c, [[3, 6], [12, 6], [12, -74], [3, -86]], '#dfe8f6'); });
   }
   if (h > 0) for (let i = 0; i < (V.r - V.l) / 170 + 2; i++) poly(c, [[V.l + i * 170 - 60, V.top - 20], [V.l + i * 170 + 10, V.top - 20], [V.l + i * 170 + 210, V.bot + 20], [V.l + i * 170 + 140, V.bot + 20]], rgba('#0f2a4a', 0.5 * h));
 }
@@ -207,28 +203,22 @@ function innocence(c, { t, k }) {
 }
 // Four granaries cut open from top to bottom, and the grain rising in them; then going down.
 function storehouses(c, { t, k }) {
-  const up = k(1, 0, 4, E.lin);
-  const dn = k(2, 0, 4, E.lin);
+  const f = clamp(k(1, 0, 4, E.lin)) * (1 - 0.8 * k(2, 0, 4, E.lin));
   fill(c, '#2f9fe8');
-  bars(c, 160, 90, 0.8, '#7fcaf5'); bars(c, 700, 150, 0.9, '#7fcaf5');
-  const W = 232;
-  for (let i = -5; i < 9; i++) {
-    const x = 105 + i * W;
-    if (x < V.l - W || x > V.r + W) continue;
-    shapeOf(c, (g) => { g.moveTo(x - 112, V.bot + 20); g.lineTo(x - 112, 430); g.bezierCurveTo(x - 108, 260, x - 40, 200, x, 200); g.bezierCurveTo(x + 40, 200, x + 108, 260, x + 112, 430); g.lineTo(x + 112, V.bot + 20); g.closePath(); }, '#fff0d4');
-    const I = (g) => { g.moveTo(x - 88, 1030); g.lineTo(x - 88, 440); g.bezierCurveTo(x - 84, 290, x - 30, 236, x, 236); g.bezierCurveTo(x + 30, 236, x + 84, 290, x + 88, 440); g.lineTo(x + 88, 1030); g.closePath(); };
-    shapeOf(c, I, '#8a3f34');
-    inside(c, I, () => {
-      const f = clamp(up * 1.5 - ((i + 5) % 4) * 0.14) * (1 - 0.82 * clamp(dn * 1.4 - ((i + 5) % 4) * 0.12));
-      const y = mix(1030, 330, f);
-      rr(c, x - 90, y, 180, 1100, 0, '#ffb82e');
-      for (let j = 0; j < 60; j++) { const yy = y + 14 + Math.floor(j / 5) * 58 + (j % 2) * 16; if (yy < 1030) leafShape(c, x - 84 + (j % 5) * 38, yy, 48, 12, -0.9 + rnd(j) * 0.7, j % 3 ? '#ffd86a' : '#e0902a'); }
-      if (up > 0.02 && up < 0.98) for (let j = 0; j < 7; j++) { const q = (t * 1.4 + j / 7) % 1; oval(c, x - 14 + rnd(j) * 28, mix(230, y, q), 6, 11, '#ffd86a'); }
-    });
-    rr(c, x - 26, 176, 52, 34, 10, '#c9583f');
-    rr(c, x - 116, 1030, 232, 26, 4, '#e8c99a');
-  }
-  band(c, 1080, V.bot + 20, '#e8a24a');
+  bars(c, 130, 30, 0.8, '#7fcaf5'); bars(c, 770, 90, 0.9, '#7fcaf5');
+  // one store cut open, the grain still in its ears
+  const O = (d, b) => (g) => { g.moveTo(450 - 380 + d, b); g.lineTo(450 - 380 + d, 520); g.bezierCurveTo(450 - 370 + d, 210 + d, 450 - 150, 90 + d, 450, 90 + d); g.bezierCurveTo(450 + 150, 90 + d, 450 + 370 - d, 210 + d, 450 + 380 - d, 520); g.lineTo(450 + 380 - d, b); g.closePath(); };
+  shapeOf(c, O(0, 1100), '#fff0d4');
+  shapeOf(c, O(44, 1040), '#8a3f34');
+  inside(c, O(44, 1040), () => {
+    for (let i = 0; i < 8; i++) rr(c, 60, 180 + i * 120, 800, 8, 0, 'rgba(60,16,24,.28)');
+    const y = mix(1000, 300, f);
+    rr(c, 60, y + 50, 800, 1100, 0, '#e09a2a');
+    for (let j = 0; j < 14; j++) for (let i = 0; i < 9; i++) { const yy = y + 20 + j * 74 + 20 * rnd(i * 3 + j * 7); if (yy > 1080) continue; const x = 96 + i * 92 + (j % 2) * 40; const a = -1.57 + (rnd(i * 5 + j) - 0.5) * 1.5; group(c, { x, y: yy, r: a + 1.57 }, () => { line(c, [[0, 60], [0, -20]], 5, '#c97f1f'); for (let q = 0; q < 4; q++) for (const d of [-1, 1]) leafShape(c, 0, -q * 17, 34, 9, -1.57 + d * 0.5, (i + j) % 3 ? '#ffd86a' : '#ffc23f'); leafShape(c, 0, -62, 34, 9, -1.57, '#ffe79a'); }); }
+  });
+  rr(c, 396, 40, 108, 62, 14, '#c9583f');
+  rr(c, 40, 1040, 820, 34, 6, '#e8c99a');
+  band(c, 1072, V.bot + 20, '#e8a24a');
 }
 // The mouth of a sack, pulled open; and in the grain, the king's cup.
 function cupScene(c, { t, k }) {
@@ -279,12 +269,16 @@ function reunion(c, { t, k }) {
     if (s > 0) sparkle(c, 450, y + 22, 40 * s, '#a8184f', 1, 0);
   }
   band(c, 470 + n * 56, V.bot + 20, '#6a0c36');
-  // two seats for his parents, and his own between them
-  for (const q of [-1, 1, 0]) { const x = 450 + q * 128; const C = q ? ['#ffe2a0', '#7a1a8a'] : ['#fff6dc', '#1f7f8f']; const h = q ? 170 : 200; rr(c, x - 56, 470 - h, 112, h, 6, C[0]); poly(c, [[x - 56, 470 - h], [x, 420 - h], [x + 56, 470 - h]], C[0]); rr(c, x - 38, 488 - h, 76, h - 62, 4, C[1]); rr(c, x - 62, 412, 124, 26, 4, C[1]); rr(c, x - 66, 380, 18, 92, 4, '#e8b060'); rr(c, x + 48, 380, 18, 92, 4, '#e8b060'); }
+  // one throne, wide enough for his parents beside him
+  shapeOf(c, (q) => { q.moveTo(270, 470); q.lineTo(270, 330); q.bezierCurveTo(300, 250, 380, 270, 450, 210); q.bezierCurveTo(520, 270, 600, 250, 630, 330); q.lineTo(630, 470); q.closePath(); }, '#ffe2a0');
+  shapeOf(c, (q) => { q.moveTo(300, 430); q.lineTo(300, 346); q.bezierCurveTo(330, 284, 390, 300, 450, 252); q.bezierCurveTo(510, 300, 570, 284, 600, 346); q.lineTo(600, 430); q.closePath(); }, '#1f7f8f');
+  for (let i = 0; i < 7; i++) disc(c, 330 + i * 40, 372 - 18 * Math.cos((i - 3) * 0.6), 7, '#7fd8d0');
+  rr(c, 276, 412, 348, 34, 12, '#7a1a8a'); rr(c, 276, 412, 348, 13, 6, '#a83ab4');
+  for (const x of [246, 624]) { rr(c, x, 350, 32, 122, 8, '#e8b060'); disc(c, x + 16, 348, 22, '#ffd257'); }
   const m = k(2, 1, 1.6, E.back);
-  if (m > 0) { group(c, { x: 170, y: 300, s: m, r: t * 0.1 }, () => { for (let i = 0; i < 12; i++) onRim(c, 0, 0, 74, (i / 12) * TAU, () => poly(c, [[-14, 0], [0, -36], [14, 0]], '#ffc23f')); disc(c, 0, 0, 74, '#ffc23f'); disc(c, 0, 0, 56, '#ffe27a'); }); group(c, { x: 730, y: 300, s: m }, () => { disc(c, 0, 0, 82, '#f4ecff'); disc(c, 32, -14, 66, '#a8184f'); }); }
+  if (m > 0) { group(c, { x: 130, y: 210, s: m, r: t * 0.1 }, () => { for (let i = 0; i < 12; i++) onRim(c, 0, 0, 74, (i / 12) * TAU, () => poly(c, [[-14, 0], [0, -36], [14, 0]], '#ffc23f')); disc(c, 0, 0, 74, '#ffc23f'); disc(c, 0, 0, 56, '#ffe27a'); }); group(c, { x: 770, y: 210, s: m }, () => { disc(c, 0, 0, 82, '#f4ecff'); disc(c, 32, -14, 66, '#a8184f'); }); }
   const w = k(1, 0, 1.6, E.back) * (1 - k(2, 0, 1));
-  if (w > 0) shirt(c, 450, 250, 0.9 * w, { sway: Math.sin(t) });
+  if (w > 0) shirt(c, 450, 130, 0.9 * w, { sway: Math.sin(t) });
 }
 // Twelve doors on the water, and the same twelve again underneath; then a shadow falls over both.
 function lastwords(c, { t, k }) {

@@ -1,5 +1,5 @@
 // Chapter 14: Dhul-Kifl, Talut, Dawud and Sulayman.
-import { band, clamp, clouds, cmix, disc, E, FIRE, flame, glow, group, hill, lg, line, mix, motes, oval, rgba, ring, rnd, rr, sky, sparkle, TAU, tiles, V, vg, water, wind } from '../kit.js';
+import { band, clamp, clouds, cmix, disc, E, FIRE, flame, glow, group, hill, lg, line, mix, motes, oval, poly, rgba, ring, rnd, rr, sky, sparkle, TAU, tiles, V, vg, water, wind } from '../kit.js';
 import { coins, colonnade, house, MAT, moon, P, pmix, sack, scroll, shade, steps } from '../things.js';
 import { curve } from '../lands.js';
 import { drop, fill, hourglass, inside, leafShape, mount, pattern, pRough, rays, ripples, shapeOf, specks, strata } from '../views.js';
@@ -35,12 +35,15 @@ function kifl(c, { t, k }) {
 function tabut(c, { t, k }) {
   const d = k(1, 0, 3.4);
   fill(c, ['#b8a4ff', '#dccfff', '#fff0f4']);
-  for (let i = 0; i < 7; i++) for (const s of [-1, 1]) disc(c, 450 + s * (250 + i * 62) + Math.sin(t * 0.3 + i) * 8, 1080 - i * 128, 130 + i * 12, i % 2 ? '#ffffff' : '#f0e8ff');
-  const y = mix(-120, 640, d) + Math.sin(t * 0.8) * 10;
+  // it comes to them along a road, larger and larger; how it was carried is told, not shown
+  band(c, 560, V.bot + 20, '#a98af0'); strata(c, [[700, '#8f6fe0', 16, 3], [900, '#7355c8', 18, 5]]);
+  poly(c, [[430, 562], [470, 562], [930, V.bot], [-30, V.bot]], '#f4e8ff'); for (let i = 0; i < 6; i++) { const q = (i + 0.5) / 6; const yy = 562 + (q ** 2) * 900; rr(c, 450 - 6 - q * 12, yy, 12 + q * 24, 20 + q * 60, 6, '#c8b0f8'); }
+  const y = mix(556, 640, d); const z = mix(0.08, 1, d);
   // what they asked about instead: wealth
   const w = 1 - k(1, 0, 1);
   if (w > 0) group(c, { x: 450, y: 600, a: w }, () => { sack(c, 0, 90, 2.1, { open: 0 }); coins(c, 190, 96, 1.3, 7); coins(c, -190, 96, 1.3, 5); });
-  if (d > 0) group(c, { x: 450, y }, () => {
+  if (d > 0) group(c, { x: 450, y: y + 200 * z, s: z }, () => {
+    c.translate(0, -200);
     oval(c, 0, 220, 300, 30, 'rgba(90,60,160,.2)');
     rr(c, -270, -60, 540, 260, 14, '#c9783a'); rr(c, 90, -60, 180, 260, 14, '#a85c30');
     shapeOf(c, (g) => { g.moveTo(-284, -60); g.bezierCurveTo(-280, -210, -180, -230, 0, -230); g.bezierCurveTo(180, -230, 280, -210, 284, -60); g.closePath(); }, '#e0934a');

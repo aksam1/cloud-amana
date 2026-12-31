@@ -3,7 +3,7 @@ import { useReducedMotion } from 'motion/react';
 import { inMode, useMode } from '../lib/words.js';
 import { go } from '../lib/router.js';
 import { quranLink } from '../lib/site.js';
-import { ABODES, ayat, expandRef, FIRE, hadithById, PARADISE, stopById, stopName, wayBackOf } from '../lib/abodes.js';
+import { ABODES, ayat, DEPTHS, expandRef, FIRE, GATES, hadithById, PARADISE, stopById, stopName, wayBackOf } from '../lib/abodes.js';
 import { ArtCard } from '../flat/Scenery.jsx';
 import { Shell } from './Pyramid.jsx';
 import GuideBar from './GuideBar.jsx';
@@ -14,11 +14,12 @@ import './abodes.css';
 /*
  * The two abodes (#/abodes), in two screens (the owner's design, 30 Dec 2026).
  *
- * 1. The diagram: the Throne, the seven gardens, the ground between and the seven levels of the Fire, all on one
- *    screen. Each level is a button that takes the reader down to it.
- * 2. The descent: one scroll from the Throne down through the gardens, across what lies between, and down through
- *    the Fire, ending on the way back and on mercy. The sky's colour follows the reader, a gauge on the right shows
- *    where they are, and every level opens its verses (Arabic and English) on request.
+ * 1. The diagram: the Throne, al-Firdaus above the hundred levels, the ground between, the Fire's seven gates and its
+ *    lowest depths, and the names the Quran gives each side, in no order, all on one screen. Each is a button that
+ *    takes the reader down to it.
+ * 2. The descent: one scroll from the Throne down through the names of Paradise, across what lies between, and down
+ *    through the Fire, ending on the way back and on mercy. The sky's colour follows the reader, a gauge on the right
+ *    shows where they are, and every stop opens its sources (Arabic and English) on request.
  *
  * Plan and rules: docs/ABODES-BLUEPRINT.md. Every line is plain wording from abodes.json; every verse and saying comes
  * from ayahs.json / hadith.json by reference. Nobody is ever placed on a level, and no answer, score or progress of the
@@ -37,14 +38,16 @@ export function descent(mode) {
   const stops = [{ id: 'throne', kind: 'g', label: 'Above the gardens', top: '#3a2a9a', bottom: '#1f7a7a' }];
   stops.push({ id: 'gardens', kind: 'g', label: 'The gardens', top: '#23807a', bottom: '#17605f' });
   PARADISE.forEach((l, i) => {
-    stops.push({ id: l.id, kind: 'g', label: `${stopName(stopById[l.id], mode)}, garden ${i + 1} of 7`, top: mixAt('#2a8f78', '#1c5a86', i / 6), bottom: mixAt('#1c6f6a', '#1b3a78', i / 6) });
+    stops.push({ id: l.id, kind: 'g', label: stopName(stopById[l.id], mode), top: mixAt('#2a8f78', '#1c5a86', i / 6), bottom: mixAt('#1c6f6a', '#1b3a78', i / 6) });
   });
   stops.push({ id: 'between', kind: 'b', label: 'Between the two', top: '#33229a', bottom: '#241670' });
   ABODES.between.items.forEach((b) => stops.push({ id: b.id, kind: 'b', label: b.title, top: '#33229a', bottom: '#241670' }));
   stops.push({ id: 'fire', kind: 'f', label: 'The Fire', top: '#5a1758', bottom: '#4a1048' });
+  stops.push({ id: GATES.id, kind: 'f', label: GATES.title, top: '#6a1a55', bottom: '#8a2350' });
   FIRE.forEach((l, i) => {
-    stops.push({ id: l.id, kind: 'f', label: `${stopName(stopById[l.id], mode)}, level ${i + 1} of 7`, top: mixAt('#6a1a55', '#260a38', i / 6), bottom: mixAt('#8a2350', '#430f3c', i / 6) });
+    stops.push({ id: l.id, kind: 'f', label: stopName(stopById[l.id], mode), top: mixAt('#6a1a55', '#260a38', i / 6), bottom: mixAt('#8a2350', '#430f3c', i / 6) });
   });
+  stops.push({ id: DEPTHS.id, kind: 'f', label: DEPTHS.title, top: '#1d0730', bottom: '#360a32' });
   stops.push({ id: 'end', kind: 'g', label: 'The way back', top: '#2a1b80', bottom: '#4a2f9a' });
   return stops.map((s, n) => ({ ...s, n }));
 }
@@ -146,7 +149,7 @@ export default function Abodes({ at }) {
             Begin the descent
             <span aria-hidden="true" />
           </button>
-          <p className="ab-hint">or tap any level to go straight to it</p>
+          <p className="ab-hint">The names are in no order. Tap any of them to read about it.</p>
           {/* the guide's next step waits under the diagram, so the diagram is the first thing seen */}
           <GuideBar className="mt-8 w-full text-left" />
         </section>
@@ -163,7 +166,7 @@ export default function Abodes({ at }) {
             <Sources parts={[ABODES.throne, { refs: [ABODES.opening.ref] }]} />
           </section>
 
-          <Band id="gardens" n={nOf.gardens} title={ABODES.paradise.title} line="Seven names the Quran gives Paradise, from the highest down." />
+          <Band id="gardens" n={nOf.gardens} title={ABODES.paradise.title} line={say(ABODES.paradise.hundred.line)} sources={[ABODES.paradise.hundred]} />
           {PARADISE.map((l, i) => (
             <Level key={l.id} l={l} n={nOf[l.id]} i={i} side="paradise" mode={mode} say={say} />
           ))}
@@ -178,10 +181,13 @@ export default function Abodes({ at }) {
             </section>
           ))}
 
-          <Band id="fire" n={nOf.fire} title={ABODES.fire.title} line="Seven names the Quran gives it, down to the lowest depth." tone="f" />
+          <Band id="fire" n={nOf.fire} title={ABODES.fire.title} line="Its gates, the names the Quran gives it, in no order, and its lowest depths." tone="f" />
+          <Place entry={GATES} strip="fire-7" n={nOf.gates} say={say} />
           {FIRE.map((l, i) => (
             <Level key={l.id} l={l} n={nOf[l.id]} i={i} side="fire" mode={mode} say={say} />
           ))}
+
+          <Place entry={DEPTHS} strip="fire-8" n={nOf.depths} say={say} />
 
           <section className="ab-end" id="ab-end" data-stop={nOf.end}>
             <h2 tabIndex={-1}>{say(ABODES.fire.wayBack.line)}</h2>
@@ -210,11 +216,32 @@ export default function Abodes({ at }) {
   );
 }
 
-function Band({ id, n, title, line, tone = 'g' }) {
+function Band({ id, n, title, line, tone = 'g', sources }) {
   return (
     <section className={`ab-band ab-band-${tone}`} id={`ab-${id}`} data-stop={n}>
       <h2 tabIndex={-1}>{title}</h2>
       <p>{line}</p>
+      {sources && <Sources parts={sources} />}
+    </section>
+  );
+}
+
+/** A part of the Fire that the Quran places: its seven gates, its lowest depths. */
+function Place({ entry, strip, n, say }) {
+  return (
+    <section id={`ab-${entry.id}`} className="ab-lv" data-stop={n} style={{ '--accent': '#ffb08a' }}>
+      <ArtCard art={[strip, 0]} className="ab-strip" />
+      <h3 tabIndex={-1}>{entry.title}</h3>
+      <p className="ab-dd mt-3">{say(entry.line)}</p>
+      {entry.wayBack && (
+        <dl>
+          <div className="ab-way">
+            <dt>The way back</dt>
+            <dd className="ab-dd">{say(entry.wayBack.line)}</dd>
+          </div>
+        </dl>
+      )}
+      <Sources parts={[entry, entry.wayBack].filter(Boolean)} />
     </section>
   );
 }
@@ -228,9 +255,7 @@ function Level({ l, n, i, side, mode, say }) {
   return (
     <section id={`ab-${l.id}`} className="ab-lv" data-stop={n} style={{ '--accent': paradise ? '#c6f59a' : '#ffb08a' }}>
       <Strip kind={paradise ? 'g' : 'f'} i={i} />
-      <div className="ab-n">
-        {paradise ? 'Garden' : 'Level'} {i + 1} of 7
-      </div>
+      {l.id === 'firdaus' && <div className="ab-n">The highest</div>}
       {/* someone exploring reads the meaning first, with the Quran's name beneath it */}
       <h3 tabIndex={-1}>{title}</h3>
       {under !== title && <p className="ab-en">{under}</p>}

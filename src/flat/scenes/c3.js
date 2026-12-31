@@ -1,9 +1,9 @@
 // Chapter 3: Nuh. The call, the ship, the water and the washed earth.
 // Nine hundred and fifty years, told as the rings of one great tree
-import { band, clamp, clouds, disc, dk, E, FIRE, flame, glow, group, LEAF, leaf, line, lt, mix, motes, oval, peak, poly, rain, rgba, ring, rnd, rr, sky, stars, TAU, tree, V, vg, water } from '../kit.js';
+import { band, clamp, clouds, disc, dk, E, FIRE, flame, glow, group, LEAF, line, lt, mix, motes, oval, peak, poly, rain, rgba, ring, rnd, rr, sky, stars, TAU, tree, V, vg, water } from '../kit.js';
 import { ark, banner, house, MAT, moon, P, pmany, steps, sunDisc } from '../things.js';
 import { curve } from '../lands.js';
-import { above, bars, fill, frame, inside, mount, pattern, pDome, pRect, ripples, shapeOf, strata, swirl } from '../views.js';
+import { above, bars, fill, frame, inside, leafShape, mount, pattern, pDome, pRect, ripples, shapeOf, strata, swirl } from '../views.js';
 
 function centuries(c, { t, k }) {
   const grow = [0, 1, 2, 3, 4, 5].reduce((s, i) => s + k(i, 0, 3.6, E.lin), 0) / 6;
@@ -30,8 +30,9 @@ function centuries(c, { t, k }) {
     c.strokeStyle = 'rgba(138,64,88,.35)';
     c.stroke();
   }
-  // the few who believed: a small count of green shoots, hardly more after all the years
-  for (let i = 0; i < 7; i++) { const q = E.back(clamp(k(5, 0.2 + i * 0.25, 0.9))); const a = -Math.PI / 2 + (i - 3) * 0.26; if (q > 0) group(c, { x: cx + Math.cos(a) * (R + 20), y: cy + Math.sin(a) * (R + 20), r: a + Math.PI / 2 }, (g) => { leaf(g, -9, -18 * q, 0.7 * q, '#8fe07a', -0.5); leaf(g, 10, -22 * q, 0.8 * q, '#4fc07a', 0.5); }); }
+  // the few who believed: one tuft of green on the rim, hardly more after all the years
+  const few = E.back(clamp(k(5, 0.2, 2)));
+  if (few > 0) for (let i = 0; i < 26; i++) { const a = -Math.PI / 2 + (rnd(i) - 0.5) * 0.34; leafShape(c, cx + Math.cos(a) * (R + 6), cy + Math.sin(a) * (R + 6), (50 + 60 * rnd(i * 3)) * few, 13, a + (rnd(i * 5) - 0.5) * 1.5, i % 2 ? '#8fe07a' : '#4fc07a'); }
   const done = k(6, 0, 3, E.io);
   if (done > 0) for (let i = 0; i < 3; i++) ring(c, cx, cy, R + 40 + i * 34 + 8 * Math.sin(t + i), 4, '#ffe6a0', done * (0.6 - i * 0.18));
   motes(c, t, { n: 20, a: 0.6 });
@@ -132,16 +133,6 @@ function chiefs(c, { t, k }) {
     c.fillRect(x - 0, 120 + (st - 1 - i) * -0 + i * 150, V.r - x + 30, V.bot);
     c.fillStyle = 'rgba(255,240,200,.55)';
     c.fillRect(x, 120 + i * 150, V.r - x + 30, 12);
-  }
-  // cushions and cups along the heights
-  for (let i = 0; i < 3; i++) {
-    const x = 812 - i * 92 + 10;
-    const y = 120 + i * 150;
-    const e = k(0, 0.4 + i * 0.3, 0.8, E.back);
-    group(c, { x, y, s: e }, () => {
-      rr(c, -20, -44, 96, 46, 22, ['#ffc94a', '#4ad0c0', '#a884f0'][i]);
-      rr(c, -8, -70, 72, 34, 17, ['#f09a3a', '#2fa89c', '#7a5ad0'][i]);
-    });
   }
   for (let i = 0; i < 4; i++) banner(c, 470 + i * 118, 440 + ((i * 97) % 200), 1.1, ['#ffc94a', '#fbe3c0'][i % 2], t);
   band(c, 1000, V.bot + 20, '#7a2f3f');

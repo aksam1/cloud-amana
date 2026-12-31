@@ -60,8 +60,14 @@ function mountain(c, { t, k }) {
     poly(c, [[X - r, Y + r * 0.7], [X - r * 0.2, Y - r], [X + r, Y - r * 0.1], [X + r * 0.7, Y + r]], i < 0 ? ['#a06ac8', '#8f58ba', '#b27ed6'][Math.floor(s * 3)] : ['#6a3a94', '#5a2f84', '#7a48a6'][Math.floor(s * 3)]);
   }
   if (b > 0) for (let i = 0; i < n; i++) { const a = rnd(i) * Math.PI; const r = 520 * b * (0.4 + 0.6 * rnd(i * 3)); disc(c, 450 + Math.cos(a) * r, 960 - Math.sin(a) * r * 0.5, 70 * b * (0.5 + rnd(i * 5)), rgba(i % 2 ? '#f0d8ee' : '#d8b4e0', 0.34 * (1 - g * 0.5))); }
+  // the tablets: written slabs one behind another past the edge of the picture, since their number is not told
+  if (g > 0) for (let i = 9; i >= 0; i--) {
+    const x = 160 + i * 122; const y = 1010 - i * 58 + (1 - Math.min(1, g)) * 700; const h = 400;
+    const S = (o) => [[x - 150 + o, y], [x - 158 + o, y - h + 30 * rnd(i)], [x - 60 + o, y - h - 34 * rnd(i + 3)], [x + 70 + o, y - h + 14], [x + 152 + o, y - h + 44 * rnd(i + 6)], [x + 146 + o, y - 20]];
+    poly(c, S(22), '#b98a8e'); poly(c, S(0), i % 2 ? '#fff2dc' : '#f6e2c6');
+    for (let j = 0; j < 7; j++) rr(c, x - 112, y - h + 74 + j * 44, 90 + 130 * rnd(i * 5 + j), 13, 6, '#b08a9a');
+  }
   strata(c, [[1030, '#7a3f7a', 14, 3], [1150, '#5a2a66', 14, 5]]);
-  if (g > 0) tablets(c, 450, 1050, 2.5 * g, {});
 }
 // Gold: rings, bangles, chains, all of them running down into one bright pool.
 function calf(c, { t, k }) {

@@ -1,8 +1,8 @@
 // Chapter 6: Ibrahim. The idols, the fire, the valley and the House.
 // A long way west
 import { band, clamp, cmix, disc, dk, E, glow, group, LEAF, line, lt, mix, oval, poly, rgba, ring, rnd, rr, sparkle, stars, TAU, tree, V } from '../kit.js';
-import { basket, idol, MAT, moon, P, steps, tent, town, ziggurat } from '../things.js';
-import { chart, curve, grove, trail } from '../lands.js';
+import { basket, idol, MAT, moon, P, steps, tent, town } from '../things.js';
+import { chart, curve, grove, trail, tuft } from '../lands.js';
 import { above, contours, drop, fill, frame, inside, leafShape, onRim, panels, paper, pattern, pDisc, pDome, pRough, rays, ribbon, ripples, shapeOf, strata } from '../views.js';
 
 function journey(c, { t, k }) {
@@ -12,10 +12,11 @@ function journey(c, { t, k }) {
   const j = Math.min(Rt.length - 1, Math.floor(go * (Rt.length - 1)));
   group(c, { x: 450, y: 620, s: 1.28, ox: 0 }, (g) => {
     g.translate(-450 - (Rt[j][0] - 450) * 0.3, -620 - (Rt[j][1] - 640) * 0.3);
-    chart(g, t, { sea: ['#2a94c8', '#174f9a'], land: ['#ffe0a0', '#e8a878'], dunes: 1, seed: 7, shapes: [[[60, 200], [420, 160], [900, 220], [1200, 400], [1100, 760], [960, 1080], [700, 1120], [420, 1080], [180, 1120], [80, 940], [110, 720], [40, 500]]], hills: [[330, 330, 1.2], [420, 350, 1], [240, 350, 0.9], [560, 320, 0.9], [250, 700, 0.8], [240, 880, 0.9]] });
-    for (const L of [[[360, 380], [500, 460], [640, 600], [780, 780], [860, 1090]], [[480, 370], [640, 440], [780, 560], [860, 760], [890, 1090]]]) { const C = curve(L); for (let i = 1; i < C.length; i++) line(g, [C[i - 1], C[i]], 26, '#fff2c4'); for (let i = 1; i < C.length; i++) line(g, [C[i - 1], C[i]], 17, '#3fa8d8'); for (let i = 3; i < C.length; i += 5) { tree(g, 'palm', C[i][0] + 26, C[i][1], 0.17, LEAF.green, t); } }
+    chart(g, t, { sea: ['#2a94c8', '#174f9a'], land: ['#ffe0a0', '#e8a878'], dunes: 1, seed: 7, shapes: [[[60, 200], [420, 160], [900, 220], [1200, 400], [1100, 760], [960, 1080], [700, 1120], [420, 1080], [180, 1120], [80, 940], [110, 720], [40, 500]]], hills: [[330, 330, 1.2], [420, 350, 1], [240, 350, 0.9], [560, 320, 0.9], [620, 860, 0.8], [520, 940, 0.9]] });
+    // the land that was blessed, green at the end of the way
+    shapeOf(g, pRough(190, 760, 150, 230, 6, 0.12), '#a8cc5a'); shapeOf(g, pRough(180, 780, 104, 170, 9, 0.12), '#7fb84a');
+    for (const [x, y] of [[110, 660], [250, 640], [110, 760], [270, 780], [230, 900], [120, 900]]) tree(g, 'round', x, y, 0.22 * (0.4 + 0.6 * clamp(go * 1.6)), LEAF.green, t);
     town(g, { x0: 730, x1: 830, y: 990, style: 'town', seed: 4, s: 0.3 });
-    ziggurat(g, 800, 960, 110, 70, MAT.mud, {});
     trail(g, Rt, go, { w: 10, col: '#ffffff', end: '#ff7a5a' });
     [[620, 640], [440, 490], [215, 610]].forEach(([x, y], i) => { const q = E.back(clamp(go * 4 - [1.1, 2.1, 3.1][i])); if (q > 0) tent(g, x + 50, y + 20, 0.24 * q, {}); });
     if (go > 0.97) tent(g, 170, 830, 0.34, { col: ['#c2386a', '#7a2454', '#ffb0a0'], lit: night });
@@ -39,8 +40,6 @@ function ur(c, { t, k }) {
   group(c, { x: 610, y: 600, r: 0.7 }, () => { rr(c, -18, -190, 36, 260, 8, '#5a6080'); rr(c, 0, -190, 18, 260, 8, '#434866'); rr(c, -30, 40, 60, 190, 20, '#e2603f'); rr(c, 2, 40, 28, 190, 20, '#b8443a'); });
   group(c, { x: 760 - tap * 26, y: 860 - tap * 20, r: 0.62 - tap * 0.14 }, () => { rr(c, -22, -40, 44, 440, 20, '#8a4a34'); rr(c, 2, -40, 20, 440, 20, '#6a3428'); rr(c, -112, -120, 224, 110, 18, '#4a5070'); rr(c, -112, -120, 224, 40, 18, '#6a7194'); });
   for (let i = 0; i < 22; i++) { const x = 380 + rnd(i) * 480; const y = 160 + rnd(i * 3) * 900; const q = 9 + 14 * rnd(i * 5); poly(c, [[x - q, y], [x, y - q], [x + q, y + q * 0.3], [x - q * 0.2, y + q]], ['#eef0f8', '#c4c8dc'][i % 2]); }
-  const a = k(1, 0, 1.6, E.back);
-  if (a > 0.01) for (let i = 0; i < 3; i++) group(c, { x: 640 + i * 90, y: 200 + (i % 2) * 40, s: a }, () => { disc(c, 6, 8, 40, 'rgba(40,40,10,.3)'); disc(c, 0, 0, 40, '#d99a2a'); disc(c, -4, -5, 28, '#ffd257'); });
 }
 // Three tall strips of sky: a star, a moon, a sun. Each one comes up; each one goes down.
 function search(c, { t, k }) {
@@ -161,24 +160,20 @@ function king(c, { t, k }) {
 }
 // Four hills seen from above, one in each quarter; feathers of four colors come from all of them to the middle.
 function birds(c, { t, k }) {
+  // hilltops from above, running off every edge: how many there were is not told
   const C = [['#ff6f61', '#ff8f7a', '#ffb09a'], ['#2f9fe0', '#56b8f0', '#8ad4fa'], ['#ffb52e', '#ffc95a', '#ffe08a'], ['#7a5ad8', '#9a7cec', '#c0a8fa']];
-  const Q = [[V.l - 30, V.top - 30], [V.r + 30, V.top - 30], [V.r + 30, V.bot + 30], [V.l - 30, V.bot + 30]];
+  fill(c, '#23907c');
+  const s = k(2, 0, 1.8);
+  const r = k(2, 2.6, 2);
   const M = [450, 560];
-  const H = [[450, 90], [860, 560], [450, 1040], [40, 560]];
-  C.forEach(([a, b, d], i) => { c.save(); c.beginPath(); c.moveTo(...M); c.lineTo(...Q[i]); c.lineTo(...Q[(i + 1) % 4]); c.closePath(); c.clip(); fill(c, a); contours(c, H[i][0], H[i][1], 270, 240, [b, a, b, d], i * 3 + 2, 0.12); c.restore(); });
-  const s = k(2, 0, 1.6);
-  const r = k(2, 2.4, 2);
-  C.forEach(([a, b, d], i) => {
-    for (let j = 0; j < 4; j++) {
-      const p = [mix(M[0], H[i][0], s * (1 - r)), mix(M[1], H[i][1], s * (1 - r))];
-      const o = (j / 4) * TAU + i * 0.4 + t * 0.15;
-      const e = k(1, i * 0.3, 0.8, E.back);
-      const R = mix(120, 60, s) * (0.6 + 0.4 * r) + 10;
-      leafShape(c, p[0] + Math.cos(o) * R * 0.4, p[1] + Math.sin(o) * R * 0.4, 130 * e, 26 * e, o, '#ffffff', dk(a, 0.1));
-      leafShape(c, p[0] + Math.cos(o) * R * 0.5, p[1] + Math.sin(o) * R * 0.5, 100 * e, 17 * e, o, a, dk(a, 0.4));
-    }
-  });
-  disc(c, M[0], M[1], 26, '#fff6e2');
+  const H = [];
+  for (let j = -1; j < 6; j++) for (let i = -5; i < 9; i++) { const x = 10 + i * 292 + (j % 2 ? 146 : 0) + (rnd(i * 7 + j) - 0.5) * 60; const y = 40 + j * 262 + (rnd(i + j * 9) - 0.5) * 60; if (x < V.l - 170 || x > V.r + 170 || Math.hypot(x - M[0], y - M[1]) < 150) continue; H.push([x, y, 120 + 34 * rnd(i * 3 + j * 5), i + j * 3 + 20]); }
+  H.forEach(([x, y, R, q]) => { shapeOf(c, pRough(x + 16, y + 22, R, R * 0.92, q, 0.1), 'rgba(6,60,60,.3)'); contours(c, x, y, R, R * 0.92, ['#1b7a6c', '#2fa58a', '#5cc49c', '#a4e4b4'], q, 0.1); });
+  const tuft = (x, y, R, o0, e) => C.forEach(([a], i) => { for (let j = 0; j < 4; j++) { const o = ((i + j * 4) / 16) * TAU + o0 + t * 0.12; const z = e * k(1, i * 0.3, 0.8, E.back); leafShape(c, x + Math.cos(o) * R * 0.35, y + Math.sin(o) * R * 0.35, R * z, R * 0.2 * z, o, '#ffffff', dk(a, 0.1)); leafShape(c, x + Math.cos(o) * R * 0.42, y + Math.sin(o) * R * 0.42, R * 0.78 * z, R * 0.13 * z, o, a, dk(a, 0.4)); } });
+  const away = s * (1 - r);
+  if (away > 0.02) H.forEach(([x, y, , q]) => tuft(mix(M[0], x, away), mix(M[1], y, away), 74, q, Math.min(1, away * 3)));
+  if (away < 0.98) tuft(M[0], M[1], 190, 0, 1 - away);
+  if (away < 0.98) disc(c, M[0], M[1], 24 * (1 - away), '#fff6e2');
 }
 // From inside the tent: striped cloth on both sides, and the night beyond the open flap.
 function ismail(c, { t, k }) {
@@ -205,10 +200,11 @@ function ismail(c, { t, k }) {
 function valley(c, { t, k }) {
   const g = k(0, 0, 2.6);
   paper(c, ['#6e2f3a', '#94433f', '#b85f46', '#d6804f', '#eda463', '#f9c98a', '#ffe6b8'], { x: 450, y: 590, rx: 620, ry: 760, step: 0.79, seed: 12, amp: 0.2, n: 11, k: g });
-  above.tree(c, 420, 560, 46, ['#7a9a4a', '#a4bf5a', '#dbe88a']);
   const e = k(1, 0, 1.2, E.back);
-  if (e > 0) { group(c, { x: 500, y: 640, s: e }, () => { disc(c, 6, 8, 24, 'rgba(90,40,30,.3)'); disc(c, 0, 0, 24, '#8a4a34'); disc(c, -4, -4, 12, '#c98a5a'); for (let i = 0; i < 5; i++) oval(c, 52 + (i % 3) * 17, -6 + (i >> 1) * 15, 9, 6, '#7a2f2a', 0.5); }); }
-  steps(c, curve([[450, 610], [540, 720], [500, 860], [600, 980], [690, 1120]], 10), k(1, 0.6, 3.4), { n: 24, s0: 0.8, s1: 1.8, col: '#7a3a34', a: 0.8 });
+  steps(c, curve([[480, 660], [560, 760], [510, 880], [600, 980], [690, 1120]], 10), k(1, 0.6, 3.4), { n: 24, s0: 0.8, s1: 1.8, col: '#7a3a34', a: 0.8 });
+  // under a large tree
+  above.tree(c, 440, 520, 128 * (0.3 + 0.7 * g), ['#7a9a4a', '#a4bf5a', '#dbe88a'], t);
+  if (e > 0) { group(c, { x: 500, y: 690, s: e }, () => { disc(c, 6, 8, 24, 'rgba(90,40,30,.3)'); disc(c, 0, 0, 24, '#8a4a34'); disc(c, -4, -4, 12, '#c98a5a'); for (let i = 0; i < 5; i++) oval(c, 52 + (i % 3) * 17, -6 + (i >> 1) * 15, 9, 6, '#7a2f2a', 0.5); }); }
 }
 // Two hills and seven crossings, down the picture like lacing; where they end, water.
 function zamzam(c, { t, k }) {
@@ -256,25 +252,18 @@ function dream(c, { t, k }) {
 }
 // The knife, laid down and not used, on clean white stone; light from above, blossom coming down.
 function ransom(c, { t, k }) {
-  const g = k(2, 0, 2.4);
+  const g = k(2, 0, 3.4, E.lin);
+  const h = 0.35 + 0.65 * k(1, 0, 1.6);
   fill(c, '#c8f2e4');
   contours(c, 455, 680, 1500, 1500, ['#c8f2e4', '#b4ead8', '#c8f2e4', '#b4ead8', '#c8f2e4', '#b4ead8', '#c8f2e4', '#b4ead8', '#c8f2e4'], 6, 0.07);
-  const P = [[70, 640], [450, 470], [840, 620], [470, 830]];
-  poly(c, P.map(([x, y]) => [x, y + 120]), '#6fb8a8');
-  poly(c, [P[0], P[3], [470, 950], [70, 760]], '#d2dcea');
-  poly(c, [P[3], P[2], [840, 740], [470, 950]], '#b4c2d8');
-  poly(c, P, '#ffffff');
-  poly(c, [[190, 640], [450, 524], [716, 626], [466, 766]], '#edf3fa');
-  group(c, { x: 460, y: 645, r: -0.36 + 0.9 * (1 - k(1, 0, 1.4)), s: 1.05 }, () => {
-    c.scale(1, 0.72);
-    shapeOf(c, (q) => { q.moveTo(-40, -26); q.lineTo(190, -26); q.bezierCurveTo(240, -20, 262, 10, 270, 30); q.bezierCurveTo(200, 40, 60, 34, -40, 28); q.closePath(); }, '#9fb0cc');
-    shapeOf(c, (q) => { q.moveTo(-40, 2); q.lineTo(262, 14); q.bezierCurveTo(200, 40, 60, 34, -40, 28); q.closePath(); }, '#dfe8f6');
-    rr(c, -60, -44, 26, 88, 8, '#ffc94a');
-    rr(c, -210, -28, 156, 56, 20, '#8a4a34');
-    rr(c, -210, 2, 156, 26, 13, '#6a3428');
-    for (let i = 0; i < 3; i++) disc(c, -180 + i * 48, 0, 7, '#ffd98a');
-  });
-  for (let i = 0; i < 26; i++) { const q = (t * 0.07 + rnd(i)) % 1; group(c, { x: V.l + rnd(i * 3) * (V.r - V.l) + Math.sin(t + i) * 24, y: mix(V.top, 1100, q), r: t * 0.5 + i, a: g }, () => { for (let j = 0; j < 5; j++) disc(c, Math.cos((j / 5) * TAU) * 15, Math.sin((j / 5) * TAU) * 15, 13, i % 2 ? '#ff9fb8' : '#ffffff'); disc(c, 0, 0, 8, '#ffc94a'); }); }
+  // the trial, a break right across the ground; then the call, and flowers all along it
+  const Q = curve([[V.l - 40, 900], [90, 800], [250, 830], [330, 640], [500, 600], [560, 420], [720, 400], [800, 230], [V.r + 40, 170]], 14);
+  const w = (i) => (22 + 26 * rnd(i * 3)) * h;
+  const side = (d) => Q.map(([x, y], i) => [x + d * w(i) * 0.6 + (rnd(i * 5) - 0.5) * 18, y + d * w(i)]);
+  poly(c, [...side(-1), ...side(1).reverse()].map(([x, y]) => [x + 6, y + 12]), '#8fd4bf');
+  poly(c, [...side(-1), ...side(1).reverse()], '#0f5a52');
+  Q.forEach(([x, y], i) => { if (i % 2) return; for (let j = 0; j < 2; j++) { const e = E.back(clamp(g * 3 - (i / Q.length) * 1.9 - j * 0.2)); if (e <= 0) continue; const R = (30 + 20 * rnd(i * 7 + j)) * e; const X = x + (rnd(i + j * 3) - 0.5) * 60; const Y = y + (rnd(i * 2 + j * 5) - 0.5) * 66; for (const s of [0.6, 3.5]) leafShape(c, X, Y, R * 1.7, R * 0.5, s + i, '#3fae86', '#1f7f66'); for (let q = 0; q < 6; q++) { const a = (q / 6) * TAU + i + Math.sin(t * 0.8 + i) * 0.06; disc(c, X + Math.cos(a) * R * 0.62, Y + Math.sin(a) * R * 0.62, R * 0.5, (i / 2 + j) % 3 ? '#ffffff' : '#ff9fb8'); } disc(c, X, Y, R * 0.36, '#ffc94a'); } });
+  if (g > 0) for (let i = 0; i < 18; i++) { const q = (t * 0.07 + rnd(i)) % 1; oval(c, V.l + rnd(i * 3) * (V.r - V.l) + Math.sin(t + i) * 24, mix(V.top, 1100, q), 13, 8, rgba(i % 2 ? '#ff9fb8' : '#ffffff', g), t * 0.5 + i); }
 }
 // The spread for the guests, straight from above: a rug to the edges, one covered dish nobody touches.
 function guests(c, { t, k }) {
@@ -362,15 +351,11 @@ function pilgrimage(c, { t, k }) {
   c.save();
   c.translate(X, Y);
   c.rotate(0.5);
-  rr(c, -86, -76, 200, 190, 4, 'rgba(60,40,30,.28)');
-  rr(c, -104, -96, 200, 184, 4, '#17141f');
-  rr(c, -104, -96, 200, 184, 4, rgba('#2a2638', 0.6));
-  rr(c, -88, -80, 168, 152, 3, '#24202f');
-  c.lineWidth = 9;
-  c.strokeStyle = '#e8b84a';
-  c.strokeRect(-98, -90, 188, 172);
+  // the House that Ibrahim raised, from above: plain stone
+  rr(c, -84, -72, 204, 194, 6, 'rgba(60,40,30,.28)');
+  rr(c, -106, -98, 204, 188, 6, '#6c7288');
+  for (let j = 0; j < 4; j++) for (let i = -1; i < 4; i++) { const x0 = Math.max(-102, -102 + i * 66 + (j % 2) * 33); const x1 = Math.min(94, -102 + (i + 1) * 66 + (j % 2) * 33); if (x1 - x0 < 8) continue; rr(c, x0 + 2, -94 + j * 46 + 2, x1 - x0 - 4, 42, 6, ['#8d93a8', '#a0a6ba', '#b0b6c8'][Math.floor(rnd(i * 3 + j * 7) * 3)]); }
   c.restore();
-  c.save(); c.translate(X, Y); c.rotate(0.5); c.lineWidth = 12; c.strokeStyle = '#d8cdb8'; c.beginPath(); c.arc(-4, -96, 82, Math.PI * 1.06, Math.PI * 1.94); c.stroke(); c.restore();
 }
 // One trunk with two great arms, trained flat against a cream wall: his two sons, and a house after each.
 function friend(c, { t, k }) {

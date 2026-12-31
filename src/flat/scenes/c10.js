@@ -1,6 +1,6 @@
 // Chapter 10: Ayyub's patience, and Shuʿayb's even balance.
 // A cut through the ground: the spring that was waiting under his feet
-import { band, blob, bolt, clamp, clouds, cmix, disc, dk, dust, E, group, LEAF, line, mix, oval, peak, poly, put, rgba, ring, rnd, rr, sky, sprite, TAU, tiles, tree, V, vg } from '../kit.js';
+import { band, blob, clamp, clouds, cmix, disc, dk, dust, E, group, LEAF, line, mix, oval, peak, poly, put, rgba, ring, rnd, rr, sky, sprite, TAU, tiles, tree, V, vg } from '../kit.js';
 import { coins, K, pmix, steps, sunDisc } from '../things.js';
 import { curve, tuft } from '../lands.js';
 import { above, fill, inside, leafShape, pattern, pRect, pRough, rays, ripples, shapeOf, strata } from '../views.js';
@@ -179,7 +179,8 @@ function canopy(c, { t, k }) {
   const r = mix(0, 900, d);
   const s = Math.sin(t * 34) * 5 * b * (1 - k(2, 1, 1.4));
   if (r > 2) for (const [m, col] of [[1.14, 'rgba(24,16,50,.35)'], [1, 'rgba(22,14,46,.55)'], [0.72, 'rgba(12,8,30,.6)']]) shapeOf(c, pRough(620 - d * 170 + s, 300 + d * 230, r * m, r * m * 0.95, 8, 0.13, 15, t * 0.03), col);
-  if (b > 0) for (let i = 0; i < 3; i++) bolt(c, 230 + i * 220, V.top, 700 + i * 90, (Math.sin(t * 5 + i * 2) > 0.7 ? 1 : 0.12) * b, i + 2, 12);
+  // one mighty blast
+  const z = k(2, 0, 1.8, E.out); if (z > 0 && z < 1) for (let i = 0; i < 4; i++) ring(c, 450, 530, 1100 * z * (1 - i * 0.16), 26 * (1 - z) + 2, '#cbb8ff', (1 - z) * 0.8);
 }
 // A blue room that sand has come into, up to the latch of the door.
 function lament(c, { t, k }) {

@@ -6,24 +6,19 @@ import { back, curve } from '../lands.js';
 import { above, drop, fill, inside, leafShape, pattern, pRough, rays, ripples, shapeOf, strata } from '../views.js';
 
 function pharaoh(c, { t, k }) {
-  fill(c, '#d8291f');
-  rays(c, 450, 130, 28, ['#e23a28', '#d8291f'], 0.05);
-  const n = 11;
-  const g = 0.3 + 0.7 * k(0, 0, 3.4);
-  for (let j = 0; j < n; j++) {
-    const e = E.back(clamp(g * 2 - (n - j) * 0.09));
-    if (e <= 0) continue;
-    const w = 84 + j * 78;
-    const y = 200 + j * 78;
-    rr(c, 450 - (w * e) / 2 - 6, y, w * e + 12, 74, 4, '#1c0f1e');
-    const m = 1 + j;
-    for (let i = 0; i < m; i++) { const x = 450 - (w * e) / 2 + (i * w * e) / m; rr(c, x + 3, y + 6, (w * e) / m - 6, 62, 4, j < 2 ? '#ffd257' : j < 4 ? '#f0a23a' : cmix('#c98a5a', '#6a3a3a', (j - 4) / 7)); }
-  }
-  poly(c, [[372, 200], [360, 70], [410, 130], [450, 30], [490, 130], [540, 70], [528, 200]], '#ffd257'); poly(c, [[450, 30], [490, 130], [540, 70], [528, 200], [450, 200]], '#e8982a');
-  for (let i = 0; i < 3; i++) disc(c, 405 + i * 45, 172, 13, i % 2 ? '#d8291f' : '#1f8fb8');
-  band(c, 200 + n * 78, V.bot + 20, '#1c0f1e');
+  // one huge gold block, raised on the backs of the rest, and the rest split into factions
+  const g = 0.35 + 0.65 * k(0, 0, 3.4);
   const d = k(1, 0, 3);
-  if (d > 0) for (let i = 0; i < 11; i++) if (i % 2) rr(c, 450 - 432 + i * 78.5 + 3, 200 + 10 * 78 + 6, 72, 62, 4, rgba('#1c0f1e', 0.82 * d));
+  fill(c, '#d8291f');
+  rays(c, 450, 330, 28, ['#e23a28', '#d8291f'], 0.05);
+  const y = mix(300, 130, g);
+  for (let j = 0; j < 9; j++) for (let i = -8; i < 17; i++) { const f = Math.floor((i + 8) / 3); const x = 24 + i * 96 + (f - 4) * 26 * g; const yy = 716 + j * 62; if (x < V.l - 100 || x > V.r + 40) continue; const col = cmix(['#c98a5a', '#a8623f', '#8a4a3a'][(f + 9) % 3], '#1c0f1e', (rnd(i * 7 + j * 3) > 0.6 ? 0.85 * d : 0) + j * 0.05); rr(c, x + 4, yy + 4, 86, 54, 6, col); }
+  poly(c, [[110, y + 590], [790, y + 590], [860, 712], [40, 712]], 'rgba(60,8,20,.35)');
+  poly(c, [[130, y], [770, y], [770, 700], [130, 700]], '#ffc83a'); poly(c, [[560, y], [770, y], [770, 700], [560, 700]], '#e8982a');
+  poly(c, [[130, y], [770, y], [710, y - 74], [190, y - 74]], '#ffe58a');
+  for (let i = 0; i < 4; i++) { const yy = y + 60 + i * 128; if (yy + 50 < 690) { rr(c, 170, yy, 350, 50, 6, '#ffdc6a'); rr(c, 600, yy, 130, 50, 6, '#d18420'); } }
+  rr(c, 100, 676, 700, 36, 6, '#8a1a2a');
+  if (d > 0) for (let i = 0; i < 6; i++) line(c, [[130 + i * 128, 712], [120 + i * 128 + 20 * (rnd(i) - 0.5), 712 + 90 * d], [140 + i * 128, 712 + 170 * d]], 8, '#1c0f1e');
 }
 // The river at night from above, reeds on either bank, and one small chest going with the water.
 function basketScene(c, { t, k }) {
@@ -92,7 +87,6 @@ function blow(c, { t, k }) {
     for (let j = 0; j < 7; j++) { const cx = q < 0 ? 100 : 790; const y = 20 + j * 200; if (j % 3 === 0) { rr(c, cx - 66, y, 132, 110, 6, '#341a78'); rr(c, cx - 56, y + 10, 112, 90, 4, '#22104f'); } else if (j % 3 === 1) { disc(c, cx, y + 50, 58, '#8a68e0'); disc(c, cx - 10, y + 40, 44, '#a88af0'); disc(c, cx - 20, y + 28, 14, '#e0d0ff'); } else for (let i = 0; i < 4; i++) rr(c, cx - 70 + i * 38, y, 26, 100, 5, ['#ff7a5c', '#ffd257', '#4fc4b4'][i % 3]); }
   };
   roof(-1); roof(1);
-  group(c, { x: 450, y: 760, r: mix(1.2, 0.5, h), a: 0.2 + 0.8 * h }, () => { rr(c, -150 + 10, -13 + 16, 300, 26, 12, 'rgba(120,70,0,.35)'); rr(c, -150, -13, 300, 26, 12, '#7a3a2a'); rr(c, -150, -13, 300, 10, 6, '#b0643f'); });
   for (let i = 0; i < 6 * g; i++) disc(c, 330 + rnd(i) * 240, 900 + rnd(i * 3) * 200, 11, '#4aa8e0');
 }
 // One dune, one edge between light and dark, and the steps of someone running along it.
@@ -137,8 +131,9 @@ function hired(c, { t, k }) {
   fill(c, '#fff6d8');
   const C = ['#ffcf5a', '#2f8fa8', '#f7a84a', '#5a4a94', '#e8794a', '#1f9a8a', '#c9524f', '#a8cc4a', '#8f4470', '#4fb56a'];
   const g = 0.2 + 0.8 * k(1, 0, 6, E.lin);
-  C.forEach((col, i) => {
-    const e = E.out(clamp(g * 10 - i + 0.01));
+  // the hills run on past the bottom of the picture: the years are not counted here
+  C.concat(C.slice(0, 5)).forEach((col, i) => {
+    const e = E.out(clamp(g * 15 - i + 0.01));
     if (e <= 0) return;
     const y = 90 + i * 108 + (1 - e) * 400;
     const x0 = i % 2 ? 640 : 230;

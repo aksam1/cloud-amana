@@ -3,18 +3,18 @@ import { expect, test } from '@playwright/test';
 
 const level = (page, id) => page.locator(`[data-level="${id}"]`);
 
-test('the first screen is the diagram: the Throne, seven gardens, the ground between and seven levels of the Fire', async ({ page }) => {
+test('the first screen is the diagram: the Throne, the names of Paradise, the ground between, the gates and the names of the Fire', async ({ page }) => {
   await page.goto('/#/abodes');
   await expect(page.getByRole('heading', { name: 'The two abodes' })).toBeVisible();
-  await expect(page.locator('[data-level]')).toHaveCount(16);
+  await expect(page.locator('[data-level]')).toHaveCount(18);
   await expect(level(page, 'throne')).toBeInViewport();
-  await expect(level(page, 'hawiyah')).toBeInViewport();
+  await expect(level(page, 'depths')).toBeInViewport();
   await expect(page.getByText(/cannot be pictured/).first()).toBeVisible();
   await expect(page.getByText(/Only God knows where anyone will be/)).toBeAttached();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
-test('a level of the diagram takes the reader down to it, with what leads there, what the Quran says and the way back', async ({ page }) => {
+test('a name on the diagram takes the reader down to it, with what leads there, what the Quran says and the way back', async ({ page }) => {
   await page.goto('/#/abodes');
   await level(page, 'hawiyah').click();
   const lv = page.locator('#ab-hawiyah');
@@ -23,12 +23,16 @@ test('a level of the diagram takes the reader down to it, with what leads there,
   await expect(lv.getByText('What the Quran says of it')).toBeVisible();
   await expect(lv.getByText('The way back')).toBeVisible();
 
-  // its sources open in Arabic and English, al-Hawiyah's own way back among them, and fold again
+  // its sources open in Arabic and English, and fold again
   await lv.getByRole('button', { name: /^Read the \d+ sources$/ }).click();
   await expect(lv.locator('[lang="ar"]').first()).toBeVisible();
-  await expect(lv.getByText('Quran 4:146, An-Nisaa')).toBeVisible();
   await lv.getByRole('button', { name: 'Fold the sources' }).click();
   await expect(lv.locator('[lang="ar"]')).toHaveCount(0);
+
+  // the lowest depths have their own way back
+  const low = page.locator('#ab-depths');
+  await low.getByRole('button', { name: /^Read the \d+ sources$/ }).click();
+  await expect(low.getByText('Quran 4:146, An-Nisaa')).toBeVisible();
 });
 
 test('Begin the descent starts at the Throne, and the descent ends on the way back', async ({ page }) => {

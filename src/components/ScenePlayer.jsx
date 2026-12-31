@@ -367,7 +367,6 @@ function Player({ scene, start = 0, still = false, moment, back, until }) {
               <div className="mt-4 flex justify-center">
                 <SourceBadge source={scene.source} />
               </div>
-              {scene.source === 'tradition' && <p className="mt-2 font-body text-[1rem] text-ivory/80">Based on hadith and classical narrations, not the Quran.</p>}
               {watchFor && (
                 <p className="mx-auto mt-5 max-w-[46ch] font-body text-[1.1rem] leading-snug text-ivory">
                   <span className="mr-1.5 font-bold text-gold-hi">Watch for:</span>

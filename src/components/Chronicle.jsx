@@ -106,7 +106,7 @@ export function Chronicle({ scene, lines, open, onToggle, ayahOpen, onAyah, onTo
                           );
                         })}
                         {[
-                          ['notes', 'From tradition (hadith and classical narrations)'],
+                          ['notes', 'From sahih hadith'],
                           ['art', 'Artistic choices'],
                         ].map(
                           ([key, label]) =>
