@@ -81,8 +81,6 @@ const AFTER_THE_HOUR = { minor: NOW - 632.4, major: NOW - 632.8, judgment: NOW -
 export function fillDates(nodes) {
   const bp = nodes.map((n) => {
     if (n.id in AFTER_THE_HOUR) return AFTER_THE_HOUR[n.id];
-    // `spacing` sets only how far apart the stops sit on the map, where no date is shown because none is known for sure
-    if (n.spacing != null) return n.spacing;
     return parseDate(n.date);
   });
   // A run of undated nodes is filled as one group, between the dated nodes on either
@@ -350,10 +348,12 @@ const GLYPHS = {
 
 export function buildWorld({ eras, nodes }) {
   const bp = fillDates(nodes);
-  const raw = bp.slice(1).map((_, i) => rawGap(bp[i], bp[i + 1]));
+  // Every stop sits the same distance from the next: most of their times are not known for sure, so the map
+  // does not suggest them. (rawGap, the spacing by time, is kept for a map that only has known dates.)
+  const raw = bp.slice(1).map(() => 1);
   const k = solveScale(raw);
 
-  // y accumulates the gaps: the thread descends, and the distance is the time.
+  // y accumulates the gaps: the thread descends, one even step at a time.
   const cx = W / 2;
   let y = TOP;
   const placed = nodes.map((n, i) => {

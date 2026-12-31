@@ -20,12 +20,12 @@
           }
         },
         {
-          "q": "What is he said to have promised, and kept?",
+          "q": "What does the Quran call him, beside the patient (38:48)?",
           "options": [
-            "To build a city",
-            "To fast every day, pray every night and judge without losing his temper",
-            "To never speak",
-            "To travel to every land"
+            "A king",
+            "Among the outstanding",
+            "A traveller",
+            "A warrior"
           ],
           "answer": 1,
           "replay": {
@@ -49,8 +49,8 @@
         }
       ],
       "lesson": {
-        "text": "Dhul-Kifl is remembered for keeping his word and for his patience. Small promises kept faithfully are a kind of greatness.",
-        "curious": "Little is told of Dhul-Kifl, sometimes linked with the biblical Ezekiel, but the Quran names him among the patient. Muslim tradition remembers him for keeping his word.",
+        "text": "Little is told of Dhul-Kifl, and the Quran still counts him among the patient and the outstanding. Patience that nobody writes stories about is a kind of greatness.",
+        "curious": "Little is told of Dhul-Kifl, sometimes linked with the biblical Ezekiel, but the Quran names him among the patient and the outstanding.",
         "ref": "21:85"
       },
       "carry": {
@@ -58,10 +58,10 @@
         "ref": "7:126"
       },
       "reflect": {
-        "muslim": "What small promise to God could you keep every day this week?",
-        "curious": "Which small promise could you keep every day this week?"
+        "muslim": "What good deed could you keep up patiently this week, even if no one notices?",
+        "curious": "What good thing could you keep doing patiently this week, even if no one notices?"
       },
-      "act": "Make one small promise to yourself for the week, and keep it every day."
+      "act": "Pick one small good deed and keep it up all week, quietly."
     },
     {
       "part": 1,

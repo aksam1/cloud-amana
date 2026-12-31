@@ -8,7 +8,7 @@
   "source": "quran",
   "ayahs": ["29:35"],
   "art": [
-    "That the cities lay where the Dead Sea is now is the traditional identification; the salt sea shown is the present-day one.",
+    "The Quran does not name the place. The salt sea in the picture follows a later identification, which the words do not claim.",
     "Lut appears only as a steady light, far away, his family as small lights; the travellers as lights."
   ],
   "ambient": ["wind", "water"],
@@ -47,7 +47,7 @@
   ],
   "beats": [
     { "dur": 10000, "ambient": ["wind", "water"], "cam": { "pos": [800, 520, 1150], "look": [800, 560, -3000] },
-      "say": "Where the cities stood, tradition says, lies a sea so heavy with salt that nothing lives in it, at the lowest place on the face of the earth." },
+      "say": "Where the cities stood, God left a sign." },
     { "dur": 10000, "ambient": ["wind", "desert"], "cam": { "pos": [800, 520, 1080], "look": [800, 570, -3000] },
       "say": "The road beside it is still travelled." },
     { "dur": 10000, "ambient": ["wind", "air"], "cam": { "dx": 6000, "from": { "pos": [800, 520, 1150], "look": [800, 570, -3000] }, "pos": [780, 525, 1000], "look": [780, 590, -3000] },

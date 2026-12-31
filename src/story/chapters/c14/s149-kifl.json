@@ -7,7 +7,7 @@
   "arabic": "ذو الكفل",
   "source": "quran",
   "ayahs": [],
-  "art": ["The prophets appear only as steady lights; kings, armies, the queen and the people as dim figures of light; the jinn as smouldering shadows. The look of the land is imagined.", "Who Dhul-Kifl was is debated among scholars; that he pledged to fast by day, pray by night and judge without anger is from the commentaries.", "The look of the town is imagined; its dressed limestone houses and terraced roofs are of the kind built in the Levant.", "The dressed stone is imagined; its long blocks and chevron course are of the kind cut in the Levant and in Egypt's quarries."],
+  "art": ["The prophets appear only as steady lights; kings, armies, the queen and the people as dim figures of light; the jinn as smouldering shadows. The look of the land is imagined.", "Who Dhul-Kifl was is debated among scholars, so nothing more about him is told here than the Quran says.", "The look of the town is imagined; its dressed limestone houses and terraced roofs are of the kind built in the Levant.", "The dressed stone is imagined; its long blocks and chevron course are of the kind cut in the Levant and in Egypt's quarries."],
   "ambient": ["voices", "wind"],
   "base": "#c8c0b0",
   "captions": "parchment",
@@ -35,7 +35,7 @@
   ],
   "beats": [
     {"dur": 10000, "ambient": ["voices", "wind"], "cam": {"pos": [860, 525, 800], "look": [880, 700, -3000]}, "say": "Among the prophets the Quran names is Dhul-Kifl, a man known for his patience."},
-    {"dur": 12000, "ambient": ["wind", "voices"], "cam": {"pos": [840, 520, 900], "look": [860, 680, -3000]}, "say": "It is said he promised to fast every day, to pray every night, and to judge between people without ever losing his temper; and he kept his word."},
+    {"dur": 12000, "ambient": ["wind", "voices"], "cam": {"pos": [840, 520, 900], "look": [860, 680, -3000]}, "say": "The Quran counts him among the patient, and among the outstanding (38:48)."},
     {"dur": 12000, "ambient": ["crickets", "air"], "cam": {"pos": [820, 520, 900], "look": [840, 680, -3000]}, "verse": {"ref": "21:85", "ar": [0, 7], "place": "sky", "en": "And [mention] Ishmael and Idrees and Dhul-Kifl; all were of the patient."}}
   ]
 }

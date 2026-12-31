@@ -111,7 +111,7 @@ const WEIGHT = {
   pleases: '+60 on this scale, because the source praises it.',
   part: '+30 on this scale: part of the way there.',
   none: '0 on this scale: nothing added or taken away.',
-  unscored: 'This answer is not scored. How praying late weighs is a question for a scholar, so the site gives it no number.',
+  unscored: 'This answer is not scored. How it weighs is a question for a scholar, so the site gives it no number.',
   dislikes: '−60 on this scale, because the source says God does not like it.',
   forbids: '−60 on this scale, because the source forbids it.',
   hates: '−100 on this scale, because the source names it among the most hated.',
@@ -153,8 +153,9 @@ function Quiz({ say, mode, answers, n }) {
   const still = useReducedMotion();
   const choose = (i) => {
     const value = line.index === i ? null : i;
-    const diff = lineFor(f, { ...answers, [f.id]: value }).points - line.points;
-    setPop({ diff, key: Date.now() });
+    const after = lineFor(f, { ...answers, [f.id]: value });
+    // an answer the site does not score shows no number, not even the change from the answer before it
+    setPop(after.verdict === 'unscored' ? null : { diff: after.points - line.points, key: Date.now() });
     saveWorthAnswer(f.id, value);
     if (value !== null) requestAnimationFrame(() => why.current?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
   };
@@ -175,7 +176,7 @@ function Quiz({ say, mode, answers, n }) {
             {fmt(shown)}
           </span>
           {pop && (
-            <motion.span key={pop.key} className={`absolute -top-5 right-0 font-display text-[1.1rem] font-semibold ${tone(pop.diff)}`} initial={{ opacity: 1, y: 0 }} animate={{ opacity: 0, y: -18 }} transition={{ duration: 1.1 }} aria-hidden="true">
+            <motion.span key={pop.key} className={`absolute -top-5 right-0 font-display text-[1.1rem] font-semibold ${tone(pop.diff)}`} data-testid="worth-pop" initial={{ opacity: 1, y: 0 }} animate={{ opacity: 0, y: -18 }} transition={{ duration: 1.1 }} aria-hidden="true">
               {signed(pop.diff)}
             </motion.span>
           )}

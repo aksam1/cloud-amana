@@ -7,7 +7,7 @@
   "arabic": "خلق الجن",
   "source": "mixed",
   "ayahs": ["15:27", "55:15"],
-  "art": ["The jinn are shown only as flames of fire, never as figures. Their cities, and the strife the early commentators describe, are imagined.", "The huts of the first dwellings are imagined; huts of branch and reed of the kind Adam's people are said to have lived in."],
+  "art": ["The jinn are shown only as flames of fire, never as figures. Their cities are imagined.", "The huts of the first dwellings are imagined; huts of branch and reed of the kind Adam's people are said to have lived in."],
   "ambient": ["wind", "fire"],
   "base": "#0d0710",
   "renderer": "gl",
@@ -43,7 +43,7 @@
     {"dur": 5500, "sfx": "whoosh", "cam": {"pos": [800, 560, 1100], "look": [800, 640, -3000]}, "sfxAt": 600},
     {"dur": 8000, "cam": {"pos": [800, 545, 1150], "look": [800, 615, -3000]}, "say": "Before humankind, God created the jinn from a smokeless flame of fire.", "verse": {"ref": "55:15", "ar": [0, 5], "en": "And He created the jinn from a smokeless flame of fire."}},
     {"dur": 7500, "cam": {"pos": [800, 520, 1250], "look": [800, 570, -3000]}, "say": "They spread over mountains and deserts like fire carried on the wind, building and roaming."},
-    {"dur": 7000, "cam": {"pos": [800, 520, 1200], "look": [800, 560, -3000]}, "say": "Their cities rose and crumbled; early commentators say they filled the earth with strife."},
+    {"dur": 7000, "cam": {"pos": [800, 520, 1200], "look": [800, 560, -3000]}, "say": "Their cities rose and crumbled."},
     {"dur": 8500, "cam": {"pos": [800, 525, 1260], "look": [800, 560, -3000]}, "verse": {"ref": "15:27", "ar": [0, 6], "en": "And the jinn We created before from scorching fire."}}
   ]
 }

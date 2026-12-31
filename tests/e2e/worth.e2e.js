@@ -53,3 +53,17 @@ test('an answer names its source once, and lists only the other sources under it
   await expect(also).toHaveCount(1);
   await expect(also).not.toContainText('Quran 4:103');
 });
+
+test('an answer the site does not score shows no number, whatever was picked before it', async ({ page }) => {
+  await page.goto('/#/worth/quiz/23');
+  const prayer = question(page, 'prayer');
+  await prayer.getByRole('button', { name: 'All five, on time', exact: true }).click();
+  await expect(page.getByTestId('worth-pop')).toHaveText('+100');
+  for (const late of ['All five, some late', 'Some of them']) {
+    await prayer.getByRole('button', { name: late, exact: true }).click();
+    // no "+" or "−" anywhere near the score, and the answer says it is not scored
+    await expect(page.getByTestId('worth-pop')).toHaveCount(0);
+    await expect(page.getByText('Not scored', { exact: true })).toBeVisible();
+    await expect(page.getByText(/^[+−]\d+, /)).toHaveCount(0);
+  }
+});

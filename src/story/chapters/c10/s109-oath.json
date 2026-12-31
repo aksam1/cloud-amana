@@ -7,7 +7,7 @@
   "arabic": "يمين أيوب",
   "source": "quran",
   "ayahs": [],
-  "art": ["Ayyub appears only as a steady light; his wife and children as dim figures of light. His wealth, herds and family before the trial are told in the commentaries; the Quran names his trial, his prayer and his patience. His illness is never shown: his light only dims. His land is drawn as the wheat plains of the Hauran, where tradition places him; his farmhouse is imagined.", "That Ayyub had sworn an oath in his illness (the commentators say about a word of his wife's) and that he kept it is from the traditions on 38:44; the wife, the number of his children and the bundle of grass are not counted or named on screen.", "The bundle of grass is shown as the Quran describes it (38:44): a bunch taken in the hand. Only the bundle is shown, gathered and laid down; no one is hurt."],
+  "art": ["Ayyub appears only as a steady light; his wife and children as dim figures of light. His wealth, herds and family before the trial are told in the commentaries; the Quran names his trial, his prayer and his patience. His illness is never shown: his light only dims. His land is drawn as the wheat plains of the Hauran, where tradition places him; his farmhouse is imagined.", "That Ayyub had sworn an oath is from 38:44 (do not break your oath); what it was about is not told here, and the wife and the number of his children are not counted or named on screen.", "The bundle of grass is shown as the Quran describes it (38:44): a bunch taken in the hand. Only the bundle is shown, gathered and laid down; no one is hurt."],
   "ambient": ["wind", "birds"],
   "base": "#c0a884",
   "captions": "parchment",
@@ -33,8 +33,8 @@
     {"type": "dust", "box": [-1400, 200, -8000, 3000, 950, 600], "count": 400, "size": 2.6, "color": "#fff0d8", "opacity": 0.2, "wind": [4, -2, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 11000, "ambient": ["wind", "birds"], "cam": {"pos": [960, 530, 700], "look": [1000, 760, -3000]}, "say": "In his long illness Ayyub had sworn an oath; the commentators say it was over a word of his wife's. Now he was healed, and he meant to keep his word."},
-    {"dur": 11000, "ambient": ["wind", "air"], "cam": {"pos": [930, 535, 560], "look": [990, 780, -3000]}, "say": "God gave him a gentle way to keep it: to take a small bundle of grass in his hand. He kept his word, and no one was hurt."},
+    {"dur": 11000, "ambient": ["wind", "birds"], "cam": {"pos": [960, 530, 700], "look": [1000, 760, -3000]}, "say": "Ayyub had sworn an oath. Now he was healed, and he meant to keep his word."},
+    {"dur": 11000, "ambient": ["wind", "air"], "cam": {"pos": [930, 535, 560], "look": [990, 780, -3000]}, "say": "God told him to take a small bundle of grass in his hand, and not to break his oath. He kept his word."},
     {"dur": 12000, "ambient": ["birds", "air"], "cam": {"pos": [980, 525, 820], "look": [1020, 700, -3000]}, "verse": {"ref": "38:44", "ar": [0, 7], "place": "sky", "en": "[We said], \"And take in your hand a bunch [of grass] and strike with it and do not break your oath.\""}}
   ]
 }

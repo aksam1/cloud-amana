@@ -144,12 +144,12 @@
           }
         },
         {
-          "q": "What lies where the cities stood, according to tradition?",
+          "q": "What did God leave where the cities stood?",
           "options": [
             "A forest",
-            "A sea so salty nothing lives in it",
+            "A sign for people who think",
             "A new city",
-            "A desert of white sand"
+            "A golden gate"
           ],
           "answer": 1,
           "replay": {
