@@ -4,7 +4,7 @@
 .pyr h1,.pyr h2,.pyr h3{font-family:var(--font-display);font-weight:400}
 .pyr blockquote{margin:0}
 .pyr .cite{display:block;margin-top:6px;font:italic 500 15px var(--font-body);color:var(--bronze)}
-.pyr .sky{position:absolute;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(1px 1px at 12% 18%,#fffa 50%,transparent 51%) 0 0/240px 240px,radial-gradient(1px 1px at 64% 42%,#fff7 50%,transparent 51%) 0 0/310px 310px,radial-gradient(1.4px 1.4px at 38% 70%,#fff8 50%,transparent 51%) 0 0/370px 370px,linear-gradient(var(--lapis),#141d36 70%,#1d1830)}
+.pyr{background:radial-gradient(1px 1px at 12% 18%,#fffa 50%,transparent 51%) 0 0/240px 240px,radial-gradient(1px 1px at 64% 42%,#fff7 50%,transparent 51%) 0 0/310px 310px,radial-gradient(1.4px 1.4px at 38% 70%,#fff8 50%,transparent 51%) 0 0/370px 370px,linear-gradient(var(--lapis),#121b34 40%,#18203a 75%,#1d1830);background-attachment:local}
 .pyr .pyr-top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1100px;margin:0 auto;padding:20px 20px 0}
 .pyr .now{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:15;display:flex;justify-content:center;padding:6px 12px;opacity:0;transition:opacity .4s;pointer-events:none}
 .pyr .now.on{opacity:1}

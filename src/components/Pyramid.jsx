@@ -979,7 +979,6 @@ function Landing() {
 
   return (
     <div ref={scroller} className="thin-scroll pyr relative h-full w-full overflow-y-auto overflow-x-hidden">
-      <div className="sky" aria-hidden="true" />
       <div className="pyr-top">
         <a href="#/" onClick={(e) => { e.preventDefault(); go('/'); }} aria-label="Amanah, home" className="inline-flex min-h-[44px] items-center">
           <span className="font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi">Amanah</span>
