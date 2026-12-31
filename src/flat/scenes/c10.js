@@ -24,7 +24,7 @@ function blessed(c, { t, k }) {
   const g = k(0, 0.4, 8, E.lin);
   const p = pmix('green', 'gold', k(1, 0, 9) * 0.5 + k(2, 0, 10) * 0.4);
   farm(c, t, p);
-  yard(c, t, p, { fields: E.io(clamp(g * 2)), folds: E.back(clamp(g * 2.4 - 0.5)), lamps: clamp(g * 2 - 0.8) * 8, dry: 0.6 });
+  yard(c, t, p, { fields: E.io(clamp(g * 2)), folds: 0, lamps: clamp(g * 2 - 0.8) * 8, dry: 0.6 });
   // again and again turning back: rings of quiet light round the house
   for (let i = 0; i < 3; i++) { const q = (t * 0.12 + i / 3) % 1; ring(c, 470, 970, 120 + q * 420, 6 * (1 - q) + 1, '#fff2c4', k(1, 1, 4) * (1 - q) * 0.6, 0.3); }
   motes(c, t, { n: 24, a: 0.8, y0: 400, y1: 1000 });
@@ -34,7 +34,7 @@ function trial(c, { t, k }) {
   const still2 = k(1, 1, 8, E.io);
   const p = pmix(still2 > 0 ? 'dusk' : 'gold', loss > 0 ? 'ash' : 'gold', loss * (1 - still2 * 0.35));
   farm(c, t, p, { sun: [690, 300 + loss * 180, 56, 1 - loss * 0.6] });
-  yard(c, t, p, { folds: 1 - clamp(loss * 3), fields: 1 - clamp(loss * 3 - 0.8) * 0.8, dry: 0.75 + loss * 0.25, trees: 1 - clamp(loss * 2.4 - 0.5), lamps: 8 - clamp(loss * 2 - 0.9) * 7.99 });
+  yard(c, t, p, { folds: 0, fields: 1 - clamp(loss * 3 - 0.8) * 0.8, dry: 0.75 + loss * 0.25, trees: 1 - clamp(loss * 2.4 - 0.5), lamps: 8 - clamp(loss * 2 - 0.9) * 7.99 });
   for (let i = 0; i < 24; i++) { const q = (t * 0.12 + rnd(i)) % 1; leaf(c, V.l + rnd(i + 0.4) * (V.r - V.l) + q * 90, 560 + q * 440, 0.5, ['#c98a5a', '#a86a5a'][i % 2], t + i, loss * Math.sin(q * Math.PI) * (1 - still2 * 0.7)); }
   wind(c, t, { a: loss * 0.4 * (1 - still2), n: 8, y0: 600, y1: 980, v: 300 });
   // one lamp is left, and it does not go out
@@ -105,10 +105,10 @@ function restored(c, { t, k }) {
   const all = k(2, 0, 8, E.io);
   const p = pmix('dawn', 'green', 0.3 + home * 0.3 + all * 0.4);
   farm(c, t, p, { sun: [210, 300, 58] });
-  yard(c, t, p, { folds: E.back(clamp(all * 2)), fields: 0.2 + 0.8 * all, dry: 0.4, trees: 0.4 + 0.6 * all, lamps: 1 + home * 7, two: dbl });
+  yard(c, t, p, { folds: 0, fields: 0.2 + 0.8 * all, dry: 0.4, trees: 0.4 + 0.6 * all, lamps: 1 + home * 7, two: dbl });
   if (dbl > 0) { const q = E.back(clamp(dbl * 2)); house(c, 200, 960, 190 * q, 130 * q, shade('lime', p, 0.3), { roof: 'flat', lit: 0.8 }); }
   // water still runs beside the door
-  for (let i = 0; i < 2; i++) { const w = curve([[V.r + 20, 900], [790, 950], [720, 1020], [780, 1140], [660, 1500]], 10); for (let j = 1; j < w.length; j++) line(c, [w[j - 1], w[j]], i ? 26 : 38, i ? p.water[1] : '#eafff6'); }
+  for (let i = 0; i < 2; i++) { const w = curve([[V.r + 20, 900], [790, 950], [720, 1020], [780, 1140], [660, 1500], [640, 1900]], 10); for (let j = 1; j < w.length; j++) line(c, [w[j - 1], w[j]], i ? 26 : 38, i ? p.water[1] : '#eafff6'); }
   bloom(c, t, () => 1000, { n: 20, d: 90, k: all, s: 0.46 });
   motes(c, t, { n: 26, a: 0.4 + 0.6 * k(3, 0, 8), y0: 340, y1: 1000 });
 }

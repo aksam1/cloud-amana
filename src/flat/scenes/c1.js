@@ -1,8 +1,8 @@
 // Chapter 1: the beginning. No one is pictured: a story is told by its light, its land and its things.
 import { band, bolt, clamp, cloud, clouds, cloudSea, cmix, disc, E, EMBER, FIRE, flame, flower, glow, group, hill, LEAF, leaf, lg, line, lmix, mix, motes, oval, peak, put, rain, rgba, ridgeY, ring, rnd, rr, sky, sprite, stars, strike, TAU, tiles, tree, V, vg, wind } from '../kit.js';
-import { altar, field, house, mound, P, pmany, pmix, road, rock, shade, staff, steps } from '../things.js';
-import { back, bloom, cracks, front, globe, grove, pebbles, tuft } from '../lands.js';
-import { CLAY, clay, domes, eden, HEAVENS, plain, planet, sign, SIGNS, smoke } from '../worlds.js';
+import { altar, house, mound, P, pmany, pmix, road, shade, steps } from '../things.js';
+import { back, bloom, cracks, curve, front, globe, grove, pebbles, tuft } from '../lands.js';
+import { clay, domes, eden, HEAVENS, plain, planet, sign, SIGNS, smoke } from '../worlds.js';
 
 // the first ten were drawn in moments of their own: this lines those up with the scene's moments
 const on = (map, fn) => (c, u) => fn(c, { ...u, k: (j, ...r) => u.k(map[j], ...r) });
@@ -131,6 +131,7 @@ function khalifah(c, u) {
   motes(c, t, { n: 30, a: 0.8 * (1 - dark * 0.6), y0: 200, y1: 1150 });
 }
 
+const EARTH = [['#e8925a', '#a8485a'], ['#f0a870', '#b85a5a'], ['#d67a50', '#8f3a58']];
 // 4. Adam is created: told by the clay, the place and the names
 function adam(c, u) {
   const { t, k } = u; const form = k(1, 0, 3.2, E.io), warm = k(2, 0.6, 3.4, E.io), names = k(3, 0, 1.6, E.io);
@@ -138,14 +139,14 @@ function adam(c, u) {
   stars(c, t, { n: 80, seed: 21, y1: 760, a: 1 - warm * 0.35 });
   domes(c, 450, 1080, 520, 120, 5, (i) => k(0, i * 0.1, 1.4, E.out), HEAVENS.slice(1), t, { a: 0.32 });
   const y = 960; plain(c, t, y, { a: cmix('#c9577f', '#ff9f78', warm), b: '#4a1b66', rim: '#ffe3b0', mist: '#fff1cf' });
-  // clay gathered from every land: four streams of earth
+  // the clay drawing together
   const run = k(0, 0.3, 2.4, E.out), stop = 1 - k(1, 1.4, 1.8, E.soft), my = 800 - names * 0, cx = 450;
   if (stop > 0) for (let i = 0; i < 4; i++) {
     const sx = [-90, 990, -90, 990][i], sy = [330, 260, 700, 640][i], n = 84;
     for (let j = 0; j < n; j++) {
       const p = (j / n + t * 0.12) % 1; if (p > run * 1.2) continue; const e = p * p * (3 - 2 * p), bend = Math.sin(p * Math.PI) * (i < 2 ? -130 : 90);
       const x = mix(sx, cx, e) + Math.sin(t * 2 + j) * 6 * (1 - p), yy = mix(sy, mix(620, y - 60, form), e) + bend + (rnd(j + i * 60) - 0.5) * 120 * (1 - e * 0.7), r = (10 + 16 * rnd(j + 7 * i)) * (1 - 0.35 * p) * stop;
-      disc(c, x + 2, yy + 4, r, CLAY[i][1]); disc(c, x, yy, r * 0.94, CLAY[i][0]);
+      const E1 = EARTH[(i + j) % 3]; disc(c, x + 2, yy + 4, r, E1[1]); disc(c, x, yy, r * 0.94, E1[0]);
     }
   }
   // Iblis went round it and looked: a low red flame, always at a distance, passing behind and before
@@ -305,71 +306,46 @@ function covenant(c, { t, k }) {
 
 // 12. The first home
 function firstHome(c, { t, k }) {
-  const meet = k(0, 0.4, 4, E.io);
-  const go = k(1, 0, 4, E.io);
-  const build = k(2, 0.2, 7, E.lin);
-  const sprout = k(3, 0.3, 4, E.io);
-  const gold = k(4, 0, 4, E.io);
-  const p = gold > 0 ? pmix('green', 'gold', gold) : pmix('dawn', 'green', clamp(meet * 0.6 + go * 0.5));
-  const g = back(c, t, p, { seed: 2.6, y: 800, peaks: 1.05, sun: [660, mix(560, 380, meet) + gold * 150, 56] });
+  const come = k(0, 0.4, 4, E.io);
+  const go = k(1, 0, 6, E.lin);
+  const brook = k(1, 1, 5, E.io);
+  const grow = k(2, 0, 5, E.lin) * 0.5 + k(3, 0, 5, E.lin) * 0.5;
+  const gold = k(4, 0, 5, E.io);
+  const p = gold > 0 ? pmix('green', 'gold', gold * 0.8) : pmix('dawn', 'green', clamp(come * 0.6 + go * 0.5));
+  const g = back(c, t, p, { seed: 2.6, y: 800, peaks: 1.05, sun: [660, mix(560, 380, come) + gold * 110, 56] });
   grove(c, t, g, p.leaf, [['cyp', 80, 0.34], ['round', 190, 0.4], ['wide', 830, 0.44], ['cyp', 730, 0.32]]);
-  const f = front(c, t, p, { y: 930, amp: 22, seed: 7, h: 460 });
-  // two lines of steps from far apart, then one path
-  steps(c, [[-30, 1090], [180, 1040], [400, 1000]], meet, { n: 15, s0: 1.1, s1: 0.9 });
-  steps(c, [[930, 1100], [720, 1046], [470, 1004]], meet, { n: 15, s0: 1.1, s1: 0.9 });
-  steps(c, [[410, 990], [360, 960], [300, 945]], go, { n: 7, s0: 0.8, s1: 0.6 });
-  steps(c, [[446, 996], [396, 966], [330, 950]], go, { n: 7, s0: 0.8, s1: 0.6 });
-  // a shelter of stone and branches
-  const bx = 250;
-  const by = 950;
-  if (build > 0) {
-    const M = shade('grey', p, 0.3);
-    for (let r = 0; r < 5; r++) for (let i = 0; i < 7; i++) {
-      const q = E.back(clamp(build * 14 - r * 1.8 - i * 0.2));
-      if (q <= 0) continue;
-      if (i > 2 && i < 5 && r < 4) continue;
-      rr(c, bx - 150 + i * 44 + (r % 2) * 8, by - (r + 1) * 28 + (1 - q) * 30, 42 * Math.min(1, q), 27, 9, cmix(M.a, M.b, 0.5 * rnd(r * 9 + i)));
-    }
-    for (let i = 0; i < 11; i++) {
-      const q = clamp(build * 14 - 9 - i * 0.35);
-      if (q > 0) line(c, [[bx - 176 + i * 35, by - 134], [mix(bx - 176 + i * 35, bx + (i - 5) * 8, q), mix(by - 134, by - 226, q)]], 13, i % 2 ? '#a8653f' : '#7a3b4e');
-    }
-    for (let i = 0; i < 14; i++) leaf(c, bx - 160 + i * 25, by - 150 - (6.5 - Math.abs(i - 6.5)) * 10, 0.9, ['#6fce7a', '#3fa878'][i % 2], i, clamp(build * 14 - 12 - i * 0.1));
-  }
-  if (sprout > 0) {
-    for (let r = 0; r < 4; r++) line(c, [[430, 985 + r * 34], [1000, 975 + r * 40]], 14, rgba('#5a2a50', 0.5), sprout);
-    field(c, t, 985, { x0: 450, x1: V.r + 20, n: 54, h: mix(30, 120, gold), dry: gold, grow: sprout, rows: 4 });
-  }
-  if (gold > 0) flame(c, 250, 1050, 110 * k(4, 1.5, 1.4, E.back), t, FIRE, { halo: '#ff9a4d' });
+  front(c, t, p, { y: 930, amp: 22, seed: 7, h: 460 });
+  // a stream finds its way down the empty valley
+  const W = curve([[560, 806], [610, 850], [540, 905], [640, 965], [560, 1040], [700, 1180], [660, 1500], [640, 1900]], 12);
+  for (let e = 0; e < 2; e++) for (let i = 1; i < W.length * brook; i++) { const w = mix(12, 74, i / W.length); line(c, [W[i - 1], W[i]], e ? w * 0.72 : w, e ? p.water[1] : p.rim); }
+  for (let i = 0; i < 12; i++) { const q = (t * 0.12 + i / 12) % 1; const z = Math.floor(q * (W.length - 2)); if (z < W.length * brook) line(c, [W[z], W[z + 1]], 4, '#ffffff', 0.7); }
+  steps(c, [[-30, 1100], [120, 1040], [260, 1000], [400, 985]], come * 0.4 + go * 0.6, { n: 18, s0: 1.1, s1: 0.8 });
+  steps(c, [[-30, 1140], [130, 1080], [280, 1036], [420, 1012]], come * 0.4 + go * 0.6, { n: 18, s0: 1.1, s1: 0.8 });
+  // what the valley gives: fruit trees, one after another
+  [[90, 960, 0.8], [250, 925, 0.62], [390, 910, 0.5], [760, 930, 0.7], [860, 985, 0.9], [160, 1050, 1]].forEach(([x, y, s], i) => { const q = E.back(clamp(grow * 5 - i * 0.7)); if (q > 0) { tree(c, 'round', x, y, s * q, p.leaf, t); for (let j = 0; j < 7; j++) disc(c, x + (rnd(i * 9 + j) - 0.5) * 130 * s, y - (120 + rnd(i * 7 + j) * 110) * s * q, 9 * s * E.back(clamp(gold * 1.6 - j * 0.08)), ['#ff6f7d', '#ffb03a'][j % 2]); } });
+  bloom(c, t, () => 985, { n: 22, d: 90, k: grow, s: 0.5 });
   motes(c, t, { n: 18, a: 0.7, y0: 300, y1: 1000 });
 }
 
-// 13. Homes fill the valley, season after season
+// 13. From two, many: tracks spread through the valley, season after season
 function children(c, { t, k }) {
-  const grow = k(1, 0.2, 6, E.soft) * 0.45 + k(2, 0, 3) * 0.1 + k(4, 0, 3) * 0.1 + k(5, 0, 3) * 0.1 + k(8, 0, 5) * 0.25;
+  const grow = k(1, 0.2, 7, E.lin) * 0.4 + k(2, 0, 3) * 0.1 + k(3, 0, 3) * 0.1 + k(4, 0, 3) * 0.1 + k(5, 0, 3) * 0.1 + k(8, 0, 6) * 0.2;
   const yr = k(2, 0, 3, E.lin) + k(3, 0, 3, E.lin) + k(4, 0, 3, E.lin) + k(5, 0, 3, E.lin);
-  const two = k(6, 0, 2.6, E.io);
+  const two = k(6, 0, 4.6, E.lin);
   const night = k(7, 0, 3, E.io);
   const p = night > 0 ? pmix('green', 'night', night) : pmany([['green', 0], ['gold', 1], ['ash', 2], ['dawn', 3], ['green', 4]], yr);
   const g = back(c, t, p, { seed: 2.6, y: 780, peaks: 1.05, sun: night < 1 ? [mix(200, 720, (yr % 1) || 0.8), 420, 54, 1 - night] : null, moonAt: night > 0 ? [690, 330, 50, 0.6, night] : null });
   const snow = clamp(1 - Math.abs(yr - 2) * 1.6);
   if (snow > 0) for (let i = 0; i < 60; i++) disc(c, V.l + rnd(i) * (V.r - V.l) + Math.sin(t + i) * 20, 200 + ((rnd(i + 0.4) * 900 + t * 90) % 900), 5 * snow, '#ffffff');
-  const S = [[250, 940, 1.1], [420, 900, 0.9], [120, 890, 0.8], [600, 930, 1], [330, 850, 0.66], [520, 846, 0.62], [720, 880, 0.8], [820, 940, 1], [660, 836, 0.56], [180, 834, 0.56], [420, 822, 0.5], [800, 830, 0.52], [70, 960, 1.05], [560, 812, 0.42], [260, 806, 0.42]];
   grove(c, t, g, p.leaf, [['cyp', 60, 0.3], ['round', 210, 0.34], ['wide', 830, 0.4], ['cyp', 500, 0.28], ['round', 690, 0.32]]);
-  front(c, t, p, { y: 900, amp: 26, seed: 7, h: 460 });
-  tiles().forEach((o) => S.map((q, i) => [q, i]).sort((a, b) => a[0][1] - b[0][1]).forEach(([[x, y, s], i]) => {
-    const q = i === 0 ? 1 : E.back(clamp(grow * 20 - i * 1.15));
-    if (q > 0) house(c, o + x, y + 40, 116 * s, 84 * s * q, shade('reed', p, 0.35), { roof: 'reed', win: 0, lit: night, seed: i });
-    if (night > 0 && q > 0) glow(c, o + x, y + 26, 90 * s, '#ffc56b', 0.6 * night);
-  }));
-  // a stone fold on the hill, a field below: the work of two brothers
-  if (two > 0) {
-    group(c, { a: two }, () => {
-      for (let i = 0; i < 15; i++) { const a = Math.PI + (i / 14) * Math.PI * 1.86; rock(c, 640 + Math.cos(a) * 130, 780 + Math.sin(a) * 30 + 10, 40, 32, shade('grey', p, 0.3), i); }
-      staff(c, 520, 800, 110, 0.12);
-      field(c, t, 1020, { x0: 40, x1: 480, n: 44, h: 90, dry: 0.8, grow: two, rows: 3 });
-    });
-  }
+  const land = [[846, 24, 4, 0.55], [930, 22, 7, 0.8], [1030, 18, 11, 1]];
+  const base = [450, 1090];
+  const paths = [[[340, 1000], [180, 940]], [[560, 1000], [740, 950]], [[420, 960], [400, 850]], [[300, 960], [60, 900]], [[520, 940], [620, 846]], [[640, 1010], [900, 960]], [[380, 920], [250, 840]], [[500, 900], [500, 822]], [[700, 960], [860, 850]], [[240, 1010], [-10, 1000]]];
+  land.forEach(([y, amp, seed], i) => hill(c, { y, amp, seed, h: 460, top: cmix(p.mid[0], p.near[0], i / 2), bot: cmix(p.mid[1], p.near[1], i / 2), rim: p.rim }));
+  [[70, 1000, 0.7], [830, 1010, 0.8], [600, 900, 0.44], [330, 890, 0.4], [150, 880, 0.44], [760, 890, 0.5]].forEach(([x, y, s], i) => tree(c, ['round', 'wide', 'cyp'][i % 3], x, y, s, p.leaf, t));
+  paths.forEach((L, i) => { const q = clamp(grow * paths.length * 1.05 - i); if (q <= 0) return; const Q = curve([base, ...L], 12); for (const o of [-1, 1]) steps(c, Q.map(([x, y]) => [x + o * 13, y]), q, { n: 15, s0: 0.95, s1: 0.42, col: night > 0.5 ? '#ffd98a' : '#fff6dc', a: 0.8 }); const [x, y] = L[1]; if (q >= 1) glow(c, x, y, 60, '#ffe6a0', 0.35 + 0.45 * night); });
+  // two of them, walking apart
+  for (const d of [-1, 1]) { const Q = curve([[450 + d * 14, 1110], [450 + d * 60, 1050], [450 + d * 190, 1020], [450 + d * 330, 1040]], 12); steps(c, Q, two, { n: 13, s0: 1.3, s1: 1.1, col: d < 0 ? '#ffd257' : '#ff8f8f', a: 0.95 }); }
 }
 
 // 14. Two bare altars on a hilltop

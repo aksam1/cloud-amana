@@ -150,8 +150,7 @@ function camel(c, { t, k }) {
   rock(c, 420, 900, 420, 400, RED, 11);
   rock(c, 610, 905, 170, 150, shade(RED, P.gold, 0.3), 4);
   dune(c, { y: 900, amp: 18, seed: 6, lit: p.near[0], dark: p.near[1], rim: p.rim, step: 640 });
-  for (let i = 0; i < 3; i++) { const q = (t * 0.3 + i / 3) % 1; ring(c, 700, 940, 40 + 260 * q, 6 * (1 - q) + 1, '#fff0c8', clamp(come * 5) * (1 - come) * (1 - q), 0.24); }
-  pads(c, [[720, 930], [640, 970], [470, 990], [330, 1050], [260, 1160]], come, { n: 18, s0: 0.62, s1: 1.7 });
+  pads(c, [[930, 905], [800, 930], [640, 960], [470, 990], [330, 1050], [260, 1160]], come, { n: 20, s0: 0.5, s1: 1.7 });
   dust(c, t, { a: clamp(come * 4) * (1 - come * 0.6), y0: 880, y1: 1040, n: 50 });
   if (green > 0) for (let i = 0; i < 30; i++) { const x = V.l + rnd(i) * (V.r - V.l); tuft(c, t, x, 960 + rnd(i + 3) * 120, 0.8 * E.back(clamp(green * 2 - rnd(i + 5))), i % 2 ? '#8fe07a' : '#3fae78', 5); }
 }

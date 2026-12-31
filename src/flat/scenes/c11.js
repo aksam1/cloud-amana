@@ -1,6 +1,6 @@
 // Chapter 11: Musa. The river, the desert, the mountain. The serpent and the shining hand are told, not drawn.
 import { band, clamp, clouds, cmix, disc, dune, dust, E, FIRE, flame, glow, group, hill, LEAF, lg, line, lmix, mesa, mix, motes, oval, peak, poly, rgba, ridgeY, ring, rnd, rr, sky, sparkle, stars, TAU, tiles, tree, V, vg, water, wind } from '../kit.js';
-import { banner, basket, cliff, column, cup, house, jar, K, lamp, MAT, moon, P, pmany, pmix, room, shade, staff, steps, sunDisc, tent, town, wall, well } from '../things.js';
+import { banner, chest, cliff, column, cup, house, jar, K, lamp, MAT, moon, P, pmany, pmix, room, shade, staff, steps, sunDisc, tent, town, wall, well } from '../things.js';
 import { back, curve, front, nile, palace, reeds, snakeTrack, tuft } from '../lands.js';
 
 const hut = (c, x, y, s, p, lit, i) => house(c, x, y, 96 * s, 66 * s, shade('mud', p, 0.4), { roof: 'flat', lit, seed: i, win: 1 });
@@ -29,7 +29,7 @@ function basketScene(c, { t, k }) {
   dune(c, { y: 660, amp: 22, seed: 4, lit: p.far[0], dark: p.far[1], rim: p.rim });
   town(c, { x0: 520, y: 700, style: 'city', seed: 5, s: 0.44, p, lit: 0.7 });
   water(c, t, 700, p.water, { wave: 5, h: 360, lines: 30, rim: p.rim });
-  if (set < 0.02 || true) { const x = mix(180, 470, set); const y = mix(900, 860, set) + Math.sin(t * 1.2) * 6; for (let i = 0; i < 3; i++) { const q = (t * 0.25 + i / 3) % 1; ring(c, x, y + 6, 90 + q * 170, 5 * (1 - q) + 1, '#ffffff', (1 - q) * 0.7, 0.2); } glow(c, x, y - 30, 230, '#ffe6a0', 0.35 + 0.35 * set); group(c, { x, y, r: Math.sin(t * 0.9) * 0.04 }, (g) => { basket(g, 0, 0, 1.2, { lid: 1 }); }); oval(c, x, y + 8, 120, 14, rgba(p.water[2], 0.5)); }
+  if (set < 0.02 || true) { const x = mix(180, 470, set); const y = mix(900, 860, set) + Math.sin(t * 1.2) * 6; for (let i = 0; i < 3; i++) { const q = (t * 0.25 + i / 3) % 1; ring(c, x, y + 6, 90 + q * 170, 5 * (1 - q) + 1, '#ffffff', (1 - q) * 0.7, 0.2); } glow(c, x, y - 30, 230, '#ffe6a0', 0.35 + 0.35 * set); group(c, { x, y, r: Math.sin(t * 0.9) * 0.04 }, (g) => { chest(g, 0, 0, 1.2, { lid: 1 }); }); oval(c, x, y + 8, 120, 14, rgba(p.water[2], 0.5)); }
   for (const [x, s] of [[40, 1.2], [150, 0.9], [780, 0.9], [870, 1.2], [690, 0.7]]) reeds(c, t, x, 1010, s, [cmix('#6fd08a', p.near[0], 0.4), cmix('#1f7a74', p.near[1], 0.4), '#c9794a'], 9);
   hill(c, { y: 1000, amp: 12, seed: 6, top: p.near[0], bot: p.near[1], rim: p.rim });
   for (let i = 0; i < 7; i++) { const q = (t * 0.2 + rnd(i)) % 1; disc(c, rnd(i + 3) * 900, 620 + rnd(i) * 300, 4 * Math.sin(q * Math.PI) * calm, '#ffe9a0'); }
@@ -54,7 +54,7 @@ function asiya(c, { t, k }) {
   const x = mix(-140, 560, come);
   const y = mix(990, 900, come) + 5 * Math.sin(t * 1.2) * (1 - warm);
   glow(c, x, y - 30, 220 + 90 * warm, '#ffe6a0', 0.4 + 0.4 * warm);
-  basket(c, x, y, 0.96, { lid: 1 - clamp(warm * 3) });
+  chest(c, x, y, 0.96, { lid: 1 - clamp(warm * 3) });
   if (warm > 0.3) { oval(c, x, y - 58, 74, 14, '#fff6e8'); oval(c, x - 10, y - 62, 50, 9, '#bfe0ff'); }
   for (const xx of [50, 860]) reeds(c, t, xx, 1060, 0.9);
   motes(c, t, { n: 22, a: warm, y0: 380, y1: 980 });
@@ -71,7 +71,7 @@ function nursed(c, { t, k }) {
     sky(g, p.sky, V.top, 700); stars(g, t, { a: 0.5, y1: 420 }); sunDisc(g, 680, 560, 58, p.sun);
     palace(g, t, p, 790, 700, 0.34, { lit: 1 });
     water(g, t, 696, p.water, { wave: 3, h: 180, lines: 20, rim: p.rim });
-    const q = mix(120, 640, walk); basket(g, q, 780 + 4 * Math.sin(t), 0.4, { lid: 1 });
+    const q = mix(120, 640, walk); chest(g, q, 780 + 4 * Math.sin(t), 0.4, { lid: 1 });
     hill(g, { y: 850, amp: 16, seed: 5, top: p.near[0], bot: p.near[1], rim: p.rim });
     for (let i = 0; i < 9; i++) reeds(g, t, 40 + i * 106, 890 + (i % 2) * 14, 0.62);
     steps(g, curve([[40, 980], [240, 950], [450, 975], [640, 940]]), walk, { n: 17, s0: 0.8, s1: 0.7, col: '#fff0d8', a: 0.85 });
@@ -81,14 +81,14 @@ function nursed(c, { t, k }) {
     // cup after cup turned away
     const no = k(1, 1, 6, E.lin);
     for (let i = 0; i < 6; i++) { const e = E.back(clamp(no * 7 - i)); if (e > 0) { cup(g, 110 + i * 84, 1000 + (i % 2) * 40, 0.62 * e, ['#e8e0f0', '#8a7ab0']); } }
-    basket(g, 330, 890, 1.3, {}); oval(g, 330, 812, 96, 17, '#fff6e8'); oval(g, 318, 808, 62, 10, '#bfe0ff');
+    chest(g, 330, 890, 1.3, { lid: 0 }); oval(g, 330, 812, 96, 17, '#fff6e8'); oval(g, 318, 808, 62, 10, '#bfe0ff');
     const s = k(1, 7, 2, E.back); if (s > 0) { glow(g, 690, 820, 260, '#fff0c0', 0.6 * s); steps(g, [[900, 1040], [760, 990], [640, 960]], s, { n: 7, s0: 0.9, s1: 0.8, col: '#fff0d8', a: 0.9 }); }
   });
   if (home > 0) group(c, { a: home }, (g) => {
     room(g, t, { M: shade('mud', P.gold, 0.15), y: 900, floor: ['#b86a6a', '#3a1a50'], beams: 1, win: [190, 600, 120, 190, '#ffd08a'] });
     glow(g, 500, 800, 560, '#ffdf9a', 0.55 + 0.25 * sure);
     // the same basket, by the fire at home
-    basket(g, 500, 960, 1.4, {}); oval(g, 500, 876, 104, 18, '#fff6e8'); oval(g, 488, 872, 66, 10, '#ffd0dc');
+    chest(g, 500, 960, 1.4, {}); oval(g, 500, 876, 104, 18, '#fff6e8'); oval(g, 488, 872, 66, 10, '#ffd0dc');
     lamp(g, 700, 910, 1.2, t, 1); jar(g, 300, 910, 1.1);
     rr(g, 610, 560, 230, 16, 5, '#a8586a'); for (let i = 0; i < 4; i++) jar(g, 640 + i * 54, 562, 0.5, [['#7fd0d8', '#2a6a98'], ['#ffb07a', '#a8486a']][i % 2]);
     motes(g, t, { n: 26, a: sure, y0: 380, y1: 980 });

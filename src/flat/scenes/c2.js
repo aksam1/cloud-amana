@@ -21,10 +21,10 @@ function guidance(c, { t, k }) {
       if (q > 0 && Math.abs(hx - x) > 90 * s) house(c, hx, gg(hx) + 30 * s, 110 * s, 80 * s * q, shade('reed', p, 0.35), { roof: 'reed', win: 0, lit: eve * 0.7 });
     }
   });
-  const P1 = curve([[560, 1500], [480, 1180], [250, 980], [480, 900], [600, 842], [430, 790], [330, 752], [520, 712], [664, 672], [700, 640]], 10);
+  const P1 = curve([[590, 1900], [560, 1500], [480, 1180], [250, 980], [480, 900], [600, 842], [430, 790], [330, 752], [520, 712], [664, 672], [700, 640]], 10);
   for (let i = 1; i < P1.length; i++) line(c, [P1[i - 1], P1[i]], mix(44, 7, i / P1.length), rgba('#ffe6b8', 0.8));
   for (let i = 0; i < 9; i++) {
-    const [x, y] = P1[Math.min(P1.length - 1, 17 + i * 8)] || P1[P1.length - 1];
+    const [x, y] = P1[Math.min(P1.length - 1, 27 + i * 8)] || P1[P1.length - 1];
     const s = mix(1, 0.24, i / 8);
     const q = E.back(clamp(lit * 11 - i));
     if (q <= 0) continue;
@@ -200,8 +200,8 @@ function statues(c, { t, k }) {
     c.beginPath();
     c.moveTo(V.l - 30, V.bot);
     c.lineTo(V.l - 30, mix(1300, 900, far));
-    c.bezierCurveTo(60, mix(1300, 820, far), 200, mix(1300, 850, far), 420, mix(1400, 1090, far));
-    c.lineTo(520, V.bot);
+    c.bezierCurveTo(60, mix(1300, 820, far), 240, mix(1300, 850, far), 460, mix(1400, 1110, far));
+    c.bezierCurveTo(620, mix(1500, 1290, far), 760, 1420, 980, V.bot);
     c.fillStyle = vg(c, 830, 1200, ['#ffc58a', '#8a3f7a']);
     c.fill();
     tree(c, 'round', 130, mix(1330, 862, far), 0.7, LEAF.gold, t);

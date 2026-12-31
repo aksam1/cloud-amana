@@ -1014,3 +1014,17 @@ export const moon = (c, x, y, r, full = 1, a = 1, col = '#fff4d4') => {
   c.restore();
 };
 export { LEAF, lmix, tree, dk, lt, TAU };
+
+/** A small closed wooden chest. */
+export function chest(c, x, y, s = 1, { lid = 1, col = ['#c98a5a', '#7a3f58', '#ffd76a'], legs = 0 } = {}) {
+  group(c, { x, y, s }, (g) => {
+    if (legs) for (const d of [-1, 1]) rr(g, d * 52 - 7, -10, 14, 22, 3, col[1]);
+    if (lid < 1) rr(g, -66, -92, 132, 40, [20, 20, 2, 2], dk(col[1], 0.3));
+    rr(g, -70, -62, 140, 62, [4, 4, 10, 10], vg(g, -62, 0, [col[0], col[1]]));
+    for (const d of [-46, 46]) rr(g, d - 6, -62, 12, 62, 0, col[2]);
+    group(g, { x: -70, y: -60, r: -1.1 * (1 - lid) }, (h) => { rr(h, 0, -40, 140, 40, [30, 30, 2, 2], vg(h, -40, 0, [lt(col[0], 0.25), col[0]])); for (const d of [24, 116]) rr(h, d - 6, -40, 12, 40, 0, col[2]); });
+    if (lid >= 1) rr(g, -9, -70, 18, 24, 4, col[2]);
+  });
+}
+/** One feather. */
+export const feather = (c, x, y, s = 1, rot = 0, a = 1, col = ['#fff0d8', '#c98a6a']) => { if (a <= 0.01) return; group(c, { x, y, s, r: rot, a }, (g) => { g.beginPath(); g.moveTo(0, 46); g.bezierCurveTo(-26, 14, -20, -34, 4, -50); g.bezierCurveTo(24, -28, 24, 12, 0, 46); g.fillStyle = vg(g, -50, 46, col); g.fill(); line(g, [[0, 62], [1, -40]], 3, 'rgba(90,40,70,.6)'); for (let i = 0; i < 3; i++) line(g, [[1, -14 + i * 16], [15, -26 + i * 16]], 2.4, 'rgba(90,40,70,.35)'); }); };
