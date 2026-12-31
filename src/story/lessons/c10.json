@@ -6,34 +6,6 @@
       "watchFor": "Ayyub has everything, then loses almost everything. Watch what stays the same.",
       "questions": [
         {
-          "q": "What did Ayyub do with his wealth in the good years?",
-          "options": [
-            "Kept it all",
-            "Gave freely to the poor and to travellers",
-            "Built a palace",
-            "Hid it"
-          ],
-          "answer": 1,
-          "replay": {
-            "scene": "blessed",
-            "beat": 1
-          }
-        },
-        {
-          "q": "Who stayed with Ayyub and cared for him when he was ill?",
-          "options": [
-            "His sons",
-            "His wife",
-            "The townspeople",
-            "No one"
-          ],
-          "answer": 1,
-          "replay": {
-            "scene": "trial",
-            "beat": 1
-          }
-        },
-        {
           "q": "What happened when Ayyub struck the ground with his foot?",
           "options": [
             "The earth shook",
@@ -63,7 +35,7 @@
         }
       ],
       "lesson": {
-        "text": "Ayyub was grateful in good times and patient in hard ones, and through both he kept turning back to God. When he was healed, God gave him a gentle way to keep his word. God called him an excellent servant.",
+        "text": "Ayyub stayed patient through hardship, and he kept turning back to God. When he was healed, God gave him a gentle way to keep his word. God called him an excellent servant.",
         "curious": "Muslims honour Ayyub, known in the Bible as Job, as a model of patience who never stopped turning back to God.",
         "ref": "38:44"
       },

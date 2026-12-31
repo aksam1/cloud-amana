@@ -18,7 +18,7 @@
   "dissolve": 2400,
   "world": { "fog": "#7a6a86", "fogNear": 5000, "fogFar": 36000, "light": 0.9, "rays": 0, "bloom": 0.8, "haze": 0, "hazeY": 0.6, "shake": 0.3, "dof": 0 },
   "cam": { "pos": [800, 520, 1150], "look": [800, 560, -3000] },
-  "imagePrompt": "A dark goat-hair tent among rolling hills at dusk, a small fire before it, a steady white light standing at its door and a dim amber figure of light at its threshold; three tall figures made only of white radiance approaching across the grass, soft light like folded wings around them; then all of them seated in a ring of calm light; dusk violet, lamp amber, pure white; ink-wash and parchment texture.",
+  "imagePrompt": "A dark goat-hair tent among rolling hills at dusk, a small fire before it, a steady white light standing at its door and a dim amber figure of light at its threshold; tall figures made only of white radiance approaching across the grass, soft light like folded wings around them; then all of them seated in a ring of calm light; dusk violet, lamp amber, pure white; ink-wash and parchment texture.",
   "layers": [
     { "type": "heavens", "horizon": 640, "sun": { "rise": 6, "set": 18, "x0": 300, "x1": 1360, "peak": 480 }, "moon": { "rise": 19.6, "set": 6, "x0": 260, "x1": 1340, "peak": 380, "size": 26 },
       "tod": [17.4, 18.8, 9000], "at": { "1": { "tod": [18.8, 19.6, 9000] }, "2": { "tod": [19.6, 20.2, 9000] }, "3": { "tod": [20.2, 20.9, 13000] } } },
@@ -38,7 +38,7 @@
   ],
   "beats": [
     { "dur": 10000, "ambient": ["sheep", "air"], "cam": { "pos": [860, 520, 1050], "look": [880, 570, -3000] },
-      "say": "One evening three guests came to Ibrahim's tent, and he hurried to bring them a roasted calf." },
+      "say": "Guests came to Ibrahim, and he hurried to bring them a roasted calf." },
     { "dur": 9000, "ambient": ["fire", "air"], "cam": { "pos": [860, 525, 980], "look": [880, 575, -3000] },
       "say": "But their hands did not reach for it, and he grew afraid." },
     { "dur": 9000, "ambient": ["air", "fire"], "cam": { "pos": [800, 520, 950], "look": [820, 570, -3000] },

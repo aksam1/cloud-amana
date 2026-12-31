@@ -5,8 +5,9 @@
   "node": "humanity",
   "title": "Adam's Final Days",
   "arabic": "شيث",
-  "source": "tradition",
-  "art": ["Adam and his family appear only as figures of light. The gathering is imagined; no one is singled out, and the guidance is told, not drawn."],
+  "source": "quran",
+  "ayahs": ["4:1"],
+  "art": ["Adam and his family appear only as figures of light. The gathering is imagined, and no one is singled out. The Quran tells that from Adam and his mate God spread many men and women (4:1)."],
   "ambient": ["fire", "wind"],
   "base": "#1b130d",
   "renderer": "gl",
@@ -22,11 +23,11 @@
     {"type": "dust", "box": [-1000, 300, -2600, 2600, 950, -1000], "count": 260, "size": 3, "color": "#ffd8a0", "opacity": 0.3, "wind": [2, -6, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 7500, "cam": {"pos": [800, 520, 1100], "look": [800, 580, -3000]}, "say": "Adam grew old, and his children's children filled the valley."},
-    {"dur": 7500, "cam": {"pos": [740, 525, 950], "look": [720, 600, -3000]}, "say": "His children and their children gathered close around him."},
-    {"dur": 6500, "cam": {"pos": [780, 525, 920], "look": [760, 600, -3000]}},
-    {"dur": 8500, "cam": {"pos": [800, 520, 1000], "look": [800, 590, -3000]}, "say": "Adam passed on to them the guidance God had given him."},
-    {"dur": 9000, "ambient": ["wind"], "cam": {"pos": [800, 515, 1050], "look": [800, 570, -3000]}, "say": "Then Adam's light faded gently, and he returned to his Lord."},
+    {"dur": 7500, "cam": {"pos": [800, 520, 1100], "look": [800, 580, -3000]}, "say": "From Adam and Hawwa, God spread many men and women across the earth."},
+    {"dur": 7500, "cam": {"pos": [740, 525, 950], "look": [720, 600, -3000]}},
+    {"dur": 7000, "cam": {"pos": [780, 525, 920], "look": [760, 600, -3000]}, "verse": {"ref": "4:1", "ar": [0, 16], "place": "sky", "en": "O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women."}},
+    {"dur": 8500, "cam": {"pos": [800, 520, 1000], "look": [800, 590, -3000]}},
+    {"dur": 9000, "ambient": ["wind"], "cam": {"pos": [800, 515, 1050], "look": [800, 570, -3000]}, "say": "Then Adam died, and returned to his Lord."},
     {"dur": 5200, "ambient": ["wind"], "sfx": "page", "cam": {"pos": [800, 500, 1100], "look": [800, 500, -3000]}, "sfxAt": 3800}
   ]
 }

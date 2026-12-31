@@ -15,7 +15,7 @@ export const EVENTS = [
   ['earth', 'creation', 'The Heavens and the Earth', '≈ 4.54 billion years ago', 'The heavens and the earth were one, then parted.', 'The earth is created, and the sky is raised above it.', 'heavens', 'heavens'],
   ['jinn', 'creation', 'The Jinn', '', 'The jinn are made from smokeless fire.', 'Iblis was one of them, as the Quran says.', 'jinn', null],
   ['adam', 'adam', 'Adam and Hawwa', '', 'The first humans, made to be stewards on earth.', 'The khalifah, the Garden, the whisper, repentance and the descent to earth.', 'khalifah', null],
-  ['humanity', 'adam', 'Adam’s family on earth', '', 'The first home, and the first wrong between brothers.', 'The two sons of Adam, the crow, and the guidance passed on.', 'covenant', null],
+  ['humanity', 'adam', 'Adam’s family on earth', '', 'The first home, and the first wrong between brothers.', 'The two sons of Adam, the crow, and many men and women spread across the earth.', 'covenant', null],
   ['idris', 'prophets', 'Prophet Idris', '', 'A man of truth and a prophet, raised to a high station.', 'He calls his people with patience and is raised to a high place.', 'idris', null],
   ['nuh', 'prophets', 'Prophet Nuh', '', 'He calls his people for 950 years, then builds the ark.', 'Only a few believe. The ark is built on dry land, and the believers are carried through the flood.', 'nuh-call', null],
   ['hud', 'prophets', 'Prophet Hud', '', 'Sent to the proud people of ʿAd.', 'They built tall and thought themselves strong. A wind came for seven nights and eight days.', 'dunes', null],

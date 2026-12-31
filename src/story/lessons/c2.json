@@ -6,20 +6,6 @@
       "watchFor": "Watch how Idris's light stays steady when the lamps around him flicker.",
       "questions": [
         {
-          "q": "What did the children of Adam do with the guidance by the river?",
-          "options": [
-            "Built a city over it",
-            "Taught it again",
-            "Went to battle over it",
-            "Traded it for gold"
-          ],
-          "answer": 1,
-          "replay": {
-            "scene": "shith-guidance",
-            "beat": 1
-          }
-        },
-        {
           "q": "What did Idris do when most people walked past or mocked him?",
           "options": [
             "He gave up",

@@ -6,20 +6,6 @@
       "watchFor": "Lut is sent to cities that rob travellers and do shameful things openly. Watch how they answer him.",
       "questions": [
         {
-          "q": "Who was Lut to Ibrahim?",
-          "options": [
-            "His brother",
-            "His nephew",
-            "His son",
-            "A stranger"
-          ],
-          "answer": 1,
-          "replay": {
-            "scene": "plain",
-            "beat": 0
-          }
-        },
-        {
           "q": "What did the people of the cities do?",
           "options": [
             "They farmed and traded fairly",

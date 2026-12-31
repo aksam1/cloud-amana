@@ -11,7 +11,7 @@
   ],
   "art": [
     "Ayyub appears only as a steady light; his wife and children as dim figures of light. His wealth, herds and family before the trial are told in the commentaries; the Quran names his trial, his prayer and his patience. His illness is never shown: his light only dims. His land is drawn as the wheat plains of the Hauran, where tradition places him; his farmhouse is imagined.",
-    "That his trial lasted years and that only his wife stayed with him are told in the commentaries. His children's lights simply go out."
+    "His children's lights simply go out."
   ],
   "ambient": [
     "wind",
@@ -46,7 +46,7 @@
       -3000
     ]
   },
-  "imagePrompt": "The same wheat plain; the herds fade away, the trees wither, the wheat dries to cracked earth, and the small lights of children go out one by one; then years racing past in the sky while a dimmed grey light kneels before a dark farmhouse with one faithful amber light beside him; ink-wash and parchment texture.",
+  "imagePrompt": "The same wheat plain; the herds fade away, the trees wither, the wheat dries to cracked earth, and the small lights of children go out one by one; then time passing in the sky while a dimmed grey light kneels before a dark farmhouse with one faithful amber light beside him; ink-wash and parchment texture.",
   "layers": [
     {
       "type": "heavens",
@@ -473,7 +473,7 @@
           -3000
         ]
       },
-      "say": "Then illness struck him, and lasted for years. People kept away; only his wife stayed and cared for him. Still he praised God."
+      "say": "Then hardship touched him too. Still he stayed patient."
     },
     {
       "dur": 12000,
