@@ -376,7 +376,7 @@ function Dossier({ n, st, onClose, seen }) {
       <div className="pr-10 font-body text-[0.98rem] italic text-ink-soft">{era?.title}</div>
       <h2 className="font-display text-[1.35rem] font-semibold leading-tight text-ink">{n.title}</h2>
       {n.alt && <div className="font-body text-[1.05rem] italic text-ink-soft">{n.alt}</div>}
-      <div className="mt-1 font-body text-[0.98rem] italic text-ink-soft">{n.date}</div>
+      {n.date && <div className="mt-1 font-body text-[0.98rem] italic text-ink-soft">{n.date}</div>}
       <p className="mt-3 font-body text-[1.12rem] leading-snug text-ink">{n.summary}</p>
 
       {planned?.bridge && (

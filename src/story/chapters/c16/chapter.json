@@ -4,13 +4,13 @@
   "arabic": "زكريا ويحيى ومريم",
   "nodes": ["zakariya", "yahya"],
   "parts": [
-    { "title": "The Family of Imran", "from": 170, "to": 171 },
-    { "title": "Zakariya and Yahya", "from": 172, "to": 174 },
-    { "title": "Maryam", "from": 175, "to": 177 }
+    { "title": "The Family of Imran", "from": 169, "to": 170 },
+    { "title": "Zakariya and Yahya", "from": 171, "to": 173 },
+    { "title": "Maryam", "from": 174, "to": 176 }
   ],
   "bridge": {
     "when": "Centuries after Yunus",
-    "where": "Jerusalem, then a far place (often said to be Bethlehem)",
+    "where": "Jerusalem, then a far place",
     "line": ["Imran", "Maryam", "Isa"],
     "text": [
       "Zakariya, known as Zechariah, serves the temple in Jerusalem. He is given a son, Yahya, known as John.",

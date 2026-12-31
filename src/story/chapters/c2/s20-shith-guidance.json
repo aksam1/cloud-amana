@@ -3,10 +3,10 @@
   "chapter": 2,
   "order": 20,
   "node": "idris",
-  "title": "Shith Carries the Guidance",
+  "title": "The Guidance Carried On",
   "arabic": "شيث",
   "source": "tradition",
-  "art": ["The scroll of light stands for guidance passed on, not a particular book; Shith and his listeners appear only as figures of light, seen from behind."],
+  "art": ["The scroll of light stands for guidance passed on, not a particular book; the teacher and his listeners appear only as figures of light, seen from behind. Who taught after Adam is not named here."],
   "ambient": ["wind", "water", "birds"],
   "base": "#141a3a",
   "renderer": "gl",
@@ -54,8 +54,8 @@
     {"type": "dust", "box": [-1400, 200, -8000, 3000, 950, 600], "count": 400, "size": 2.4, "color": "#fff4e0", "opacity": 0.28, "wind": [4, -2, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 6500, "cam": {"pos": [820, 515, 1100], "look": [800, 560, -3000]}, "say": "After Adam, guidance passed to his son Shith, and the children of Adam spread across the earth."},
-    {"dur": 7500, "ambient": ["wind", "water", "voice"], "cam": {"pos": [1150, 700, -300], "look": [1466.7, 1250.0, -2333.3]}, "say": "By the river Shith taught them, and the words settled on those who listened like light."},
+    {"dur": 6500, "cam": {"pos": [820, 515, 1100], "look": [800, 560, -3000]}, "say": "After Adam, his children kept the guidance he had taught them, and they spread across the earth."},
+    {"dur": 7500, "ambient": ["wind", "water", "voice"], "cam": {"pos": [1150, 700, -300], "look": [1466.7, 1250.0, -2333.3]}, "say": "By the river it was taught again, and the words settled on those who listened like light."},
     {"dur": 4500, "ambient": ["wind", "water", "voice"], "cam": {"pos": [1120, 690, -150], "look": [1466.7, 1250.0, -2333.3]}},
     {"dur": 4500, "ambient": ["wind", "water", "voice"], "cam": {"pos": [1080, 670, 150], "look": [1466.7, 1250.0, -2333.3]}, "say": "Year after year, the gathering by the river grew."},
     {"dur": 8500, "ambient": ["wind", "water", "birds"], "cam": {"pos": [800, 505, 1150], "look": [800, 555, -3000]}, "say": "Then families set out along new paths to settle the valleys beyond the hills."}

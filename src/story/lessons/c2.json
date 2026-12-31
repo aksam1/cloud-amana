@@ -6,30 +6,16 @@
       "watchFor": "Watch how Idris's light stays steady when the lamps around him flicker.",
       "questions": [
         {
-          "q": "What did Shith do for the children of Adam by the river?",
+          "q": "What did the children of Adam do with the guidance by the river?",
           "options": [
-            "Built them a city",
-            "Taught them the guidance",
-            "Led them into battle",
-            "Gave them gold"
+            "Built a city over it",
+            "Taught it again",
+            "Went to battle over it",
+            "Traded it for gold"
           ],
           "answer": 1,
           "replay": {
             "scene": "shith-guidance",
-            "beat": 1
-          }
-        },
-        {
-          "q": "What do many scholars relate Idris was among the first to do?",
-          "options": [
-            "Sail the seas",
-            "Write with the pen",
-            "Build a pyramid",
-            "Ride a horse"
-          ],
-          "answer": 1,
-          "replay": {
-            "scene": "pen",
             "beat": 1
           }
         },
@@ -99,7 +85,7 @@
           "q": "Who stood apart on a hill and watched?",
           "options": [
             "Idris",
-            "Shith",
+            "Salih",
             "Nuh",
             "Hud"
           ],

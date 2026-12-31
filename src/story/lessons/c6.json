@@ -206,20 +206,6 @@
           }
         },
         {
-          "q": "In the narration from Ibn Abbas, what did Ibrahim drive Satan off with on the way?",
-          "options": [
-            "His staff",
-            "Stones",
-            "Fire",
-            "Water"
-          ],
-          "answer": 1,
-          "replay": {
-            "scene": "ransom",
-            "beat": 0
-          }
-        },
-        {
           "q": "What stood in the boy's place?",
           "options": [
             "An angel",

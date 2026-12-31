@@ -28,10 +28,10 @@
     {"type": "dust", "box": [-1400, 200, -6000, 3000, 950, 600], "count": 600, "size": 3, "color": "#b8b0a8", "opacity": 0.35, "wind": [30, -2, 0], "swirl": 30, "at": {"1": {"wind": [60, -4, 0]}, "2": {"wind": [90, -4, 0]}, "3": {"wind": [170, -8, 0], "opacity": 0.5}, "4": {"wind": [200, -8, 0], "opacity": 0.55}}}
   ],
   "beats": [
-    {"dur": 6500, "cam": {"pos": [860, 520, 1100], "look": [860, 580, -3000]}, "say": "Envy burned in Qabil until his light turned red."},
-    {"dur": 8000, "sfx": "whoosh", "cam": {"pos": [980, 525, 980], "look": [1040, 600, -3000]}, "say": "A thread of black smoke, the same that crept through the Garden, wound around his shoulders.", "verse": {"ref": "5:27", "ar": [18, 18], "who": "Qabil", "style": "qabil", "en": "I will surely kill you."}},
-    {"dur": 9000, "sfx": "whoosh", "cam": {"pos": [720, 525, 980], "look": [680, 600, -3000]}, "say": "Habil lowered his open hands and would not fight.", "verse": {"ref": "5:27", "ar": [21, 25], "who": "Habil", "style": "habil", "en": "Indeed, Allah only accepts from the righteous [who fear Him]."}},
+    {"dur": 6500, "cam": {"pos": [860, 520, 1100], "look": [860, 580, -3000]}, "say": "Envy burned in the brother who was refused, until his light turned red."},
+    {"dur": 8000, "sfx": "whoosh", "cam": {"pos": [980, 525, 980], "look": [1040, 600, -3000]}, "say": "A thread of black smoke, the same that crept through the Garden, wound around his shoulders.", "verse": {"ref": "5:27", "ar": [18, 18], "who": "The refused brother", "style": "qabil", "en": "I will surely kill you."}},
+    {"dur": 9000, "sfx": "whoosh", "cam": {"pos": [720, 525, 980], "look": [680, 600, -3000]}, "say": "His brother lowered his open hands and would not fight.", "verse": {"ref": "5:27", "ar": [21, 25], "who": "The accepted brother", "style": "habil", "en": "Indeed, Allah only accepts from the righteous [who fear Him]."}},
     {"dur": 5000, "sfx": "whoosh", "cam": {"pos": [860, 520, 1050], "look": [860, 580, -3000]}, "say": "The wind rose with every word."},
-    {"dur": 11000, "sfx": "whoosh", "cam": {"pos": [780, 522, 1040], "look": [740, 592, -3000]}, "verse": {"ref": "5:28", "ar": [0, 16], "who": "Habil", "style": "habil", "en": "If you should raise your hand against me to kill me - I shall not raise my hand against you to kill you. Indeed, I fear Allah, Lord of the worlds."}}
+    {"dur": 11000, "sfx": "whoosh", "cam": {"pos": [780, 522, 1040], "look": [740, 592, -3000]}, "verse": {"ref": "5:28", "ar": [0, 16], "who": "The accepted brother", "style": "habil", "en": "If you should raise your hand against me to kill me - I shall not raise my hand against you to kill you. Indeed, I fear Allah, Lord of the worlds."}}
   ]
 }

@@ -4,8 +4,8 @@
   "arabic": "أشراط الساعة",
   "nodes": ["minor", "major"],
   "parts": [
-    { "title": "The Minor Signs", "from": 200, "to": 201 },
-    { "title": "The Major Signs", "from": 202, "to": 204 }
+    { "title": "The Minor Signs", "from": 199, "to": 200 },
+    { "title": "The Major Signs", "from": 201, "to": 203 }
   ],
   "bridge": {
     "when": "Before the Hour",

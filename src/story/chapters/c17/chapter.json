@@ -4,8 +4,8 @@
   "arabic": "عيسى",
   "nodes": ["isa"],
   "parts": [
-    { "title": "The Signs", "from": 178, "to": 181 },
-    { "title": "Good News and Ascension", "from": 182, "to": 183 }
+    { "title": "The Signs", "from": 177, "to": 180 },
+    { "title": "Good News and Ascension", "from": 181, "to": 182 }
   ],
   "bridge": {
     "when": "About thirty years later",

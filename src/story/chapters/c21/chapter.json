@@ -4,7 +4,7 @@
   "arabic": "يوم الدين",
   "nodes": ["judgment"],
   "parts": [
-    { "title": "The Earth Is Asked", "from": 205, "to": 211 }
+    { "title": "The Earth Is Asked", "from": 204, "to": 210 }
   ],
   "bridge": {
     "when": "The Hour",

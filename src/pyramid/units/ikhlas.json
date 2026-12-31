@@ -3,8 +3,8 @@
   "_note": "One unit = one lesson path in five steps. Write 'God' (the Muslim view shows 'Allah'). Verses by ref only (shown from src/data/ayahs.json); hadith by id only (shown from src/data/hadith.json). 'about' lines are our own words, never a translation.",
   "story": {
     "intro": {
-      "muslim": "Adam's two sons each brought an offering to God. One gave his best, with care; the other gave the least he could. Only one was accepted. Watch why.",
-      "curious": "Adam's two sons, known in the Bible as Abel and Cain, each brought an offering to God. One gave his best, with care; the other gave the least he could. Watch which was accepted, and why."
+      "muslim": "Adam's two sons each brought an offering to God. Only one was accepted. Watch why.",
+      "curious": "Adam's two sons, known in the Bible as Abel and Cain, each brought an offering to God. Watch which was accepted, and why."
     },
     "chapter": 1,
     "part": 1,
@@ -20,7 +20,7 @@
         {
           "label": "Make sure you're in as many photos as possible.",
           "points": 0,
-          "feedback": "It's natural to want to be seen. But Habil's offering was accepted for something else. Let's see what."
+          "feedback": "It's natural to want to be seen. But when one of Adam's two sons had his offering accepted, the Quran gives another reason. Let's see what."
         },
         {
           "label": "Notice it, quietly renew your intention for God, and keep working the same either way.",
@@ -106,7 +106,7 @@
     "insights": [
       {
         "who": "From the verses",
-        "text": "Habil's offering was accepted because of what was in his heart, not its size (5:27). Sincerity means doing a deed for God alone, not for praise, money or image.",
+        "text": "Of Adam's two sons, God accepted the offering of one, and the Quran gives the reason: God only accepts from the righteous, those who fear Him (5:27). Sincerity means doing a deed for God alone, not for praise, money or image.",
         "status": "draft"
       },
       {
@@ -117,17 +117,6 @@
     ]
   },
   "check": [
-    {
-      "q": "In the commentators' telling, how did Habil prepare his offering?",
-      "options": [
-        "He gave the least he could",
-        "He brought a healthy ram, gently and with care",
-        "He bought it from someone else",
-        "He didn't bring one"
-      ],
-      "answer": 1,
-      "why": "Commentators say Habil laid down a healthy ram with care, while Qabil dropped a bundle of poor grain without a second look."
-    },
     {
       "q": "From whom does God accept, according to 5:27?",
       "options": [

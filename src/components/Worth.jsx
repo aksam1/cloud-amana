@@ -111,6 +111,7 @@ const WEIGHT = {
   pleases: '+60 on this scale, because the source praises it.',
   part: '+30 on this scale: part of the way there.',
   none: '0 on this scale: nothing added or taken away.',
+  unscored: 'This answer is not scored. How praying late weighs is a question for a scholar, so the site gives it no number.',
   dislikes: '−60 on this scale, because the source says God does not like it.',
   forbids: '−60 on this scale, because the source forbids it.',
   hates: '−100 on this scale, because the source names it among the most hated.',
@@ -204,7 +205,7 @@ function Quiz({ say, mode, answers, n }) {
         {line.index !== null && (
           <motion.div ref={why} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className={`mt-4 grid gap-3 ${CARD}`}>
             <p className={`font-body text-[1.15rem] font-semibold ${tone(line.points)}`}>
-              {signed(line.points)}, {say(verdictText(line.say, mode))}
+              {line.verdict === 'unscored' ? say(line.say) : `${signed(line.points)}, ${say(verdictText(line.say, mode))}`}
             </p>
             <p className={BODY}>{say(f.why)}</p>
             {verse && <Source say={say} source={verse} shown />}
@@ -255,7 +256,7 @@ function Quiz({ say, mode, answers, n }) {
             {lines.map(({ f: x, l }) => (
               <li key={x.id} className="flex justify-between gap-3 py-1.5 font-body text-[1.02rem] text-ivory/85">
                 <span>{say(x.label)}</span>
-                <span className={tone(l.points)}>{signed(l.points)}</span>
+                <span className={tone(l.points)}>{l.verdict === 'unscored' ? 'not scored' : signed(l.points)}</span>
               </li>
             ))}
           </ul>
@@ -401,7 +402,7 @@ function How({ say, mode }) {
         {Object.entries(VERDICTS).map(([id, v]) => (
           <li key={id} className="flex justify-between gap-3 py-2 font-body text-[1.1rem] text-ivory">
             <span>{say(verdictText(v.say, mode))}</span>
-            <span className={tone(v.points)}>{signed(v.points)}</span>
+            <span className={tone(v.points)}>{id === 'unscored' ? 'no number' : signed(v.points)}</span>
           </li>
         ))}
       </ul>

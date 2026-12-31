@@ -59,7 +59,7 @@
     {"dur": 3200, "ambient": ["birds", "water", "voices"]},
     {"dur": 3200, "ambient": ["birds", "voices", "air"]},
     {"dur": 3400, "ambient": ["wind", "birds"]},
-    {"dur": 5500, "ambient": ["wind", "sheep", "birds"], "cam": {"pos": [560, 510, 1000], "look": [460, 540, -3000]}, "say": "Among Adam's sons were two brothers: Habil, who kept the flocks on the hills, and Qabil, who worked the fields below."},
+    {"dur": 5500, "ambient": ["wind", "sheep", "birds"], "cam": {"pos": [560, 510, 1000], "look": [460, 540, -3000]}, "say": "Among Adam's sons were two brothers: one kept the flocks on the hills, and the other worked the fields below."},
     {"dur": 5500, "ambient": ["wind", "air"], "sfx": [{"name": "hoe", "at": 460}, {"name": "hoe", "at": 1760}, {"name": "hoe", "at": 3060}, {"name": "hoe", "at": 4360}], "cam": {"pos": [1080, 520, 1000], "look": [1180, 580, -3000]}},
     {"dur": 7000, "ambient": ["wind", "water", "sheep", "voices"], "cam": {"pos": [800, 515, 1250], "look": [800, 555, -3000]}, "verse": {"ref": "4:1", "ar": [0, 16], "place": "sky", "en": "O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women."}}
   ]

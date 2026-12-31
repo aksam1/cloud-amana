@@ -4,13 +4,13 @@
   "arabic": "إدريس",
   "nodes": ["idris"],
   "parts": [
-    { "title": "Shith and Idris", "from": 20, "to": 25 },
-    { "title": "The Generations Before Nuh", "from": 26, "to": 27 }
+    { "title": "After Adam, and Idris", "from": 20, "to": 24 },
+    { "title": "The Generations Before Nuh", "from": 25, "to": 26 }
   ],
   "bridge": {
     "when": "Long after Adam",
     "where": "The first settlements",
-    "line": ["Adam", "Shith", "…", "Idris"],
+    "line": ["Adam", "…", "Idris"],
     "text": [
       "Idris, known as Enoch in the Bible, is one of the first prophets: people God chooses to remind others of Him.",
       "After him, people begin to make statues of their good men, and slowly forget why."

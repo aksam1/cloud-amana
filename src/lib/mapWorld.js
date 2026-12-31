@@ -81,6 +81,8 @@ const AFTER_THE_HOUR = { minor: NOW - 632.4, major: NOW - 632.8, judgment: NOW -
 export function fillDates(nodes) {
   const bp = nodes.map((n) => {
     if (n.id in AFTER_THE_HOUR) return AFTER_THE_HOUR[n.id];
+    // `spacing` sets only how far apart the stops sit on the map, where no date is shown because none is known for sure
+    if (n.spacing != null) return n.spacing;
     return parseDate(n.date);
   });
   // A run of undated nodes is filled as one group, between the dated nodes on either

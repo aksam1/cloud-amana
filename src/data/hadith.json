@@ -326,40 +326,6 @@
       "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
     }
   },
-  "tirmidhi-2516": {
-    "collection": "Jami' al-Tirmidhi",
-    "number": "2516",
-    "narrator": "Abdullah ibn Abbas",
-    "context": "The Prophet ﷺ said to Ibn Abbas, then a boy riding behind him:",
-    "en": "Know that if the whole nation gathered together to benefit you with something, they would not benefit you except with what Allah had already written for you; and if they gathered together to harm you with something, they would not harm you except with what Allah had already written against you. The pens have been lifted and the pages have dried.",
-    "status": "draft",
-    "reviewedBy": null,
-    "grade": "Sahih",
-    "gradedBy": "al-Albani and Ahmad Shakir",
-    "gradeNote": "Al-Tirmidhi: hasan sahih. The Darussalam edition grades it hasan.",
-    "checked": {
-      "on": "2026-11-18",
-      "against": "the English on sunnah.com (Abu Khaliyl (Darussalam)), and the hadith-api dataset that reproduces it",
-      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
-    }
-  },
-  "tirmidhi-2344": {
-    "collection": "Jami' al-Tirmidhi",
-    "number": "2344",
-    "also": "Sunan Ibn Majah 4164",
-    "narrator": "Umar ibn al-Khattab",
-    "en": "If you relied upon Allah as He truly should be relied upon, He would provide for you as He provides for the birds: they go out hungry in the morning and return full in the evening.",
-    "status": "draft",
-    "reviewedBy": null,
-    "grade": "Sahih",
-    "gradedBy": "al-Albani and Ahmad Shakir",
-    "gradeNote": "Al-Tirmidhi: hasan sahih. The Darussalam edition grades it hasan.",
-    "checked": {
-      "on": "2026-11-18",
-      "against": "the English on sunnah.com (Abu Khaliyl (Darussalam)), and the hadith-api dataset that reproduces it",
-      "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
-    }
-  },
   "muslim-2963": {
     "collection": "Sahih Muslim",
     "number": "2963",
@@ -463,23 +429,6 @@
       "against": "the English on sunnah.com (M. Muhsin Khan), and the hadith-api dataset that reproduces it",
       "result": "Reference and meaning match. The wording here is a plainer rendering, not that translation word for word."
     }
-  },
-  "shamail-238": {
-    "collection": "Al-Shama'il al-Muhammadiyyah",
-    "number": "238",
-    "also": "Musnad Ahmad and Sahih Ibn Hibban",
-    "narrator": "Anas ibn Malik",
-    "context": "Zahir was a man from the desert whom the Prophet ﷺ loved. In the market the Prophet ﷺ held him from behind and joked, “Who will buy this servant?” Zahir said, “Then you will find me unsellable.” The Prophet ﷺ answered:",
-    "en": "But with Allah you are not unsellable. With Allah you are precious.",
-    "gradedBy": "al-Albani and Shu'ayb al-Arna'ut",
-    "checked": {
-      "on": "2026-12-24",
-      "against": "the English on sunnah.com (shamail:238); grades as listed for Ibn Hibban 5790 on en.tohed.com",
-      "result": "Meaning matches. The narrator was unsure which of the two sentences was said; both are kept here as one."
-    },
-    "status": "draft",
-    "reviewedBy": null,
-    "grade": "Sahih"
   },
   "muslim-223": {
     "collection": "Sahih Muslim",

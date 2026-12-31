@@ -82,7 +82,7 @@
           }
         },
         {
-          "q": "What did Habil do when his brother threatened him?",
+          "q": "What did the brother whose offering was accepted do when he was threatened?",
           "options": [
             "He ran away",
             "He fought back",
@@ -96,7 +96,7 @@
           }
         },
         {
-          "q": "What did the crow show Qabil?",
+          "q": "What did the crow show the brother who killed?",
           "options": [
             "The way home",
             "How to bury his brother",
@@ -111,12 +111,12 @@
         }
       ],
       "lesson": {
-        "text": "Envy took Qabil from a refused offering to the first murder, and then to bitter regret. Habil refused to raise his hand. Every single life matters as much as all of humanity.",
+        "text": "Envy took one of Adam's sons from a refused offering to the first murder, and then to bitter regret. His brother refused to raise his hand. Every single life matters as much as all of humanity.",
         "curious": "Muslims learn from this story that envy, left unchecked, can grow into terrible harm, and that one human life is as precious as all of humanity.",
         "ref": "5:32"
       },
       "carry": {
-        "title": "Habil's answer to his brother",
+        "title": "The answer of the brother who would not fight",
         "ref": "5:28"
       },
       "reflect": {

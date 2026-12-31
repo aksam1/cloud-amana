@@ -1,0 +1,42 @@
+{
+  "id": "command",
+  "chapter": 3,
+  "order": 31,
+  "node": "nuh",
+  "title": "The Command to Build",
+  "arabic": "الأمر بصنع السفينة",
+  "source": "quran",
+  "ayahs": ["11:36-37"],
+  "art": ["No figure appears in the revelation: only light and the words. Nuh is a small figure of light seen from behind; the outline of the ship is a symbol of the command, not a drawing of the ark's true shape.", "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."],
+  "ambient": [],
+  "base": "#070a1c",
+  "captions": "parchment",
+  "renderer": "gl",
+  "dissolve": 2400,
+  "world": {"fog": "#0c1020", "fogNear": 6000, "fogFar": 46000, "light": 0.85, "rays": 0, "bloom": 0.95, "haze": 0, "hazeY": 0.6, "shake": 0.2, "dof": 0},
+  "cam": {"pos": [800, 455, 1100], "look": [837, 931, -4000.0]},
+  "imagePrompt": "Night on a hill above a sleeping town, a vast star-filled sky painted in deep indigo ink-wash; seen from behind, a small figure of white-gold light kneels alone on the hilltop with head lowered; a soft, wide light descends over him from above, and white-gold Arabic calligraphy writes itself across the whole night sky in brush strokes; within the calligraphy faint ink lines sketch the outline of a great ship like a plan drawn on parchment, then fade; indigo night, silver stars, white-gold calligraphy, parchment texture, no faces.",
+  "layers": [
+    {"type": "heavens", "horizon": 560, "tod": [23, 23.4, 6500], "sun": {"rise": 6, "set": 18, "x0": 300, "x1": 1300, "peak": 260, "size": 34}, "moon": {"rise": 19, "set": 6.5, "x0": 1300, "x1": 300, "peak": 320, "size": 20}, "at": {"1": {"tod": [23.4, 23.8, 6500]}, "2": {"tod": [23.8, 0.4, 9500]}, "3": {"tod": [0.4, 1, 9500]}, "4": {"tod": [1, 1.3, 5000]}}},
+    {"type": "range", "count": 3, "y": [470, 525], "amp": [50, 80], "depth": [0.03, 0.05], "colors": ["#8a90a4", "#5e6478"], "haze": [0.3, 0.6], "sharp": 0.35, "edge": false, "seed": 77},
+    {"type": "ground", "depth": 0.06, "y": 596, "amp": 6, "seed": 21, "color": "#8a8470", "color2": "#4e4a3e", "area": [-800, 536, 2400, 2600]},
+    {"type": "town", "depth": 0.07, "grade": "town", "y": 604, "x0": 470, "x1": 1010, "s": 0.32, "rows": 2, "seed": 71, "grey": 0.2, "night": true, "lit": 0.9},
+    {"type": "statues", "depth": 0.071, "xs": [690, 706, 722, 738, 754], "y": 610, "h": 26, "color": "#7d6448", "grey": 0.3, "lamps": 1, "night": true},
+    {"type": "mist", "depth": 0.075, "y": 596, "color": "#3a4258", "bands": 5, "opacity": 0.7},
+    {"type": "ground", "depth": 0.2, "y": 700, "amp": 16, "seed": 33, "x0": -900, "x1": 2500, "color": "#8a8a5e", "color2": "#3e3a26", "grass": 44, "grassColor": "#b0a070", "wind": 1, "area": [-800, 640, 2400, 2600]},
+    {"type": "beam", "depth": 0.202, "x": 600, "y": 702, "w": 120, "color": "#fff2d0", "on": true, "top": -1400, "show": [1, null], "fade": 2600},
+    {"type": "dust", "box": [-1300, -1200, -4300, -700, 1800, -3700], "count": 80, "size": 4, "color": "#fff2d0", "opacity": 0.5, "wind": [0, 30, 0], "swirl": 8, "show": [1, null]},
+    {"type": "light", "depth": 0.20400000000000001, "pos": [600, 702], "h": 51, "pose": "kneel", "color": "#fff4dc", "glow": 0.8, "bright": 1.4, "at": {"1": {"glow": 1.2, "bright": 1.6}}},
+    {"type": "ark", "show": [3, 4], "depth": 0.09, "x": 930, "y": 625, "s": 0.5, "sketch": true, "reveal": {"dir": "right", "dur": 5200}, "fade": 2600},
+    {"type": "calligraphy", "show": [2, 3], "ref": "11:36", "ar": [4, 11], "x": 960, "y": 230, "size": 62, "color": "#ffe9b8", "w": 980, "dur": 4200, "fade": 1600},
+    {"type": "calligraphy", "show": [3, null], "ref": "11:37", "ar": [0, 3], "x": 960, "y": 210, "size": 80, "color": "#ffe9b8", "w": 900, "dur": 3600},
+    {"type": "dust", "box": [-1400, 0, -9000, 3000, 950, 0], "count": 200, "size": 2.2, "color": "#d8e0ff", "opacity": 0.2, "wind": [4, -1, 0], "swirl": 40}
+  ],
+  "beats": [
+    {"dur": 6500, "ambient": [], "cam": {"pos": [780, 460, 1000], "look": [816, 946, -4000.0]}, "say": "At night, Nuh knelt alone on the hill above the sleeping town."},
+    {"dur": 6500, "ambient": [], "sfx": {"name": "swell", "at": 800}, "cam": {"pos": [760, 470, 700], "look": [673, 1168, -4000.0]}, "say": "A soft light came down over him, and words filled the night sky."},
+    {"dur": 9500, "ambient": ["air"], "cam": {"pos": [760, 470, 650], "look": [760, 1368, -4000.0]}, "verse": {"ref": "11:36", "ar": [0, 11], "place": "lower", "en": "And it was revealed to Noah that, \"No one will believe from your people except those who have already believed…"}},
+    {"dur": 9500, "ambient": ["air"], "cam": {"pos": [760, 470, 620], "look": [754, 1370, -4000.0]}, "verse": {"ref": "11:37", "ar": [0, 3], "place": "lower", "en": "And construct the ship under Our observation and Our inspiration…"}},
+    {"dur": 5000, "ambient": ["air"], "cam": {"pos": [780, 460, 800], "look": [787, 1161, -4000.0]}}
+  ]
+}

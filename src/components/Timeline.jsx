@@ -54,15 +54,17 @@ function Event({ ev, i, at, seen }) {
   return (
     <article className={`tl-ev ${i % 2 ? 'l' : 'r'} ${i === at ? 'on' : ''} ${seen ? 'seen' : ''}`} id={`t-${id}`} data-i={i}>
       <div className="tl-seal" aria-hidden="true" />
-      <div className="tl-carve" aria-hidden="true">
-        {when}
-      </div>
+      {when && (
+        <div className="tl-carve" aria-hidden="true">
+          {when}
+        </div>
+      )}
       <div className={`tl-card ${open ? 'open' : ''}`}>
         <Branch />
         <div className="tl-plate">
           <div className="tl-frame">
             <img className="tl-pic" src={PICTURES[pic] || paint(AGES[age].tone, i)} alt="" loading="lazy" decoding="async" />
-            <span className="tl-chip">{when}</span>
+            {when && <span className="tl-chip">{when}</span>}
           </div>
           <div className="tl-body">
             <h3>{title}</h3>
@@ -152,7 +154,7 @@ export default function Timeline() {
           </div>
           <h1>The story of time</h1>
           <p>From the first light to the Last Day. Scroll, and the ages pass.</p>
-          <p className="tl-note">The dates are rough estimates. Historians and scholars differ on them.</p>
+          <p className="tl-note">The stories are shown in order, most without a date, because their times are not known for sure. The few dates shown are estimates.</p>
           <nav aria-label="The five ages">
             <ol className="tl-ages">
               {counts.map(([k, n]) => (
@@ -178,7 +180,7 @@ export default function Timeline() {
         <div className={`tl-now ${inside ? 'on' : ''}`} aria-live="polite">
           <div>
             <b>{AGES[age].name}</b>
-            <i>{when}</i>
+            {when && <i>{when}</i>}
           </div>
         </div>
 

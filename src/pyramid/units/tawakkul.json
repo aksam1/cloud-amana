@@ -25,7 +25,7 @@
         {
           "label": "Prepare as well as you can, make dua, then rest and leave the result to God.",
           "points": 2,
-          "feedback": "That's tawakkul. Do your part fully, like the birds that go out each morning, and leave the outcome to Him."
+          "feedback": "That's tawakkul. Do your part fully, as Yaqub took care for his sons and then relied on God (12:67), and leave the outcome to Him."
         },
         {
           "label": "Stay up all night panicking over every possible outcome.",
@@ -46,7 +46,7 @@
         {
           "label": "Don't prepare: whatever happens, happens.",
           "points": 0,
-          "feedback": "Islam teaches the opposite: do your part, then trust. Even the birds go out each morning to find their food."
+          "feedback": "Islam teaches the opposite: do your part, then trust. Even Musa had to strike the sea with his staff."
         },
         {
           "label": "Prepare as well as you can, then rest and let go of the result.",
@@ -93,12 +93,6 @@
         "about": "Yaqub advises his sons to enter the city by different gates, then says: upon Him I rely. He takes precautions and trusts God."
       }
     ],
-    "hadith": [
-      {
-        "id": "tirmidhi-2344",
-        "about": "God provides for those who truly rely on Him, as He provides for the birds. Notice that the birds still go out each morning: effort and trust go together."
-      }
-    ],
     "insights": [
       {
         "who": "From the verses",
@@ -106,8 +100,8 @@
         "status": "draft"
       },
       {
-        "who": "From the hadith",
-        "text": "The birds in the hadith (Tirmidhi 2344) don't stay in their nests: they go out hungry in the morning. God provides for them through their going out.",
+        "who": "From the verses",
+        "text": "Yaqub told his sons to enter the city by different gates, then said: upon Him I have relied (12:67). He took every care he could, and trusted God with what care could not change.",
         "status": "draft"
       }
     ]
@@ -147,15 +141,15 @@
       "why": "Strike the sea with your staff, and it parted (26:63)."
     },
     {
-      "q": "In the saying about the birds, what do the birds do each morning?",
+      "q": "After advising his sons to enter by different gates, what did Yaqub say?",
       "options": [
-        "Wait in the nest to be fed",
-        "Go out hungry to seek their food",
-        "Store up food for the year",
-        "Follow other birds"
+        "Now nothing can go wrong",
+        "Upon Him I have relied",
+        "Do as you please",
+        "Stay at home instead"
       ],
       "answer": 1,
-      "why": "They go out hungry in the morning and return full in the evening: effort and trust together."
+      "why": "He took a precaution, then said: upon Him I have relied (12:67). Effort and trust go together."
     },
     {
       "q": "What does 65:3 promise to those who rely on God?",

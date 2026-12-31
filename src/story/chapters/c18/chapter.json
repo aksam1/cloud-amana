@@ -4,11 +4,11 @@
   "arabic": "قصص وعبر",
   "nodes": ["wisdom"],
   "parts": [
-    { "title": "The Cave", "from": 184, "to": 185 },
-    { "title": "Dhul-Qarnayn", "from": 186, "to": 187 },
-    { "title": "Parables and Lessons", "from": 188, "to": 193 },
-    { "title": "The Town by the Sea", "from": 194, "to": 196 },
-    { "title": "The Trench", "from": 197, "to": 199 }
+    { "title": "The Cave", "from": 183, "to": 184 },
+    { "title": "Dhul-Qarnayn", "from": 185, "to": 186 },
+    { "title": "Parables and Lessons", "from": 187, "to": 192 },
+    { "title": "The Town by the Sea", "from": 193, "to": 195 },
+    { "title": "The Trench", "from": 196, "to": 198 }
   ],
   "bridge": {
     "when": "Uncertain",

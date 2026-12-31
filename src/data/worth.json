@@ -33,6 +33,10 @@
       "points": 0,
       "say": "Nothing added"
     },
+    "unscored": {
+      "points": 0,
+      "say": "Not scored"
+    },
     "dislikes": {
       "points": -60,
       "say": "God dislikes this"
@@ -313,7 +317,7 @@
         },
         {
           "text": "All five, some late",
-          "verdict": "part"
+          "verdict": "unscored"
         },
         {
           "text": "Some of them",
