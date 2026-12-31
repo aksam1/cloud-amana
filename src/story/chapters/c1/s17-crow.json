@@ -5,7 +5,7 @@
   "node": "humanity",
   "title": "The Crow",
   "arabic": "الغراب",
-  "source": "mixed",
+  "source": "quran",
   "ayahs": ["5:31"],
   "art": ["The murdered brother's body is never shown: it lies under a covering of earth. The killer appears only as a dimmed figure of light."],
   "ambient": ["wind"],
@@ -27,10 +27,10 @@
     {"type": "dust", "box": [-1400, 200, -6000, 3000, 950, 600], "count": 300, "size": 2.4, "color": "#e0d0e8", "opacity": 0.25, "wind": [3, -2, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 7500, "cam": {"pos": [840, 520, 1050], "look": [860, 590, -3000]}, "say": "At dusk, the killer sat beside his brother's body, lost, not knowing what to do."},
+    {"dur": 7500, "cam": {"pos": [840, 520, 1050], "look": [860, 590, -3000]}, "say": "The killer stayed beside his brother's body, not knowing what to do with it."},
     {"dur": 7500, "sfx": "wings", "cam": {"pos": [900, 525, 980], "look": [940, 610, -3000]}, "say": "A crow glided down and landed a few steps away.", "verse": {"ref": "5:31", "ar": [0, 10], "en": "Then Allah sent a crow searching in the ground to show him how to hide the disgrace of his brother."}},
-    {"dur": 7500, "sfx": "dig", "cam": {"pos": [940, 530, 900], "look": [990, 630, -3000]}, "say": "It scratched at the earth, dug a small hollow, and pushed the soil back over it."},
-    {"dur": 10500, "cam": {"pos": [860, 525, 960], "look": [880, 610, -3000]}, "say": "He fell to his knees.", "verse": {"ref": "5:31", "ar": [13, 22], "who": "The refused brother", "style": "plain", "en": "O woe to me! Have I failed to be like this crow and hide the body of my brother?"}},
+    {"dur": 7500, "sfx": "dig", "cam": {"pos": [940, 530, 900], "look": [990, 630, -3000]}, "say": "It scratched at the ground, to show him how to hide his brother's body."},
+    {"dur": 10500, "cam": {"pos": [860, 525, 960], "look": [880, 610, -3000]}, "verse": {"ref": "5:31", "ar": [13, 22], "who": "The refused brother", "style": "plain", "en": "O woe to me! Have I failed to be like this crow and hide the body of my brother?"}},
     {"dur": 9000, "sfx": "wings", "cam": {"pos": [860, 520, 1050], "look": [880, 590, -3000]}, "verse": {"ref": "5:31", "ar": [24, 26], "en": "And he became of the regretful."}}
   ]
 }

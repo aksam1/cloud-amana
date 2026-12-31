@@ -5,16 +5,16 @@
   "node": "adam",
   "title": "The Creation of Adam",
   "arabic": "خلق آدم",
-  "source": "mixed",
+  "source": "hadith",
   "ayahs": ["15:28-29", "2:31-32", "18:50"],
-  "art": ["Adam is shown only as a figure of light within the clay, never in detail; Iblis only as a shadow in a smouldering glow.", "No light stands for God."],
+  "art": ["Adam is shown only as a figure of light within the clay, never in detail; Iblis only as a shadow in a smouldering glow.", "No light stands for God.", "That Iblis circled around the form is from Sahih Muslim 2611; that he was of the jinn is from 18:50."],
   "ambient": ["air"],
   "base": "#0a0806",
   "renderer": "gl",
   "dissolve": 2400,
   "world": {"fog": "#1a120a", "fogNear": 4000, "fogFar": 40000, "light": 0.95, "rays": 0, "bloom": 0.9, "haze": 0, "hazeY": 0.6, "shake": 0.3, "dof": 0},
   "cam": {"pos": [800, 520, 1200], "look": [800, 585, -3000]},
-  "imagePrompt": "Clay of many colours (red, white, black, ochre) gathering from every direction into the outline of a standing human figure, seen only as a silhouette of light within the clay; rings of angelic light encircling it; just outside the rings, a dark figure wrapped in a faint smouldering glow with arms crossed, watching with suspicion; Arabic words orbiting the luminous silhouette.",
+  "imagePrompt": "Clay gathering into the outline of a standing human figure, seen only as a silhouette of light within the clay; rings of angelic light encircling it; just outside the rings, a dark figure wrapped in a faint smouldering glow with arms crossed, watching with suspicion; Arabic words orbiting the luminous silhouette.",
   "layers": [
     {"type": "cosmos", "smoke": 0.4, "colors": ["#5a4020", "#c8a058", "#140c06"], "gold": "#ffe8b0", "base": "#0a0806"},
     {"type": "crowd", "kind": "angels", "show": [1, null], "area": [-900, 2500, -11000, -4000], "y": [700, 620], "count": 240, "size": 90, "color": "#fff2cc", "dim": 0.45, "glow": 0.5, "mill": 0, "speed": 0, "flicker": 0.1, "at": {"2": {"dim": 0.3}}},
@@ -32,9 +32,9 @@
     {"type": "dust", "box": [-1400, 100, -9000, 3000, 950, 0], "count": 500, "size": 3, "color": "#ffe8c0", "opacity": 0.3, "wind": [4, -2, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 6000, "cam": {"pos": [800, 520, 1200], "look": [800, 585, -3000]}, "say": "God gathered clay from every land of the earth: red and white, black and every shade between."},
+    {"dur": 6000, "cam": {"pos": [800, 520, 1200], "look": [800, 585, -3000]}, "say": "God created Adam from clay."},
     {"dur": 9000, "cam": {"pos": [800, 535, 1060], "look": [800, 615, -3000]}, "say": "The soil drew together into the shape of a man, while Iblis, a jinn, circled and watched.", "verse": {"ref": "15:28", "ar": [4, 11], "en": "I will create a human being out of clay from an altered black mud."}},
-    {"dur": 10000, "sfx": "whoosh", "cam": {"pos": [800, 530, 960], "look": [800, 600, -3000]}, "say": "A breath of light flowed into the form, and it glowed from within.", "verse": {"ref": "15:29", "ar": [0, 8], "en": "And when I have proportioned him and breathed into him of My [created] soul, then fall down to him in prostration."}},
+    {"dur": 10000, "sfx": "whoosh", "cam": {"pos": [800, 530, 960], "look": [800, 600, -3000]}, "say": "Then God breathed life into him.", "verse": {"ref": "15:29", "ar": [0, 8], "en": "And when I have proportioned him and breathed into him of My [created] soul, then fall down to him in prostration."}},
     {"dur": 9500, "cam": {"pos": [800, 520, 1020], "look": [800, 580, -3000]}, "say": "Adam was taught the names of all things, names the angels could not give.", "verse": {"ref": "2:31", "ar": [0, 3], "en": "And He taught Adam the names - all of them."}}
   ]
 }

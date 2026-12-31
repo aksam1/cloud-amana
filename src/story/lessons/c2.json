@@ -40,21 +40,21 @@
       "watchFor": "Watch how a good intention turns into something wrong, one generation at a time.",
       "questions": [
         {
-          "q": "Why did the people first carve the five statues?",
+          "q": "Who whispered to the people to set up the statues?",
           "options": [
-            "To decorate the square",
-            "To remember the righteous men",
-            "To scare their enemies",
-            "To sell them"
+            "Satan",
+            "Nuh",
+            "The righteous men themselves",
+            "A king"
           ],
-          "answer": 1,
+          "answer": 0,
           "replay": {
             "scene": "statues",
             "beat": 0
           }
         },
         {
-          "q": "What happened to the statues as generations passed?",
+          "q": "What happened once the people who set up the statues had died?",
           "options": [
             "They were broken",
             "The reason was forgotten and they were worshipped",
@@ -66,24 +66,10 @@
             "scene": "statues",
             "beat": 3
           }
-        },
-        {
-          "q": "Who stood apart on a hill and watched?",
-          "options": [
-            "Idris",
-            "Salih",
-            "Nuh",
-            "Hud"
-          ],
-          "answer": 2,
-          "replay": {
-            "scene": "statues",
-            "beat": 5
-          }
         }
       ],
       "lesson": {
-        "text": "The statues began as a way to remember good men. Generations later, people worshipped them. Small steps away from worshipping God alone can look harmless at first, so guard what you give your heart to.",
+        "text": "It began with statues of good men, set up where they used to sit. Once the people who made them had died and the reason was forgotten, the statues were worshipped. Small steps away from worshipping God alone can look harmless at first, so guard what you give your heart to.",
         "curious": "Muslims see in this story how honouring good people can, over generations, slide into worshipping them, and why Islam keeps worship for God alone.",
         "ref": "71:23"
       },
