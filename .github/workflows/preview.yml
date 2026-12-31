@@ -1,10 +1,11 @@
-# The site built from this branch, kept for a few days as a download, so it can be looked at before it is put online.
+# The site built from this branch, kept on a branch of its own (claude/amanah2-build, only ever the newest build) so it
+# can be looked at before it is put online. Nothing is published from there.
 name: Preview build
 on:
   push:
     branches: [claude/amanah2-flat]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,8 +20,14 @@ jobs:
         env:
           VITE_TARGET: web
           VITE_SITE_URL: https://amanah-2.netlify.app
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist/
-          retention-days: 5
+      - name: Keep the newest build on its own branch
+        run: |
+          cd dist
+          git init -q -b build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Build of ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" build:claude/amanah2-build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
