@@ -283,7 +283,7 @@ test('a lesson chosen on the climb up the pyramid starts straight away', async (
   await page.getByRole('link', { name: /^Islam · lesson 3 of 5 Zakat/ }).click();
   await expect(page).toHaveURL(/#\/unit\/zakat/);
   await page.getByRole('button', { name: /I'm exploring Islam/ }).click();
-  await expect(page.getByText(/owned a fine garden/)).toBeVisible();
+  await expect(page.getByText(/the owners of a fine garden/)).toBeVisible();
 });
 
 test('every pyramid lesson can be walked to its end', async ({ page }) => {
