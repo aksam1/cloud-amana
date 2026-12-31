@@ -46,7 +46,7 @@
     {"type": "dust", "box": [-1400, 200, -8000, 3000, 950, 600], "count": 400, "size": 2.6, "color": "#fff0d8", "opacity": 0.28, "wind": [4, -2, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 11000, "ambient": ["crowd", "jeer"], "cam": {"pos": [900, 530, 700], "look": [920, 720, -3000]}, "say": "On the day of the festival, all Egypt gathered to watch. The magicians threw down their ropes and staffs, and by their magic these seemed to crawl like snakes."},
+    {"dur": 11000, "ambient": ["crowd", "jeer"], "cam": {"pos": [900, 530, 700], "look": [920, 720, -3000]}, "say": "On the day of the festival, the people gathered to watch. The magicians threw down their ropes and staffs, and by their magic these seemed to crawl like snakes."},
     {"dur": 10000, "ambient": ["crowd", "roar"], "sfx": [{"name": "scratch", "at": 600}, {"name": "whoosh", "at": 1400}], "cam": {"pos": [860, 530, 700], "look": [880, 720, -3000]}, "say": "Musa felt afraid, but was told: do not fear, throw what is in your hand. His staff swallowed up all that they had faked."},
     {"dur": 12000, "ambient": ["crowd", "air"], "cam": {"pos": [860, 525, 900], "look": [880, 680, -3000]}, "verse": { "ref": "7:117", "place": "sky", "en": "And We inspired to Moses, \"Throw your staff,\" and at once it devoured what they were falsifying." }}
   ]
