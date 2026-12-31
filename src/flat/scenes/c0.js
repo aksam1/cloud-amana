@@ -4,6 +4,7 @@ import { band, cloud, clouds, cmix, disc, flower, hill, LEAF, lg, motes, peak, r
 import { arch, P, road } from '../things.js';
 import { back, cracks, front } from '../lands.js';
 import { falls } from '../worlds.js';
+import { drop } from '../views.js';
 
 // these are shown as low, wide strips: bring the middle of the land close, so nothing repeats across them
 const near = (z, y, fn) => (c, u) => {

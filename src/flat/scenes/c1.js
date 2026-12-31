@@ -271,7 +271,6 @@ function whisper(c, { t, k }) {
     const q = (t * 0.12 + rnd(i)) % 1;
     if (f > 0) leafShape(c, V.l + rnd(i * 3) * (V.r - V.l), mix(200, 1050, q), 110, 30, i + t * 0.6, rgba(i % 2 ? '#7af0b8' : '#d8f58a', f), '#0f7466');
   }
-  disc(c, 0, 0, 0, '#fff');
 }
 // A dark pool from straight above. Rain rings, then rings of gold, then one flower wide open.
 function repentance(c, { t, k }) {

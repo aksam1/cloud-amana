@@ -81,7 +81,6 @@ function dunes(c, { t, k }) {
   fill(c, ['#1748c8', '#3f86f0']);
   disc(c, 640, 210, 90, '#ffe27a');
   const r = k(1, 0, 3);
-  [[-90, 900, 0.5, '#ffcf8a'], [140, 900, 0.5, '#ffcf8a']].forEach(() => 0);
   dune(c, { y: 760, amp: 60, seed: 2, lit: '#ffd9a0', dark: '#f5a968', rim: '#fff0cc', h: 500, dx: t * 4 });
   [[330, 60, 260], [560, 60, 330], [780, 60, 200], [-160, 60, 240], [1060, 60, 260]].forEach(([x, w, y], i) => shaftOf(c, x, w, mix(800, y, r), 850, ['#fff3da', '#e8c9b0', '#dcb8a0']));
   dune(c, { y: 900, amp: 56, seed: 5, lit: '#ffb868', dark: '#e07f4a', rim: '#ffe2a8', h: 500, dx: t * 8 });
@@ -164,7 +163,6 @@ function windScene(c, { t, k }) {
   const w = (V.r - V.l) / n;
   for (let i = 0; i < n; i++) {
     const on = k(2, i * 0.22, 0.6) * 0.75 + 0.25;
-    band(c, 0, 0, '#000');
     c.fillStyle = cmix('#7b8fa8', i % 2 ? '#1d2a6b' : '#ffd257', on);
     c.fillRect(V.l + i * w, V.top - 20, w + 1, V.bot - V.top + 40);
     if (i % 2) disc(c, V.l + (i + 0.5) * w, 90, w * 0.26 * on, '#dfe6ff');
