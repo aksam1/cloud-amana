@@ -4,7 +4,6 @@ import { useStore } from '../lib/store.js';
 import { Shell } from './Pyramid.jsx';
 import { AGES, EVENTS } from '../lib/timeline.js';
 import './timeline.css';
-import TourNext from './TourNext.jsx';
 import heavensWide from '../assets/poster/heavens-l.webp';
 import heavens from '../assets/previews/heavens.webp';
 import search from '../assets/previews/search.webp';
@@ -153,6 +152,7 @@ export default function Timeline() {
           </div>
           <h1>The story of time</h1>
           <p>From the first light to the Last Day. Scroll, and the ages pass.</p>
+          <p className="tl-note">The dates are rough estimates. Historians and scholars differ on them, and the earliest are known only to God.</p>
           <nav aria-label="The five ages">
             <ol className="tl-ages">
               {counts.map(([k, n]) => (
@@ -213,7 +213,6 @@ export default function Timeline() {
           >
             Back to your journey
           </a>
-          <TourNext id="timeline" />
         </section>
       </div>
     </Shell>

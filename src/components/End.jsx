@@ -92,9 +92,6 @@ export default function End() {
         <p className="max-w-[44ch] text-center font-body text-[1.12rem] leading-snug text-ivory/80">
           Thank you for watching.
         </p>
-        <p className="mt-2 max-w-[40ch] text-center font-body text-[1rem] italic leading-snug text-ivory/50">
-          The Final Messenger ﷺ is coming later, so the chronicle ends here for now.
-        </p>
       </div>
 
       {/* what has been done, in plain counts */}

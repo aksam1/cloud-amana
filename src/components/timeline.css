@@ -74,6 +74,13 @@
   font-size: 19px;
   max-width: 30ch;
 }
+.tl-hero p.tl-note {
+  margin-top: 8px;
+  font-size: 15px;
+  font-style: italic;
+  max-width: 36ch;
+  opacity: 0.8;
+}
 .tl-ages {
   list-style: none;
   margin: 8px 0 0;

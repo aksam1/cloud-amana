@@ -28,7 +28,7 @@
     {"dur": 7500, "cam": {"pos": [740, 525, 950], "look": [720, 600, -3000]}, "say": "Closest to him sat his son Shith."},
     {"dur": 6500, "cam": {"pos": [780, 525, 920], "look": [760, 600, -3000]}},
     {"dur": 8500, "cam": {"pos": [800, 520, 1000], "look": [800, 590, -3000]}, "say": "Adam placed the guidance in Shith's hands, and every head in the room bowed."},
-    {"dur": 9000, "ambient": ["wind"], "cam": {"pos": [800, 515, 1050], "look": [800, 570, -3000]}, "say": "Then Adam's light faded gently and rose to join the stars."},
+    {"dur": 9000, "ambient": ["wind"], "cam": {"pos": [800, 515, 1050], "look": [800, 570, -3000]}, "say": "Then Adam's light faded gently, and he returned to his Lord."},
     {"dur": 5200, "ambient": ["wind"], "sfx": "page", "cam": {"pos": [800, 500, 1100], "look": [800, 500, -3000]}, "sfxAt": 3800}
   ]
 }

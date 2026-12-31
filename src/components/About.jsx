@@ -1,7 +1,7 @@
 import { go } from '../lib/router.js';
 import { inMode, useMode } from '../lib/words.js';
 import { DISCLAIMER } from '../lib/pyramid.js';
-import { CONTACT, MAKER, share, shareMessage } from '../lib/site.js';
+import { CONTACT, MAKER, WEB_SITE, share, shareMessage } from '../lib/site.js';
 import { IS_WEB } from '../lib/pwa.js';
 import { USAGE_ON } from '../lib/usage.js';
 import { useState } from 'react';
@@ -75,7 +75,7 @@ export default function About({ missing = false }) {
           </li>
           <li>Verses are placed from a checked file by their reference, word for word. They are never typed in by hand, and where only part of a verse is shown, an ellipsis (…) marks what was left out.</li>
           <li>Only sayings of the Prophet ﷺ graded sahih (authentic) are used: from the collections of al-Bukhari and Muslim, or graded sahih by named scholars of hadith.</li>
-          <li>Each saying was checked against its collection on sunnah.com: the reference points to the right hadith, and the wording keeps its meaning. A review by a qualified scholar is still to come.</li>
+          <li>Each saying was compared with an English translation of its collection: the reference points to the right hadith, and the wording keeps its meaning. The wording here is a plain retelling, not a published translation. No qualified scholar has reviewed them.</li>
           <li>Scenes marked “Tradition” draw on hadith and classical narrations, not the Quran. Each scene lists its sources, and says which details of the picture are imagined.</li>
         </ul>
       </More>
@@ -102,8 +102,8 @@ export default function About({ missing = false }) {
         <P>Amanah is an Arabic word for a trust: something precious placed in your care. The Quran uses it in 33:72.</P>
       </More>
 
-      <More title="What is still being written">
-        <P>The chapter on the Final Messenger ﷺ is not written yet: the map marks it “Coming later”. The chapters on the signs of the Hour and the Day of Judgment are written, and are the last two chapters.</P>
+      <More title="What the stories cover">
+        <P>The stories run from the Creation to the signs of the Hour and the Day of Judgment. The life of the Final Messenger ﷺ is marked in its place on the map and on the story of time, and is not told in scenes.</P>
       </More>
 
       <More title="The two abodes">
@@ -143,7 +143,7 @@ export default function About({ missing = false }) {
             </button>
           </P>
         ) : (
-          <P>A contact address for reporting mistakes will be added here.</P>
+          <P>Mistakes can be reported from the web site, {new URL(WEB_SITE).host}.</P>
         )}
       </More>
 

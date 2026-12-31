@@ -7,8 +7,8 @@ import { Shell } from './Pyramid.jsx';
 
 // Open to everyone from the start: it asks about the reader's own life, so nothing in the story has to come first.
 const WORTH_DOOR = { id: 'worth', title: 'A mirror for your deeds', line: 'Thirty quick questions, each weighed by a verse or a saying. A score to reflect on.', icon: 'target', to: '/worth' };
-// the draft's tour of what is new (Tour.jsx), first on the list while the draft is in review
-const TOUR_DOOR = { id: 'tour', title: "What's new", line: 'Four new pieces to look through, in order.', icon: 'target', to: '/tour' };
+// Open to everyone from the start too: the whole story on one scroll, oldest first.
+const TIMELINE_DOOR = { id: 'timeline', title: 'The story of time', line: 'Every age and prophet on one scroll, oldest first.', icon: 'list', to: '/timeline' };
 const WORTH_DOOR_CURIOUS = { ...WORTH_DOOR, title: 'What does the Quran value?', line: 'See what it says God loves in a person, each line with its verse or saying.' };
 
 /**
@@ -34,14 +34,14 @@ export default function Explore() {
       <h1 className="mt-4 font-display text-[1.8rem] font-semibold leading-tight text-gold-hi">Explore</h1>
       <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/80">Other ways into the same stories. Nothing here is required.</p>
       <ul className="mt-5 grid gap-3">
-        {[TOUR_DOOR, ...ready, curious ? WORTH_DOOR_CURIOUS : WORTH_DOOR, GUIDE_DOOR].map((d) => (
+        {[TIMELINE_DOOR, ...ready, curious ? WORTH_DOOR_CURIOUS : WORTH_DOOR, GUIDE_DOOR].map((d) => (
           <li key={d.id}>
             <button type="button" onClick={() => go(d.to)} className="flex w-full items-start gap-3 rounded-xl border border-gold/35 bg-black/30 px-4 py-3 text-left transition-colors hover:border-gold-hi">
               <Mark icon={d.icon} />
               <span className="min-w-0">
                 <span className="flex flex-wrap items-baseline gap-x-2 font-body text-[1.22rem] font-semibold leading-tight text-gold-hi">
                   {d.title}
-                  {news[d.id] && <span className="rounded-full border border-gold/50 px-2 py-px text-[0.95rem] font-normal italic text-gold-hi">New</span>}
+                  {news[d.id] && <span className="rounded-full border border-gold/50 px-2 py-px text-[0.95rem] font-normal italic text-gold-hi">Ready</span>}
                 </span>
                 <span className="mt-1 block font-body text-[1.05rem] leading-snug text-ivory/80">{d.line}</span>
               </span>

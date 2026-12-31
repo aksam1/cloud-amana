@@ -13,7 +13,6 @@ import { GeoField, Icon, Rule } from './Ornaments.jsx';
 import { ModePicker } from './ModePicker.jsx';
 import InstallInvite from './InstallInvite.jsx';
 import PyramidArt from './PyramidArt.jsx';
-import TourNext from './TourNext.jsx';
 import PYART from '../lib/pyramidArt.js';
 import HADITH from '../data/hadith.json';
 import './pyramid.css';
@@ -418,12 +417,13 @@ function Home() {
               {/* the second door, the worth quiz: the site's quickest thing to try. A first visit, whose Trust lines fill the
                   screen, has it as the gold link in the footer instead, so the footer (and Privacy) stays in view. */}
               {!first && (
-              <button type="button" className="hud-btn mt-4 short:mt-2" onClick={() => go('/tour')}>
-                See what&rsquo;s new: four new pieces
+              <button type="button" className="hud-btn mt-4 short:mt-2" onClick={() => go('/worth')}>
+                {mode === 'curious' ? 'What does the Quran value?' : 'A mirror for your deeds'}
               </button>
               )}
-              {/* the journey as one line: the step just done, this one, the next (the Journey page holds them all) */}
-              {step && <Rail className="mt-7 max-w-[30rem] [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] short:hidden tiny:mt-5" />}
+              {/* the journey as one line: the step just done, this one, the next (the Journey page holds them all). Not while
+                  the one button plays the first story: the line would start at a step the button skips. */}
+              {step && button !== begin && <Rail className="mt-7 max-w-[30rem] [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] short:hidden tiny:mt-5" />}
               {(step || c.state.journey?.off) && (
                 <div className={`-ml-3 mt-2 flex-wrap ${settled || !step ? 'flex' : 'hidden sm:flex'} gap-x-1 font-body text-[1rem] short:mt-1`}>
                   {step ? (
@@ -465,7 +465,7 @@ function Home() {
           >
             <div className="-ml-1.5 flex flex-wrap font-body text-[1.02rem] max-sm:w-[calc(100%+0.75rem)] max-sm:justify-between sm:-ml-3 sm:gap-x-1 sm:shrink-0 sm:order-2 short:order-2 tiny:text-[0.98rem]">
               {[
-                ["What's new", '/tour'],
+                ['Mirror', '/worth'],
                 ['Guide', '/guide'],
                 ['Settings', '/settings'],
                 ['About', '/about'],
@@ -474,7 +474,7 @@ function Home() {
                 <button
                   key={name}
                   type="button"
-                  className={`inline-flex min-h-[44px] items-center rounded-full px-1.5 sm:px-3 transition-colors hover:bg-ivory/5 hover:text-ivory ${to === '/tour' ? 'font-semibold text-gold-hi' : 'text-ivory/65'}`}
+                  className={`inline-flex min-h-[44px] items-center rounded-full px-1.5 sm:px-3 transition-colors hover:bg-ivory/5 hover:text-ivory ${to === '/worth' ? 'font-semibold text-gold-hi' : 'text-ivory/65'}`}
                   onClick={() => go(to)}
                 >
                   {name}
@@ -1090,7 +1090,6 @@ function Landing() {
         <p>{inMode('Ihsan is not a grade to reach. It is to worship God as though you see Him, and to know that He sees you.', mode)}</p>
       </section>
 
-      <TourNext id="pyramid" />
 
       <footer className="relative mx-auto max-w-[640px] px-5 pb-32 pt-6 text-center sm:pb-12">
         {mode && (

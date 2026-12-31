@@ -30,7 +30,7 @@
   ],
   "beats": [
     {"dur": 7500, "cam": {"pos": [860, 520, 1100], "look": [860, 580, -3000]}, "say": "On a bare hilltop above the valley, the two brothers each brought an offering.", "verse": {"ref": "5:27", "ar": [1, 6], "en": "And recite to them the story of Adam's two sons, in truth…"}},
-    {"dur": 7000, "cam": {"pos": [800, 522, 1040], "look": [780, 590, -3000]}, "say": "Habil laid down a healthy ram with a thick white fleece, gently and with care."},
+    {"dur": 7000, "cam": {"pos": [800, 522, 1040], "look": [780, 590, -3000]}, "say": "Commentators say Habil laid down a healthy ram with a thick white fleece, gently and with care."},
     {"dur": 6500, "cam": {"pos": [940, 522, 1040], "look": [980, 590, -3000]}, "say": "Qabil dropped a thin bundle of poor grain without a second look."},
     {"dur": 9500, "sfx": ["rumble", {"name": "whoosh", "at": 900}], "cam": {"pos": [820, 515, 1000], "look": [790, 565, -3000]}, "say": "The clouds parted, and white fire came down upon Habil's offering.", "verse": {"ref": "5:27", "ar": [7, 16], "en": "…when they both offered a sacrifice [to Allah], and it was accepted from one of them but was not accepted from the other."}},
     {"dur": 7500, "ambient": ["storm", "wind"], "cam": {"pos": [880, 520, 1100], "look": [900, 570, -3000]}}

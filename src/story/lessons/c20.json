@@ -50,8 +50,8 @@
       ],
       "lesson": {
         "text": "Before the Hour comes, the signs appear one by one. The Prophet ﷺ named them: religious knowledge taken away, earthquakes increasing, time passing quickly, wealth so abundant that no one needs charity, and people competing to build ever higher.",
-        "curious": "These signs are told in a hadith of al-Bukhari (7121) and Sahih Muslim (2935), not in the Quran. Muslims read them as warnings about what a society drifts toward when it stops caring about what it knows.",
-        "ref": "81:14"
+        "curious": "These signs are told in a hadith of al-Bukhari (7121), with parts of it in Sahih Muslim (157), not in the Quran. Muslims read them as warnings about what a society drifts toward when it stops caring about what it knows.",
+        "ref": "47:18"
       },
       "carry": {
         "title": "The prayer for knowledge",
@@ -113,7 +113,7 @@
           "q": "What does the Quran say will happen to a soul on the Day some of the signs come?",
           "options": [
             "It will find nothing to answer for",
-            "It will be told what it brought with it",
+            "Its faith will not help it if it had not believed before",
             "It will be returned to the world",
             "It will be given another chance"
           ],
@@ -130,7 +130,7 @@
         "ref": "6:158"
       },
       "carry": {
-        "title": "The prayer of the one who is waiting",
+        "title": "Wait, we are waiting too",
         "ref": "6:158"
       },
       "reflect": {

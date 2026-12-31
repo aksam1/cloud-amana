@@ -54,7 +54,7 @@
   ],
   "beats": [
     { "dur": 10000, "ambient": ["wind", "air"], "cam": { "pos": [800, 530, 1100], "look": [800, 600, -3000] },
-      "say": "Then Ibrahim was commanded to call all people to pilgrimage. How will my voice reach them, he asked; call, he was told, and it will reach them." },
+      "say": "Then Ibrahim was commanded to call all people to pilgrimage. Commentators say he asked how his voice would reach them; call, he was told, and it will reach them." },
     { "dur": 10000, "ambient": ["crowd", "wind"], "cam": { "dx": 6000, "from": { "pos": [800, 480, 1300], "look": [800, 520, -3000] }, "pos": [800, 490, 1200], "look": [800, 540, -3000] },
       "say": "And they came, on foot and on lean camels, from every distant pass, generation after generation." },
     { "dur": 10000, "ambient": ["crowd", "voices"], "cam": { "dx": 6000, "pos": [800, 500, 1100], "look": [800, 560, -3000] },

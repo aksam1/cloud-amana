@@ -118,7 +118,7 @@
   },
   "check": [
     {
-      "q": "How did Habil prepare his offering?",
+      "q": "In the commentators' telling, how did Habil prepare his offering?",
       "options": [
         "He gave the least he could",
         "He brought a healthy ram, gently and with care",
@@ -126,7 +126,7 @@
         "He didn't bring one"
       ],
       "answer": 1,
-      "why": "Habil laid down a healthy ram with care; Qabil dropped a bundle of poor grain without a second look."
+      "why": "Commentators say Habil laid down a healthy ram with care, while Qabil dropped a bundle of poor grain without a second look."
     },
     {
       "q": "From whom does God accept, according to 5:27?",

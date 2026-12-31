@@ -89,6 +89,21 @@ export default function StoryPage() {
         </span>
         <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold/80" />
       </a>
+      <a
+        href="#/explore"
+        onClick={(e) => {
+          e.preventDefault();
+          go('/explore');
+        }}
+        className="mt-3 flex min-h-[60px] items-center gap-3 rounded-xl border border-gold/35 bg-black/25 px-4 py-3 text-left hover:border-gold/60"
+      >
+        <Icon name="pyramid" className="h-5 w-5 shrink-0 text-gold" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-[1.05rem] font-semibold text-gold-hi">Other ways in</span>
+          <span className="block font-body text-[1rem] italic leading-snug text-ivory/70">The pyramid, the two abodes, the mirror for your deeds, the map and the paths.</span>
+        </span>
+        <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold/80" />
+      </a>
 
       <ol className="mt-6 grid gap-2" aria-label="Every step, in order">
         <Fold
@@ -154,7 +169,7 @@ function Chapter({ c, state, marks, here, open, onToggle }) {
         <Mark quiet>{c.number}</Mark>
         <span className="min-w-0">
           <span className="block font-body text-[1.12rem] leading-tight text-ivory/60">{c.title}</span>
-          <span className="block font-body text-[0.98rem] italic text-ivory/45">Still being written.</span>
+          <span className="block font-body text-[0.98rem] italic text-ivory/45">Marked on the story of time, not told in scenes.</span>
         </span>
       </li>
     );

@@ -235,14 +235,14 @@ test('places open as the story reaches them, each says so once, and any of them 
   await page.evaluate(() => localStorage.setItem('amanah:v1', JSON.stringify({ prefs: { usage: false }, seen: { heavens: true } })));
   await page.goto('/#/story');
   await page.reload();
-  await expect(menu.getByRole('link', { name: 'Explore, something new', exact: true })).toBeVisible();
-  await expect(menu.getByRole('link', { name: 'Progress, something new', exact: true })).toBeVisible();
-  await expect(page.getByText(/Newly open in Explore/)).toContainText('The map of time');
+  await expect(menu.getByRole('link', { name: 'Explore, something to see', exact: true })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Progress, something to see', exact: true })).toBeVisible();
+  await expect(page.getByText(/Ready in Explore/)).toContainText('The map of time');
 
   // in Explore the new door is marked once; the rest wait under "Still ahead", each saying how it opens
-  await menu.getByRole('link', { name: 'Explore, something new', exact: true }).click();
+  await menu.getByRole('link', { name: 'Explore, something to see', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Explore', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^The map of time/ })).toContainText('New');
+  await expect(page.getByRole('button', { name: /^The map of time/ })).toContainText('Ready');
   const ahead = page.getByRole('region', { name: 'Still ahead' });
   await expect(ahead).toContainText('Opens with your first lesson.');
   await expect(menu.getByRole('link', { name: 'Explore', exact: true })).toBeVisible();

@@ -18,7 +18,7 @@ export default function Unveiled({ className = '' }) {
     <div className={`flex items-center gap-3 rounded-xl border border-gold/40 bg-[#3c2a12]/45 py-2 pl-4 pr-2 ${className}`}>
       <span className="nav-dot h-2 w-2 shrink-0 rounded-full bg-gold-hi" aria-hidden="true" />
       <p className="min-w-0 flex-1 font-body text-[1.05rem] leading-snug text-ivory/85">
-        Newly open in Explore: <span className="text-gold-hi">{list(doors.map(name))}</span>.
+        Ready in Explore: <span className="text-gold-hi">{list(doors.map(name))}</span>.
       </p>
       <button type="button" className="hud-btn shrink-0" onClick={() => go('/explore')}>
         Explore

@@ -9,7 +9,6 @@ import { arabicWords } from '../lib/story.js';
 import { useTitle } from '../lib/title.js';
 import { VERDICTS, answeredCount, appraise, asked, factorById, factorsIn, lineFor, signed, verdictText } from '../lib/worth.js';
 import { Icon } from './Ornaments.jsx';
-import TourNext from './TourNext.jsx';
 import { Disclaimer, Shell } from './Pyramid.jsx';
 
 const H1 = 'font-display text-[1.9rem] font-semibold leading-tight text-gold-hi tiny:text-[1.55rem]';
@@ -101,7 +100,7 @@ const STORY = {
   gratitude: ['shukr', 'Sulayman and the ant', 'A king hears an ant, and stops to give thanks.'],
   patience: ['sabr', 'Ayyub’s patience', 'He lost almost everything, and held on.'],
   trust: ['tawakkul', 'Musa at the sea', 'The sea in front, the army behind, and his trust in God.'],
-  prayer: ['salah', 'Musa in the valley of Tuwa', 'The call to prayer, at the burning bush.'],
+  prayer: ['salah', 'Musa in the valley of Tuwa', 'Told to establish prayer, at the fire in the valley.'],
   giving: ['zakat', 'The owners of the garden', 'They planned to keep the harvest from the poor.'],
 };
 const DEFAULT_STORY = ['character', 'Yusuf forgives his brothers', 'After everything they did, he chose to forgive.'];
@@ -330,7 +329,6 @@ function Result({ say, answers }) {
       <p className="mt-3">
         <Link to="/worth/how">How it is counted</Link>
       </p>
-      <TourNext id="mirror" />
       <Disclaimer />
     </div>
   );

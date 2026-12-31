@@ -52,7 +52,7 @@
   ],
   "beats": [
     { "dur": 9000, "ambient": ["wind", "air"], "sfx": [{ "name": "whoosh", "at": 1800 }, { "name": "gust", "at": 5200 }], "cam": { "pos": [800, 540, 1100], "look": [800, 600, -3000] },
-      "say": "On the way, Satan came three times to turn them back; each time Ibrahim drove him off with stones, the stones pilgrims still throw." },
+      "say": "It is narrated from Ibn Abbas that on the way, Satan came three times to turn them back; each time Ibrahim drove him off with stones, the stones pilgrims still throw." },
     { "dur": 9000, "ambient": ["air"], "cam": { "dx": 6000, "from": { "pos": [800, 520, 1100], "look": [800, 580, -3000] }, "pos": [820, 535, 900], "look": [840, 640, -3000] },
       "say": "Both gave themselves to God's command, and Ibrahim laid his son down on his forehead." },
     { "dur": 10000, "ambient": ["wind", "birds"], "sfx": [{ "name": "gust", "at": 300 }], "cam": { "dx": 6000, "pos": [840, 530, 920], "look": [870, 630, -3000] },

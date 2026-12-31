@@ -313,7 +313,7 @@
         },
         {
           "text": "All five, some late",
-          "verdict": "pleases"
+          "verdict": "part"
         },
         {
           "text": "Some of them",
@@ -333,13 +333,18 @@
           "Not yet"
         ]
       },
-      "why": "Nothing brings a servant closer than what God asked of him, and prayer on time was named first.",
+      "why": "Nothing brings a servant closer than what God asked of him, and prayer on time was named first. The five prayers are required, each at its set time.",
       "sources": [
         {
           "hadith": "bukhari-527"
         },
         {
           "hadith": "bukhari-6502"
+        },
+        {
+          "ref": "4:103",
+          "ar": [15, 21],
+          "en": "Indeed, prayer has been decreed upon the believers a decree of specified times."
         }
       ],
       "facts": [
@@ -618,17 +623,22 @@
         },
         {
           "text": "I lie when it helps me",
-          "verdict": "dislikes",
+          "verdict": "forbids",
           "say": "Written with God as a liar"
         }
       ],
-      "why": "Each time adds up. A person becomes truthful, or is written as a liar.",
+      "why": "Each time adds up. A person becomes truthful, or is written as a liar. False speech is forbidden.",
       "sources": [
         {
           "hadith": "bukhari-6094"
         },
         {
           "ref": "9:119"
+        },
+        {
+          "ref": "22:30",
+          "ar": [23, 25],
+          "en": "avoid false statement"
         }
       ]
     },
@@ -762,7 +772,7 @@
         },
         {
           "text": "It is often gossip",
-          "verdict": "dislikes"
+          "verdict": "forbids"
         }
       ],
       "why": "Say what is good or stay quiet. Idle talk about others is disliked, and backbiting is forbidden.",

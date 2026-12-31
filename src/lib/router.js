@@ -24,8 +24,8 @@ function parse(hash) {
   if (parts[0] === 'story') return { name: 'story', query, key: 'story' };
   // the whole story as one scroll, from the first light to the Last Day (Timeline.jsx)
   if (parts[0] === 'timeline') return { name: 'timeline', query, key: 'timeline' };
-  // the draft's tour of what is new (Tour.jsx)
-  if (parts[0] === 'tour') return { name: 'tour', query, key: 'tour' };
+  // an old address of a page that is gone: the other ways in hold everything it pointed to
+  if (parts[0] === 'tour') return { name: 'explore', query, key: 'explore' };
   if (parts[0] === 'explore') return { name: 'explore', query, key: 'explore' };
   if (parts[0] === 'chronicle') return { name: 'story', query, key: 'story' };
   if (parts[0] === 'pyramid') return { name: 'pyramid', view: parts[1] || 'landing', query, key: `pyramid:${parts[1] || ''}:${query.again ?? ''}` };

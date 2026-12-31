@@ -144,12 +144,11 @@ function sceneIds() {
 test('home draws the journey as one line: the step just done, the one the reader is at, and the next', async ({ page }) => {
   const names = async () => (await rail(page).getByRole('listitem').allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim());
 
-  // a first visit: the first step is lit, with the two after it
+  // a first visit: the one button plays the first story, so no line of steps sits under it
   await page.goto('/#/');
   await skipOpening(page);
-  await expect(rail(page)).toBeVisible();
-  expect(await names()).toEqual(['Choose your view', 'How Amanah works', 'From Light to the Garden']);
-  await expect(railNow(page)).toHaveText('Choose your view');
+  await expect(page.getByRole('button', { name: /Watch the first story/ })).toBeVisible();
+  await expect(rail(page)).toHaveCount(0);
 
   // part way through the first part of the story
   await from(page, { seen: seen(PART_ONE.slice(0, 3)), last: 'khalifah' });

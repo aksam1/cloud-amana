@@ -70,7 +70,7 @@ export default function Nav({ here, tone = 'night', spot = null, onSpot = null }
                 }}
                 aria-current={on ? 'page' : undefined}
                 // one name read as one phrase (a visually hidden span would be read with a pause of its own)
-                aria-label={dot ? `${it.label}, something new` : undefined}
+                aria-label={dot ? `${it.label}, something to see` : undefined}
                 className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 font-body text-[0.95rem] transition-colors sm:rounded-full sm:min-h-[44px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-[1rem] ${
                   on
                     ? ink

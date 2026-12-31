@@ -38,6 +38,8 @@ const unitsOf = (n, i) =>
     .filter((u) => u.chapter === n && u.part === i && unitById[u.id] && playable(u.id))
     .sort((a, b) => (sceneAt[a.from]?.order ?? 0) - (sceneAt[b.from]?.order ?? 0));
 
+const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+
 /** Every step, in order. */
 export const STEPS = [
   { id: 'view', kind: 'view' },
@@ -159,7 +161,11 @@ export function stepCopy(step, state, say = (t) => t) {
     case 'part': {
       const started = step.scenes.some((id) => state?.seen?.[id]);
       const chapter = step.title === step.chapterTitle ? `Chapter ${step.chapter}` : `Chapter ${step.chapter}, ${step.chapterTitle}`;
-      return { action: started ? 'Continue the story' : 'Watch the story', title: step.title, line: `${chapter}. ${step.scenes.length === 1 ? 'One scene' : `${step.scenes.length} short scenes`}.` };
+      // a chapter told in more than one part says which part this is, so its scene count is not read as the chapter's
+      const parts = (chapterOf[step.chapter]?.parts || []).filter((p) => p.from !== undefined).length;
+      const where = parts > 1 ? `The ${ORDINAL[step.part] || `part ${step.part + 1}`} part of ${chapter}:` : `${chapter}.`;
+      const count = step.scenes.length === 1 ? 'one scene' : `${step.scenes.length} short scenes`;
+      return { action: started ? 'Continue the story' : 'Watch the story', title: step.title, line: `${where} ${parts > 1 ? count : count[0].toUpperCase() + count.slice(1)}.` };
     }
     case 'lesson':
       return { action: 'Take the short lesson', title: `The lesson of ${step.title}`, line: 'What this part of the story teaches, in a few short steps.' };

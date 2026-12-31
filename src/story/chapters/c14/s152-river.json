@@ -29,7 +29,7 @@
     {"type": "dust", "box": [-1400, 200, -8000, 3000, 950, 600], "count": 400, "size": 2.6, "color": "#fff0d8", "opacity": 0.28, "wind": [4, -2, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 10000, "ambient": ["army", "wind"], "cam": {"pos": [800, 515, 1000], "look": [800, 640, -3000]}, "say": "Long after Musa, the Children of Israel asked for a king to lead them, and God chose Talut."},
+    {"dur": 10000, "ambient": ["army", "wind"], "cam": {"pos": [800, 515, 1000], "look": [800, 640, -3000]}, "say": "Talut led his army out to face Jalut."},
     {"dur": 11000, "ambient": ["water", "voices"], "cam": {"pos": [800, 520, 800], "look": [800, 700, -3000]}, "say": "At a river he tested his army: whoever drinks his fill is not with me, except a single handful. Most drank; only a few held back."},
     {"dur": 12000, "ambient": ["water", "air"], "cam": {"pos": [800, 515, 950], "look": [800, 650, -3000]}, "verse": { "ref": "2:249", "ar": [51,63], "place": "sky", "en": "…\"How many a small company has overcome a large company by permission of Allah. And Allah is with the patient.\"" }}
   ]

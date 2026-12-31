@@ -267,7 +267,7 @@ function MapNode({ n, st, selected, igniting, onSelect, zk = 1 }) {
   const hit = clamp(24 / zk, 40, 56);
   const soon = !st.ready;
   const seal = soon ? (st.lit ? '#d8c08e' : '#cdb98f') : 'url(#bronze)';
-  const status = soon ? 'coming later' : st.complete ? 'watched' : st.seen ? `${st.seen} of ${st.scenes.length} scenes watched` : `${st.scenes.length} scenes`;
+  const status = soon ? 'marked in time' : st.complete ? 'watched' : st.seen ? `${st.seen} of ${st.scenes.length} scenes watched` : `${st.scenes.length} scenes`;
   return (
     <g
       className="map-node cursor-pointer"
@@ -434,9 +434,9 @@ function Dossier({ n, st, onClose, seen }) {
         </>
       ) : (
         <div className="rounded-md border border-[#8a6a4e]/40 bg-[#5a3d22]/5 p-4">
-          <div className="font-body text-[1.02rem] font-semibold text-ink">In preparation</div>
+          <div className="font-body text-[1.02rem] font-semibold text-ink">Marked in time</div>
           <p className="mt-1 font-body text-[1.04rem] leading-snug text-ink">
-            {planned ? `This page of the chronicle will be painted in Chapter ${roman(planned.number)}, ${planned.title}.` : 'This page of the chronicle will be painted in a later chapter.'} Its place in time is already marked; the scenes are still to come.
+            This stop is marked in its place in time. Its story is not told in scenes.
           </p>
         </div>
       )}
@@ -845,7 +845,7 @@ export default function CampaignMap({ query = {} }) {
                           <button type="button" className="flex min-h-[44px] w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-black/5" onClick={() => select(n.id)}>
                             <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${st.complete ? 'bg-[#b8862b]' : st.ready ? 'border-2 border-[#b8862b]' : 'bg-[#bfae8a]'}`} />
                             <span className="flex-1 font-body text-[1.05rem] leading-tight text-ink">{n.title}</span>
-                            <span className="font-body text-[0.92rem] italic tabular-nums text-ink-soft">{st.ready ? `${st.seen} of ${st.scenes.length}` : 'coming later'}</span>
+                            <span className="font-body text-[0.92rem] italic tabular-nums text-ink-soft">{st.ready ? `${st.seen} of ${st.scenes.length}` : 'marked in time'}</span>
                           </button>
                         </li>
                       );

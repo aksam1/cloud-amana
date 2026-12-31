@@ -11,7 +11,7 @@
     { "title": "The Wandering", "from": 149, "to": 149 }
   ],
   "bridge": {
-    "when": "Forty years after the crossing",
+    "when": "The forty years after the crossing",
     "where": "The Sinai desert",
     "line": ["Musa · Harun", "the Children of Israel"],
     "text": [
