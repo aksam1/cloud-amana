@@ -3,8 +3,8 @@
   "_note": "One unit = one lesson path in five steps. Write 'God' (the Muslim view shows 'Allah'). Verses by ref only (shown from src/data/ayahs.json); hadith by id only (shown from src/data/hadith.json). 'about' lines are our own words, never a translation.",
   "story": {
     "intro": {
-      "muslim": "Ayyub had land, herds, children and good health. Then he lost almost everything, and hardship touched him too. Watch what he did.",
-      "curious": "Ayyub, known in the Bible as Job, had land, herds, children and good health. Then he lost almost everything, and hardship touched him too. Watch what he did."
+      "muslim": "Ayyub was a prophet with a family. Then he was tested: his family was taken from him, and hardship touched him too. Watch what he did.",
+      "curious": "Ayyub, known in the Bible as Job, was a prophet with a family. Then he was tested: his family was taken from him, and hardship touched him too. Watch what he did."
     },
     "chapter": 10,
     "part": 0,

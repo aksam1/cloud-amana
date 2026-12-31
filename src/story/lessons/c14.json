@@ -65,7 +65,7 @@
     },
     {
       "part": 1,
-      "watchFor": "A small army faces a giant. Watch who God gives victory to, and what kind of king Dawud becomes.",
+      "watchFor": "A small army faces Jalut's army. Watch who God gives victory to, and what kind of king Dawud becomes.",
       "questions": [
         {
           "q": "What did Talut tell his army at the river?",
@@ -82,10 +82,10 @@
           }
         },
         {
-          "q": "Who brought down Jalut?",
+          "q": "Who killed Jalut?",
           "options": [
             "Talut",
-            "A young man named Dawud",
+            "Dawud",
             "An angel",
             "The whole army together"
           ],
@@ -111,7 +111,7 @@
         }
       ],
       "lesson": {
-        "text": "The few who held back at the river were the ones who stood firm, and young Dawud brought down the giant. As king, Dawud lived from the work of his hands, and when he slipped in judgement, he turned back to God at once.",
+        "text": "The few who held back at the river were the ones who stood firm, and by God's permission Dawud killed Jalut. As king, Dawud lived from the work of his hands, and when he slipped in judgement, he turned back to God at once.",
         "curious": "Dawud is the biblical David, who defeated Goliath. Muslims honour him as a prophet and king who praised God, worked with his hands, and repented quickly.",
         "ref": "2:249"
       },
@@ -120,7 +120,7 @@
         "ref": "2:250"
       },
       "reflect": {
-        "muslim": "What's the giant in front of you? What would holding back at the river, self-control, look like first?",
+        "muslim": "What's the hardest thing in front of you? What would holding back at the river, self-control, look like first?",
         "curious": "When have a few determined people achieved more than a crowd?"
       },
       "act": "Make or earn something with your own hands this week, as Dawud did."

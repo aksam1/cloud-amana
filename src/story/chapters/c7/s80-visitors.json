@@ -8,7 +8,7 @@
   "source": "quran",
   "ayahs": ["11:77"],
   "art": [
-    "The angels appear only as tall figures of radiance, never as men; that they came in the form of young men is said in the commentaries. Lut appears only as a steady light, far away.",
+    "The angels appear only as tall figures of radiance. That they went on from Ibrahim to Lut's people is from 51:31-32. Lut appears only as a steady light, far away.",
     "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."
   ],
   "ambient": ["wind", "air"],
@@ -19,7 +19,7 @@
   "dissolve": 2400,
   "world": { "fog": "#b8a090", "fogNear": 6000, "fogFar": 40000, "light": 1.0, "rays": 0, "bloom": 0.65, "haze": 0.08, "hazeY": 0.6, "shake": 0.3, "dof": 0 },
   "cam": { "pos": [800, 540, 1150], "look": [800, 600, -3000] },
-  "imagePrompt": "Late afternoon on a road through green fields toward the brick gate of a walled city by a dark inland sea; three tall figures of pure white radiance walking up the road toward the gate; a steady white light coming out through the gate to meet them; long gold light, pink cliffs beyond the water; ink-wash and parchment texture.",
+  "imagePrompt": "Late afternoon on a road through green fields toward the brick gate of a walled city; three tall figures of pure white radiance walking up the road toward the gate; a steady white light coming out through the gate to meet them; long gold light; ink-wash and parchment texture.",
   "layers": [
     { "type": "heavens", "horizon": 610, "sun": { "rise": 6, "set": 18, "x0": 1300, "x1": 300, "peak": 420, "size": 34 },
       "tod": [15.5, 16.8, 10000], "at": { "1": { "tod": [16.8, 17.6, 9000] }, "2": { "tod": [17.6, 18.4, 13000] } } },
@@ -42,7 +42,7 @@
   ],
   "beats": [
     { "dur": 10000, "ambient": ["wind", "air"], "cam": { "pos": [800, 540, 1100], "look": [800, 600, -3000] },
-      "say": "Then the angels who had been Ibrahim's guests came on to Lut's city, in the form of young men." },
+      "say": "Then the angels who had been Ibrahim's guests came on to Lut's city." },
     { "dur": 9000, "ambient": ["air", "city"], "cam": { "pos": [800, 530, 700], "look": [800, 590, -4000] },
       "say": "Lut went out to them, troubled for their sake, for he knew his people." },
     { "dur": 13000, "ambient": ["air", "city"], "cam": { "pos": [800, 525, 760], "look": [800, 580, -4000] },

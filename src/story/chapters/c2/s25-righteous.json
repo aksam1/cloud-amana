@@ -5,9 +5,9 @@
   "node": "idris",
   "title": "The Five Righteous Men",
   "arabic": "الصالحون",
-  "source": "tradition",
+  "source": "hadith",
   "ayahs": ["71:23"],
-  "art": ["The five and the townspeople appear only as figures of light; their deeds here are imagined to show their goodness.", "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."],
+  "art": ["The five and the townspeople appear only as figures of light, and what each one does is imagined. That they were righteous men of Nuh's people, and their names, are from Ibn Abbas, in Sahih al-Bukhari 4920, and 71:23.", "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."],
   "ambient": ["wind", "voices"],
   "base": "#4a3e5e",
   "renderer": "gl",
@@ -37,10 +37,10 @@
     {"type": "tint", "color": "#808080", "amount": 1, "blend": "saturation", "opacity": 0, "at": {"2": {"opacity": 0.18}, "3": {"opacity": 0.35}}}
   ],
   "beats": [
-    {"dur": 7000, "cam": {"pos": [620, 540, 800], "look": [311, 1036, -2333.3], "ease": "inOut"}, "say": "Many generations later, there were righteous men among the people."},
+    {"dur": 7000, "cam": {"pos": [620, 540, 800], "look": [311, 1036, -2333.3], "ease": "inOut"}, "say": "Among the people of Nuh there were righteous men, named Wadd, Suwa', Yaghuth, Ya'uq and Nasr."},
     {"dur": 7000, "cam": {"pos": [1000, 545, 450], "look": [1359, 1043, -2333.3], "ease": "inOut"}},
     {"dur": 6000, "ambient": ["wind"], "world": {"fog": "#b8aaa8", "light": 0.95}, "cam": {"pos": [800, 540, 700], "look": [800, 1040, -2333.3]}},
     {"dur": 6000, "ambient": ["wind"], "world": {"fog": "#a89c9c", "light": 0.9}, "cam": {"pos": [800, 540, 650], "look": [800, 1041, -2333.3]}},
-    {"dur": 8500, "ambient": ["wind", "voice"], "world": {"fog": "#9a9098", "light": 0.85}, "cam": {"pos": [800, 520, 900], "look": [800, 1103, -2333.3]}, "say": "When they died, the people grieved for them."}
+    {"dur": 8500, "ambient": ["wind", "voice"], "world": {"fog": "#9a9098", "light": 0.85}, "cam": {"pos": [800, 520, 900], "look": [800, 1103, -2333.3]}, "say": "Then those men died."}
   ]
 }

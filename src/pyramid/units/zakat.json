@@ -3,8 +3,8 @@
   "_note": "One unit = one lesson path in five steps. Write 'God' (the Muslim view shows 'Allah'). Verses by ref only (shown from src/data/ayahs.json); hadith by id only (shown from src/data/hadith.json). 'about' lines are our own words, never a translation.",
   "story": {
     "intro": {
-      "muslim": "The Quran tells of brothers who owned a fine garden. They planned to pick it all at dawn, quietly, so no one in need could ask for a share. Watch what they found.",
-      "curious": "The Quran tells of brothers who owned a fine garden. They planned to pick it all at dawn, quietly, so no one in need could ask for a share. Watch what they found."
+      "muslim": "The Quran tells of the owners of a fine garden. They planned to pick it all at dawn, quietly, so no one in need could ask for a share. Watch what they found.",
+      "curious": "The Quran tells of the owners of a fine garden. They planned to pick it all at dawn, quietly, so no one in need could ask for a share. Watch what they found."
     },
     "chapter": 18,
     "part": 2,
@@ -20,7 +20,7 @@
         {
           "label": "Give nothing: you worked hard for it.",
           "points": 0,
-          "feedback": "You did work hard. The brothers in the garden thought the same way. Next you'll see what Islam says about whose wealth it really is."
+          "feedback": "You did work hard. The owners of the garden thought the same way. Next you'll see what Islam says about whose wealth it really is."
         },
         {
           "label": "Give a little, only if people will see it.",
@@ -46,7 +46,7 @@
         {
           "label": "Give nothing: you worked hard for it.",
           "points": 0,
-          "feedback": "That's a common feeling. The brothers in the garden felt the same. Next you'll see what Islam teaches about wealth."
+          "feedback": "That's a common feeling. The owners of the garden felt the same. Next you'll see what Islam teaches about wealth."
         },
         {
           "label": "Give a little, mainly so people see it.",
