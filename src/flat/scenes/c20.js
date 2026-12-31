@@ -1,0 +1,57 @@
+// Chapter 20: the signs of the Hour. No one is pictured, and nothing past what was told.
+import { band, both, clamp, cloud, clouds, cmix, disc, dune, E, glow, group, lg, line, mix, motes, oval, peak, poly, rgba, ring, rnd, rr, sky, sparkle, stars, TAU, tiles, tree, V, vg } from '../kit.js';
+import { arch, book, coins, house, K, lantern, mound, pmix, rock, shade, sunDisc, town } from '../things.js';
+import { cracks } from '../lands.js';
+
+// A street of lamps, going out from one end to the other
+function lamps(c, { t, k }) {
+  const shake = k(0, 5, 3, E.io) * (1 - k(0, 8.4, 2, E.io)); const out = k(0, 1, 9, E.lin) * 0.2 + k(1, 0.4, 10, E.lin) * 0.8; const last = k(2, 0, 10, E.io); const p = pmix('dusk', 'night', out);
+  sky(c, p.sky, V.top, 800); stars(c, t, { a: p.star * (1 - out * 0.5), y1: 520 }); clouds(c, t, p.cloud, { n: 3, y0: 170, y1: 320, s: 0.8, v: 60 });
+  c.save(); c.translate(Math.sin(t * 40) * 6 * shake, Math.cos(t * 33) * 4 * shake); town(c, { y: 700, style: 'town', seed: 61, s: 0.42, p, lit: 1 - out });
+  both(c, () => { for (let i = 0; i < 6; i++) { const z = i / 5; const s = mix(0.5, 1.75, z * z); const x = mix(330, -40, z * z); const y = mix(720, 960, z * z); house(c, x, y, 150 * s, 170 * s, shade(['mud', 'sand', 'lime'][i % 3], p, 0.45), { roof: i % 2 ? 'flat' : 'dome', win: 2, lit: clamp(1.1 - out * 1.5 + z * 0.25) }); } });
+  c.beginPath(); c.moveTo(405, 700); c.lineTo(495, 700); c.lineTo(1160, V.bot + 20); c.lineTo(-260, V.bot + 20); c.closePath(); c.fillStyle = vg(c, 700, 1240, [cmix(p.near[0], '#fff0d8', 0.3), p.near[0], p.near[1]]); c.fill(); for (let r = 0; r < 12; r++) { const y = 712 + r * r * 4.4; line(c, [[450 - (y - 690) * 0.9 - 40, y], [450 + (y - 690) * 0.9 + 40, y]], 1 + r * 0.3, rgba('#3a1a58', 0.22)); }
+  for (let i = 0; i < 7; i++) both(c, (d) => { const z = i / 6; const zz = z * z; const s = mix(0.3, 1.25, zz); const x = mix(396, 96, zz); const y = mix(712, 1010, zz); const e = 1 - clamp(out * 15 - (i * 2 + (d > 0 ? 0 : 1))); const keep = i === 6 && d < 0 ? 0.35 : 0; line(c, [[x, y], [x, y - 210 * s]], 9 * s, '#3a1a48'); lantern(c, x, y - 178 * s, 1.35 * s, t + i, Math.max(e, keep), 0); if (e > 0 || keep) { glow(c, x, y - 160 * s, 210 * s, '#ffd07a', 0.75 * Math.max(e, keep)); oval(c, x, y + 4, 100 * s, 18 * s, rgba('#ffd98a', 0.28 * Math.max(e, keep))); } });
+  if (shake > 0) cracks(c, 450, 960, 420, shake, '#2a1040', 8, 0.3); c.restore();
+  // a page turns too quickly, and closes
+  const bk = 1 - k(0, 2, 4, E.io); if (out < 0.9) { rock(c, 450, 1050, 170, 60, shade('lime', p, 0.45), 3); book(c, 450, 1000, 0.95, { open: Math.max(0.02, bk), glowing: 0.3 * bk }); glow(c, 450, 990, 200, '#fff0b8', 0.5 * bk); } void last;
+}
+
+// Higher, and then higher still
+function towers(c, { t, k }) {
+  const gold = k(0, 0.6, 5, E.lin); const up = k(0, 4, 7, E.lin) * 0.3 + k(1, 0, 11, E.lin) * 0.7; const cam = E.io(clamp(up * 1.2 - 0.25)); const last = k(2, 0, 10, E.io); const p = pmix('sand', 'dusk', up * 0.8 + last * 0.2);
+  sky(c, p.sky, V.top, 1000); stars(c, t, { a: p.star, y1: 700 }); sunDisc(c, 210, 300 + cam * 120, 56, p.sun); clouds(c, t, p.cloud, { n: 5, y0: 260 + cam * 260, y1: 620 + cam * 260, s: 0.9 }); group(c, { y: cam * 330 }, (g) => { dune(g, { y: 860, amp: 24, seed: 4, lit: p.far[0], dark: p.far[1], rim: p.rim }); const T = [[90, 70, 0.75, 0], [190, 92, 1.12, 0.1], [300, 78, 0.9, 0.2], [410, 104, 1.4, 0.05], [530, 84, 1.06, 0.3], [635, 98, 1.26, 0.15], [745, 76, 0.86, 0.25], [840, 90, 1.02, 0.1], [-20, 90, 1, 0.2], [925, 80, 0.8, 0.2]]; T.forEach(([x, w, h, d], i) => { const e = clamp((up - d * 0.4) * 1.5); if (e <= 0) return; const H = 960 * h * (0.1 + 0.9 * e); const col = [['#ff9a7a', '#a8486a'], ['#5fb8d8', '#2f5a98'], ['#ffc86a', '#c8683a'], ['#b89af0', '#5a3aa8']][i % 4].map((q) => cmix(q, p.near[1], 0.18)); rr(g, x - w / 2, 890 - H, w, H, [8, 8, 0, 0], lg(g, x - w / 2, 0, x + w / 2, 0, col)); const n = Math.floor(H / 34); for (let r = 0; r < n; r++) for (let j = 0; j < 3; j++) rr(g, x - w / 2 + 11 + j * ((w - 14) / 3), 890 - H + 16 + r * 34, (w - 34) / 3, 18, 3, rgba(rnd(i * 50 + r * 3 + j) > 0.45 ? '#ffe6a0' : '#1a0c40', 0.65)); if (e < 1 || i % 2) { line(g, [[x, 890 - H], [x, 890 - H - 70]], 6, '#8a4a5a'); line(g, [[x - 24, 890 - H - 62], [x + 66, 890 - H - 62]], 6, '#8a4a5a'); line(g, [[x + 56, 890 - H - 60], [x + 56, 890 - H - 30 + 10 * Math.sin(t + i)]], 3, '#ffe0b0'); } }); dune(g, { y: 890, amp: 10, seed: 7, lit: p.near[0], dark: p.near[1], rim: p.rim }); });
+  if (up < 0.35) for (let i = 0; i < 9; i++) cloud(c, 60 + i * 98, 900, 0.7, '#ffe0b8', '#c88a7a', '#fff0d8', i, (1 - up / 0.35) * clamp(up * 14));
+  // gold held out, and no one to take it
+  for (let i = 0; i < 5; i++) { const e = clamp(gold * 6 - i); if (e > 0) { const x = 120 + i * 165; const y = 1010 + (i % 2) * 34; mound(c, x, y, 130 * E.back(e), 70 * E.back(e), ['#ffd84d', '#c8702a'], '#fff4b0'); coins(c, x, y - 40, 0.5 * e, 5); sparkle(c, x + 20, y - 66, 20 * (0.5 + 0.5 * Math.sin(t * 2 + i)), '#ffffff', e); } }
+}
+
+// Dawn, east of Damascus, by a white minaret
+function dawn(c, { t, k }) {
+  const see = k(0, 0, 11, E.io); const day = k(1, 0, 11, E.io); const last = k(2, 0, 11, E.io); const p = pmix('night', 'dawn', see * 0.45 + day * 0.55);
+  sky(c, p.sky, V.top, 800); stars(c, t, { n: 150, a: p.star, y1: 640 }); band(c, 470, 760, vg(c, 470, 760, [rgba('#ffe0a0', 0), rgba('#ffd0a0', 0.65 * day)])); clouds(c, t, p.cloud, { n: 5, y0: 190, y1: 460, s: 0.9 }); tiles().forEach((o) => [[100, 340, 200], [420, 320, 150], [780, 360, 220]].forEach(([x, w, h]) => peak(c, o + x, 760, w, h, K(p)))); town(c, { y: 830, style: 'town', seed: 71, s: 0.62, p, lit: 1 - day }); town(c, { y: 900, style: 'town', seed: 72, s: 0.9, p, lit: 0.9 - day * 0.6 }); band(c, 896, V.bot + 20, vg(c, 896, 1240, [p.near[0], p.near[1]]));
+  const W = [cmix('#ffffff', p.sky[2], 0.08), cmix('#d8d0f0', p.sky[1], 0.2)]; group(c, { x: 610, y: 905 }, (g) => { rr(g, -62, -120, 124, 120, 3, lg(g, -62, 0, 62, 0, W)); poly(g, [[-46, -120], [46, -120], [36, -470], [-36, -470]], lg(g, -46, 0, 46, 0, W)); for (let i = 0; i < 4; i++) { rr(g, -46 + i * 2, -200 - i * 74, 92 - i * 4, 9, 2, cmix(W[1], '#8a7ab8', 0.3)); arch(g, 0, -140 - i * 78, 18, 40, '#5a4a88'); } rr(g, -56, -490, 112, 20, 5, W[0]); for (let i = 0; i < 7; i++) rr(g, -50 + i * 16, -512, 5, 24, 2, W[1]); rr(g, -56, -518, 112, 8, 4, W[0]); rr(g, -26, -580, 52, 70, 3, lg(g, -26, 0, 26, 0, W)); arch(g, 0, -518, 20, 44, '#ffe0a0'); g.beginPath(); g.ellipse(0, -580, 34, 38, 0, Math.PI, 0); g.fillStyle = W[0]; g.fill(); poly(g, [[-5, -614], [5, -614], [0, -660]], '#ffd76a'); });
+  // drops like pearls, falling
+  for (let i = 0; i < 26; i++) { const q = (t * 0.13 + rnd(i)) % 1; const x = 380 + (rnd(i + 2) - 0.5) * 460; const y = 330 + q * 640; const a = day * Math.sin(q * Math.PI); disc(c, x, y, 8, '#d8e4ff', a); disc(c, x - 2, y - 2, 5, '#ffffff', a); if (q > 0.8) ring(c, x, 975, (q - 0.8) * 130, 3, '#ffffff', a, 0.3); } motes(c, t, { n: 26, a: last, y0: 300, y1: 960 });
+}
+
+// The sun wrapped up; the stars fallen; the mountains laid down
+function sunfolded(c, { t, k }) {
+  const wrap = k(0, 1, 8, E.io) * 0.45 + k(1, 0, 4, E.io) * 0.55; const come = k(1, 2.4, 3, E.lin); const fall = k(1, 5, 5, E.lin); const flat = k(1, 6, 5, E.io); const last = k(2, 0, 11, E.io); const p = pmix('gold', 'night', wrap); const D = '#12082e';
+  sky(c, [cmix(p.sky[0], D, last * 0.5), cmix(p.sky[1], D, last * 0.6), cmix(p.sky[2], '#2a1450', last * 0.7), cmix(p.sky[3] || p.sky[2], '#3a1f60', last * 0.7)], V.top, 900);
+  for (let i = 0; i < 90; i++) { const e = clamp(come * 1.4 - rnd(i) * 0.4); if (e <= 0) continue; const f = E.in(clamp(fall * 1.6 - rnd(i + 1) * 0.6)); if (f >= 1) continue; const x = V.l + rnd(i + 2) * (V.r - V.l) - f * 160; const y = V.top + 40 + rnd(i + 3) * 560 + f * 560; if (f > 0) line(c, [[x, y], [x + 60 * f, y - 170 * f]], 4, '#cfd8ff', 0.6 * (1 - f)); sparkle(c, x, y, (6 + 9 * rnd(i + 4)) * e, '#ffffff', 1 - f); }
+  // folds of dark cloth drawn round it, one over another
+  const R = 118; if (wrap < 1) { glow(c, 450, 420, 480 * (1 - wrap), '#ffd98a', 0.9 * (1 - wrap)); disc(c, 450, 420, R, '#ffe08a'); disc(c, 450, 420, R * 0.84, '#fff2b8'); c.save(); c.beginPath(); c.arc(450, 420, R + 3, 0, TAU); c.clip(); for (let i = 0; i < 7; i++) { const e = E.io(clamp(wrap * 7.6 - i)); if (e <= 0) continue; group(c, { x: 450, y: 420, r: i * 0.9 }, (g) => { g.beginPath(); g.moveTo(-R - 20, R + 30); g.lineTo(-R - 20, mix(R + 20, -R * (0.2 + i * 0.1), e)); g.quadraticCurveTo(0, mix(R + 60, -R * (0.1 + i * 0.12) - 40, e), R + 20, mix(R + 20, -R * (0.2 + i * 0.1) + 30, e)); g.lineTo(R + 20, R + 30); g.closePath(); g.fillStyle = lg(g, 0, -R, 0, R, [['#6a3a88', '#4a2a78', '#3a2068'][i % 3], '#1a0c40']); g.fill(); g.lineWidth = 4; g.strokeStyle = 'rgba(255,200,150,.35)'; g.stroke(); }); } c.restore(); }
+  const q = 1 - flat; tiles().forEach((o) => [[70, 420, 330], [330, 380, 250], [600, 400, 290], [850, 440, 360]].forEach(([x, w, h]) => peak(c, o + x, 900, w + flat * 260, Math.max(2, h * q), K(p)))); if (flat > 0) for (let i = 0; i < 6; i++) { const y = 880 + i * 26; c.beginPath(); c.moveTo(V.l - 20, y); for (let x = V.l - 20; x <= V.r + 20; x += 30) c.lineTo(x, y + 9 * (1 - last) * Math.sin(x * 0.012 + i + t)); c.lineWidth = 5; c.strokeStyle = rgba('#8a6ab8', 0.45 * flat); c.stroke(); } band(c, 896, V.bot + 20, vg(c, 896, 1240, [cmix(p.near[0], '#2a1450', last), p.near[1]]));
+}
+
+// The shadow turns the wrong way round
+function sunrise(c, { t, k }) {
+  const norm = k(0, 0, 3, E.io); const west = k(0, 4, 7, E.io) * 0.4 + k(1, 0, 10, E.io) * 0.6; const last = k(2, 0, 11, E.io); const p = pmix('night', 'ember', west * 0.7);
+  sky(c, p.sky, V.top, 760); stars(c, t, { a: 1 - west, y1: 560 }); const sy = mix(850, 520, west); glow(c, 200, sy, 620, '#ff9a5a', 0.8 * west); sunDisc(c, 200, sy, 86, '#ffd07a', west > 0 ? 1 : 0); clouds(c, t, p.cloud, { n: 4, y0: 180, y1: 420, s: 0.9 }); dune(c, { y: 760, amp: 10, seed: 4, lit: p.far[0], dark: p.far[1], rim: p.rim });
+  dune(c, { y: 850, amp: 10, seed: 7, lit: p.near[0], dark: p.near[1], rim: p.rim }); for (const [x, s] of [[770, 0.7], [860, 0.9]]) { tree(c, 'round', x, 880, s, p.leaf, t); poly(c, [[x - 6, 880], [x + 6, 880], [x + mix(20, 260, west), 930]], rgba('#1a0830', 0.4 * west)); }
+  // a stone dial on the empty land: marks for the hours, and a compass sign for the west
+  oval(c, 470, 990, 262, 74, '#4a2a68'); oval(c, 470, 980, 262, 74, shade('lime', p, 0.4).a); oval(c, 470, 980, 232, 62, shade('lime', p, 0.4).b); oval(c, 470, 980, 222, 57, shade('lime', p, 0.4).a); for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; line(c, [[470 + Math.cos(a) * 196, 980 + Math.sin(a) * 50], [470 + Math.cos(a) * 214, 980 + Math.sin(a) * 55]], i % 3 ? 5 : 9, '#6a3a78'); }
+  const a = mix(2.6, 0.32, west); const sd = 0.25 + 0.6 * Math.max(west, 0.2 * norm); poly(c, [[462, 978], [478, 982], [470 + Math.cos(a) * 190, 980 + Math.sin(a) * 48]], rgba('#1a0830', sd)); poly(c, [[456, 984], [484, 984], [470, 790]], lg(c, 456, 0, 484, 0, ['#ffd98a', '#a85a4a'])); disc(c, 470, 786, 9, '#ffe6a0'); ring(c, 470, 980, 242, 4, '#fff2d0', 0.5 * west, 0.27); for (let i = 0; i < 3; i++) { const q = (t * 0.16 + i / 3) % 1; ring(c, 470, 980, 240 + q * 300, 5 * (1 - q) + 1, '#ffd98a', west * (1 - q) * 0.4, 0.28); } void last;
+}
+
+export default { lamps, towers, dawn, sunfolded, sunrise };

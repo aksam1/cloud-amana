@@ -147,19 +147,25 @@ export function glow(c, x, y, r, col, a = 1, sy = 1, op = 'screen') {
   c.drawImage(s.cv, x - r, y - r * sy, r * 2, r * 2 * sy);
   c.restore();
 }
-export const disc = (c, x, y, r, f) => {
-  if (r <= 0) return;
+export const disc = (c, x, y, r, f, a = 1) => {
+  if (r <= 0 || a <= 0) return;
+  const was = c.globalAlpha;
+  if (a < 1) c.globalAlpha = was * a;
   c.beginPath();
   c.arc(x, y, r, 0, TAU);
   c.fillStyle = f;
   c.fill();
+  if (a < 1) c.globalAlpha = was;
 };
-export const oval = (c, x, y, rx, ry, f, rot = 0) => {
-  if (rx <= 0 || ry <= 0) return;
+export const oval = (c, x, y, rx, ry, f, rot = 0, a = 1) => {
+  if (rx <= 0 || ry <= 0 || a <= 0) return;
+  const was = c.globalAlpha;
+  if (a < 1) c.globalAlpha = was * a;
   c.beginPath();
   c.ellipse(x, y, rx, ry, rot, 0, TAU);
   c.fillStyle = f;
   c.fill();
+  if (a < 1) c.globalAlpha = was;
 };
 export const ring = (c, x, y, r, w, f, a = 1, sy = 1) => {
   if (r <= 0 || a <= 0.004 || w <= 0) return;
@@ -778,3 +784,13 @@ export function mirror(c, fn) {
     c.restore();
   } else fn(false);
 }
+
+/** Draw it, and again as in a mirror down the middle of the picture. */
+export const both = (c, fn) => {
+  fn(1);
+  c.save();
+  c.translate(900, 0);
+  c.scale(-1, 1);
+  fn(-1);
+  c.restore();
+};
