@@ -24,7 +24,7 @@ const NAMES = {
   report: 'Report a mistake',
   contact: 'Write to us',
   abodes: 'The two abodes',
-  worth: 'What are you worth?',
+  worth: 'A mirror for your deeds',
   guide: 'How Amanah works',
   next: 'Your next step',
   about: 'About',

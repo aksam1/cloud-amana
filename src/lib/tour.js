@@ -1,6 +1,5 @@
 // The draft's tour of what is new (#/tour): four pieces in a set order, each with a way on to the next and back to
-// all four. A mirror for your deeds is still a standalone prototype page under /preview/ (public/preview/tour.js gives
-// it the same way on); the story of time, the two abodes and the pyramid are in the app.
+// all four. All four are in the app now; the prototypes under /preview/ stay only for reference.
 // Remove with /preview/ before merging.
 export const TOUR = [
   {
@@ -25,7 +24,7 @@ export const TOUR = [
     id: 'mirror',
     title: 'A mirror for your deeds',
     line: 'Thirty quick questions, each weighed by a verse or a saying. A score to reflect on.',
-    href: '/preview/worth/',
+    href: '#/worth',
   },
 ];
 

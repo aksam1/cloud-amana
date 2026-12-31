@@ -6,7 +6,7 @@ import { Icon } from './Ornaments.jsx';
 import { Shell } from './Pyramid.jsx';
 
 // Open to everyone from the start: it asks about the reader's own life, so nothing in the story has to come first.
-const WORTH_DOOR = { id: 'worth', title: 'What are you worth?', line: 'Count what your Creator loves in you, each line with its verse or saying.', icon: 'target', to: '/worth' };
+const WORTH_DOOR = { id: 'worth', title: 'A mirror for your deeds', line: 'Thirty quick questions, each weighed by a verse or a saying. A score to reflect on.', icon: 'target', to: '/worth' };
 // the draft's tour of what is new (Tour.jsx), first on the list while the draft is in review
 const TOUR_DOOR = { id: 'tour', title: "What's new", line: 'Four new pieces to look through, in order.', icon: 'target', to: '/tour' };
 const WORTH_DOOR_CURIOUS = { ...WORTH_DOOR, title: 'What does the Quran value?', line: 'See what it says God loves in a person, each line with its verse or saying.' };

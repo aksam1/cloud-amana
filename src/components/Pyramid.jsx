@@ -1508,7 +1508,7 @@ function WorthCard({ worth }) {
     let here = true;
     import('../lib/worth.js').then(({ appraise }) => {
       const r = appraise(answers);
-      if (here && r.counts.answered) setCount(r);
+      if (here && r.counts.answered) setCount({ ...r, total: r.sections.reduce((t, x) => t + x.points, 0) });
     });
     return () => {
       here = false;
@@ -1517,8 +1517,8 @@ function WorthCard({ worth }) {
   if (!count) return null;
   return (
     <section className="mt-4 rounded-2xl border border-gold/30 bg-black/30 p-5" aria-labelledby="worth-h">
-      <h2 id="worth-h" className="font-body text-[1.05rem] italic text-ivory/60">What you are worth, by your own answers</h2>
-      <p className="font-display text-[1.9rem] font-semibold leading-tight text-gold-hi">{count.total.toLocaleString('en-US')} points</p>
+      <h2 id="worth-h" className="font-body text-[1.05rem] italic text-ivory/60">Your reflection score, from your own answers</h2>
+      <p className="font-display text-[1.9rem] font-semibold leading-tight text-gold-hi">{count.total.toLocaleString('en-US')}</p>
       <button type="button" className="mt-1 min-h-[44px] font-body text-[1.05rem] text-gold-hi/90 underline decoration-gold/40 underline-offset-4" onClick={() => go('/worth/result')}>
         See it, or change an answer
       </button>

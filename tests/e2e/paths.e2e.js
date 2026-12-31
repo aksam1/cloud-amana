@@ -39,18 +39,14 @@ test('the lesson quiz is framed for the reader who is asked', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Remember' })).toBeVisible();
 });
 
-test('the worth count speaks to each reader in their own terms', async ({ page }) => {
+test('the mirror speaks to each reader in their own terms', async ({ page }) => {
   await arrive(page, 'curious');
-  await page.goto('/#/worth');
-  await expect(page.getByRole('heading', { name: 'What does the Quran value in a person?' })).toBeVisible();
-  await page.getByRole('button', { name: /^Begin: \d+ quick questions/ }).click();
-  await page.locator('#q-sincerity').getByRole('button', { name: /even if no one/ }).click();
-  await expect(page.locator('#q-sincerity').getByRole('button', { name: /Islam says: God loves this/ })).toBeVisible();
+  await page.goto('/#/worth/quiz/1');
+  await page.locator('#q-truth').getByRole('button', { name: 'The truth', exact: true }).click();
+  await expect(page.getByText(/^\+60, Islam says: God is pleased/)).toBeVisible();
   await page.goto('/#/worth/result');
-  await expect(page.getByRole('heading', { name: /By Islam’s measure\s*1,100/ })).toBeVisible();
-  await page.goto('/#/worth');
-  await page.getByRole('button', { name: "I'm Muslim" }).click();
-  await expect(page.getByRole('heading', { name: 'What are you worth to your Creator?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Your reflection score:\s*60/ })).toBeVisible();
+  await expect(page.getByText(/rank with God/)).toBeVisible();
 });
 
 test('a Muslim who has finished a lesson finds its one action on the home page', async ({ page }) => {

@@ -5,7 +5,7 @@
     ['timeline', 'The story of time', '/#/timeline'],
     ['abodes', 'The two abodes', '/#/abodes'],
     ['pyramid', 'The pyramid, redrawn', '/#/pyramid'],
-    ['mirror', 'A mirror for your deeds', '/preview/worth/'],
+    ['mirror', 'A mirror for your deeds', '/#/worth'],
   ];
   const id = document.currentScript.dataset.piece;
   const i = TOUR.findIndex((t) => t[0] === id);
