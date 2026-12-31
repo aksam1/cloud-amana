@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{t}from"./react-DlmbjZJV.js";import{P as n,V as r}from"./index-CiYiRyLt.js";var i=e(t(),1);function a(){return(0,i.useEffect)(()=>{window.location.replace(`#/scene/${n(r()).id}`)},[]),null}export{a as default};

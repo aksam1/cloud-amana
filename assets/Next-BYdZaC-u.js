@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{t}from"./react-DlmbjZJV.js";import{s as n}from"./journey-63LUzjHH.js";import{$t as r,ot as i}from"./index-CiYiRyLt.js";var a=e(t(),1),o=r();function s(){return(0,a.useEffect)(()=>{i(n(),{replace:!0})},[]),(0,o.jsx)(`div`,{className:`h-full w-full bg-[#070a1a]`,"aria-busy":`true`})}export{s as default};
