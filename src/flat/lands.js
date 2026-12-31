@@ -1,6 +1,6 @@
 // Grounds and skies a scene can stand on: one call for the back of a picture, one for the front of it.
 import { blob, TAU, V, E, clamp, mix, rnd, rgba, cmix, lg, vg, band, sky, stars, clouds, cloudSea, hill, dune, ridgeY, peak, mesa, water, disc, oval, poly, rr, line, glow, group, put, tree, flower, tiles, sprite, once, mirror } from './kit.js';
-import { K, sunDisc, moon, P } from './things.js';
+import { K, sunDisc, moon, P, pyramid, shade, town } from './things.js';
 
 /** Sky, light, far mountains and a middle ground. Returns the height of that ground at x. */
 export function back(c, t, p, { seed = 1, sun = null, moonAt = null, peaks = 1, pk = 'peak', py = null, y = 880, kind = 'hill', amp = 34, cl = 3, cy = [230, 470], star = p.star, h = 420, dx = 0, mist = 0.5, st = {} } = {}) {
@@ -273,5 +273,26 @@ export const stall = (c, x, y, s = 1, col = ['#ff7a6b', '#fff0d8'], t = 0) => {
     c.closePath();
     c.fillStyle = col[i % 2];
     c.fill();
+  }
+};
+/** The valley of the Nile: desert edge, far tombs, a town, the river and its palms. */
+export const nile = (c, t, p, { sun = [680, 300, 58], y = 760, lit = 0, seed = 1, tombs = 1, style = 'city', s = 0.62, near = 1, moonAt = null } = {}) => {
+  sky(c, p.sky, V.top, y);
+  if (p.star > 0.02) stars(c, t, { a: p.star, y1: y - 140 });
+  if (sun) sunDisc(c, sun[0], sun[1], sun[2], p.sun, sun[3] ?? 1);
+  if (moonAt) moon(c, moonAt[0], moonAt[1], moonAt[2] || 48, moonAt[3] ?? 0.7, moonAt[4] ?? 1);
+  clouds(c, t, p.cloud, { n: 2, y0: 170, y1: 300, s: 0.7 });
+  dune(c, { y: y - 30, amp: 26, seed: seed + 2, lit: p.far[0], dark: p.far[1], rim: p.rim, step: 520 });
+  const M = shade('sand', p, 0.5);
+  if (tombs) tiles(1300).forEach((o) => { pyramid(c, o + 200, y - 14, 250, 190, M); pyramid(c, o + 380, y - 12, 170, 124, M); });
+  town(c, { x0: 470, y: y + 4, style, seed, s, p, lit });
+  if (V.l < -10) town(c, { x1: 0, y: y + 4, style, seed: seed + 5, s, p, lit });
+  band(c, y, V.bot + 20, vg(c, y, y + 60, [p.mid[0], p.mid[1]]));
+  tiles().forEach((o) => [[40, 0.5], [130, 0.42], [560, 0.44], [760, 0.52], [850, 0.44]].forEach(([x, q]) => tree(c, 'palm', o + x, y + 26, q, p.leaf, t)));
+  water(c, t, y + 40, p.water, { wave: 3, h: 300, lines: 20, rim: p.rim });
+  if (near) {
+    hill(c, { y: y + 250, amp: 12, seed: seed + 4, top: p.near[0], bot: p.near[1], rim: p.rim });
+    reeds(c, t, 60, y + 270, 0.8);
+    reeds(c, t, 850, y + 276, 0.86);
   }
 };

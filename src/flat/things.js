@@ -17,12 +17,17 @@ export const P = {
   deep: { sky: ['#0a3a6a', '#0c2a5a', '#0a1a48', '#060c30'], sun: '#a8f0ff', peak: ['#1a5a80', '#0c2a5a', '#14406a', null, null], far: ['#145078', '#0c3462'], mid: ['#0f3c68', '#0a2450'], near: ['#0c2a56', '#060f34'], rim: '#4fc0d8', cloud: ['#2a80a8', '#0f4470', '#5fd0e8', '#0a2a54'], water: ['#3a9ac0', '#14507f', '#08204c'], star: 0, leaf: ['#2fa89c', '#157080', '#0a3e62', '#0a2448', null], mist: '#4fb8d8' },
   green: { sky: ['#36b0d0', '#9ae6d4', '#f0fbd0', '#fff0b8'], sun: '#fffad0', peak: ['#9adfb0', '#3f9a90', '#7fd0a0', '#ffffff', '#cdeee6'], far: ['#a8ecae', '#6acb9c'], mid: ['#7fdc86', '#3aa87c'], near: ['#5cca76', '#156a5c'], rim: '#f4ffc0', cloud: ['#ffffff', '#d4f6ea', '#ffffff', '#9adcd0'], water: ['#e6fff2', '#62dcd8', '#2a94c0'], star: 0, leaf: LEAF.green, mist: '#ffffff' },
 };
+P.eve = { sky: ['#4a7ad0', '#b89ae0', '#ffc0a8', '#ffe8b0'], sun: '#fff4c4', peak: ['#ffa08c', '#94508f', '#f0a898', '#fff4e6', '#dcc4ee'], far: ['#c8d898', '#7ab090'], mid: ['#a8cc7a', '#4f9a80'], near: ['#8abf70', '#2a5a62'], rim: '#fff2b0', cloud: ['#fff6ea', '#ffc4b4', '#ffffff', '#e8a0b4'], water: ['#ffeccc', '#8ac8d8', '#3a7ab8'], star: 0.05, leaf: ['#e0ec8a', '#86bf6a', '#3f8a6c', '#6f3a5a', null], mist: '#ffe8c4' };
+// some hours are only pretty by way of another: broad day reaches night through a sunset, never through grey
+const VIA = { 'green|gold': 'eve', 'day|gold': 'eve', 'green|dusk': 'gold', 'day|dusk': 'gold', 'sand|dusk': 'gold', 'green|night': 'dusk', 'day|night': 'dusk', 'sand|night': 'dusk', 'gold|night': 'dusk', 'dawn|green': 'eve', 'dawn|day': 'eve' };
 const pm = new Map();
 /** The hour between two hours: pmix('night', 'dawn', 0.4). */
 export function pmix(a, b, t) {
   t = Math.round(clamp(t) * 48) / 48;
   if (t === 0) return P[a];
   if (t === 1) return P[b];
+  const v0 = VIA[`${a}|${b}`] || VIA[`${b}|${a}`];
+  if (v0) return t < 0.5 ? pmix(a, v0, t * 2) : pmix(v0, b, t * 2 - 1);
   const k = a + b + t;
   let v = pm.get(k);
   if (!v) {
@@ -63,7 +68,7 @@ export function shade(m, p, amount = 0.45) {
   const k = `${typeof m === 'string' ? m : JSON.stringify(m)}${p.near[0]}${p.sky[3]}${amount}`;
   let v = mm.get(k);
   if (!v) {
-    const bright = p === P.day || p === P.sand || p === P.green;
+    const bright = p === P.day || p === P.sand || p === P.green || p === P.eve;
     const q = bright ? 0 : amount;
     v = { a: cmix(M.a, p.far[0], q), b: cmix(M.b, p.near[0], q), r: cmix(M.r, p.rim, q), d: cmix(M.d, p.near[1], q * 0.7), w: M.w };
     if (mm.size > 600) mm.clear();
