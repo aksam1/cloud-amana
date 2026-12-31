@@ -27,7 +27,7 @@
   ],
   "beats": [
     {"dur": 6500, "cam": {"pos": [800, 420, 1100], "look": [800, 430, -3000]}, "say": "Then they were sent down from the Garden to the earth."},
-    {"dur": 10000, "sfx": "fall", "cam": {"pos": [800, 450, 1150], "look": [800, 480, -3000]}, "say": "Iblis fell too, far off, on a road of his own.", "verse": {"ref": "2:38", "ar": [1, 3], "en": "Go down from it, all of you."}, "sfxAt": 800},
+    {"dur": 10000, "sfx": "fall", "cam": {"pos": [800, 450, 1150], "look": [800, 480, -3000]}, "say": "Iblis too was sent down, an enemy to them.", "verse": {"ref": "2:38", "ar": [1, 3], "en": "Go down from it, all of you."}, "sfxAt": 800},
     {"dur": 11500, "cam": {"pos": [800, 470, 1200], "look": [800, 520, -3000]}, "say": "This was always the plan: humanity would live on the earth as its khalifah, and guidance would follow.", "verse": {"ref": "2:38", "ar": [5, 17], "en": "And when guidance comes to you from Me, whoever follows My guidance - there will be no fear concerning them, nor will they grieve."}},
     {"dur": 4800, "sfx": "page", "cam": {"pos": [800, 470, 1200], "look": [800, 520, -3000]}, "sfxAt": 3600}
   ]

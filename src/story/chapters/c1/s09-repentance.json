@@ -33,9 +33,9 @@
     {"type": "calligraphy", "ref": "2:37", "ar": [10, 11], "x": 800, "y": 330, "size": 94, "color": "#ffe8b0", "w": 820, "dur": 4200, "show": [3, null]}
   ],
   "beats": [
-    {"dur": 6000, "cam": {"pos": [800, 540, 1050], "look": [800, 620, -3000]}, "say": "In the darkened Garden, the two of them knelt."},
-    {"dur": 10500, "cam": {"pos": [800, 540, 1000], "look": [800, 625, -3000]}, "say": "They did not blame each other or Iblis; they turned back to their Lord.", "verse": {"ref": "7:23", "ar": [1, 11], "who": "Adam and Hawwa", "style": "people", "en": "Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers."}},
-    {"dur": 10000, "ambient": ["air", "water"], "cam": {"pos": [800, 530, 1050], "look": [800, 600, -3000]}, "say": "Light came down to them, and their glow returned, gentler than before.", "verse": {"ref": "2:37", "ar": [0, 6], "en": "Then Adam received from his Lord [some] words, and He accepted his repentance."}},
-    {"dur": 9500, "ambient": ["air", "water"], "cam": {"pos": [800, 520, 1100], "look": [800, 580, -3000]}, "say": "They were forgiven.", "verse": {"ref": "2:37", "ar": [8, 11], "showAr": false, "en": "Indeed, it is He who is the Accepting of repentance, the Merciful."}}
+    {"dur": 6000, "cam": {"pos": [800, 540, 1050], "look": [800, 620, -3000]}},
+    {"dur": 10500, "cam": {"pos": [800, 540, 1000], "look": [800, 625, -3000]}, "say": "They said: our Lord, we have wronged ourselves.", "verse": {"ref": "7:23", "ar": [1, 11], "who": "Adam and Hawwa", "style": "people", "en": "Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers."}},
+    {"dur": 10000, "ambient": ["air", "water"], "cam": {"pos": [800, 530, 1050], "look": [800, 600, -3000]}, "say": "Adam received words from his Lord.", "verse": {"ref": "2:37", "ar": [0, 6], "en": "Then Adam received from his Lord [some] words, and He accepted his repentance."}},
+    {"dur": 9500, "ambient": ["air", "water"], "cam": {"pos": [800, 520, 1100], "look": [800, 580, -3000]}, "say": "And God accepted his repentance.", "verse": {"ref": "2:37", "ar": [8, 11], "showAr": false, "en": "Indeed, it is He who is the Accepting of repentance, the Merciful."}}
   ]
 }

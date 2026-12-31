@@ -41,9 +41,9 @@
     {"type": "tint", "color": "#3a4a40", "amount": 0, "blend": "multiply", "opacity": 0, "at": {"1": {"amount": 0.12, "opacity": 1}, "2": {"amount": 0.22, "opacity": 1}, "3": {"amount": 0.3, "opacity": 1}}}
   ],
   "beats": [
-    {"dur": 6500, "ambient": ["bubbles"], "cam": {"pos": [820, 520, 900], "look": [900, 1168, -4000.0]}, "say": "Then came the sign: water welled up from a clay oven where the fire should have been."},
-    {"dur": 6000, "ambient": ["wind", "storm"], "sfx": {"name": "thunder", "at": 3600}, "world": {"fog": "#5a6068", "light": 0.75, "shake": 0.6}, "cam": {"pos": [820, 520, 900], "look": [900, 1219, -4000.0]}, "say": "The sky darkened as heavy clouds rolled in."},
-    {"dur": 9500, "ambient": ["herd", "wind", "storm"], "world": {"fog": "#3a4048", "light": 0.62, "shake": 0.8}, "cam": {"pos": [780, 540, 600], "look": [495, 1264, -3878.0], "ease": "inOut"}, "say": "From every direction the animals came to the ship, two by two."},
+    {"dur": 6500, "ambient": ["bubbles"], "cam": {"pos": [820, 520, 900], "look": [900, 1168, -4000.0]}, "say": "Then came the sign: the oven overflowed with water."},
+    {"dur": 6000, "ambient": ["wind", "storm"], "sfx": {"name": "thunder", "at": 3600}, "world": {"fog": "#5a6068", "light": 0.75, "shake": 0.6}, "cam": {"pos": [820, 520, 900], "look": [900, 1219, -4000.0]}},
+    {"dur": 9500, "ambient": ["herd", "wind", "storm"], "world": {"fog": "#3a4048", "light": 0.62, "shake": 0.8}, "cam": {"pos": [780, 540, 600], "look": [495, 1264, -3878.0], "ease": "inOut"}, "say": "Nuh was told to carry on the ship a pair of every kind, his family except those already judged, and those who believed."},
     {"dur": 10000, "ambient": ["herd", "wind", "storm"], "sfx": {"name": "thunder", "at": 5000}, "world": {"fog": "#2a3038", "light": 0.55, "shake": 1}, "cam": {"pos": [760, 600, 700], "look": [788, 1524, -3878.0]}, "verse": {"ref": "11:40", "ar": [0, 20], "place": "lower", "en": "…until when Our command came and the oven overflowed, We said, \"Load upon the ship of each [creature] two mates and your family, except those about whom the word has preceded, and [include] whoever has believed.\"…"}}
   ]
 }

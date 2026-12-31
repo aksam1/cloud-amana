@@ -36,10 +36,10 @@
     {"type": "dust", "box": [-1400, 150, -8000, 3000, 950, 600], "count": 500, "size": 2.6, "color": "#fff8d0", "opacity": 0.34, "wind": [5, -3, 0], "swirl": 40, "at": {"3": {"opacity": 0.12}}}
   ],
   "beats": [
-    {"dur": 6000, "cam": {"pos": [800, 520, 1150], "look": [800, 565, -3000]}, "say": "A thin wisp of smoke crept through the Garden like a shadow."},
+    {"dur": 6000, "cam": {"pos": [800, 520, 1150], "look": [800, 565, -3000]}},
     {"dur": 10500, "cam": {"pos": [820, 525, 1000], "look": [840, 585, -3000]}, "say": "Iblis whispered to them both, promising what the tree could never give.", "verse": {"ref": "7:20", "ar": [11, 24], "who": "Iblis whispered", "style": "whisper", "en": "Your Lord did not forbid you this tree except that you become angels or become of the immortal."}},
     {"dur": 8000, "cam": {"pos": [940, 520, 1000], "look": [1000, 570, -3000]}, "say": "Together they went to the tree, and together they ate."},
-    {"dur": 10000, "world": {"rays": 0, "light": 0.85, "bloom": 0.5}, "cam": {"pos": [960, 522, 980], "look": [1010, 580, -3000]}, "say": "The Garden's colours drained, and they covered themselves with leaves.", "verse": {"ref": "7:22", "ar": [9, 14], "en": "…they began to fasten together over themselves from the leaves of Paradise."}},
+    {"dur": 10000, "world": {"rays": 0, "light": 0.85, "bloom": 0.5}, "cam": {"pos": [960, 522, 980], "look": [1010, 580, -3000]}, "say": "They became aware of their nakedness, and began to cover themselves with leaves of the Garden.", "verse": {"ref": "7:22", "ar": [9, 14], "en": "…they began to fasten together over themselves from the leaves of Paradise."}},
     {"dur": 9500, "cam": {"pos": [900, 520, 1050], "look": [940, 575, -3000]}, "verse": {"ref": "7:22", "ar": [18, 29], "en": "Did I not forbid you from that tree and tell you that Satan is to you a clear enemy?"}}
   ]
 }

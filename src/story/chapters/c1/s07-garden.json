@@ -37,8 +37,8 @@
     {"type": "dust", "box": [-600, 500, -4200, 2400, 1700, -1800], "count": 160, "size": 7, "color": "#ffd890", "opacity": 0.5, "wind": [0, -2, 0], "swirl": 20}
   ],
   "beats": [
-    {"dur": 6500, "world": {"rays": 0.55}, "cam": {"pos": [800, 520, 1150], "look": [800, 565, -3000]}, "say": "Adam and Hawwa were given the Garden: clear rivers, golden light, fruit glowing like lanterns."},
-    {"dur": 10000, "cam": {"pos": [780, 525, 1000], "look": [780, 585, -3000]}, "say": "Everything in it was theirs to enjoy.", "verse": {"ref": "2:35", "ar": [1, 10], "en": "O Adam, dwell, you and your wife, in Paradise and eat therefrom in [ease and] abundance from wherever you will."}},
-    {"dur": 8500, "cam": {"pos": [980, 520, 1020], "look": [1040, 565, -3000]}, "say": "One tree stood apart, its leaves darker than the rest.", "verse": {"ref": "2:35", "ar": [11, 14], "en": "But do not approach this tree…"}}
+    {"dur": 6500, "world": {"rays": 0.55}, "cam": {"pos": [800, 520, 1150], "look": [800, 565, -3000]}, "say": "Adam and Hawwa were told to live in the Garden."},
+    {"dur": 10000, "cam": {"pos": [780, 525, 1000], "look": [780, 585, -3000]}, "say": "They could eat freely from it, wherever they wished.", "verse": {"ref": "2:35", "ar": [1, 10], "en": "O Adam, dwell, you and your wife, in Paradise and eat therefrom in [ease and] abundance from wherever you will."}},
+    {"dur": 8500, "cam": {"pos": [980, 520, 1020], "look": [1040, 565, -3000]}, "say": "But they were not to go near one tree.", "verse": {"ref": "2:35", "ar": [11, 14], "en": "But do not approach this tree…"}}
   ]
 }

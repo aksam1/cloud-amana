@@ -33,10 +33,10 @@
     {"type": "calligraphy", "show": [2, 3], "ref": "11:43", "ar": [1, 6], "x": 1030, "y": 230, "size": 44, "color": "#d8c8b0", "w": 560, "dur": 3600, "waver": true, "glow": false}
   ],
   "beats": [
-    {"dur": 6500, "ambient": ["sea", "rain", "storm"], "cam": {"pos": [800, 440, 1150], "look": [820, 440, -3000]}, "say": "The ship rode on through the towering waves."},
+    {"dur": 6500, "ambient": ["sea", "rain", "storm"], "cam": {"pos": [800, 440, 1150], "look": [820, 440, -3000]}, "say": "The ship sailed on with them through waves like mountains."},
     {"dur": 9500, "ambient": ["sea", "rain", "storm"], "cam": {"pos": [820, 445, 1050], "look": [860, 440, -3000]}, "verse": {"ref": "11:42", "ar": [6, 14], "place": "lower", "en": "…and Noah called to his son who was apart [from them], \"O my son, come aboard with us…"}},
     {"dur": 9500, "ambient": ["sea", "rain", "storm"], "cam": {"pos": [830, 445, 1000], "look": [880, 436, -3000]}, "verse": {"ref": "11:43", "ar": [0, 6], "place": "lower", "en": "[But] he said, \"I will take refuge on a mountain to protect me from the water.\"…"}},
     {"dur": 7000, "ambient": ["sea", "storm"], "sfx": {"name": "wave", "at": 300}, "cam": {"pos": [820, 445, 1050], "look": [860, 440, -3000]}, "verse": {"ref": "11:43", "ar": [19, 21], "place": "lower", "en": "…And the waves came between them…"}},
-    {"dur": 8000, "ambient": [], "world": {"shake": 0.5, "light": 0.65}, "cam": {"pos": [820, 445, 1000], "look": [860, 440, -3000]}, "say": "When the wave had passed, the slope was empty."}
+    {"dur": 8000, "ambient": [], "world": {"shake": 0.5, "light": 0.65}, "cam": {"pos": [820, 445, 1000], "look": [860, 440, -3000]}, "say": "The waves came between them, and his son was among the drowned."}
   ]
 }

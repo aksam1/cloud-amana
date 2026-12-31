@@ -53,7 +53,7 @@
     {"dur": 3000, "world": {"fog": "#e0d0b0"}},
     {"dur": 3000, "world": {"fog": "#d8b890"}},
     {"dur": 3200, "world": {"fog": "#d0d4d8"}},
-    {"dur": 3200, "world": {"fog": "#c0b8b0"}, "say": "Generations came and went; only a few came to stand beside him."},
+    {"dur": 3200, "world": {"fog": "#c0b8b0"}, "say": "Only a few believed with him."},
     {"dur": 9000, "world": {"fog": "#b8b0a8"}, "cam": {"pos": [880, 470, 650], "look": [1271, 1269, -1941.2]}, "verse": {"ref": "29:14", "ar": [5, 11], "place": "lower", "en": "…and he remained among them a thousand years minus fifty years…"}}
   ]
 }

@@ -8,12 +8,12 @@
     { "title": "The Generations Before Nuh", "from": 25, "to": 26 }
   ],
   "bridge": {
-    "when": "Long after Adam",
-    "where": "The first settlements",
+    "when": "",
+    "where": "",
     "line": ["Adam", "…", "Idris"],
     "text": [
       "Idris, known as Enoch in the Bible, is one of the first prophets: people God chooses to remind others of Him.",
-      "After him, people begin to make statues of their good men, and slowly forget why."
+      "Among the people of Nuh, statues are set up for their good men, and in time the reason is forgotten."
     ]
   }
 }

@@ -29,10 +29,10 @@
     {"type": "inkdrop", "show": [2, 3], "fade": 500}
   ],
   "beats": [
-    {"dur": 4800, "cam": {"pos": [860, 520, 1100], "look": [860, 580, -3000]}, "say": "The refused brother stepped forward."},
+    {"dur": 4800, "cam": {"pos": [860, 520, 1100], "look": [860, 580, -3000]}},
     {"dur": 2800, "sfx": "thunder", "cam": {"pos": [860, 520, 1100], "look": [860, 580, -3000]}},
     {"dur": 8200, "ambient": [], "sfx": ["heartbeat", {"name": "drop", "at": 2400}], "world": {"light": 0.45}, "cam": {"pos": [860, 520, 1100], "look": [860, 580, -3000]}},
-    {"dur": 10500, "ambient": ["rain", "storm"], "world": {"light": 0.75}, "cam": {"pos": [900, 520, 1050], "look": [920, 585, -3000]}, "say": "When the sky could be seen again, his brother's light was gone, and he stood alone in the rain.", "verse": {"ref": "5:30", "ar": [0, 8], "en": "And his soul permitted to him the murder of his brother, so he killed him and became among the losers."}},
-    {"dur": 7000, "ambient": ["rain", "storm"], "cam": {"pos": [920, 525, 980], "look": [950, 600, -3000]}, "say": "His red glow had dimmed to ash."}
+    {"dur": 10500, "ambient": ["rain", "storm"], "world": {"light": 0.75}, "cam": {"pos": [900, 520, 1050], "look": [920, 585, -3000]}, "say": "His soul made the killing seem right to him, so he killed his brother, and became one of the losers.", "verse": {"ref": "5:30", "ar": [0, 8], "en": "And his soul permitted to him the murder of his brother, so he killed him and became among the losers."}},
+    {"dur": 7000, "ambient": ["rain", "storm"], "cam": {"pos": [920, 525, 980], "look": [950, 600, -3000]}}
   ]
 }

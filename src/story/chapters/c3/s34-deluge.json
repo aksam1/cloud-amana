@@ -37,7 +37,7 @@
   "beats": [
     {"dur": 8500, "ambient": ["rain", "storm"], "sfx": {"name": "thunder", "at": 300}, "cam": {"pos": [800, 520, 900], "look": [800, 1405, -5666.7]}, "verse": {"ref": "54:11", "ar": [0, 4], "place": "lower", "en": "Then We opened the gates of the heaven with rain pouring down"}},
     {"dur": 8500, "ambient": ["rain", "storm", "water"], "cam": {"pos": [800, 520, 760], "look": [800, 1420, -4000.0]}, "verse": {"ref": "54:12", "ar": [0, 8], "place": "lower", "en": "And caused the earth to burst with springs, and the waters met for a matter already predestined."}},
-    {"dur": 9000, "ambient": ["rain", "storm", "water"], "sfx": {"name": "thunder", "at": 600}, "cam": {"pos": [820, 470, 900], "look": [800, 798, -4000.0]}, "say": "The waters rose over the plain and the town, and its lights went out one by one beneath them."},
-    {"dur": 8500, "ambient": ["rain", "sea", "storm"], "cam": {"pos": [900, 380, 800], "look": [2377, -388, -4000.0]}, "say": "Only the ship rose with the water, small and steady in the storm."}
+    {"dur": 9000, "ambient": ["rain", "storm", "water"], "sfx": {"name": "thunder", "at": 600}, "cam": {"pos": [820, 470, 900], "look": [800, 798, -4000.0]}, "say": "The waters rose, and the people who had denied were drowned."},
+    {"dur": 8500, "ambient": ["rain", "sea", "storm"], "cam": {"pos": [900, 380, 800], "look": [2377, -388, -4000.0]}, "say": "And God carried Nuh and those with him in the ship."}
   ]
 }

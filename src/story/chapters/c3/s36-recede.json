@@ -28,7 +28,7 @@
     {"type": "tint", "show": [2, null], "color": "#a8d090", "amount": 0.1, "blend": "soft-light"}
   ],
   "beats": [
-    {"dur": 6500, "ambient": ["water", "air"], "cam": {"pos": [800, 450, 1050], "look": [1000, 749, -9000.0]}, "say": "Then the storm was gone, and the sea lay still as a mirror."},
+    {"dur": 6500, "ambient": ["water", "air"], "cam": {"pos": [800, 450, 1050], "look": [1000, 749, -9000.0]}, "say": "Then the ship came to rest on al-Judi."},
     {"dur": 10500, "ambient": ["water", "air"], "cam": {"pos": [800, 450, 1000], "look": [1000, 1554, -9000.0]}, "verse": {"ref": "11:44", "ar": [0, 12], "place": "lower", "en": "And it was said, \"O earth, swallow your water, and O sky, withhold [your rain].\" And the water subsided, and the matter was accomplished, and the ship came to rest on the [mountain of] Judiyy…"}},
     {"dur": 8500, "ambient": ["birds", "air"], "world": {"rays": 0.35}, "cam": {"pos": [800, 450, 1100], "look": [1598, 861, -9000.0]}, "say": "Then the earth swallowed its water, the sky held back its rain, and the water went down."}
   ]

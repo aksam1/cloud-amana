@@ -22,9 +22,9 @@
     {"type": "tint", "color": "#808080", "amount": 1, "blend": "saturation", "opacity": 0.15}
   ],
   "beats": [
-    {"dur": 6000, "ambient": ["wind"], "cam": {"pos": [800, 470, 1000], "look": [800, 520, -3000], "ease": "inOut"}, "say": "Dawn rose over the town of statues, grey with the smoke of its offerings."},
-    {"dur": 9000, "ambient": ["wind", "voices"], "cam": {"pos": [810, 475, 900], "look": [800, 530, -3000], "ease": "inOut"}, "say": "Then Nuh came down from the hill and walked toward the town."},
-    {"dur": 6000, "ambient": ["wind", "voices"], "cam": {"pos": [800, 520, 750], "look": [800, 833, -1500.0], "cut": true, "dx": 12000}, "say": "He stopped before the five statues, small beside them, his light clearer than every lamp at their feet."},
+    {"dur": 6000, "ambient": ["wind"], "cam": {"pos": [800, 470, 1000], "look": [800, 520, -3000], "ease": "inOut"}, "say": "His people worshipped the statues as gods."},
+    {"dur": 9000, "ambient": ["wind", "voices"], "cam": {"pos": [810, 475, 900], "look": [800, 530, -3000], "ease": "inOut"}, "say": "Then God sent Nuh to his people."},
+    {"dur": 6000, "ambient": ["wind", "voices"], "cam": {"pos": [800, 520, 750], "look": [800, 833, -1500.0], "cut": true, "dx": 12000}},
     {"dur": 9500, "ambient": ["voice", "wind"], "cam": {"pos": [800, 250, 560], "look": [800, 1066, -1500.0], "dx": 12000}, "verse": {"ref": "7:59", "ar": [0, 13], "place": "lower", "en": "We had certainly sent Noah to his people, and he said, \"O my people, worship Allah; you have no deity other than Him…\""}}
   ]
 }

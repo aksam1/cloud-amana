@@ -33,8 +33,8 @@
     {"type": "dust", "box": [-1400, 0, -9000, 3000, 950, 0], "count": 200, "size": 2.2, "color": "#d8e0ff", "opacity": 0.2, "wind": [4, -1, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 6500, "ambient": [], "cam": {"pos": [780, 460, 1000], "look": [816, 946, -4000.0]}, "say": "At night, Nuh knelt alone on the hill above the sleeping town."},
-    {"dur": 6500, "ambient": [], "sfx": {"name": "swell", "at": 800}, "cam": {"pos": [760, 470, 700], "look": [673, 1168, -4000.0]}, "say": "A soft light came down over him, and words filled the night sky."},
+    {"dur": 6500, "ambient": [], "cam": {"pos": [780, 460, 1000], "look": [816, 946, -4000.0]}, "say": "It was revealed to Nuh that no more of his people would believe."},
+    {"dur": 6500, "ambient": [], "sfx": {"name": "swell", "at": 800}, "cam": {"pos": [760, 470, 700], "look": [673, 1168, -4000.0]}, "say": "He was told to build the ship under God's eyes and His inspiration."},
     {"dur": 9500, "ambient": ["air"], "cam": {"pos": [760, 470, 650], "look": [760, 1368, -4000.0]}, "verse": {"ref": "11:36", "ar": [0, 11], "place": "lower", "en": "And it was revealed to Noah that, \"No one will believe from your people except those who have already believed…"}},
     {"dur": 9500, "ambient": ["air"], "cam": {"pos": [760, 470, 620], "look": [754, 1370, -4000.0]}, "verse": {"ref": "11:37", "ar": [0, 3], "place": "lower", "en": "And construct the ship under Our observation and Our inspiration…"}},
     {"dur": 5000, "ambient": ["air"], "cam": {"pos": [780, 460, 800], "look": [787, 1161, -4000.0]}}

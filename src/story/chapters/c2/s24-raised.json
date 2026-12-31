@@ -7,7 +7,7 @@
   "arabic": "رفع إدريس",
   "source": "quran",
   "ayahs": ["19:56-57"],
-  "art": ["The rising light is symbolic; Idris appears only as a small figure of light seen from far behind."],
+  "art": ["The summit and the rising light are symbolic; the Quran tells that God raised him to a high station (19:57), and Sahih al-Bukhari 3207 that the Prophet ﷺ met him in the heavens. Idris appears only as a small figure of light seen from far behind."],
   "ambient": ["wind"],
   "base": "#2a2f55",
   "captions": "parchment",
@@ -29,10 +29,10 @@
     {"type": "dust", "box": [-1400, -200, -9000, 3000, 950, 600], "count": 300, "size": 2.4, "color": "#fff4e8", "opacity": 0.25, "wind": [3, -1, 0], "swirl": 40}
   ],
   "beats": [
-    {"dur": 7000, "cam": {"pos": [800, 470, 900], "look": [800, 470, -3000], "ease": "inOut"}, "say": "At dawn, Idris stood alone on a high summit above a sea of clouds."},
-    {"dur": 6500, "cam": {"pos": [800, 460, 300], "look": [800, 789, -5250.0]}, "say": "A gentle light came down and surrounded him."},
+    {"dur": 7000, "cam": {"pos": [800, 470, 900], "look": [800, 470, -3000], "ease": "inOut"}, "say": "God raised Idris to a high station."},
+    {"dur": 6500, "cam": {"pos": [800, 460, 300], "look": [800, 789, -5250.0]}},
     {"dur": 6000, "cam": {"pos": [800, 455, 0], "look": [800, 740, -5250.0]}},
     {"dur": 8000, "ambient": [], "sfx": {"name": "swell", "at": 3000}, "cam": {"pos": [800, 440, 0], "look": [800, -2994, -5250.0], "ease": "inOut"}},
-    {"dur": 9000, "ambient": ["air"], "world": {"rays": 0.22, "bloom": 0.7}, "cam": {"pos": [800, 470, 900], "look": [800, 1648, -5250.0]}, "say": "Then the summit stood empty in the morning light.", "verse": {"ref": "19:57", "ar": [0, 2], "place": "lower", "en": "And We raised him to a high station."}}
+    {"dur": 9000, "ambient": ["air"], "world": {"rays": 0.22, "bloom": 0.7}, "cam": {"pos": [800, 470, 900], "look": [800, 1648, -5250.0]}, "say": "The Prophet ﷺ told that on the night of his ascension he met Idris in the heavens.", "verse": {"ref": "19:57", "ar": [0, 2], "place": "lower", "en": "And We raised him to a high station."}}
   ]
 }

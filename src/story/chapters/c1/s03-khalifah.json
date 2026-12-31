@@ -25,7 +25,7 @@
     {"type": "calligraphy", "ref": "2:30", "ar": [4, 8], "x": 800, "y": 330, "size": 86, "color": "#ffe8b0", "w": 900, "dur": 4200, "show": [1, null], "at": {"2": {"opacity": 0.35}, "3": {"opacity": 0.8}}}
   ],
   "beats": [
-    {"dur": 5500, "cam": {"pos": [800, 470, 1300], "look": [800, 470, -3000]}, "say": "The angels stood in endless ranks, and a word came to them."},
+    {"dur": 5500, "cam": {"pos": [800, 470, 1300], "look": [800, 470, -3000]}, "say": "The angels stood in ranks, and their Lord spoke to them."},
     {"dur": 9500, "cam": {"pos": [800, 462, 1120], "look": [800, 458, -3000]}, "say": "God told them He would place a khalifah, a successor, upon the earth.", "verse": {"ref": "2:30", "ar": [4, 8], "showAr": false, "en": "Indeed, I will make upon the earth a successive authority."}},
     {"dur": 11000, "cam": {"pos": [800, 470, 1040], "look": [800, 470, -3000]}, "say": "They asked how one who might spread corruption and shed blood could be chosen, while they praised Him.", "verse": {"ref": "2:30", "ar": [11, 22], "who": "The angels", "style": "angels", "en": "Will You place upon it one who causes corruption therein and sheds blood, while we declare Your praise and sanctify You?"}},
     {"dur": 9500, "cam": {"pos": [800, 462, 1080], "look": [800, 458, -3000]}, "verse": {"ref": "2:30", "ar": [25, 29], "en": "Indeed, I know that which you do not know."}}
