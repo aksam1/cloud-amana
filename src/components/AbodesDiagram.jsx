@@ -80,7 +80,7 @@ function Garden({ l, name, onPick }) {
       <text x={C} y={y1 - 10} textAnchor="middle" className="ab-t-g" style={{ fontSize: `${fit(name, w)}px` }}>
         {name}
       </text>
-      <text x={r1(C - foot + 13)} y={y1 - 10} className="ab-t-num">
+      <text x={r1(C - foot + 15)} y={y1 - 10} className="ab-t-num">
         {i + 1}
       </text>
     </g>
@@ -117,7 +117,7 @@ function Stratum({ l, name, onPick }) {
   const ledge = `${r1(C - top)},${y0} ${r1(C + top)},${y0} ${r1(C + foot)},${y1 + 0.6} ${r1(C - foot)},${y1 + 0.6}`;
   // a few cracks with molten light in them, never shaped as flames
   const cracks = [-1, 1].map((side) => {
-    let x = C + side * (foot * 0.8);
+    let x = C + side * (foot - (side < 0 ? 40 : 24));
     let y = y0 + 3;
     let d = `M${r1(x)} ${y}`;
     for (let j = 0; j < 3; j++) {
@@ -159,17 +159,23 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         <text x={12} y={TT + 30} className="ab-t-throne ab-t-throne-out">
           The Throne
         </text>
-        <text x={12} y={TT + 46} className="ab-t-sub ab-t-sub-out">
-          {say('which God created')}
+        <text x={12} y={TT + 47} className="ab-t-sub ab-t-sub-out">
+          {say('which God')}
+        </text>
+        <text x={12} y={TT + 62} className="ab-t-sub ab-t-sub-out">
+          created
         </text>
       </g>
 
       {/* a quiet aside opposite the Throne's label: the shape shows what is higher and lower, not how big anything is
           (the Quran calls it "the Great Throne", 9:129) */}
       <text x={W - 12} y={TT + 30} textAnchor="end" className="ab-t-hint ab-t-scale">
-        drawn to show height,
+        drawn to
       </text>
-      <text x={W - 12} y={TT + 46} textAnchor="end" className="ab-t-hint ab-t-scale">
+      <text x={W - 12} y={TT + 45} textAnchor="end" className="ab-t-hint ab-t-scale">
+        show height,
+      </text>
+      <text x={W - 12} y={TT + 60} textAnchor="end" className="ab-t-hint ab-t-scale">
         not real size
       </text>
 

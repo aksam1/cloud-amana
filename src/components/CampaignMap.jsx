@@ -148,12 +148,6 @@ const Terrain = memo(function Terrain() {
         <circle key={`e-${i}`} cx={e.x.toFixed(0)} cy={e.y.toFixed(0)} r={(e.s * 1.8).toFixed(1)} fill="#ffb870" />
       ))}
 
-      {/* the era names, in the left margin */}
-      {world.regions.map((g) => (
-        <text key={`${g.id}-name`} x="66" y={g.cy} textAnchor="middle" fontFamily="var(--font-display)" fontSize="44" fontWeight="800" fill="#fff" transform={`rotate(-90 66 ${g.cy})`}>
-          {g.title}
-        </text>
-      ))}
     </g>
   );
 });

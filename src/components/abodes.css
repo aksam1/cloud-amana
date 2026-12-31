@@ -144,10 +144,10 @@
 .ab-diagram .ab-t-num {
   font-family: var(--font-display);
   font-size: 13px;
-  fill: rgb(18 58 69 / 0.75);
+  fill: #123a45;
 }
 .ab-diagram .ab-t-num-f {
-  fill: rgb(255 255 255 / 0.8);
+  fill: #fff;
 }
 .ab-diagram .ab-t-side {
   font-family: var(--font-display);
