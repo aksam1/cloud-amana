@@ -125,3 +125,6 @@
 
 .pyr .now{bottom:calc(74px + env(safe-area-inset-bottom))}
 @media(min-width:640px){.pyr .now{bottom:max(14px,env(safe-area-inset-bottom))}}
+.pyr.pyr-art{background:none;isolation:isolate;overflow:hidden}
+.pyr.pyr-art .mono{width:100%;margin:0 auto}
+.pyr.pyr-art .tier.on polygon:first-of-type{filter:brightness(1.18)}

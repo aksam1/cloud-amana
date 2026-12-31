@@ -17,7 +17,7 @@ import { Icon, Rule } from './Ornaments.jsx';
 import { useTitle } from '../lib/title.js';
 import { ModePicker } from './ModePicker.jsx';
 import { Disclaimer, Meter } from './Pyramid.jsx';
-import Monument from './Monument.jsx';
+import PyramidArt from './PyramidArt.jsx';
 import Nav from './Nav.jsx';
 import { ResumeGuide } from './GuideBar.jsx';
 
@@ -510,14 +510,7 @@ function Done({ u, result, mode, see }) {
   return (
     <Frame>
       <Title u={u} />
-      <Monument
-        className="mx-auto mt-2 w-full max-w-[340px] rounded-lg bg-[#1a140e]"
-        meters={c.meters}
-        done={done}
-        lit={Object.fromEntries(c.levels.map((l) => [l.id, l.lit]))}
-        peak={c.peak}
-        selected={u.id}
-      />
+      <PyramidArt className="mx-auto mt-2 w-full max-w-[340px] rounded-lg bg-[#0e1a2e]" level={u.level} />
       <div className="mt-3 text-center">
         <div className="font-body text-[1.05rem] italic text-ink-soft">Your {u.title} stone</div>
         <motion.div className="font-display text-[3rem] font-semibold text-[#8a5e1c]" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.7 }}>

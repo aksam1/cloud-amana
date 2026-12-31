@@ -86,7 +86,7 @@ test('finishing a unit lights its stone, and progress can be deleted', async ({ 
   await expect(page.getByText('Your Sabr stone')).toBeVisible();
   await page.getByRole('button', { name: 'Back to the pyramid' }).click();
   await expect(page).toHaveURL(/#\/pyramid/);
-  await expect(page.getByRole('button', { name: /^Sabr, Patience: \d+%, completed/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /lesson 2 of 6.*finished.*Sabr/ })).toBeAttached();
 
   // the delete control lives in Settings now; Progress links to it
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Progress' }).click();

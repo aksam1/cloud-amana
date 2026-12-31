@@ -12,7 +12,7 @@ import { CHAPTERS, climb, completed, DISCLAIMER, HISTORY_PARTS, lessonsWaiting, 
 import { GeoField, Icon, Rule } from './Ornaments.jsx';
 import { ModePicker } from './ModePicker.jsx';
 import InstallInvite from './InstallInvite.jsx';
-import Monument from './Monument.jsx';
+import PyramidArt from './PyramidArt.jsx';
 import TourNext from './TourNext.jsx';
 import PYART from '../lib/pyramidArt.js';
 import HADITH from '../data/hadith.json';
@@ -967,6 +967,8 @@ function Landing() {
     };
     root.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+    const arrive = new URLSearchParams(window.location.hash.split('?')[1] || '').get('at');
+    if (LEVELS.some((l) => l.id === arrive)) requestAnimationFrame(() => document.getElementById(`lv-${arrive}`)?.scrollIntoView({ block: 'start' }));
     return () => {
       seen.disconnect();
       where.disconnect();
@@ -1394,7 +1396,7 @@ function Result() {
   const rec = r.recommended && unitById[r.recommended];
   return (
     <Shell here="pyramid">
-      <Monument className="mx-auto w-full max-w-[460px]" meters={c.meters} done={c.done} lit={c.lit} peak={c.peak} start={r.start} recommended={r.recommended} />
+      <PyramidArt className="mx-auto w-full max-w-[460px]" level={r.start} />
       <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.8 }}>
         <p className="text-center font-body text-[1.08rem] italic text-gold/85">{mode === 'curious' ? 'A good place to start exploring' : 'Begin your climb at'}</p>
         <h1 className="text-center font-display text-[2rem] font-semibold text-gold-hi">{level.title}</h1>
@@ -1585,7 +1587,7 @@ function Progress() {
       <WorthCard worth={c.state.worth} />
 
       <div className="mt-6 grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <Monument className="mx-auto w-full max-w-[380px]" meters={c.meters} done={c.done} lit={c.lit} peak={c.peak} start={c.state.placement ? c.current : undefined} />
+        <PyramidArt className="mx-auto w-full max-w-[380px]" level={c.state.placement ? c.current : undefined} />
         <section className="rounded-2xl border border-gold/25 bg-black/30 p-5" aria-label="The pyramid">
           {c.peak || placed ? (
             <>
