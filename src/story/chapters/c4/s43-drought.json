@@ -3,12 +3,12 @@
   "chapter": 4,
   "order": 43,
   "node": "hud",
-  "title": "The Drought",
+  "title": "Ask Your Lord's Forgiveness",
   "arabic": "الجفاف",
   "source": "quran",
   "ayahs": ["11:52"],
   "art": [
-    "The drought is shown as the palace garden dying; the people waiting on the roofs and the few who stop to listen are imagined, as figures of dim light."
+    "The drying garden and the people on the roofs are imagined, as figures of dim light; the Quran tells that Hud promised rain if they asked forgiveness (11:52)."
   ],
   "ambient": ["fountain", "birds", "desert"],
   "base": "#2a2018",
@@ -62,12 +62,11 @@
   ],
   "beats": [
     { "dur": 8000, "ambient": ["fountain", "birds", "desert"], "cam": { "pos": [800, 460, 760], "look": [800, 470, -1000] },
-      "say": "Then the rain stopped coming to the land of ʿAd." },
-    { "dur": 8000, "ambient": ["dry", "drips", "desert"], "world": { "haze": 0.45 }, "cam": { "pos": [790, 470, 520], "look": [800, 470, -1500] },
-      "say": "Season after season they climbed onto their roofs and terraces and looked up at an empty sky." },
+      "say": "Hud called them to ask their Lord's forgiveness and turn back to Him." },
+    { "dur": 8000, "ambient": ["dry", "drips", "desert"], "world": { "haze": 0.45 }, "cam": { "pos": [790, 470, 520], "look": [800, 470, -1500] } },
     { "dur": 8000, "ambient": ["dry", "drips"], "world": { "haze": 0.6, "light": 1.15 }, "cam": { "pos": [800, 470, 260], "look": [800, 480, -2000] } },
     { "dur": 8000, "ambient": ["dry", "voice"], "world": { "haze": 0.5 }, "cam": { "dx": 5000, "pos": [700, 470, 800], "look": [650, 520, -1000] },
-      "say": "At the edge of a dried riverbed Hud still called them; a few stopped to listen, and most turned away." },
+      "say": "Most of them turned away." },
     { "dur": 12000, "ambient": ["dry", "voice"], "cam": { "dx": 5000, "pos": [720, 400, 700], "look": [700, 470, -1000] },
       "verse": { "ref": "11:52", "ar": [0, 13], "place": "lower", "en": "And O my people, ask forgiveness of your Lord and then repent to Him. He will send [rain from] the sky upon you in showers and increase you in strength [added] to your strength." } }
   ]

@@ -59,8 +59,7 @@
     { "type": "calligraphy", "show": [2, null], "ref": "41:15", "ar": [13, 22], "x": 800, "y": 150, "size": 60, "color": "#ffffff", "pen": true, "dur": 4800, "delay": 1500 }
   ],
   "beats": [
-    { "dur": 7000, "ambient": ["desert", "boom"], "cam": { "pos": [800, 820, 900], "look": [800, 360, -1000] },
-      "say": "At sunset Hud stood alone at the foot of the throne terrace, before the chiefs of ʿAd." },
+    { "dur": 7000, "ambient": ["desert", "boom"], "cam": { "pos": [800, 820, 900], "look": [800, 360, -1000] } },
     { "dur": 9000, "ambient": ["boom", "desert"], "sfx": "rumble", "cam": { "path": [[800, 600, 1100]], "pos": [800, 250, 1500], "look": [800, 420, -2000] },
       "say": "Proud of their size and strength, they asked who could ever be stronger than they were." },
     { "dur": 9000, "ambient": ["desert", "air"], "world": { "fog": "#6a4a6a", "rays": 0.2, "light": 0.92 }, "cam": { "dx": 6000, "from": { "pos": [800, 450, 600], "look": [800, 420, 0] }, "pos": [800, 430, 1800], "look": [800, 400, 0] },

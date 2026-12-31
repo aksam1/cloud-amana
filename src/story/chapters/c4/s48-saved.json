@@ -78,14 +78,12 @@
   ],
   "beats": [
     { "dur": 9000, "ambient": ["desert", "air"], "cam": { "pos": [800, 470, 620], "look": [800, 430, 0] },
-      "say": "Far from the buried city, in a hidden green valley, the storm had touched nothing." },
-    { "dur": 9000, "ambient": ["spring", "birds", "rustle"], "cam": { "dx": 5000, "from": { "pos": [800, 150, 1100], "look": [800, 400, -1000] }, "path": [[800, 300, 950]], "pos": [800, 560, 700], "look": [800, 520, -1000] },
-      "say": "There Hud and those who believed with him rested beside a spring, calm and safe." },
+      "say": "God saved Hud and those who believed with him, by His mercy." },
+    { "dur": 9000, "ambient": ["spring", "birds", "rustle"], "cam": { "dx": 5000, "from": { "pos": [800, 150, 1100], "look": [800, 400, -1000] }, "path": [[800, 300, 950]], "pos": [800, 560, 700], "look": [800, 520, -1000] } },
     { "dur": 12000, "ambient": ["spring", "birds", "rustle"], "cam": { "dx": 5000, "pos": [820, 560, 640], "look": [800, 640, -1000] },
       "verse": { "ref": "11:58", "ar": [0, 9], "place": "lower", "en": "And when Our command came, We saved Hud and those who believed with him, by mercy from Us" } },
-    { "dur": 8000, "ambient": ["air"], "world": { "cycle": { "period": 2.2, "min": 0.15 }, "rays": 0 }, "cam": { "dx": 10000, "from": { "pos": [800, 520, 1000], "look": [800, 470, 0] }, "pos": [800, 480, 1000], "look": [800, 440, 0] },
-      "say": "Time passed over the land." },
+    { "dur": 8000, "ambient": ["air"], "world": { "cycle": { "period": 2.2, "min": 0.15 }, "rays": 0 }, "cam": { "dx": 10000, "from": { "pos": [800, 520, 1000], "look": [800, 470, 0] }, "pos": [800, 480, 1000], "look": [800, 440, 0] } },
     { "dur": 12000, "ambient": ["echo"], "world": { "cycle": null, "light": 1.0, "rays": 0.35, "fog": "#e8d4c0" }, "cam": { "dx": 15000, "from": { "pos": [800, 160, 1200], "look": [800, 320, -2000] }, "path": [[800, 300, 1050]], "pos": [800, 470, 820], "look": [800, 560, -2000] },
-      "say": "Far away, among cliffs of red rock, another steady light was walking toward his people: Salih." }
+      "say": "Then to the people of Thamud, God sent Salih." }
   ]
 }

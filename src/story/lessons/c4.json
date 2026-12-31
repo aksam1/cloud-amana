@@ -96,17 +96,17 @@
           }
         },
         {
-          "q": "Where were Hud and the believers when the wind came?",
+          "q": "Whom did God save from the wind?",
           "options": [
-            "In the city",
-            "In a hidden green valley beside a spring",
-            "On a ship",
-            "In the palace"
+            "Only the chiefs",
+            "Hud and those who believed with him",
+            "No one",
+            "The whole city"
           ],
           "answer": 1,
           "replay": {
             "scene": "saved",
-            "beat": 1
+            "beat": 0
           }
         }
       ],

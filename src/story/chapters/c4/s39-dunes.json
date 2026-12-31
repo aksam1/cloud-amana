@@ -40,9 +40,9 @@
   ],
   "beats": [
     { "dur": 6500, "ambient": ["wind", "sand"], "cam": { "path": [[800, -700, 1300], [800, -100, 800]], "pos": [800, 300, 500], "look": [800, 560, -8000] },
-      "say": "Generations after Nuh, a mighty people rose in a land of endless sand: ʿAd." },
+      "say": "Generations after Nuh, a mighty people rose in a land of sand dunes: ʿAd." },
     { "dur": 8500, "ambient": ["wind", "sand", "city"], "cam": { "path": [[800, 400, 100], [800, 330, -360]], "pos": [800, 160, -640], "look": [800, 600, -9000] },
-      "say": "Beyond the last great dune rose their city, Iram, its columns taller than anything people had raised." },
+      "say": "The Quran speaks of Iram of the lofty pillars, the like of which had never been made in any land." },
     { "dur": 8000, "ambient": ["wind", "city"], "cam": { "pos": [800, 250, -1800], "look": [800, 560, -9000], "focus": 3900 } },
     { "dur": 10000, "ambient": ["wind", "city"], "cam": { "pos": [800, 236, -2050], "look": [800, 520, -9000], "focus": 3600 },
       "verse": { "ref": "89:6-8", "place": "lower", "en": "Have you not considered how your Lord dealt with 'Aad - [With] Iram - who had lofty pillars, The likes of whom had never been created in the land?" } }

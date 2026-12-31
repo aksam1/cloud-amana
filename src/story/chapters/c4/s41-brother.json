@@ -8,7 +8,7 @@
   "source": "quran",
   "ayahs": ["7:65"],
   "art": [
-    "Hud is shown only as a figure of steady white-gold light, from behind and far away; his walk down the avenue and the platform are imagined.",
+    "Hud is shown only as a figure of steady white-gold light, from behind and far away; where he stands and walks is imagined.",
     "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
   ],
   "ambient": ["city", "crowd", "desert"],
@@ -83,11 +83,9 @@
   ],
   "beats": [
     { "dur": 8000, "ambient": ["city", "crowd", "desert"], "cam": { "pos": [800, 260, 700], "look": [800, 510, -6000] },
-      "say": "Among the people of ʿAd lived one of their own, Hud, and his light was not like theirs." },
-    { "dur": 9000, "ambient": ["city", "crowd", "desert"], "world": { "dof": 0.55 }, "cam": { "pos": [800, 270, -3200], "look": [800, 500, -8000], "focus": 1300 },
-      "say": "He walked the length of their great avenue, against the crowd, calm and clear." },
-    { "dur": 7000, "ambient": ["city", "crowd"], "world": { "dof": 0 }, "cam": { "pos": [800, 300, -4000], "look": [800, 440, -6000] },
-      "say": "At its end he climbed the steps of the great platform and turned to face them." },
+      "say": "God sent to ʿAd one of their own, their brother Hud." },
+    { "dur": 9000, "ambient": ["city", "crowd", "desert"], "world": { "dof": 0.55 }, "cam": { "pos": [800, 270, -3200], "look": [800, 500, -8000], "focus": 1300 } },
+    { "dur": 7000, "ambient": ["city", "crowd"], "world": { "dof": 0 }, "cam": { "pos": [800, 300, -4000], "look": [800, 440, -6000] } },
     { "dur": 12000, "ambient": ["voice", "air", "desert"], "world": { "rays": 0.3 }, "cam": { "dx": 6000, "pos": [800, 440, 880], "look": [800, 440, 0], "dur": 10000 },
       "verse": { "ref": "7:65", "ar": [1, 17], "place": "lower", "en": "And to the 'Aad [We sent] their brother Hud. He said, \"O my people, worship Allah; you have no deity other than Him. Then will you not fear Him?\"" } }
   ]

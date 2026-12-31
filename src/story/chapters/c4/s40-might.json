@@ -122,7 +122,7 @@
       "say": "Their palaces were built to last forever, as if they would never die." },
     { "dur": 7000, "ambient": ["army", "banners", "desert"], "world": { "fog": "#f2dcc0", "fogNear": 6000, "fogFar": 40000, "light": 1.1, "rays": 0.4, "haze": 0.2, "dof": 0 },
       "cam": { "dx": 7800, "from": { "pos": [620, 340, 960], "look": [700, 560, -2600] }, "pos": [800, 330, 950], "look": [800, 560, -2600] },
-      "say": "Their armies marched in their thousands, and when they struck, they struck without mercy." },
+      "say": "And when they struck, they struck as tyrants." },
     { "dur": 12000, "ambient": ["desert", "banners", "city"],
       "cam": { "dx": 10400, "from": { "pos": [800, 760, 900], "look": [800, 600, -1000] }, "path": [[800, 640, 900]], "pos": [800, 160, 560], "look": [800, 175, -1000], "dur": 7500 },
       "verse": { "ref": "26:128-130", "place": "lower", "en": "Do you construct on every elevation a sign, amusing yourselves, And take for yourselves palaces and fortresses that you might abide eternally? And when you strike, you strike as tyrants." } }
