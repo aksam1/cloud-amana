@@ -31,8 +31,8 @@ export function reloadForNewVersion({
 } = {}) {
   if (!online || !store) return false;
   try {
-    const last = Number(store.getItem(KEY) || 0);
-    if (now - last < QUIET_MS) return false;
+    const last = store.getItem(KEY);
+    if (last !== null && now - Number(last) < QUIET_MS) return false;
     store.setItem(KEY, String(now));
   } catch {
     return false; // storage refused (a private window): no reload, so it can never loop
