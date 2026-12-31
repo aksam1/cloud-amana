@@ -55,6 +55,7 @@ function search(c, { t, k }) {
     if (i === 0) { stars(c, t, { n: 60, a: 0.5 }); sparkle(c, x, y, 92, '#ffffff', 1, t * 0.2); }
     if (i === 1) moon(c, x, y, 92, 1, 1);
     if (i === 2) { rays(c, x, y, 18, ['rgba(255,240,170,.35)', 'rgba(0,0,0,0)'], t * 0.05, 900); disc(c, x, y, 118, '#fff3c0'); disc(c, x, y, 96, '#ffe27a'); }
+    band(c, 1290, V.bot + 20, ['#1f2a78', '#0f4460', '#e2673a'][i]);
     shapeOf(c, pRough(x + [40, -60, 30][i], 1290, 420, 330, i + 2, 0.06), ['#1f2a78', '#0f4460', '#e2673a'][i]);
   }]), '#fff6e2', 14);
 }

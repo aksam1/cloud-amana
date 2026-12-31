@@ -1,419 +1,313 @@
 // Chapter 9: Yaqub and Yusuf. A dream, a well, a shirt, seven ears of grain.
-import { band, clamp, cloud, cmix, disc, dk, E, glow, group, hill, LEAF, leaf, lg, line, lmix, lt, mix, motes, oval, poly, rgba, ridgeY, ring, rnd, rr, sky, sparkle, stars, TAU, tiles, tree, V, vg, water } from '../kit.js';
-import { arch, archPath, balance, basket, boat, colonnade, column, cup, field, house, jar, lamp, MAT, moon, P, pmany, pmix, road, rock, room, sack, scroll, shade, shaft, shirt, steps, sunDisc, tent, well, wheat } from '../things.js';
-import { back, bloom, cracks, curve, front, nile, stall, tuft } from '../lands.js';
+// Yaqub's camp from one corner: ten tents on one side, two close beside the great one.
+import { band, clamp, cmix, disc, E, FIRE, flame, glow, group, line, mix, oval, poly, rgba, ring, rnd, rr, sparkle, TAU, V } from '../kit.js';
+import { P, shirt } from '../things.js';
+import { curve } from '../lands.js';
+import { bars, drop, fill, inside, iso, isoFace, leafShape, onRim, paper, pattern, pDisc, pDome, pRough, rays, shapeOf } from '../views.js';
 
-const hillsOf = (c, t, p, { seed = 91, sun = [690, 290, 54], y = 660, moonAt = null } = {}) => {
-  back(c, t, p, { seed, y, peaks: 0.6, sun, moonAt, cl: 2, cy: [160, 300] });
-  for (let i = 0; i < 2; i++) hill(c, { y: y + 60 + i * 60, amp: 24, seed: seed + i * 2, top: cmix(p.mid[0], p.near[0], i / 2), bot: cmix(p.mid[1], p.near[1], i / 2), rim: p.rim });
-  tiles().forEach((o) => [[60, 0.3], [180, 0.26], [420, 0.28], [600, 0.26], [850, 0.32]].forEach(([x, s], i) => tree(c, 'round', o + x, ridgeY(o + x, y + 60 + (i % 2) * 60, 24, seed + (i % 2) * 2) + 10, s, lmix(LEAF.olive, p.leaf, 0.4), t)));
-};
-
-// Twelve lamps before one tent
 function household(c, { t, k }) {
-  const on = k(0, 0.6, 7, E.lin);
-  const two = k(1, 0.4, 5, E.io);
-  const deep = k(2, 0, 9);
-  const p = pmix('dusk', 'night', deep * 0.8);
-  hillsOf(c, t, p, { sun: [680, 560, 58, 1 - deep] });
-  front(c, t, p, { y: 840, amp: 10, seed: 5 });
-  tent(c, 450, 930, 1.7, { col: ['#a8486a', '#5a2458', '#ffb0a0'], lit: 0.9 });
-  tent(c, 110, 900, 0.8, { col: ['#3f8a9a', '#1f4a78', '#9fe0d8'], lit: 0.7 });
-  tent(c, 800, 900, 0.8, { col: ['#c8804a', '#7a3a4a', '#ffd6a0'], lit: 0.7 });
-  for (let i = 0; i < 12; i++) {
-    const q = E.back(clamp(on * 13 - i));
-    if (q <= 0) continue;
-    const young = i > 9;
-    const a = Math.PI * (0.08 + (0.84 * i) / 9);
-    const x = young ? 390 + (i - 10) * 110 : 450 + Math.cos(a) * 390;
-    const y = young ? 1010 : 980 + Math.sin(a) * 90;
-    lamp(c, x, y, (young ? 0.62 + 0.3 * two : 0.56) * q, t + i, young ? 1 : 1 - two * 0.35);
-    if (young) glow(c, x + 20, y - 50, 190, '#ffe6a0', 0.6 * two);
-  }
+  fill(c, '#a8d85a');
+  const P = iso(450, 130, 112);
+  for (let i = -8; i < 16; i++) for (let j = -8; j < 16; j++) if ((i + j) % 2 === 0) isoFace(c, P, [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], '#b4e068');
+  const far = k(1, 0, 2.4);
+  const T = (x, y, s, C, e) => { const [X, Y] = P(x, y); const u = 112 * s * e; if (u < 1) return; oval(c, X + u * 0.2, Y + u * 0.1, u * 1.05, u * 0.4, 'rgba(90,30,60,.22)'); for (let i = 0; i < 6; i++) poly(c, [[X - u + (i * u) / 3, Y + Math.sin((i / 6) * Math.PI) * u * 0.34], [X, Y - u * 1.1], [X - u + ((i + 1) * u) / 3, Y + Math.sin(((i + 1) / 6) * Math.PI) * u * 0.34]], i % 2 ? C[0] : C[1]); poly(c, [[X - u * 0.17, Y + u * 0.33], [X, Y - u * 0.35], [X + u * 0.17, Y + u * 0.33]], C[2]); line(c, [[X, Y - u * 1.1], [X, Y - u * 1.3]], 5, '#7a3a4a'); };
+  const L = [];
+  for (let i = 0; i < 10; i++) { const a = 2.55 + (i / 9) * 2.9; L.push([3.2 + Math.cos(a) * mix(1.9, 2.55, far), 3.2 + Math.sin(a) * mix(1.9, 2.55, far), 0.5, i % 2 ? ['#3f8ad8', '#e8f2ff', '#1f3f7a'] : ['#2fa38a', '#e6fff4', '#0f5a52'], 0.2 + i * 0.12]); }
+  L.push([3.2, 3.2, 1.05, ['#e2474c', '#fff0d8', '#6a1a34'], 0]);
+  L.push([4.6, 3.5, 0.52, ['#ffb52e', '#fff8e0', '#8a4a1f'], 1.5], [3.7, 4.7, 0.52, ['#ffb52e', '#fff8e0', '#8a4a1f'], 1.7]);
+  L.sort((a, b) => a[0] + a[1] - b[0] - b[1]).forEach(([x, y, s, C, d]) => T(x, y, s, C, k(0, d, 0.9, E.back)));
+  for (const [x, y] of [[4.3, 3.45], [3.6, 4.2]]) { const [X, Y] = P(x, y); disc(c, X, Y + 8, 9 * far, '#e2474c'); }
 }
-
-// Eleven stars, the sun and the moon
+// Eleven stars, a sun and a moon on long threads of gold, each of them tipping over toward the ground.
 function stars11(c, { t, k }) {
-  const dream = k(1, 0, 3, E.io);
-  const bow = k(2, 0.6, 5, E.io);
-  const hush = k(3, 0, 6);
-  sky(c, ['#0b0736', cmix('#1c1460', '#3a1a8a', dream), cmix('#33308f', '#8a3fb8', dream), cmix('#5a5ab8', '#ff9ac0', dream)], V.top, 900);
-  stars(c, t, { n: 120, a: 0.8, y1: 800, big: 0 });
-  const cy = 420;
-  for (let i = 0; i < 6; i++) cloud(c, V.l + ((i * 210 + t * 9) % (V.r - V.l + 300)) - 150, 700 + (i % 2) * 50, 1.1, '#b8a4f0', '#6a4fc0', '#ffe6ff', i, dream * 0.8);
-  // they stand in an arc, and all lean down together
+  const b = k(2, 0, 2.6);
+  fill(c, '#101a5c');
+  for (let i = 6; i > 0; i--) disc(c, 450, 1180, i * 210, i % 2 ? '#16237a' : '#101a5c');
+  const hang = (x, y, a, d, fn) => { const e = k(1, d, 1.2, E.back); const Y = mix(-200, y, e) + b * 70; const w = Math.sin(t * 0.9 + x) * 0.03; line(c, [[x, V.top - 20], [x + w * 200, Y - 60]], 4, '#d9b45a'); group(c, { x: x + w * 200, y: Y, r: w + b * a }, fn); };
   for (let i = 0; i < 11; i++) {
-    const q = E.back(clamp(k(1, 0.4, 6, E.lin) * 12 - i));
-    if (q <= 0) continue;
-    const a = Math.PI * (1.06 + (0.88 * i) / 10);
-    const R = 400;
-    const x = 450 + Math.cos(a) * R;
-    const y = cy + 170 + Math.sin(a) * R * 0.95 + bow * 170;
-    glow(c, x, y, 90, '#dfe8ff', 0.8 * q);
-    group(c, { x, y, r: bow * (450 - x) * 0.0012 }, (g) => sparkle(g, 0, 0, (34 + 4 * Math.sin(t * 2 + i)) * q, '#ffffff'));
-    if (bow > 0) line(c, [[x, y - 30 - bow * 90], [x, y - 40]], 3, '#dfe8ff', 0.35 * bow * (1 - hush * 0.6));
+    const u = (i - 5) / 5;
+    hang(450 + u * 400, 270 + (1 - u * u) * 170 + (i % 2) * 110, -u * 0.5 + 0.2, i * 0.13, () => { const P = []; for (let j = 0; j < 10; j++) { const a = (j / 10) * TAU - Math.PI / 2; const r = j % 2 ? 22 : 52; P.push([Math.cos(a) * r, Math.sin(a) * r]); } poly(c, P, '#ffd257'); poly(c, [P[0], [0, 0], P[9], P[0]], '#fff0b0'); poly(c, [P[2], [0, 0], P[3], P[2]], '#e8a83a'); poly(c, [P[4], [0, 0], P[5], P[4]], '#e8a83a'); });
   }
-  const s = E.back(k(1, 6, 1.6));
-  if (s > 0) { sunDisc(c, 320, cy + 40 + bow * 210, 60 * s, '#ffe9a0'); moon(c, 580, cy + 40 + bow * 210, 52 * s, 0.45); }
-  hill(c, { y: 850, amp: 22, seed: 4, top: '#2c3184', bot: '#141450', rim: '#8fa0f0' });
-  tent(c, 450, 900, 0.9, { col: ['#5a4ab0', '#2a2068', '#b8a8ff'], lit: 1 });
-  front(c, t, P.night, { y: 960, amp: 12, seed: 8 });
-  // keep it quiet: the light in the tent is lowered
-  c.fillStyle = rgba('#0b0736', 0.25 * hush);
-  c.fillRect(V.l - 10, V.top - 10, V.r - V.l + 20, V.bot - V.top + 20);
+  hang(250, 760, 0.45, 1.5, () => { disc(c, 0, 0, 104, '#ff8f2e'); disc(c, 0, 0, 86, '#ffb84a'); for (let i = 0; i < 14; i++) onRim(c, 0, 0, 108, (i / 14) * TAU, () => poly(c, [[-13, 0], [0, -40], [13, 0]], '#ff8f2e')); });
+  hang(650, 760, -0.45, 1.8, () => { disc(c, 0, 0, 98, '#dfe6ff'); disc(c, 38, -18, 80, '#16237a'); });
 }
-
-// Down in the well, and the lie at nightfall
+// From the bottom of the well: rings of stone, and one round piece of sky a long way up.
 function wellScene(c, { t, k }) {
-  const down = k(0, 3, 5, E.io);
-  const word = k(1, 1, 6, E.io);
-  const home = k(2, 0, 3, E.io);
-  const patience = k(3, 0, 8, E.io);
-  if (down < 1) group(c, { x: 450, y: 900, s: 1 + down * 3.4, a: 1 - clamp(down * 2 - 1) }, (g) => {
-    g.translate(-450, -900);
-    const p = P.day;
-    hillsOf(g, t, p, {});
-    front(g, t, p, { y: 860, amp: 8, seed: 4 });
-    well(g, 450, 980, 1.5, MAT.grey, { frame: 0 });
-    for (const [x, s] of [[120, 0.8], [780, 0.86]]) tree(g, 'wide', x, 940, s, p.leaf, t);
-    bloom(g, t, () => 960, { n: 12, d: 70, s: 0.42 });
+  const d = k(1, 0, 3);
+  const n = k(2, 0, 3);
+  fill(c, '#0a1420');
+  const X = 450;
+  const Y = 440;
+  for (let r = 13; r >= 0; r--) {
+    const R = 150 + r * r * 7.2 + r * 14;
+    const R2 = 150 + (r - 1) * (r - 1) * 7.2 + (r - 1) * 14;
+    const m = Math.round(12 + r * 0.6);
+    const q = clamp(1 - r / 12) * (1 - d * 0.35);
+    for (let i = 0; i < m; i++) {
+      const a0 = ((i + (r % 2) * 0.5) / m) * TAU + 0.016;
+      const a1 = ((i + 1 + (r % 2) * 0.5) / m) * TAU - 0.016;
+      c.beginPath();
+      c.arc(X, Y, R - 3, a0, a1);
+      c.arc(X, Y, Math.max(1, r ? R2 + 3 : 0), a1, a0, true);
+      c.closePath();
+      c.fillStyle = cmix('#131f30', ['#6f8fa0', '#5f7f94', '#7d9ba8'][Math.floor(rnd(i + r * 9) * 3)], q * 0.9 + 0.05);
+      c.fill();
+    }
+  }
+  disc(c, X, Y, 152, '#d8e8ec');
+  inside(c, pDisc(X, Y, 138), () => {
+    c.fillStyle = cmix('#6fd8f5', '#251a5a', n);
+    c.fillRect(X - 150, Y - 150, 300, 300);
+    bars(c, X - 30 + ((t * 8) % 120), Y - 40, 0.5, '#ffffff', 1 - n);
+    if (n > 0) { for (let i = 0; i < 9; i++) sparkle(c, X - 100 + rnd(i) * 200, Y - 100 + rnd(i + 9) * 200, 7 + 6 * rnd(i), '#ffffff', n); shirt(c, X + 8, Y + 6 * Math.sin(t), 0.52 * n, { sway: Math.sin(t) }); }
   });
-  if (down > 0 && home < 1) group(c, { a: clamp(down * 2 - 1) * (1 - home) }, (g) => {
-    // looking up from the bottom: rings of stone, and one round of sky
-    band(g, V.top - 20, V.bot + 20, '#140a38');
-    for (let i = 9; i >= 0; i--) { const r = 130 + i * i * 9 + i * 30; for (let j = 0; j < 14; j++) { const a = (j / 14) * TAU + (i % 2) * 0.22; g.beginPath(); g.arc(450, 440, r + 46 + i * 4, a, a + TAU / 14 - 0.03); g.arc(450, 440, r, a + TAU / 14 - 0.03, a, true); g.closePath(); g.fillStyle = cmix(cmix('#6a5aa8', '#1a1048', i / 9), '#ffd98a', 0.16 * word * (1 - i / 10) * (0.5 + rnd(i * 14 + j))); g.fill(); } }
-    g.save(); g.beginPath(); g.arc(450, 440, 126, 0, TAU); g.clip();
-    sky(g, pmix('day', 'night', k(1, 0, 8)).sky, 300, 580); stars(g, t, { n: 160, a: k(1, 2, 6), y0: 300, y1: 580 }); g.restore();
-    ring(g, 450, 440, 128, 7, '#cfd8ff', 0.8);
-    water(g, t, 940, ['#4a5ac0', '#1c2070', '#0c0a38'], { wave: 3, h: 200, lines: 10 });
-    oval(g, 450, 990, 120, 20, rgba('#9fb8ff', 0.4 + 0.2 * Math.sin(t)));
-    motes(g, t, { n: 34, a: word, y0: 460, y1: 1000, up: 26, x0: 200, x1: 700, col: '#ffe6a0' });
-  });
-  if (home > 0) group(c, { a: home }, (g) => {
-    room(g, t, { M: shade('mud', P.night, 0.55), y: 910, floor: ['#4a3f8a', '#141040'], dark: 0.4, win: [180, 540, 130, 200, null, (q) => { q.save(); q.beginPath(); archPath(q, 180, 540, 130, 200); q.clip(); sky(q, P.night.sky, 300, 560); stars(q, t, { n: 70, y0: 300, y1: 520 }); q.restore(); }] });
-    line(g, [[330, 470], [810, 470]], 9, '#8a5a6a');
-    shirt(g, 570, 630, 1.35, { sway: 3 * Math.sin(t) });
-    // not one tear in it: that is how he knew
-    const L = 0.4 + 0.6 * patience;
-    lamp(g, 220, 914, 1.3, t, L);
-    glow(g, 570, 640, 380, '#ffd98a', 0.4 * patience);
-  });
+  // the light that reaches him
+  poly(c, [[X - 100, Y + 60], [X + 100, Y + 60], [X + 260, V.bot], [X - 260, V.bot]], rgba('#bfeaf5', 0.1 + 0.12 * k(1, 1, 2)));
+  oval(c, X, 1120, 230, 60, rgba('#bfeaf5', 0.16 + 0.2 * k(1, 1, 2)));
 }
-
-// Drawn up, hidden, sold
+// Counting it out: a few thin coins on a merchant's bright cloth, and the rope and bucket beside them.
 function caravan(c, { t, k }) {
-  const up = k(0, 3, 7, E.io);
-  const hide = k(1, 3, 5, E.io);
-  const eg = k(2, 0, 3, E.io);
-  const pay = k(2, 3, 5, E.lin);
-  const p = pmix('sand', 'gold', k(1, 0, 9));
-  if (eg < 1) group(c, { a: 1 - eg }, (g) => {
-    back(g, t, p, { seed: 94, y: 720, peaks: 0.5, kind: 'dune', amp: 24, sun: [230, 290, 56] });
-    [[120, 790, 0.62], [270, 770, 0.5], [800, 790, 0.6]].forEach(([x, y, s], i) => tent(g, x, y, s, { col: [['#c2386a', '#7a2454', '#ffb0a0'], ['#3f8a9a', '#1f4a78', '#9fe0d8'], ['#c8804a', '#7a3a4a', '#ffd6a0']][i], lit: 0.2 }));
-    front(g, t, p, { y: 860, amp: 14, seed: 7, kind: 'dune' });
-    well(g, 520, 1010, 1.75, MAT.grey, { bucket: 1 - up * 0.92 });
-    if (up > 0.4) glow(g, 520, 760, 230 * up, '#ffe6a0', 0.7 * (up - 0.4) * 1.6 * (1 - hide));
-    [[160, 1020, 1], [250, 1040, 0.8], [820, 1020, 1.1]].forEach(([x, y, s]) => sack(g, x, y, s));
-    // a cloth drawn over what they found
-    if (hide > 0) { g.beginPath(); g.moveTo(300, 1060); g.bezierCurveTo(320, 1060 - 120 * hide, 440, 1060 - 140 * hide, 480, 1060); g.closePath(); g.fillStyle = vg(g, 930, 1060, ['#c2386a', '#6a2050']); g.fill(); for (let i = 0; i < 4; i++) line(g, [[330 + i * 38, 1056], [350 + i * 30, 1060 - 90 * hide]], 5, '#ff9ab0', 0.4 * hide); }
-    steps(g, curve([[980, 860], [860, 900], [700, 960], [600, 1010]]), k(0, 0.3, 4, E.lin), { n: 14, s0: 0.4, s1: 1 });
-  });
-  if (eg > 0) group(c, { a: eg }, (g) => {
-    const q = P.gold;
-    nile(g, t, q, { y: 640, near: 0 });
-    // a market cloth, and a few thin coins
-    band(g, 860, V.bot + 20, vg(g, 860, 1240, [q.near[0], q.near[1]]));
-    [[110, 880, 1, '#ff7a6b'], [790, 880, 1, '#4fb8c8']].forEach(([x, y, s, col]) => stall(g, x, y, s, [col, '#fff0d8'], t));
-    poly(g, [[250, 940], [650, 940], [730, 1070], [170, 1070]], '#2f8fa0');
-    poly(g, [[272, 950], [630, 950], [700, 1060], [202, 1060]], '#1f6a80');
-    for (let i = 0; i < 9; i++) { const e = clamp(pay * 11 - i); if (e <= 0) continue; const x = 330 + (i % 5) * 60 + Math.floor(i / 5) * 30; const y = mix(700, 990 + Math.floor(i / 5) * 32, E.in(e)); oval(g, x, y + 5, 25, 10, '#7a4a3a'); oval(g, x, y, 25, 10, '#e8e4f0'); oval(g, x, y, 15, 6, '#b8b0cc'); }
-  });
+  fill(c, '#12b5b0');
+  for (let i = -8; i < 16; i++) { line(c, [[V.l - 40, i * 130], [V.r + 40, i * 130 + 260]], 16, '#0f9f9c'); line(c, [[V.l - 40, i * 130 + 30], [V.r + 40, i * 130 + 290]], 5, '#ffd257'); }
+  const b = k(0, 0, 2) * (1 - k(2, 0, 1.6) * 0.0);
+  line(c, curve([[620, V.top - 20], [700, 160], [560, 250], [700, 350], [600, 420]], 12), 26, '#8a5a34');
+  line(c, curve([[620, V.top - 20], [700, 160], [560, 250], [700, 350], [600, 420]], 12), 16, '#d9a25a');
+  group(c, { x: 640, y: 330, s: b }, () => { disc(c, 12, 16, 176, 'rgba(0,70,80,.3)'); disc(c, 0, 0, 176, '#7a4030'); disc(c, 0, 0, 156, '#a85a3c'); disc(c, 0, 0, 132, '#3a1f34'); ring(c, 0, 0, 166, 8, '#e0a45a'); if (k(1) < 0.5) disc(c, 0, 0, 118, '#2f8ad0'); line(c, curve([[-150, 40], [0, 90], [150, 40]], 8), 14, '#e0a45a'); });
+  const L = [[210, 620], [360, 560], [300, 760], [470, 720], [170, 830], [430, 900], [590, 830], [330, 990]];
+  L.forEach(([x, y], i) => { const e = k(2, 0.2 + i * 0.3, 0.7, E.back); if (e <= 0) return; group(c, { x, y: y - (1 - e) * 120, r: i, s: 0.6 + 0.4 * e, a: e * 2 }, () => { disc(c, 7, 9, 66, 'rgba(0,70,80,.35)'); disc(c, 0, 0, 66, '#a9b6c8'); disc(c, -2, -3, 60, '#e6edf6'); ring(c, 0, 0, 46, 5, '#a9b6c8'); for (let j = 0; j < 8; j++) rr(c, -3 + Math.cos(j * 0.785) * 28, -3 + Math.sin(j * 0.785) * 28, 7, 7, 2, '#8a98b0'); rr(c, -14, -14, 28, 28, 4, '#a9b6c8'); }); });
 }
-
-const lotusHall = (c, t, p, { y = 900, m = 'sand', frieze = ['#2f9fb0', '#ffd06a'] } = {}) => {
-  const M = shade(m, p, 0.3);
-  for (const o of tiles()) colonnade(c, [o + 70, o + 830], y, 78, 640, M, { cap: 'lotus' });
-  for (const o of tiles()) for (const x of [70, 830]) for (let i = 0; i < 4; i++) rr(c, o + x - 36, y - 560 + i * 26, 72, 13, 0, frieze[i % 2]);
-  band(c, 160, 226, vg(c, 160, 226, [M.r, M.a]));
-  for (let x = Math.floor(V.l / 60) * 60; x < V.r; x += 60) rr(c, x, 176, 30, 34, [15, 15, 0, 0], frieze[(x / 60) % 2 ? 0 : 1]);
-  return M;
-};
-// The house of the Aziz: a garden court by the river, year on year
+// The Aziz's house: painted lotus pillars, wall to wall.
 function aziz(c, { t, k }) {
-  const yr = k(1, 0.3, 9, E.lin);
-  const p = yr > 0 ? pmany([['sand', 0], ['gold', 0.3], ['green', 0.6], ['dawn', 0.8], ['sand', 1]], yr) : P.sand;
-  nile(c, t, p, { y: 600, near: 0, sun: [mix(300, 660, yr), 330, 54] });
-  boat(c, 330 + 40 * Math.sin(t * 0.15), 760, 0.5, { t });
-  band(c, 840, V.bot + 20, vg(c, 840, 1240, ['#ffe6c0', '#c88a8a', '#4a2258']));
-  for (let i = -8; i < 9; i++) poly(c, [[450 + i * 90, 846], [450 + i * 90 + 6, 846], [450 + i * 280 + 20, V.bot], [450 + i * 280, V.bot]], 'rgba(120,50,90,.16)');
-  // the pool with its lotus
-  poly(c, [[270, 890], [630, 890], [720, 1010], [180, 1010]], '#fff2d8');
-  poly(c, [[288, 900], [612, 900], [690, 1000], [210, 1000]], lg(c, 0, 900, 0, 1000, p.water));
-  for (let i = 0; i < 6; i++) { const x = 300 + ((i * 67) % 300); const y = 924 + ((i * 29) % 60); oval(c, x, y, 26, 8, '#3fae78'); for (let j = -2; j < 3; j++) oval(c, x + j * 5, y - 12, 4.5, 12, j % 2 ? '#ffb0d0' : '#ffffff', j * 0.35); }
-  lotusHall(c, t, p, { y: 870 });
-  // a young palm that grows with him
-  tree(c, 'palm', 700, 1010, mix(0.24, 1.1, E.io(yr)), [...p.leaf.slice(0, 4), '#ffb03a'], t);
-  jar(c, 175, 1040, 1);
-  if (yr > 0) for (let i = 0; i < 5; i++) { const q = E.back(clamp(yr * 6 - i)); if (q > 0) scroll(c, 250 + i * 44, 1052 + (i % 2) * 6, 26, 40, 1, { ink: 0, a: q }); }
+  fill(c, '#fbe8b8');
+  for (let i = 0; i < 7; i++) rr(c, V.l + ((V.r - V.l) * i) / 7 + 6, 330, (V.r - V.l) / 7 - 12, 610, 6, i % 2 ? '#f5dc9c' : '#fdf0cc');
+  const g = k(0, 0, 2.6);
+  const C = ['#d8433a', '#1c8f8f', '#2456a8', '#f0a62e'];
+  for (const x of [-450, -150, 150, 450, 750, 1050, 1350]) {
+    if (x < V.l - 200 || x > V.r + 200) continue;
+    const h = mix(300, 900, g);
+    rr(c, x - 72, 990 - h + 60, 144, h - 60, 10, '#fff6e0');
+    rr(c, x + 24, 990 - h + 60, 48, h - 60, 10, '#ecd0a0');
+    for (let j = 0; j < 9; j++) { const y = 950 - j * 88; if (y < 990 - h + 90) break; rr(c, x - 76, y - 60, 152, 44, 4, C[j % 4]); if (j % 2) for (let q = 0; q < 5; q++) poly(c, [[x - 66 + q * 30, y - 20], [x - 54 + q * 30, y - 56], [x - 42 + q * 30, y - 20]], '#fff6e0'); else for (let q = 0; q < 5; q++) disc(c, x - 54 + q * 27, y - 38, 9, '#fff6e0'); }
+    const y0 = 990 - h + 70;
+    for (let q = -3; q <= 3; q++) leafShape(c, x, y0 + 40, 190 - Math.abs(q) * 14, 34, -Math.PI / 2 + q * 0.27, q % 2 ? '#1c8f8f' : '#46bfa8', '#0c5f66');
+    rr(c, x - 60, y0 + 24, 120, 26, 8, '#d8433a');
+  }
+  band(c, V.top - 20, 70, '#2456a8');
+  for (let i = -8; i < 18; i++) { const x = 40 + i * 82; disc(c, x, 6, 27, '#f0a62e'); disc(c, x, 6, 16, '#d8433a'); }
+  band(c, 70, 92, '#f0a62e');
+  band(c, 990, V.bot + 20, '#d9a45c');
+  band(c, 990, 1012, '#d8433a');
+  const p = k(1, 0, 2.4, E.back);
+  if (p > 0) for (const x of [-300, 0, 300, 600, 900, 1200]) for (let i = 0; i < 5; i++) { const s = (i - 2) * 0.22; line(c, [[x, 1010], [x + s * 160 * p, 1010 - 300 * p]], 9, '#2f8f5a'); leafShape(c, x + s * 160 * p, 1010 - 290 * p, 76 * p, 24 * p, -1.57 + s, '#ff8fb0', '#d8436f'); leafShape(c, x + s * 160 * p, 1010 - 290 * p, 70 * p, 18 * p, -1.57 + s + 0.4, '#ffc4d4', '#d8436f'); }
 }
-
-// Doors closing one after another; the shirt torn from behind
+// The cloth itself, so near that the tear runs from the top of the picture to the bottom.
 function torn(c, { t, k }) {
-  const shut = k(0, 0.8, 6, E.lin);
-  const run = k(1, 0, 3, E.io);
-  const rip = k(1, 2.6, 0.8, E.out);
-  const truth = k(2, 0.6, 5, E.io);
-  const calm = k(3, 0, 8);
-  const p = pmix('ember', 'gold', truth);
-  if (rip < 1) group(c, { x: 450, y: 600, s: 1 + run * 0.8, a: 1 - rip }, (g) => {
-    g.translate(-450, -600);
-    // a corridor of doors, each inside the last
-    for (let i = 0; i < 6; i++) {
-      const s = 1 / (1 + i * 0.52);
-      const w = 640 * s;
-      const h = 900 * s;
-      const y = 620 + 420 * s;
-      const M = shade('lime', P.ember, 0.55 - i * 0.05);
-      if (!i) band(g, V.top - 20, V.bot + 20, vg(g, V.top, V.bot, ['#4a1448', '#7a2454', '#24083a']));
-      arch(g, 450, y, w + 44 * s, h + 30 * s, M.r);
-      arch(g, 450, y, w, h, cmix('#7a2454', '#2a0c3a', i / 6));
-      const c2 = clamp(shut * 6 - (5 - i));
-      if (c2 > 0) { g.save(); g.beginPath(); archPath(g, 450, y, w, h); g.clip(); for (const d of [-1, 1]) { const dw = (w / 2) * E.out(c2); rr(g, d < 0 ? 450 - w / 2 : 450 + w / 2 - dw, y - h * 1.1, dw - 1, h * 1.12, 0, lg(g, 450 - w / 2, 0, 450 + w / 2, 0, ['#d98a5a', '#8a3a50', '#d98a5a'])); disc(g, d < 0 ? 450 - w / 2 + dw - 18 * s : 450 + w / 2 - dw + 18 * s, y - h * 0.44, 11 * s, '#ffd98a'); } g.restore(); }
-    }
-  });
-  if (rip > 0) group(c, { a: rip }, (g) => {
-    const M = shade('lime', p, 0.4);
-    band(g, V.top - 20, V.bot + 20, vg(g, V.top, 1100, [M.b, M.a, cmix(M.a, '#8a3a60', 0.4)]));
-    arch(g, 450, 980, 560, 840, rgba('#ffffff', 0.12 + 0.2 * truth));
-    // the open doorway behind, full of day
-    glow(g, 450, 560, 560, '#ffe6a0', 0.5 * truth);
-    shirt(g, 450, 640, 2.3, { torn: 1, sway: 5 * Math.sin(t * (1.6 - calm * 0.8)), r: Math.sin(t * 0.9) * 0.03 });
-    for (let i = 0; i < 7; i++) { const a = k(1, 2.7, 2.6, E.out); line(g, [[470 + i * 6, 420 + i * 52], [500 + i * 14 + a * 60, 440 + i * 60 + a * a * 160]], 3, '#ffffff', 1 - a); }
-    // the tear is at the back: a line of light runs down it
-    if (truth > 0) { const L = [[474, 330], [500, 430], [474, 520], [504, 630], [478, 690]]; const n = truth * 4; for (let i = 0; i < n && i < 4; i++) { const f = Math.min(1, n - i); line(g, [L[i], [mix(L[i][0], L[i + 1][0], f), mix(L[i][1], L[i + 1][1], f)]], 9, '#ffe08a'); } glow(g, 486, 520, 210 * truth, '#ffe6a0', 0.6 * truth); }
-    motes(g, t, { n: 24, a: truth, y0: 300, y1: 980 });
-  });
-}
-
-// Fruit and knives; then the choice of a cell
-function banquet(c, { t, k }) {
-  const set = k(0, 0.6, 7, E.lin);
-  const drop = k(1, 1.4, 1.6, E.in);
-  const cell = k(2, 0.6, 4, E.io);
-  const p = pmix('gold', 'dusk', k(1, 0, 8));
-  if (cell < 1) group(c, { a: 1 - cell }, (g) => {
-    nile(g, t, p, { y: 600, near: 0, sun: [450, 400, 58] });
-    band(g, 800, V.bot + 20, vg(g, 800, 1240, ['#ffd0a0', '#b85a78', '#3a1a50']));
-    lotusHall(g, t, p, { y: 860, frieze: ['#c2386a', '#ffd06a'] });
-    for (let i = 0; i < 5; i++) { const x = 190 + i * 130; const y = 920 + (i % 2) * 90; const q = E.back(clamp(set * 7 - i)); if (q <= 0) continue; const col = ['#c2386a', '#2f8fa8', '#7a3fb0', '#e08a3a', '#2f9a78'][i]; rr(g, x - 74 * q, y - 8, 148 * q, 46, 22, lg(g, x - 74, 0, x + 74, 0, [lt(col, 0.3), dk(col, 0.2)])); oval(g, x, y - 12, 48 * q, 13 * q, '#ffe6b0'); oval(g, x, y - 15, 38 * q, 9 * q, '#e8b06a'); for (let j = 0; j < 3; j++) { const f = drop; const ox = (j - 1) * 24 + f * (j - 1) * 30; const oy = -30 + f * 70 * (0.5 + rnd(i + j)); disc(g, x + ox, y + oy, 14 * q, ['#ff8a4a', '#ffb03a', '#f0604a'][(i + j) % 3]); disc(g, x + ox - 4, y + oy - 5, 5 * q, '#ffe6c0'); leaf(g, x + ox + 6, y + oy - 14, 0.24 * q, '#5fc07a', 0.8); }
-      group(g, { x: x + 56 + drop * 24, y: y - 18 + drop * 62, r: -0.7 + drop * 2.2, s: 0.9 * q }, (h) => { rr(h, -5, 0, 10, 34, 4, '#8a4058'); poly(h, [[-6, 0], [6, 0], [3, -50], [-3, -56]], '#e8ecfa'); }); }
-    // astonishment: the whole room rings once
-    for (let i = 0; i < 3; i++) { const q = clamp(k(1, 0.8 + i * 0.3, 2.6, E.out)); if (q > 0 && q < 1) ring(g, 450, 620, q * 900, 12 * (1 - q) + 2, '#fff2c4', 1 - q); }
-  });
-  if (cell > 0) prisonCell(c, t, { a: cell, light: 0.4 + 0.6 * k(3, 0, 7), open: 0 });
-}
-
-function prisonCell(c, t, { a = 1, light = 0.6, open = 0, p = P.night, beds = 1 } = {}) {
-  group(c, { a }, (g) => {
-    const M = shade('grey', P.night, 0.55);
-    band(g, V.top - 20, 920, vg(g, V.top, 920, [cmix(M.b, '#100a30', 0.4), M.b]));
-    for (let r = 0; r < 15; r++) for (let i = Math.floor(V.l / 120) - 1; i < V.r / 120 + 1; i++) rr(g, i * 120 + (r % 2) * 60, V.top + 20 + r * 74, 108, 62, 9, rgba(cmix(M.a, '#1a1048', 0.3 + 0.3 * rnd(r * 9 + i)), 0.4));
-    band(g, 916, V.bot + 20, vg(g, 916, 1240, ['#4a4490', '#120e40']));
-    // one high window
-    glow(g, 640, 380, 340, '#cfdcff', 0.6 * light);
-    g.save(); g.beginPath(); g.roundRect(570, 300, 140, 160, 12); g.clip(); sky(g, p.sky, 280, 470); stars(g, t, { n: 90, a: p.star, y0: 300, y1: 460 }); g.restore();
-    for (let i = 0; i < 4; i++) rr(g, 590 + i * 32, 292, 9, 176, 4, '#1c1448');
-    shaft(g, 640, 450, 130, 330, 1010, 330, '#cfdcff', 0.42 * light);
-    if (beds) [[130, 960], [330, 990], [760, 970]].forEach(([x, y], i) => { poly(g, [[x - 80, y], [x + 80, y], [x + 104, y + 46], [x - 104, y + 46]], ['#7a5ab0', '#5a7ac0', '#a85a90'][i]); poly(g, [[x - 62, y + 7], [x + 62, y + 7], [x + 80, y + 39], [x - 80, y + 39]], ['#5a3f90', '#3f5a9f', '#86407a'][i]); });
-    if (open > 0) { arch(g, 200, 920, 190, 330, '#ffe6a8'); glow(g, 200, 780, 420 * open, '#ffe6a0', 0.8 * open); poly(g, [[105, 920], [295, 920], [520, 1180], [60, 1180]], rgba('#ffe6a8', 0.35 * open)); }
-    const o = 1 - open;
-    if (o > 0) { g.save(); g.beginPath(); archPath(g, 200, 920, 190, 330); g.clip(); rr(g, 105, 560, 190 * o, 370, 0, lg(g, 105, 0, 295, 0, ['#8a5a6a', '#4a2a50'])); for (let i = 0; i < 5; i++) rr(g, 114 + i * 38 * o, 560, 5, 370, 0, '#2a1440'); g.restore(); }
-  });
-}
-// A bubble of a dream
-const dreamAt = (c, x, y, r, q, fn) => { if (q <= 0) return; group(c, { x, y, s: E.back(q) }, (g) => { glow(g, 0, 0, r * 1.7, '#d8b8ff', 0.5); disc(g, 0, 0, r, lg(g, 0, -r, 0, r, ['#8a6ae0', '#e08ac0'])); g.save(); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.clip(); fn(g); g.restore(); ring(g, 0, 0, r - 3, 6, '#ffffff', 0.8); }); };
-function prison(c, { t, k }) {
-  const a = k(1, 0.4, 2.4);
-  const b = k(1, 2.6, 2.4);
-  const word = k(1, 6, 4) * 0.4 + k(2, 0, 6) * 0.6;
-  prisonCell(c, t, { light: 0.5 + 0.5 * k(0, 0, 6) });
-  for (const [x, y, s] of [[200, 870, 9], [215, 800, 14], [500, 900, 9], [470, 830, 14]]) disc(c, x, y, s * (x < 300 ? a : b), 'rgba(255,255,255,.6)');
-  dreamAt(c, 230, 640, 150, a, (g) => { for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - r; i++) { disc(g, -45 + i * 30 + r * 15, -40 + r * 27, 17, '#7a2a9a'); disc(g, -50 + i * 30 + r * 15, -46 + r * 27, 6, '#d8a0f0'); } leaf(g, 0, -80, 1.1, '#6fd07a', 1.2); poly(g, [[-46, 74], [46, 74], [30, 130], [-30, 130]], '#ffd98a'); const q = (t * 0.8) % 1; disc(g, 0, 50 + q * 26, 6 * (1 - q), '#7a2a9a'); });
-  dreamAt(c, 560, 600, 150, b, (g) => { basket(g, 0, 90, 1.05, {}); [[-44, 26], [0, 14], [44, 26]].forEach(([x, y]) => { oval(g, x, y, 34, 22, '#c87a4a'); oval(g, x - 4, y - 5, 27, 14, '#ffc98a'); }); for (let i = 0; i < 3; i++) { const q = (t * 0.4 + i / 3) % 1; group(g, { x: -80 + i * 80 + 20 * Math.sin(t + i), y: -120 + q * 110, r: Math.sin(t * 2 + i) * 0.5, s: 0.3, a: Math.sin(q * Math.PI) }, (h) => { h.beginPath(); h.moveTo(0, 74); h.bezierCurveTo(-34, 30, -30, -50, 4, -92); h.bezierCurveTo(32, -50, 28, 30, 0, 74); h.fillStyle = '#2a1a5a'; h.fill(); }); } });
-  // many lamps scattered, or one that lights the whole cell
-  lamp(c, 430, 1010, 1.1, t, 0.4 + 0.6 * word);
-  glow(c, 480, 940, 700 * word, '#ffd98a', 0.55 * word);
-}
-
-// Seven and seven
-function cows(c, { t, k }) {
-  const q0 = k(0, 0, 4);
-  const fat = k(1, 0.4, 4, E.lin);
-  const eat = k(1, 5, 4.4, E.lin);
-  const ears = k(2, 0, 2.6, E.io);
-  const grow = k(2, 0.8, 4.4, E.lin);
-  const dry = k(2, 4, 4, E.lin);
-  sky(c, ['#1c0f5a', '#5a2fa8', '#c86ac0', '#ffb8a8'], V.top, 900);
-  stars(c, t, { n: 80, a: 0.8 * q0, y1: 520 });
-  for (let i = 0; i < 6; i++) cloud(c, V.l + ((i * 220 + t * 8) % (V.r - V.l + 320)) - 160, 240 + (i % 3) * 60, 1, '#ffd0e8', '#a868d0', '#ffffff', i, 0.8 * q0);
-  nileDream(c, t);
-  if (ears < 1) group(c, { a: 1 - ears }, (g) => {
-    // seven deep, broad tracks out of the river; seven thin ones after them, and the first are gone
-    for (let i = 0; i < 7; i++) {
-      const x = 90 + i * 120;
-      const f = E.back(clamp(fat * 8 - i));
-      const e = clamp(eat * 8 - i);
-      const hoof = (X, Y, s, w, col, a) => a > 0 && group(g, { x: X, y: Y, s, a }, (h) => { for (const d of [-1, 1]) { h.beginPath(); h.moveTo(d * 4, 30); h.bezierCurveTo(d * w, 30, d * w, -20, d * 7, -36); h.bezierCurveTo(d * 3, -10, d * 3, 10, d * 4, 30); h.fillStyle = col; h.fill(); } });
-      if (f > 0) { oval(g, x, 850, 50 * f * (1 - e), 20 * f * (1 - e), '#8fe07a'); for (let j = 0; j < 4; j++) tuft(g, t, x - 30 + j * 20, 846, 0.7 * f * (1 - e), j % 2 ? '#c4f58a' : '#4fc07a', 4); hoof(x, 940, 1.25 * f, 44, '#7a2f6a', 1 - e); }
-      if (e > 0) hoof(x, 950, 1.1 * E.back(e), 13, '#ffe6c8', 1);
-      if (e > 0) cracks(g, x, 860, 66, e, '#8a3f78', i, 0.4);
-    }
-  });
-  if (ears > 0) group(c, { a: ears }, (g) => {
-    for (let i = 0; i < 7; i++) { const q = E.back(clamp(grow * 8 - i)); if (q > 0) { wheat(g, 100 + i * 56, 960 + (i % 2) * 16, 320 * q, t, { dry: 0 }); } const d = E.back(clamp(dry * 8 - i)); if (d > 0) wheat(g, 500 + i * 56, 960 + (i % 2) * 16, 290 * d, t, { dry: 1 }); }
-    glow(g, 270, 760, 260, '#c8ff9a', 0.4 * grow);
-  });
-  // no one in his court can read it
-  const ask = k(3, 0.6, 6);
-  for (let i = 0; i < 4; i++) { const q = (t * 0.18 + i / 4) % 1; ring(c, 450, 330, 50 + q * 330, 6 * (1 - q) + 1, '#ffffff', ask * (1 - q) * 0.7, 0.5); }
-}
-const nileDream = (c, t) => { band(c, 700, 830, vg(c, 700, 830, ['#ff9ac0', '#a05ac8'])); water(c, t, 720, ['#ffd8f0', '#b08af0', '#6a4ac8'], { wave: 4, h: 100, bot: 830 }); hill(c, { y: 826, amp: 8, seed: 4, top: '#c86ab0', bot: '#3a1a68', rim: '#ffe0f0', h: 320 }); };
-
-// The truth is out
-function innocence(c, { t, k }) {
-  const wait = k(0, 0, 9);
-  const say = k(1, 0.6, 9, E.lin);
-  const free = k(2, 0.4, 7, E.io);
-  prisonCell(c, t, { light: 0.4 + 0.4 * wait, open: free, p: pmix('night', 'dawn', k(1, 0, 10) * 0.6 + free * 0.4), beds: 0 });
-  // a balance: the shirt in one pan outweighs all that was said
-  const tilt = mix(0.9, -0.9, E.io(clamp(say * 1.3)));
-  balance(c, 520, 1010, 1.05, tilt * (0.94 + 0.06 * Math.sin(t)), { left: (x, y) => shirt(c, x, y - 34, 0.52, { torn: 1 }), right: (x, y) => { for (let i = 0; i < 6; i++) rock(c, x - 36 + (i % 3) * 36, y - 2 - Math.floor(i / 3) * 22, 36, 30, MAT.dark, i); } });
-  glow(c, 340, 760, 300, '#ffe6a0', 0.6 * clamp(say * 1.3));
-  lamp(c, 750, 1040, 0.8, t, 1);
-  motes(c, t, { n: 26, a: free, y0: 360, y1: 1000 });
-}
-
-const granary = (c, x, y, w, h, p, fill, seed = 1) => {
-  const M = shade('mud', p, 0.3);
-  rr(c, x - w / 2, y - h * 0.72, w, h * 0.72, 6, lg(c, x - w / 2, 0, x + w / 2, 0, [M.r, M.a, M.b]));
-  c.beginPath(); c.moveTo(x - w / 2, y - h * 0.7); c.bezierCurveTo(x - w * 0.44, y - h * 1.02, x + w * 0.44, y - h * 1.02, x + w / 2, y - h * 0.7); c.closePath(); c.fillStyle = lg(c, x - w / 2, 0, x + w / 2, 0, [lt(M.r, 0.3), M.a, M.b]); c.fill();
-  rr(c, x - w * 0.09, y - h - 4, w * 0.18, 20, 4, M.d);
-  // a window onto the grain inside
-  const W = w * 0.42;
-  const H = h * 0.56;
-  rr(c, x - W / 2 - 5, y - H - 21, W + 10, H + 10, 10, M.r);
-  rr(c, x - W / 2, y - H - 16, W, H, 7, M.d);
-  if (fill > 0.01) { c.save(); c.beginPath(); c.roundRect(x - W / 2, y - H - 16, W, H, 7); c.clip(); const yy = y - 16 - H * fill * 0.96; c.beginPath(); c.moveTo(x - W, y); c.lineTo(x - W, yy + 14); c.quadraticCurveTo(x, yy - 18, x + W, yy + 14); c.lineTo(x + W, y); c.fillStyle = vg(c, yy, y, ['#ffe08a', '#f0a83a']); c.fill(); for (let i = 0; i < 22; i++) oval(c, x + (rnd(seed + i) - 0.5) * W, mix(yy + 16, y - 16, rnd(seed + i + 0.4)), 5, 3.4, i % 2 ? '#fff2b0' : '#c8782a', i); c.restore(); }
-};
-// Seven years of plenty, seven of hunger
-function storehouses(c, { t, k }) {
-  const good = k(1, 0.2, 9, E.lin);
-  const bad = k(2, 0.2, 9, E.lin);
-  const out = k(3, 0, 10, E.lin);
-  const yr = good * 7 + bad * 7;
-  const p = pmix('green', 'sand', clamp(bad * 3));
-  nile(c, t, p, { y: 600, near: 0, s: 0.5, sun: [mix(200, 720, yr % 1), 320, 50] });
-  const low = clamp(bad * 2.2);
-  if (low > 0) { band(c, 640, 820, vg(c, 640, 820, [rgba('#d8a07a', low), rgba('#a8607a', low)])); water(c, t, 726 + 10 * low, p.water, { h: 60, bot: 770, a: 1 }); cracks(c, 330, 800, 300, low, '#6a2f5a', 3, 0.16); }
-  band(c, 812, V.bot + 20, vg(c, 812, 1240, [p.near[0], p.near[1]]));
-  field(c, t, 850, { n: 74, h: 96, dry: 0.4 + bad * 0.6, grow: (0.3 + 0.7 * clamp(good * 3)) * (1 - clamp(bad * 3)), rows: 2 });
-  tiles(860).forEach((o) => [130, 345, 560, 775].forEach((x, i) => granary(c, o + x, 1020, 190, 270, p, clamp(good * 5.4 - i * 1.1 + (good >= 1 ? 1 : 0)) * (1 - 0.55 * bad), i * 9)));
-  // the years, counted: seven full, seven bare
-  for (let i = 0; i < 14; i++) { const on = yr >= i + 0.5; const x = 118 + (i % 7) * 111; const y = 150 + Math.floor(i / 7) * 82; const a = i < 7 ? k(0, 1 + i * 0.3, 1) : clamp(k(0, 3.6 + (i - 7) * 0.3, 1)); if (a > 0) group(c, { a: a * (on ? 1 : 0.4) }, (g) => wheat(g, x, y + 34, 70, t, { dry: i < 7 ? 0 : 1 })); }
-  // sacks go out to every land
-  if (bad > 0.2) for (let i = 0; i < 9; i++) { const q = (t * 0.07 + i / 9) % 1; sack(c, mix(-80, 980, q), 1070 + (i % 2) * 16, 0.5, {}); }
-  motes(c, t, { n: 16, a: out * 0.8, y0: 500, y1: 1000 });
-}
-
-// A cup among the sacks
-function cupScene(c, { t, k }) {
-  const ten = k(0, 0.6, 7, E.lin);
-  const eleven = k(1, 4, 3, E.back);
-  const open = k(2, 3.4, 4, E.io);
-  const lift = k(3, 0, 9, E.io);
-  const p = pmix('gold', 'dusk', k(2, 0, 9));
-  nile(c, t, p, { y: 560, near: 0, s: 0.5, sun: [230, 330, 54] });
-  band(c, 780, V.bot + 20, vg(c, 780, 1240, ['#ffd8a8', '#c0688a', '#3a1a50']));
-  lotusHall(c, t, p, { y: 830, frieze: ['#2f9fb0', '#ffd06a'] });
-  for (let i = 0; i < 10; i++) { const q = E.back(clamp(ten * 11 - i)); if (q > 0) sack(c, 130 + (i % 5) * 160, 920 + Math.floor(i / 5) * 72, 0.86 * q, {}); }
-  if (eleven > 0) {
-    glow(c, 450, 1010, 260, '#ffe6a0', 0.6 * open);
-    sack(c, 450, 1085, 1.3 * eleven, { open: 1, grain: 1 });
-    const y = 990 - open * 40 - lift * 190;
-    if (open > 0) { for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU + t * 0.1; line(c, [[450 + Math.cos(a) * 90, y - 50 + Math.sin(a) * 90], [450 + Math.cos(a) * 130, y - 50 + Math.sin(a) * 130]], 6, '#ffe6a0', open * 0.7); } c.save(); if (lift < 0.35) { c.beginPath(); c.rect(300, 600, 300, 361); c.clip(); } cup(c, 450, y, 1.05 * Math.min(1, open + 0.3)); c.restore(); }
+  const r = k(1, 0, 2.2);
+  fill(c, '#ffb52e');
+  rays(c, 450, 560, 20, ['#ffc452', '#ffb52e'], t * 0.02);
+  const E1 = (q) => { const P = []; for (let i = 0; i <= 26; i++) { const y = V.top - 40 + (i / 26) * (V.bot - V.top + 80); const w = r * (150 * Math.sin((i / 26) * Math.PI * 0.86 + 0.25)); P.push([450 + q * (4 + Math.max(0, w)) + (i % 2 ? 18 : -14) * (0.25 + 0.75 * r) + rnd(i) * 16, y]); } return P; };
+  for (const q of [-1, 1]) {
+    const P = E1(q);
+    const X = q < 0 ? V.l - 40 : V.r + 40;
+    poly(c, [...P.map(([x, y]) => [x - q * 14, y + 16]), [X, V.bot + 60], [X, V.top - 60]], 'rgba(120,50,20,.3)');
+    poly(c, [...P, [X, V.bot + 60], [X, V.top - 60]], q < 0 ? '#ffffff' : '#f0f3fb');
+    for (let i = 1; i < 6; i++) { const x = 450 + q * (90 + i * 74); poly(c, [[x, V.top - 20], [x + q * 34, V.top - 20], [x + q * (60 + Math.sin(t * 0.8 + i) * 8), V.bot], [x + q * 40, V.bot]], '#dbe1f0'); }
+    for (let i = 0; i < 26; i++) { const [x, y] = P[i]; if (i % 2) line(c, [[x, y], [x - q * (22 + 20 * rnd(i)) * r, y + 14]], 4, '#e6eaf6'); }
+    for (let i = 0; i < 24; i++) line(c, [[450 + q * 420, V.top + i * 84], [450 + q * 420, V.top + i * 84 + 44]], 7, '#b4bfdc');
   }
 }
-
-// Years of waiting in one room
+// The banquet table from above: a fruit and a knife at every place.
+function banquet(c, { t, k }) {
+  const h = k(2, 0, 2.6);
+  fill(c, '#7ad8c8');
+  pattern.checks(c, '#7ad8c8', '#8ce2d4', 90);
+  disc(c, 466, 566, 400, 'rgba(10,90,100,.25)');
+  disc(c, 450, 540, 400, '#fff4e4');
+  ring(c, 450, 540, 372, 7, '#ff8f7a');
+  disc(c, 450, 540, 120, '#ff8f7a');
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; disc(c, 450 + Math.cos(a) * 70, 540 + Math.sin(a) * 70, 24, i % 2 ? '#8f3fa8' : '#a85ac4'); disc(c, 450 + Math.cos(a) * 34, 540 + Math.sin(a) * 34, 24, i % 2 ? '#a85ac4' : '#8f3fa8'); }
+  const n = 7;
+  const s = k(1, 0.6, 1);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU + 0.2;
+    const e = k(0, 0.2 + i * 0.16, 0.8, E.back);
+    group(c, { x: 450 + Math.cos(a) * 262, y: 540 + Math.sin(a) * 262, r: a + Math.PI / 2, s: e }, () => {
+      disc(c, 0, 0, 82, '#2456a8'); disc(c, 0, 0, 70, '#ffffff'); disc(c, 0, 0, 52, '#e6edf8');
+      disc(c, -6, 4, 38, '#ff9a2e'); disc(c, -14, -6, 14, '#ffc46a');
+      if (i % 2) { disc(c, -6, 4, 32, '#ffd88a'); for (let j = 0; j < 8; j++) line(c, [[-6, 4], [-6 + Math.cos(j * 0.785) * 30, 4 + Math.sin(j * 0.785) * 30]], 4, '#ff9a2e'); }
+      group(c, { x: 70 + s * (20 + rnd(i) * 40), y: 10 + s * rnd(i + 5) * 50, r: s * (rnd(i + 2) - 0.5) * 3 }, () => { rr(c, -9, 6, 18, 60, 8, '#7a3a44'); poly(c, [[-9, 6], [9, 6], [9, -66], [-2, -80], [-9, -60]], '#9fb0cc'); poly(c, [[2, 6], [9, 6], [9, -66], [2, -74]], '#dfe8f6'); });
+    });
+  }
+  if (h > 0) for (let i = 0; i < 7; i++) poly(c, [[V.l + i * 170 - 60, V.top - 20], [V.l + i * 170 + 10, V.top - 20], [V.l + i * 170 + 210, V.bot + 20], [V.l + i * 170 + 140, V.bot + 20]], rgba('#0f2a4a', 0.5 * h));
+}
+// Two dreams, one over the other: grapes over a cup, and a tray of bread with crumbs scattered from it.
+function prison(c, { t, k }) {
+  fill(c, '#3f4a1f');
+  pattern.bricks(c, '#4a5726', { w: 200, h: 100, gap: 10, cols: ['#4a5726', '#55632c', '#434f22'], seed: 12, r: 10 });
+  const a = k(1, 0, 1.4, E.back);
+  const b = k(1, 1.4, 1.4, E.back);
+  const bob = Math.sin(t) * 8;
+  if (a > 0) group(c, { x: 330, y: 320 + bob, s: a }, () => {
+    disc(c, 0, 0, 270, '#f4ecd0'); disc(c, 0, 0, 248, '#b58ae8');
+    [[0, -150], [-46, -120], [46, -120], [-70, -70], [0, -74], [70, -70], [-38, -24], [38, -24], [0, 20]].forEach(([x, y], i) => { disc(c, x, y, 38, i % 2 ? '#5a2a9a' : '#6f3ab4'); disc(c, x - 12, y - 13, 10, '#c4a0f0'); });
+    leafShape(c, 0, -178, 110, 34, -0.4, '#7ac04a', '#4a8a34'); line(c, [[0, -180], [-20, -226]], 11, '#6a4a2a');
+    for (let i = 0; i < 3; i++) { const q = (t * 0.6 + i / 3) % 1; drop(c, 0, mix(60, 140, q), 13, '#8f3fb8'); }
+    shapeOf(c, (g) => { g.moveTo(-74, 120); g.lineTo(74, 120); g.bezierCurveTo(70, 200, 34, 214, 0, 214); g.bezierCurveTo(-34, 214, -70, 200, -74, 120); g.closePath(); }, '#ffd257'); oval(c, 0, 122, 72, 16, '#8f3fb8');
+  });
+  if (b > 0) group(c, { x: 580, y: 800 - bob, s: b }, () => {
+    disc(c, 0, 0, 270, '#f4ecd0'); disc(c, 0, 0, 248, '#f08a4a');
+    oval(c, 8, 84, 206, 74, 'rgba(110,40,20,.3)'); oval(c, 0, 60, 206, 74, '#8a4a34'); oval(c, 0, 50, 190, 62, '#c97f4a');
+    [[-96, 34], [96, 34], [0, 54], [-50, -6], [52, -6], [0, -46]].forEach(([x, y]) => { oval(c, x, y, 72, 46, '#d98f3f'); oval(c, x - 4, y - 8, 62, 34, '#ffc46a'); for (let j = -1; j < 2; j++) line(c, [[x - 10 + j * 26, y - 24], [x - 20 + j * 26, y + 4]], 6, '#e0963f'); });
+    for (let i = 0; i < 9; i++) { const q = (t * 0.35 + rnd(i)) % 1; group(c, { x: (rnd(i * 3) - 0.5) * 330 + q * 40, y: mix(-10, -210, q), r: i + t, a: 1 - q }, () => rr(c, -10, -7, 20, 14, 5, '#fff0d0')); }
+  });
+  const g = 1 - k(1, 0, 2) * 0.55;
+  for (const x of [120, 340, 560, 780]) { c.globalAlpha = g; rr(c, x - 16, V.top - 20, 32, V.bot + 200, 6, '#1a2010'); c.globalAlpha = 1; }
+}
+// Seven green ears and seven dry ones, standing round like the hours.
+function cows(c, { t, k }) {
+  const dry = k(2, 0, 3);
+  fill(c, '#5a3fd8');
+  disc(c, 450, 540, 520, '#6648e4');
+  disc(c, 450, 540, 170, '#7a5cf0');
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * TAU + Math.PI / 14;
+    const right = i < 7;
+    const e = right ? k(0, 0.2 + i * 0.12, 1, E.back) : Math.max(0.0, k(2, (i - 7) * 0.16, 1, E.back));
+    if (e <= 0.02) continue;
+    const C = right ? ['#8fe04a', '#4fae34', '#c8f58a'] : ['#e0a45a', '#a8683a', '#f5d0a0'];
+    group(c, { x: 450 + Math.sin(a) * 176, y: 540 - Math.cos(a) * 176, r: a + Math.sin(t * 0.9 + i) * 0.02 + (right ? 0 : 0.12), s: e }, () => {
+      line(c, [[0, 0], [0, -110]], 11, C[1]);
+      for (let j = 0; j < 6; j++) for (const s of [-1, 1]) { leafShape(c, 0, -96 - j * 30, right ? 60 : 44, right ? 19 : 10, -Math.PI / 2 + s * 0.52, s < 0 ? C[0] : C[1]); line(c, [[s * 26, -140 - j * 30], [s * 54, -190 - j * 30]], 3, C[2]); }
+      leafShape(c, 0, -276, 62, right ? 19 : 11, -Math.PI / 2, C[0]);
+      if (right) leafShape(c, 0, -30, 80, 13, -0.6, C[0]);
+    });
+  }
+  // seven fat tracks and seven thin ones
+  const m = k(1, 0, 2);
+  for (let i = 0; i < 7; i++) { const a = (i / 7) * TAU; for (const q of [-1, 1]) { oval(c, 450 + Math.cos(a) * 96 + q * 9, 540 + Math.sin(a) * 96, mix(0, 10, m), mix(0, 17, m), '#d6c8ff'); oval(c, 450 + Math.cos(a + 0.45) * 52 + q * 5, 540 + Math.sin(a + 0.45) * 52, mix(0, 4, m), mix(0, 13, m), '#ffb0a0'); } }
+}
+// The chain, open.
+function innocence(c, { t, k }) {
+  const o = k(1, 0, 1.6, E.back);
+  fill(c, ['#ffffff', '#d6f3f0']);
+  rays(c, 450, 500, 24, ['rgba(80,200,190,.13)', 'rgba(255,255,255,0)'], t * 0.02);
+  const link = (x, y, r, C = ['#4a5a7a', '#6f82a8']) => group(c, { x, y, r }, () => { for (const [d, col, w] of [[10, 'rgba(40,80,100,.18)', 46], [0, C[0], 46], [-6, C[1], 22]]) { c.beginPath(); c.roundRect(-104, -58 + d, 208, 116, 58); c.lineWidth = w; c.strokeStyle = col; c.stroke(); } });
+  const d = o * 130;
+  link(-20 - d * 0.3, 260 - d * 0.2, 0.55); link(140 - d * 0.5, 390 - d * 0.1, 0.75);
+  link(930 + d * 0.3, 760 + d * 0.3, 0.55); link(780 + d * 0.5, 660 + d * 0.3, 0.8);
+  // the middle ring has come apart
+  for (const s of [-1, 1]) group(c, { x: 450 + s * d * 0.9, y: 520 + s * d * 0.5, r: 0.62 + s * o * 0.25 }, () => { for (const [q, col, w] of [[12, 'rgba(40,80,100,.18)', 60], [0, '#e0962e', 60], [-8, '#ffc95a', 28]]) { c.beginPath(); c.arc(0, q, 118, s < 0 ? Math.PI * 0.52 : -Math.PI * 0.48, s < 0 ? Math.PI * 1.48 : Math.PI * 0.48); c.lineWidth = w; c.lineCap = 'butt'; c.strokeStyle = col; c.stroke(); } });
+  if (o > 0) for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; line(c, [[450 + Math.cos(a) * 60 * o, 520 + Math.sin(a) * 60 * o], [450 + Math.cos(a) * 110 * o, 520 + Math.sin(a) * 110 * o]], 10, '#2fb5a8', o); }
+  const g = k(1, 1.4, 1.6, E.back);
+  if (g > 0) shirt(c, 450, 960, 0.9 * g, { sway: Math.sin(t) });
+}
+// Four granaries cut open from top to bottom, and the grain rising in them; then going down.
+function storehouses(c, { t, k }) {
+  const up = k(1, 0, 4, E.lin);
+  const dn = k(2, 0, 4, E.lin);
+  fill(c, '#2f9fe8');
+  bars(c, 160, 90, 0.8, '#7fcaf5'); bars(c, 700, 150, 0.9, '#7fcaf5');
+  const W = 232;
+  for (let i = -5; i < 9; i++) {
+    const x = 105 + i * W;
+    if (x < V.l - W || x > V.r + W) continue;
+    shapeOf(c, (g) => { g.moveTo(x - 112, V.bot + 20); g.lineTo(x - 112, 430); g.bezierCurveTo(x - 108, 260, x - 40, 200, x, 200); g.bezierCurveTo(x + 40, 200, x + 108, 260, x + 112, 430); g.lineTo(x + 112, V.bot + 20); g.closePath(); }, '#fff0d4');
+    const I = (g) => { g.moveTo(x - 88, 1030); g.lineTo(x - 88, 440); g.bezierCurveTo(x - 84, 290, x - 30, 236, x, 236); g.bezierCurveTo(x + 30, 236, x + 84, 290, x + 88, 440); g.lineTo(x + 88, 1030); g.closePath(); };
+    shapeOf(c, I, '#8a3f34');
+    inside(c, I, () => {
+      const f = clamp(up * 1.5 - ((i + 5) % 4) * 0.14) * (1 - 0.82 * clamp(dn * 1.4 - ((i + 5) % 4) * 0.12));
+      const y = mix(1030, 330, f);
+      rr(c, x - 90, y, 180, 1100, 0, '#ffb82e');
+      for (let j = 0; j < 60; j++) { const yy = y + 14 + Math.floor(j / 5) * 58 + (j % 2) * 16; if (yy < 1030) leafShape(c, x - 84 + (j % 5) * 38, yy, 48, 12, -0.9 + rnd(j) * 0.7, j % 3 ? '#ffd86a' : '#e0902a'); }
+      if (up > 0.02 && up < 0.98) for (let j = 0; j < 7; j++) { const q = (t * 1.4 + j / 7) % 1; oval(c, x - 14 + rnd(j) * 28, mix(230, y, q), 6, 11, '#ffd86a'); }
+    });
+    rr(c, x - 26, 176, 52, 34, 10, '#c9583f');
+    rr(c, x - 116, 1030, 232, 26, 4, '#e8c99a');
+  }
+  band(c, 1080, V.bot + 20, '#e8a24a');
+}
+// The mouth of a sack, pulled open; and in the grain, the king's cup.
+function cupScene(c, { t, k }) {
+  const o = k(2, 0, 2.6);
+  fill(c, '#6a3a24');
+  pattern.checks(c, '#6a3a24', '#733f28', 40);
+  shapeOf(c, pRough(462, 580, 470, 520, 6, 0.06, 18), 'rgba(40,15,10,.4)');
+  shapeOf(c, pRough(450, 550, 470, 520, 6, 0.06, 18), '#d9b27a');
+  for (let i = 0; i < 26; i++) { const a = (i / 26) * TAU; line(c, [[450 + Math.cos(a) * 330, 550 + Math.sin(a) * 370], [450 + Math.cos(a + 0.05) * 455, 550 + Math.sin(a + 0.05) * 505]], 10, i % 2 ? '#c09258' : '#e8c894'); }
+  shapeOf(c, pRough(450, 550, 340, 380, 8, 0.05, 18), '#8a5a34');
+  inside(c, pRough(450, 550, 322, 360, 8, 0.05, 18), () => {
+    fill(c, '#e8a83a');
+    for (let i = 0; i < 260; i++) oval(c, 110 + rnd(i) * 680, 170 + rnd(i * 3 + 1) * 760, 19, 9, ['#ffcf6a', '#f5bb4a', '#d9922a'][i % 3], rnd(i * 5) * 3);
+    if (o > 0) group(c, { x: 450, y: 560, s: 0.5 + 0.5 * o, a: o * 2, r: -0.35 }, () => {
+      oval(c, 14, 30, 150, 190, 'rgba(120,60,10,.4)');
+      shapeOf(c, (g) => { g.moveTo(-130, -190); g.lineTo(130, -190); g.bezierCurveTo(126, -30, 70, 40, 26, 60); g.lineTo(26, 150); g.lineTo(86, 190); g.lineTo(-86, 190); g.lineTo(-26, 150); g.lineTo(-26, 60); g.bezierCurveTo(-70, 40, -126, -30, -130, -190); g.closePath(); }, '#fff2b0');
+      shapeOf(c, (g) => { g.moveTo(20, -190); g.lineTo(130, -190); g.bezierCurveTo(126, -30, 70, 40, 26, 60); g.lineTo(26, 150); g.lineTo(86, 190); g.lineTo(10, 190); g.closePath(); }, '#e8b84a');
+      oval(c, 0, -190, 130, 30, '#c98a2a'); oval(c, 0, -186, 112, 20, '#8a5a1f');
+      for (let i = 0; i < 4; i++) { const x = -84 + i * 56; disc(c, x, -96, 19, i % 2 ? '#d8334a' : '#1c9f9a'); disc(c, x - 5, -102, 6, '#ffffff'); }
+    });
+  });
+  if (o > 0.6) for (let i = 0; i < 5; i++) sparkle(c, 330 + rnd(i) * 260, 350 + rnd(i + 4) * 200, 24 * (0.5 + 0.5 * Math.sin(t * 2 + i)), '#ffffff', o);
+}
+// White on white on white; one small light that he never let go out.
 function grief(c, { t, k }) {
-  const d = k(0, 0, 9, E.lin) * 2 + k(1, 0, 9, E.lin) * 5;
-  const white = k(1, 1, 8, E.io);
-  const hope = k(2, 0, 9, E.io);
-  const n = 0.5 - 0.5 * Math.cos(d * TAU);
-  const p = pmix('dusk', 'night', n);
-  room(c, t, { M: shade('mud', P.night, 0.4 + white * 0.2), y: 910, floor: ['#5a4a90', '#17103f'], dark: 0.25, win: [300, 640, 210, 330, null, (q) => { q.save(); q.beginPath(); archPath(q, 300, 640, 210, 330); q.clip(); sky(q, p.sky, 280, 650); stars(q, t, { n: 90, a: n, y0: 280, y1: 560 }); hill(q, { y: 590, amp: 12, seed: 4, top: p.mid[0], bot: p.mid[1], rim: p.rim }); road(q, 330, 660, 60, 280, 588, 6, ['#ffe6c0', '#c88a9a'], { bend: 20 }); q.restore(); }] });
-  // two places at the wall, kept ready
-  [[600, 0], [760, 1]].forEach(([x, i]) => { rr(c, x - 66, 850, 132, 66, 14, lg(c, x - 66, 0, x + 66, 0, i ? ['#5f8ac0', '#34508f'] : ['#c2688a', '#7a3560'])); rr(c, x - 50, 826, 100, 40, 16, i ? '#8fb8e8' : '#f0a0b8'); });
-  shirt(c, 680, 560, 0.86, { sway: 2 * Math.sin(t * 0.8) });
-  line(c, [[540, 436], [820, 436]], 8, '#8a5a6a');
-  // his sight goes white
-  if (white > 0) { c.fillStyle = rgba('#e8e6f8', 0.62 * white * (1 - hope * 0.5)); c.fillRect(V.l - 10, V.top - 10, V.r - V.l + 20, V.bot - V.top + 20); for (let i = 0; i < 6; i++) cloud(c, V.l + ((i * 240 + t * 10) % (V.r - V.l + 300)) - 150, 420 + (i % 3) * 180, 1.6, '#ffffff', '#dcd8f4', '#ffffff', i, 0.55 * white * (1 - hope * 0.5)); }
-  // the one lamp never goes out
-  lamp(c, 260, 1010, 1.4, t, 1);
-  glow(c, 320, 930, 300 + 380 * hope, '#ffd98a', 0.4 + 0.4 * hope);
+  const w = k(1, 0, 4);
+  const C = ['#ffffff', '#f4f3f2', '#e8e6e6', '#dad7d9', '#c9c5ca', '#b4afb8', '#9b95a2'];
+  paper(c, C, { x: 450 + Math.sin(t * 0.2) * 8, y: 580, rx: 640, ry: 700, step: mix(0.86, 0.72, w), seed: 33, amp: 0.05, n: 16 });
+  const s = mix(1, 0.62, w);
+  glow(c, 450, 590, 240 * s, '#ffc46a', 0.7);
+  disc(c, 450, 600, 78 * s, '#ffe2b0');
+  flame(c, 450, 648, 150 * s + 6 * Math.sin(t * 3), t, FIRE, { seed: 5 });
+  oval(c, 450, 654, 46 * s, 10 * s, '#6a5f70');
+  for (let i = 0; i < 6; i++) { const q = (t * 0.1 + i / 6) % 1; drop(c, 250 + (i * 83) % 420, mix(700, 1200, q), 9, rgba('#a9b8c8', w * (1 - q)), null); }
 }
-
-// The shirt goes home, and the colour comes back
+// The stairs of the throne, straight on: a star on every step, sun and moon at either hand.
 function reunion(c, { t, k }) {
-  const fly = k(1, 0.4, 5.4, E.io);
-  const col = k(1, 5.6, 4, E.io);
-  const eg = k(2, 0, 3, E.io);
-  const thirteen = k(2, 3, 7, E.lin);
-  const pray = k(3, 0, 9);
-  if (eg < 1) group(c, { a: 1 - eg }, (g) => {
-    const paint = (q, h) => { hillsOf(q, t, h, { sun: [200, 300, 56] }); front(q, t, h, { y: 860, amp: 10, seed: 4 }); tent(q, 690, 960, 1.05, { col: ['#a8486a', '#5a2458', '#ffb0a0'], lit: 0.6 }); tree(q, 'wide', 130, 950, 0.9, h.leaf, t); bloom(q, t, () => 960, { n: 16, d: 70, s: 0.44 }); };
-    paint(g, col > 0 ? P.ash : P.ash);
-    if (col < 1) { g.fillStyle = 'rgba(226,222,238,.45)'; g.fillRect(V.l - 10, V.top - 10, V.r - V.l + 20, V.bot - V.top + 20); }
-    if (col > 0) { g.save(); g.beginPath(); g.arc(660, 860, col * 1500, 0, TAU); g.clip(); paint(g, P.green); g.restore(); if (col < 1) ring(g, 660, 860, col * 1500, 14, '#fff6d0', 1 - col); }
-    const x = mix(-160, 640, fly);
-    const y = mix(300, 760, E.in(fly)) - Math.sin(fly * Math.PI) * 120 + Math.sin(t * 2) * 10;
-    if (fly > 0) { for (let i = 0; i < 5; i++) line(g, [[x - 330 - i * 40, y - 60 + i * 36], [x - 150, y - 50 + i * 30]], 6, '#ffffff', 0.5 * (1 - fly)); glow(g, x, y, 260, '#fff0b8', 0.6); shirt(g, x, y, 0.95, { r: Math.sin(t * 1.6) * 0.2 * (1 - fly) - 0.3 * (1 - fly), sway: 14 * Math.sin(t * 3) * (1 - fly) + 2 }); }
-  });
-  if (eg > 0) group(c, { a: eg }, (g) => {
-    const p = pmix('dusk', 'night', 0.4 + pray * 0.4);
-    nile(g, t, p, { y: 640, near: 0, lit: 1, sun: null });
-    band(g, 850, V.bot + 20, vg(g, 850, 1240, ['#8a5a98', '#2a1650']));
-    lotusHall(g, t, p, { y: 900 });
-    for (let i = 0; i < 4; i++) rr(g, 250 + i * 30, 960 - i * 26, 400 - i * 60, 28, 4, cmix('#ffe6c0', '#c88a9a', 0.15 + i * 0.1));
-    for (const x of [400, 500]) { rr(g, x - 40, 770, 80, 114, [40, 40, 4, 4], lg(g, x - 40, 0, x + 40, 0, ['#ffe08a', '#b8643a'])); rr(g, x - 28, 786, 56, 90, [28, 28, 3, 3], '#7a2454'); }
-    for (let i = 0; i < 11; i++) { const q = E.back(clamp(thirteen * 14 - i)); const a = Math.PI * (1.08 + (0.84 * i) / 10); if (q > 0) { const x = 450 + Math.cos(a) * 330; const y = 640 + Math.sin(a) * 330; glow(g, x, y, 80, '#dfe8ff', 0.7 * q); sparkle(g, x, y, (28 + 3 * Math.sin(t * 2 + i)) * q, '#ffffff'); } }
-    const s = E.back(clamp(thirteen * 14 - 11.5));
-    if (s > 0) { sunDisc(g, 370, 470, 42 * s, '#ffe9a0'); moon(g, 530, 470, 38 * s, 0.45); }
-    motes(g, t, { n: 24, a: pray, y0: 300, y1: 960 });
-  });
+  const g = k(2, 0, 4, E.lin);
+  fill(c, '#a8184f');
+  for (const q of [-1, 1]) for (let i = 0; i < 5; i++) poly(c, [[450 + q * (170 + i * 90), V.top - 20], [450 + q * (250 + i * 90), V.top - 20], [450 + q * (330 + i * 90 + Math.sin(t * 0.7 + i) * 6), 900], [450 + q * (270 + i * 90), 900]], i % 2 ? '#8a1040' : '#c22a60');
+  const n = 11;
+  for (let i = 0; i < n; i++) {
+    const w = 210 + i * 62;
+    const y = 470 + i * 56;
+    rr(c, 450 - w / 2, y, w, 60, 3, i % 2 ? '#ffd98a' : '#ffe9b4');
+    rr(c, 450 - w / 2, y + 40, w, 18, 3, i % 2 ? '#d99a4a' : '#e8b060');
+    const s = E.back(clamp(g * 14 - (n - i)));
+    if (s > 0) sparkle(c, 450, y + 22, 40 * s, '#a8184f', 1, 0);
+  }
+  band(c, 470 + n * 56, V.bot + 20, '#6a0c36');
+  for (const q of [-1, 0, 1]) { const h = q ? 230 : 330; const x = 450 + q * 74; if (q || true) { rr(c, x - 44, 476 - h, 88, h, 40, q ? '#e8a83a' : '#fff0c4'); rr(c, x - 30, 492 - h, 60, h - 24, 30, q ? '#7a1a8a' : '#c22a60'); } }
+  const m = k(2, 1, 1.6, E.back);
+  if (m > 0) { group(c, { x: 170, y: 300, s: m, r: t * 0.1 }, () => { for (let i = 0; i < 12; i++) onRim(c, 0, 0, 74, (i / 12) * TAU, () => poly(c, [[-14, 0], [0, -36], [14, 0]], '#ffc23f')); disc(c, 0, 0, 74, '#ffc23f'); disc(c, 0, 0, 56, '#ffe27a'); }); group(c, { x: 730, y: 300, s: m }, () => { disc(c, 0, 0, 82, '#f4ecff'); disc(c, 32, -14, 66, '#a8184f'); }); }
+  const w = k(1, 0, 1.6, E.back) * (1 - k(2, 0, 1));
+  if (w > 0) shirt(c, 450, 250, 0.9 * w, { sway: Math.sin(t) });
 }
-
-// What will you worship after me?
+// Twelve doors on the water, and the same twelve again underneath; then a shadow falls over both.
 function lastwords(c, { t, k }) {
-  const gather = k(0, 0.6, 9, E.lin);
-  const answer = k(1, 0.6, 8, E.io);
-  const ages = k(2, 0, 3, E.io);
-  const shadow = k(2, 3, 7, E.io) * (1 - k(3, 0, 6) * 0.6);
-  if (ages < 1) group(c, { a: 1 - ages }, (g) => {
-    const p = P.night;
-    room(g, t, { M: shade('sand', P.night, 0.45), y: 880, floor: ['#6a4a90', '#1a1040'], dark: 0.3 - answer * 0.25, frieze: ['#2f6fa0', '#ffd06a'], win: [450, 560, 170, 260, null, (q) => { q.save(); q.beginPath(); archPath(q, 450, 560, 170, 260); q.clip(); sky(q, p.sky, 280, 580); stars(q, t, { n: 90, y0: 290, y1: 560 }); q.restore(); }] });
-    // a low bed, and twelve lamps in a ring round it
-    rr(g, 290, 880, 320, 60, 12, lg(g, 290, 0, 610, 0, ['#d98a5a', '#7a3558'])); rr(g, 300, 850, 300, 46, 18, '#fff0dc'); rr(g, 306, 836, 90, 40, 16, '#ffd0c0'); rr(g, 410, 858, 190, 40, 14, '#7a5ac0');
-    for (let i = 0; i < 12; i++) { const q = E.back(clamp(gather * 13 - i)); if (q <= 0) continue; const a = Math.PI * (0.02 + (0.96 * i) / 11); lamp(g, 450 + Math.cos(a) * 380, 920 + Math.sin(a) * 130, 0.62 * q, t + i, 0.7 + 0.3 * answer); }
-    glow(g, 450, 940, 820 * answer, '#ffe0a0', 0.6 * answer, 0.7);
-  });
-  if (ages > 0) group(c, { a: ages }, (g) => {
-    const p = pmix('sand', 'ember', shadow * 0.8);
-    nile(g, t, p, { y: 640, s: 0.72, sun: [700, 320 + shadow * 120, 56], lit: shadow * 0.7 });
-    for (let i = 0; i < 12; i++) { const x = 60 + i * 70; house(g, x, 880 + (i % 2) * 26, 74, 54, shade('mud', p, 0.35), { roof: 'flat', lit: shadow, seed: i }); }
-    // the shadow of a great house falls over theirs
-    if (shadow > 0) { rr(g, 560, 640 - 420 * shadow, 400, 420 * shadow + 30, 0, lg(g, 560, 0, 900, 0, ['#8a3a50', '#3a1438'])); for (let i = 0; i < 4; i++) column(g, 610 + i * 84, 664, 44, 340 * shadow, shade('red', p, 0.5), { cap: 'lotus' }); poly(g, [[560, 670], [900, 670], [620, 1060], [V.l, 1060], [V.l, 860]], rgba('#24083a', 0.5 * shadow)); }
-  });
+  const d = k(2, 0, 4);
+  fill(c, cmix('#ffb98a', '#8a5a7a', d));
+  band(c, 600, V.bot + 20, cmix('#f08a5f', '#5f3a66', d));
+  const row = (f) => { for (let i = -6; i < 18; i++) { const x = 37 + i * 75; if (x < V.l - 60 || x > V.r + 60) continue; const h = 170 + (i % 3) * 38; const col = ['#fff0d0', '#ffd98a', '#ff8f6a'][((i % 3) + 3) % 3]; rr(c, x - 36, 600 - h, 72, h, 3, f ? cmix(col, '#d9704f', 0.45) : cmix(col, '#6a3a5a', d * 0.45)); shapeOf(c, pDome(x, 600, 34, 80), f ? '#a84a4a' : cmix('#7a2f4a', '#ffd257', k(0, 0.2 + ((i + 6) % 12) * 0.16, 0.8) * (1 - d * 0.6))); rr(c, x - 40, 592 - h, 80, 14, 4, f ? '#d9704f' : '#c9503f'); } };
+  row(0);
+  c.save(); c.translate(0, 1200); c.scale(1, -1); c.globalAlpha = 0.75; row(1); c.restore();
+  for (let i = 0; i < 16; i++) { const y = 620 + i * 26; const w = 120 + 90 * rnd(i); rr(c, V.l + ((rnd(i * 3) * (V.r - V.l) + t * 14 * (i % 2 ? 1 : -1) + 4000) % (V.r - V.l + 200)) - 100, y, w, 9, 4, cmix('#f08a5f', '#5f3a66', d)); }
+  band(c, 594, 606, '#fff6e0');
+  if (k(1) > 0) { const y = mix(330, 180, k(1, 0, 2)); disc(c, 450, y, 74, '#fff6d8'); ring(c, 450, y, 110, 6, '#fff6d8', k(1)); }
+  if (d > 0) for (let i = 0; i < 5; i++) poly(c, [[V.r + 40, V.top - 40 + i * 330], [V.r + 40, V.top + 130 + i * 330], [mix(V.r + 40, V.l - 60, d), V.top + 420 + i * 330], [mix(V.r + 40, V.l - 60, d), V.top + 260 + i * 330]], 'rgba(40,10,50,.42)');
 }
-
-export default { household, stars: stars11, well: wellScene, caravan, aziz, torn, banquet, prison, cows, innocence, storehouses, cup: cupScene, grief, reunion, lastwords };
+export default {
+  household,
+  stars: stars11,
+  well: wellScene,
+  caravan,
+  aziz,
+  torn,
+  banquet,
+  prison,
+  cows,
+  innocence,
+  storehouses,
+  cup: cupScene,
+  grief,
+  reunion,
+  lastwords,
+};
