@@ -65,7 +65,7 @@
     },
     {
       "part": 1,
-      "watchFor": "Two brothers bring offerings to God. Watch what envy does to one of them, and how the other answers.",
+      "watchFor": "Two brothers bring offerings to God. Watch what one does when his offering is refused, and how the other answers.",
       "questions": [
         {
           "q": "When every soul was asked, \"Am I not your Lord?\", what did they answer?",
@@ -86,7 +86,7 @@
           "options": [
             "He ran away",
             "He fought back",
-            "He lowered his hands and would not fight",
+            "He said he would not raise his hand to kill",
             "He called for Adam"
           ],
           "answer": 2,
@@ -111,8 +111,8 @@
         }
       ],
       "lesson": {
-        "text": "Envy took one of Adam's sons from a refused offering to the first murder, and then to bitter regret. His brother refused to raise his hand. Every single life matters as much as all of humanity.",
-        "curious": "Muslims learn from this story that envy, left unchecked, can grow into terrible harm, and that one human life is as precious as all of humanity.",
+        "text": "One of Adam's sons went from a refused offering to the first murder, and then to bitter regret. His brother refused to raise his hand. Every single life matters as much as all of humanity.",
+        "curious": "Muslims learn from this story how one wrong turn can grow into terrible harm, and that one human life is as precious as all of humanity.",
         "ref": "5:32"
       },
       "carry": {
@@ -120,7 +120,7 @@
         "ref": "5:28"
       },
       "reflect": {
-        "muslim": "When did you last feel envy? What did it make you want to do?",
+        "muslim": "When were you last refused something you wanted? What did it make you want to do?",
         "curious": "Why do you think the Quran says killing one person is like killing all of humanity?"
       },
       "act": "When you feel envy, make a dua for the person you envy."

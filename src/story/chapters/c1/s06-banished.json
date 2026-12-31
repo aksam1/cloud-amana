@@ -22,10 +22,10 @@
     {"type": "lightning", "show": [1, 2], "at": {"1": {"flash": 1}}}
   ],
   "beats": [
-    {"dur": 5000, "cam": {"pos": [800, 520, 1200], "look": [800, 600, -3000]}, "say": "The light of the court turned against Iblis."},
-    {"dur": 10000, "sfx": "thunder", "cam": {"pos": [800, 520, 1200], "look": [800, 600, -3000]}, "say": "He was cast out, and his flame was torn from the heavens.", "verse": {"ref": "7:13", "ar": [1, 12], "en": "Descend from Paradise, for it is not for you to be arrogant therein. So get out; indeed, you are of the debased."}},
-    {"dur": 5200, "sfx": "fall", "cam": {"pos": [800, 450, 1100], "look": [800, 450, -3000], "dx": 6000}, "say": "He fell through layer after layer of sky like a meteor of smoke."},
-    {"dur": 9500, "cam": {"pos": [800, 540, 1000], "look": [800, 625, -3000], "dx": 12000}, "say": "As he fell, he turned back and made his vow.", "verse": {"ref": "7:16", "ar": [1, 6], "who": "Iblis", "style": "iblis", "en": "Because You have put me in error, I will surely sit in wait for them on Your straight path."}},
+    {"dur": 5000, "cam": {"pos": [800, 520, 1200], "look": [800, 600, -3000]}},
+    {"dur": 10000, "sfx": "thunder", "cam": {"pos": [800, 520, 1200], "look": [800, 600, -3000]}, "say": "God told him to go down from there, for it was not for him to be arrogant in it.", "verse": {"ref": "7:13", "ar": [1, 12], "en": "Descend from Paradise, for it is not for you to be arrogant therein. So get out; indeed, you are of the debased."}},
+    {"dur": 5200, "sfx": "fall", "cam": {"pos": [800, 450, 1100], "look": [800, 450, -3000], "dx": 6000}},
+    {"dur": 9500, "cam": {"pos": [800, 540, 1000], "look": [800, 625, -3000], "dx": 12000}, "say": "Then Iblis made his vow.", "verse": {"ref": "7:16", "ar": [1, 6], "who": "Iblis", "style": "iblis", "en": "Because You have put me in error, I will surely sit in wait for them on Your straight path."}},
     {"dur": 9500, "cam": {"pos": [800, 540, 950], "look": [800, 628, -3000], "dx": 12000}, "verse": {"ref": "7:17", "ar": [0, 10], "who": "Iblis", "style": "iblis", "en": "Then I will come to them from before them and from behind them and on their right and on their left…"}}
   ]
 }
