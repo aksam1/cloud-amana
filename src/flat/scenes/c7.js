@@ -97,8 +97,7 @@ function night(c, { t, k }) {
   const [x, y] = Q[m];
   for (const [r, a] of [[290, 0.16], [210, 0.22], [130, 0.4]]) disc(c, x, y, r, rgba('#ffd257', a));
   steps(c, Q.slice(0, m + 1), 1, { n: Math.round(m * 0.55), s0: 0.95, s1: 0.95, col: '#ffe9a8', a: 0.95 });
-  disc(c, x, y, 20, '#ffffff');
-  disc(c, x, y, 13, '#ffb52e');
+  group(c, { x, y, r: 0.5 + Math.sin(t * 1.6) * 0.12 }, () => { rr(c, -40, -40, 80, 80, 12, '#5a2e1c'); rr(c, -29, -29, 58, 58, 6, '#ffb52e'); rr(c, -29, -5, 58, 10, 0, '#5a2e1c'); rr(c, -5, -29, 10, 58, 0, '#5a2e1c'); ring(c, 0, 0, 17, 7, '#5a2e1c'); });
   const s = k(1, 0, 2);
   if (s > 0) { steps(c, [Q[24], Q[14], Q[4]], s, { n: 11, s0: 0.95, s1: 0.95, col: '#ff7a5c', a: 0.95 }); }
 }

@@ -228,7 +228,7 @@ function lordScene(c, { t, k }) {
   const m = 1 - o;
   disc(c, 450, 540, 46, '#33172a'); if (m > 0) { glow(c, 450, 540, 210, '#ffd98a', 0.7 * m); disc(c, 450, 540, 36 * m, '#ffc23f'); disc(c, 450, 540, 19 * m, '#fff6cc'); } else ring(c, 450, 540, 34, 5, '#8a4a5a');
 }
-// The trench from above, a red wound across black ground; along its edge, lights that do not step back.
+// The trench from above, a red wound across black ground; along its edge, footprints that do not step back.
 function trench(c, { t, k }) {
   const g = k(0, 0, 3.4);
   fill(c, '#17130f');
@@ -240,8 +240,8 @@ function trench(c, { t, k }) {
   poly(c, jag(92, 0), '#c22a1a'); poly(c, jag(68, 2), '#f05a1f'); poly(c, jag(42, 4), '#ffa02e'); poly(c, jag(19, 6), '#ffe27a');
   for (let i = 0; i < 26; i++) { const [x, y] = P[Math.floor(rnd(i) * (P.length - 1))]; const q = (t * 0.5 + rnd(i * 3)) % 1; disc(c, x + (rnd(i * 5) - 0.5) * 160 + q * 60, y - q * 150, 7 * (1 - q) + 1, rgba('#ffb84a', 1 - q)); }
   const s = k(0, 2, 2);
-  for (let i = 4; i < Q.length - 6; i += 5) { const [a, b] = [Q[i - 1], Q[i + 1]]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const x = Q[i][0] - ((b[1] - a[1]) / L) * 176; const y = Q[i][1] + ((b[0] - a[0]) / L) * 176; const e = clamp(s * 2 - i / Q.length); if (e <= 0) continue; disc(c, x, y, 34 * e, 'rgba(255,240,200,.18)'); disc(c, x, y, 17 * e, '#fff0c0'); }
-  const w = k(2, 0, 2); if (w > 0) { const x = 300, y = 800; ripples(c, x, y, t, '#fff0c0', { n: 4, r: 330, sq: 1, w: 7, a: w }); disc(c, x, y, 26, '#fff6dc'); disc(c, x + 38, y + 12, 13, '#fff6dc'); }
+  for (let i = 4; i < Q.length - 6; i += 4) { const [a, b] = [Q[i - 1], Q[i + 1]]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const x = Q[i][0] - ((b[1] - a[1]) / L) * 176; const y = Q[i][1] + ((b[0] - a[0]) / L) * 176; const e = clamp(s * 2 - i / Q.length); if (e <= 0 || Q.some(([p, q]) => Math.hypot(p - x, q - y) < 160)) continue; const r = Math.atan2(b[1] - a[1], b[0] - a[0]); group(c, { x, y, r, s: e }, () => { for (const d of [-1, 1]) { oval(c, d * 17, 4, 11, 19, '#fff0c0', 0); oval(c, d * 17, 30, 9, 9, '#fff0c0', 0); } }); }
+  const w = k(2, 0, 2); if (w > 0) { const x = 300, y = 800; ripples(c, x, y, t, '#fff0c0', { n: 4, r: 330, sq: 1, w: 7, a: w }); group(c, { x, y, s: 1.3 * w }, () => { rr(c, -62, -46, 124, 82, 34, '#fff6dc'); poly(c, [[-18, 30], [14, 30], [-24, 66]], '#fff6dc'); for (const d of [-28, 0, 28]) disc(c, d, -5, 8, '#f05a1f'); }); }
 }
 export default {
   cave,

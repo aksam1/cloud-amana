@@ -37,7 +37,7 @@ function atom(c, { t, k }) {
   fill(c, '#fbf7ee');
   poly(c, [[450, V.top - 40], [V.r + 40, V.top - 40], [V.r + 40, V.bot + 40], [450, V.bot + 40]], '#15131c');
   const D = (x, y, col, r) => { for (let i = 1; i < 6; i++) ring(c, x, y, i * 34 * g + 8 * Math.sin(t * 1.2 - i), 3, col, g * (1 - i / 6)); disc(c, x, y, r, col); };
-  D(225, 540, '#15131c', 9 + 3 * g); D(675, 540, '#ffc23f', 9 + 3 * g);
+  D(225, 270, '#15131c', 9 + 3 * g); D(675, 830, '#ffc23f', 9 + 3 * g);
 }
 // Every line of a very long page, being written, and nothing left off it.
 function keepers(c, { t, k }) {

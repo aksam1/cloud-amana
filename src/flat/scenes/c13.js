@@ -223,7 +223,7 @@ function forty(c, { t, k }) {
   const m = Math.floor(P.length * g);
   line(c, P.slice(0, Math.max(2, m)), 5, '#b5623f', 0.8);
   for (let i = 0; i <= n; i++) if (i * 26 < m) disc(c, ...P[i * 26], i % 10 === 0 ? 19 : 11, i % 10 === 0 ? '#7a2f3f' : '#d9583f');
-  if (m > 1 && m < P.length) disc(c, ...P[m - 1], 22, '#ffffff');
+  if (m > 1 && m < P.length) disc(c, ...P[m - 1], 13, '#7a2f3f');
   // the land they were brought to stays at the edge, green and closed
   shapeOf(c, pRough(760, -60, 330, 200, 4, 0.12, 13), '#8fc25a'); shapeOf(c, pRough(780, -80, 280, 160, 4, 0.12, 13), '#5fa84a');
   for (const [x, y] of [[640, 30], [740, 64], [850, 30]]) above.tree(c, x, y, 34, ['#2f7f4c', '#4fae5c', '#b8e87a']);
