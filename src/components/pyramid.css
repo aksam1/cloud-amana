@@ -128,3 +128,4 @@
 .pyr.pyr-art{background:none;isolation:isolate;overflow:hidden}
 .pyr.pyr-art .mono{width:100%;margin:0 auto}
 .pyr.pyr-art .tier.on polygon:first-of-type{filter:brightness(1.18)}
+.pyr.pyr-art .tier.on .rim{opacity:.5}
