@@ -7,7 +7,7 @@
   "arabic": "شيث",
   "source": "quran",
   "ayahs": ["2:213"],
-  "art": ["The Quran tells that mankind was once one community (2:213), and that from Adam and his mate God spread many men and women (4:1). The people appear only as figures of light, seen from behind; no one is named."],
+  "art": ["The Quran tells that mankind was once one community (2:213), and that from Adam and his mate God spread many men and women (4:1).", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "water", "birds"],
   "base": "#141a3a",
   "renderer": "gl",

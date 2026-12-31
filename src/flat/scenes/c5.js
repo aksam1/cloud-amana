@@ -183,7 +183,7 @@ function drink(c, { t, k }) {
   for (let i = 0; i < 6; i++) { const on = i <= day && d > 0; const x = 200 + i * 100; const cur = i === day ? 1 : 0; rr(c, x - 36, 150 - cur * 6, 72, 72, 20, on ? (i % 2 ? '#5fc8d8' : '#ffb45a') : 'rgba(255,255,255,.28)'); if (i % 2) jar(c, x, 214 - cur * 6, 0.62, ['#ffffff', '#cfeef4']); else pad(c, x, 190 - cur * 6, 1.15, 0, 1, '#ffffff'); }
 }
 
-// Nine against one sign
+// Nine torches in the city; one goes out against her
 function nine(c, { t, k }) {
   const nineK = k(0, 0.6, 7, E.lin);
   const go = k(1, 0, 9, E.io);
@@ -203,12 +203,13 @@ function nine(c, { t, k }) {
     const q = E.back(clamp(nineK * 10 - i)) * (1 - dawn);
     if (q <= 0) continue;
     const a0 = [70 + (i % 5) * 92, 860 + (i % 2) * 40 + Math.floor(i / 5) * 60];
-    const x = mix(a0[0], 420 + (i % 3) * 60, go);
-    const y = mix(a0[1], 900 + Math.floor(i / 3) * 46, go);
+    const one = i === 6 ? go : 0;
+    const x = mix(a0[0], 396, one);
+    const y = mix(a0[1], 1040, one);
     line(c, [[x, y], [x, y - 60 * q]], 8, '#3a1a40');
     flame(c, x, y - 54 * q, 66 * q, t, EMBER, { halo: '#ff3b4a', seed: i });
   }
-  glow(c, 480, 900, 420, '#ff3b4a', 0.35 * go * (1 - dawn));
+  glow(c, mix(160, 396, go), 960, 300, '#ff3b4a', 0.35 * go * (1 - dawn));
   if (dawn > 0) { wind(c, t, { a: dawn * 0.4, n: 7, y0: 800, y1: 1040, col: '#e8d8e8', v: 200 }); cracks(c, 640, 1010, 360, doom, p.near[1], 6); clouds(c, t, p.cloud, { n: 5, y0: 160, y1: 360, s: 1.2, a: doom, seed: 7 }); }
 }
 

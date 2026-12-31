@@ -7,10 +7,7 @@
   "arabic": "الزائرون",
   "source": "quran",
   "ayahs": ["11:77"],
-  "art": [
-    "The angels appear only as tall figures of radiance. That they went on from Ibrahim to Lut's people is from 51:31-32. Lut appears only as a steady light, far away.",
-    "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."
-  ],
+  "art": ["That they went on from Ibrahim to Lut's people is from 51:31-32.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "air"],
   "base": "#2a2228",
   "captions": "parchment",

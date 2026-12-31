@@ -7,10 +7,7 @@
   "arabic": "كبرياء عاد",
   "source": "quran",
   "ayahs": ["41:15"],
-  "art": [
-    "The throne terrace, the chiefs' thrones and their guards are imagined; the chiefs appear only as heavy figures of amber light.",
-    "The words of the boast are carved in stone and crack as the camera leaves them; the answer that follows in the verse is the Quran's own, written in clean white strokes."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["desert", "boom"],
   "base": "#2a1420",
   "captions": "parchment",

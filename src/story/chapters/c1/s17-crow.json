@@ -7,7 +7,7 @@
   "arabic": "الغراب",
   "source": "quran",
   "ayahs": ["5:31"],
-  "art": ["The murdered brother's body is never shown: it lies under a covering of earth. The killer appears only as a dimmed figure of light."],
+  "art": ["The murdered brother's body is never shown.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind"],
   "base": "#1e1426",
   "renderer": "gl",

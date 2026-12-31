@@ -17,11 +17,11 @@ export default function Rail({ className = '' }) {
           {/* the line runs on from this step to the next, and fades after the last: there is more */}
           <span
             aria-hidden="true"
-            className={`absolute left-[15px] right-0 top-[7px] h-px ${is === 'done' ? 'bg-gold/80' : i === steps.length - 1 ? 'bg-gradient-to-r from-gold/45 to-transparent' : 'bg-gold/40'}`}
+            className={`absolute left-[15px] right-0 top-[6px] h-1 rounded-full ${is === 'done' ? 'bg-gold' : i === steps.length - 1 ? 'bg-line' : 'bg-line'}`}
           />
           <span
             aria-hidden="true"
-            className={`absolute left-0 top-0 grid h-[15px] w-[15px] place-items-center rounded-full border ${
+            className={`absolute left-0 top-0 grid h-4 w-4 place-items-center rounded-full border-2 ${
               is === 'done'
                 ? 'border-gold-hi bg-gold text-ink'
                 : is === 'now'

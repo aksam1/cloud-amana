@@ -7,10 +7,7 @@
   "arabic": "السحابة",
   "source": "quran",
   "ayahs": ["46:24"],
-  "art": [
-    "The people of ʿAd appear only as figures of dim light; their rush onto the roofs and the waving banners are imagined from their words in the verse.",
-    "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["desert", "city"],
   "base": "#1e1a24",
   "captions": "parchment",

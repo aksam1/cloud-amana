@@ -7,9 +7,7 @@
   "arabic": "الجفاف",
   "source": "quran",
   "ayahs": ["11:52"],
-  "art": [
-    "The drying garden and the people on the roofs are imagined, as figures of dim light; the Quran tells that Hud promised rain if they asked forgiveness (11:52)."
-  ],
+  "art": ["The Quran tells that Hud promised rain if they asked forgiveness (11:52).", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["fountain", "birds", "desert"],
   "base": "#2a2018",
   "captions": "parchment",

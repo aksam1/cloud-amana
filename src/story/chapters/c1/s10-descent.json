@@ -6,6 +6,7 @@
   "title": "The Descent to Earth",
   "arabic": "الهبوط",
   "source": "quran",
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ayahs": ["2:36", "2:38"],
   "ambient": ["wind"],
   "base": "#1d3350",

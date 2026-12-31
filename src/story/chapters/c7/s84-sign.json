@@ -7,10 +7,7 @@
   "arabic": "البحر الميت",
   "source": "quran",
   "ayahs": ["29:35"],
-  "art": [
-    "The Quran does not name the place. The salt sea in the picture follows a later identification, which the words do not claim.",
-    "Lut appears only as a steady light, far away, his family as small lights; the travellers as lights."
-  ],
+  "art": ["The Quran does not name the place.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "water"],
   "base": "#c8b8a8",
   "captions": "parchment",

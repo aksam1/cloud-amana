@@ -7,10 +7,7 @@
   "arabic": "ولادة إسماعيل",
   "source": "quran",
   "ayahs": ["37:100-101"],
-  "art": [
-    "Sarah and Hajar appear only as dim figures of light; Ismail, newborn, as a small light. Ibrahim appears as a steady light.",
-    "That a tyrant gave Hajar to Sarah is told in Sahih al-Bukhari 3358, and that she was Ismail's mother in 3364. The camp is imagined."
-  ],
+  "art": ["That a tyrant gave Hajar to Sarah is told in Sahih al-Bukhari 3358, and that she was Ismail's mother in 3364.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["sheep", "air"],
   "base": "#26222e",
   "captions": "parchment",

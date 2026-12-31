@@ -11,6 +11,8 @@ const WORTH_DOOR = { id: 'worth', title: 'A mirror for your deeds', line: 'Thirt
 const TIMELINE_DOOR = { id: 'timeline', title: 'The story of time', line: 'Every age and prophet on one scroll, oldest first.', icon: 'list', to: '/timeline' };
 const WORTH_DOOR_CURIOUS = { ...WORTH_DOOR, title: 'What does the Quran value?', line: 'See what it says God loves in a person, each line with its verse or saying.' };
 
+const TONES = ['bg-gold', 'bg-coral', 'bg-teal', 'bg-sky', 'bg-[#b08cff]', 'bg-leaf'];
+
 /**
  * #/explore: the other ways into the same stories. None of them is a step on the path: the path is Journey.
  *
@@ -34,10 +36,10 @@ export default function Explore() {
       <h1 className="mt-4 font-display text-[clamp(2.6rem,11vw,3.6rem)] font-extrabold leading-none text-white">Explore</h1>
       <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/80">Other ways into the same stories. Nothing here is required.</p>
       <ul className="mt-5 grid gap-3">
-        {[TIMELINE_DOOR, ...ready, curious ? WORTH_DOOR_CURIOUS : WORTH_DOOR, GUIDE_DOOR].map((d) => (
+        {[TIMELINE_DOOR, ...ready, curious ? WORTH_DOOR_CURIOUS : WORTH_DOOR, GUIDE_DOOR].map((d, i) => (
           <li key={d.id}>
-            <button type="button" onClick={() => go(d.to)} className="flex w-full items-start gap-3 rounded-2xl border border-line bg-card px-4 py-3 text-left transition-colors hover:border-gold-hi">
-              <Mark icon={d.icon} />
+            <button type="button" onClick={() => go(d.to)} className="flex w-full items-start gap-4 rounded-3xl bg-card px-4 py-4 text-left transition-colors hover:bg-card-2">
+              <Mark icon={d.icon} tone={TONES[i % TONES.length]} />
               <span className="min-w-0">
                 <span className="flex flex-wrap items-baseline gap-x-2 font-body text-[1.22rem] font-bold leading-tight text-gold-hi">
                   {d.title}
@@ -85,22 +87,17 @@ export default function Explore() {
   );
 }
 
-/** A door's round seal (the two abodes keep their diamond: one shape above, one below, as in the guide). */
-function Mark({ icon, dim = false }) {
+/** A door's round mark, in a colour of its own (the two abodes keep their diamond: one shape above, one below). */
+function Mark({ icon, tone = 'bg-gold', dim = false }) {
   return (
-    <span
-      className={`grid shrink-0 place-items-center rounded-full border ${
-        dim ? 'h-9 w-9 border-line bg-card text-gold' : 'mt-0.5 h-11 w-11 border-line bg-card-2 text-gold-hi'
-      }`}
-      aria-hidden="true"
-    >
+    <span className={`grid shrink-0 place-items-center rounded-2xl ${dim ? 'h-10 w-10 bg-card-2 text-ivory/80' : `mt-0.5 h-12 w-12 ${tone} text-ink`}`} aria-hidden="true">
       {icon === 'diamond' ? (
-        <svg viewBox="-12 -12 24 24" className={dim ? 'h-4 w-4' : 'h-5 w-5'} fill="none" stroke="currentColor" strokeWidth="1.6">
+        <svg viewBox="-12 -12 24 24" className={dim ? 'h-5 w-5' : 'h-6 w-6'} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
           <path d="M0 -10 L8 0 L0 10 L-8 0 Z" />
           <path d="M-8 0 H8" />
         </svg>
       ) : (
-        <Icon name={icon} className={dim ? 'h-4 w-4' : 'h-5 w-5'} />
+        <Icon name={icon} className={dim ? 'h-5 w-5' : 'h-6 w-6'} />
       )}
     </span>
   );

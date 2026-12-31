@@ -20,7 +20,7 @@ export function ModePicker({ full = false, tone = 'night' }) {
             className={`rounded-3xl border-2 px-5 py-4 text-left transition-colors ${
               ink
                 ? `border-parchment-2 hover:bg-black/5 ${mode === id ? 'bg-parchment-2/70' : ''}`
-                : `bg-card hover:border-gold ${mode === id ? 'border-gold bg-card-2' : 'border-transparent'}`
+                : `bg-card-2 hover:border-gold ${mode === id ? 'border-gold' : 'border-transparent'}`
             }`}
           >
             <div className={`font-display text-[1.2rem] font-bold ${ink ? 'text-ink' : 'text-white'}`}>{m.pick}</div>

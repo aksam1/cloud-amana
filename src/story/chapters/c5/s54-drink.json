@@ -7,9 +7,7 @@
   "arabic": "قسمة الماء",
   "source": "quran",
   "ayahs": ["26:155-156"],
-  "art": [
-    "The well and the alternating days are imagined from the verses; the she-camel is drawn as soft light and the people as dim lights."
-  ],
+  "art": ["The she-camel is shown only by her tracks.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["water", "desert"],
   "base": "#e8cca4",
   "captions": "parchment",

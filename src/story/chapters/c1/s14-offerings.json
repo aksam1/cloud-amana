@@ -7,7 +7,7 @@
   "arabic": "القربان",
   "source": "quran",
   "ayahs": ["5:27"],
-  "art": ["The two sons of Adam appear only as figures of light, with no faces. The Quran does not say what the offerings were, or how the acceptance was shown, so the altars are left bare and nothing comes down on them."],
+  "art": ["The Quran does not say what the offerings were, or how the acceptance was shown, so the altars are left bare and nothing comes down on them.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["storm"],
   "base": "#121216",
   "renderer": "gl",

@@ -7,7 +7,7 @@
   "arabic": "تسبيح الجبال",
   "source": "quran",
   "ayahs": ["34:10"],
-  "art": ["The prophets appear only as steady lights; kings, armies, the queen and the people as dim figures of light; the jinn as smouldering shadows. The look of the land is imagined.", "Dawud's recitation of the Zabur is heard as a wordless voice; no music. The mountains' and birds' praise is shown as light on the peaks and birds circling, as the Quran tells (34:10, 21:79)."],
+  "art": ["That the mountains and birds praised with him is from 34:10 and 21:79.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["chant", "birds"],
   "base": "#c8c0b0",
   "captions": "parchment",

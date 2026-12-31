@@ -7,7 +7,7 @@
   "arabic": "طرد إبليس",
   "source": "quran",
   "ayahs": ["7:13", "7:16-17"],
-  "art": ["Iblis is shown only as a shadow in a smouldering glow: no horns, no face. The court's light is the angels' own; no light stands for God."],
+  "art": ["No light in the picture stands for God.", "Iblis is shown only as a flame.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["storm"],
   "base": "#0a0a0e",
   "renderer": "gl",

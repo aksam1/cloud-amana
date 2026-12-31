@@ -7,7 +7,7 @@
   "arabic": "النملة والجيش",
   "source": "quran",
   "ayahs": ["27:19"],
-  "art": ["The prophets appear only as steady lights; kings, armies, the queen and the people as dim figures of light; the jinn as smouldering shadows. The look of the land is imagined.", "The ant's warning is told as the Quran tells it (27:18); the ants are drawn in ink."],
+  "art": ["The ant's warning is told as the Quran tells it (27:18).", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["army", "wind"],
   "base": "#d8c0a0",
   "captions": "parchment",

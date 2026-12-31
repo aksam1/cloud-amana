@@ -7,10 +7,7 @@
   "arabic": "بناء البيت",
   "source": "quran",
   "ayahs": ["2:127"],
-  "art": [
-    "The first House's look is imagined, as walls of the valley's dark stone. Ibrahim and Ismail appear only as steady lights.",
-    "Ismail's help and the stone Ibrahim stood on as the walls rose are told in Sahih al-Bukhari 3364."
-  ],
+  "art": ["Ismail's help and the stone Ibrahim stood on as the walls rose are told in Sahih al-Bukhari 3364.", "The look of the first House is imagined.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["desert", "voices"],
   "base": "#d8c0a0",
   "captions": "parchment",

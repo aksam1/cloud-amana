@@ -7,9 +7,7 @@
   "arabic": "الفداء",
   "source": "quran",
   "ayahs": ["37:104-107"],
-  "art": [
-    "No blade is shown and no one is harmed. Ibrahim and Ismail appear only as steady lights, far away. The Quran says only that he was ransomed with a great sacrifice (37:107), so nothing stands in for it. The place is imagined after the valley of Mina."
-  ],
+  "art": ["The Quran says only that he was ransomed with a great sacrifice (37:107), so nothing stands in for it.", "The place is imagined after the valley of Mina.", "Nothing violent is shown.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "air"],
   "base": "#2a2430",
   "captions": "parchment",

@@ -7,7 +7,7 @@
   "arabic": "ظلمة البحر",
   "source": "quran",
   "ayahs": ["21:87"],
-  "art": ["The prophets appear only as steady lights; the people and sailors as dim figures of light. The look of the lands is imagined.", "21:87 tells that he called out in the darknesses; they are shown as deep darkness around a small steady light."],
+  "art": ["21:87 tells that he called out in the darknesses.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["sea", "air"],
   "base": "#030506",
   "captions": "parchment",

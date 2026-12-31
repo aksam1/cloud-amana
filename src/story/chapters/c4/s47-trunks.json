@@ -7,9 +7,7 @@
   "arabic": "جذوع خاوية",
   "source": "quran",
   "ayahs": ["69:7-8"],
-  "art": [
-    "The hollow palm trunks are the Quran's likeness for the fallen people (69:7); no human figures are shown."
-  ],
+  "art": ["The hollow palm trunks are the Quran's likeness for the fallen people (69:7).", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["air"],
   "base": "#d8c8b0",
   "captions": "parchment",

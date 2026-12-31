@@ -7,7 +7,7 @@
   "arabic": "الخليفة",
   "source": "quran",
   "ayahs": ["2:30"],
-  "art": ["No one stands at the centre of the court, and no light stands for God: His words appear only as the verse and as words written in the air."],
+  "art": ["No light in the picture stands for God.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["air"],
   "base": "#0d0a06",
   "renderer": "gl",

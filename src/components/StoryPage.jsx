@@ -80,9 +80,11 @@ export default function StoryPage() {
           e.preventDefault();
           go('/timeline');
         }}
-        className="mt-5 flex min-h-[60px] items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 text-left hover:border-line"
+        className="mt-5 flex min-h-[60px] items-center gap-4 rounded-3xl bg-card px-4 py-4 text-left transition-colors hover:bg-card-2"
       >
-        <Icon name="map" className="h-5 w-5 shrink-0 text-gold" />
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-coral text-ink" aria-hidden="true">
+          <Icon name="map" className="h-6 w-6" />
+        </span>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-[1.05rem] font-bold text-white">The story of time</span>
           <span className="block font-body text-[1rem] leading-snug text-ivory/85">Every age and prophet on one scroll, oldest first.</span>
@@ -95,9 +97,11 @@ export default function StoryPage() {
           e.preventDefault();
           go('/explore');
         }}
-        className="mt-3 flex min-h-[60px] items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 text-left hover:border-line"
+        className="mt-3 flex min-h-[60px] items-center gap-4 rounded-3xl bg-card px-4 py-4 text-left transition-colors hover:bg-card-2"
       >
-        <Icon name="pyramid" className="h-5 w-5 shrink-0 text-gold" />
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-teal text-ink" aria-hidden="true">
+          <Icon name="pyramid" className="h-6 w-6" />
+        </span>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-[1.05rem] font-bold text-white">Other ways in</span>
           <span className="block font-body text-[1rem] leading-snug text-ivory/85">The pyramid, the two abodes, the mirror for your deeds, the map and the paths.</span>
@@ -130,12 +134,12 @@ export default function StoryPage() {
 }
 
 // the line of light from one group to the next
-const LINKED = 'relative before:absolute before:-top-[9px] before:left-[34px] before:h-[9px] before:w-px before:bg-gold/45 first:before:hidden';
+const LINKED = 'relative before:absolute before:-top-[9px] before:left-[34px] before:h-[9px] before:w-1 before:rounded before:bg-line first:before:hidden';
 
 /** A group of steps: a row that opens to them. */
 function Fold({ id, mark, title, line, here, open, onToggle, children }) {
   return (
-    <li className={`${LINKED} rounded-2xl border ${here ? 'border-line bg-card-2' : 'border-line bg-card'}`}>
+    <li className={`${LINKED} rounded-3xl ${here ? 'bg-card-2' : 'bg-card'}`}>
       <h2>
         <button type="button" aria-expanded={open} aria-controls={`steps-${id}`} onClick={onToggle} className="flex min-h-[60px] w-full items-center gap-3 px-4 py-3 text-left">
           <Mark done={mark === 'done'}>{mark}</Mark>
@@ -152,7 +156,7 @@ function Fold({ id, mark, title, line, here, open, onToggle, children }) {
       {open && (
         <div id={`steps-${id}`} className="px-2 pb-3 sm:px-3">
           {/* one line down through the steps; each step's mark stands on it */}
-          <div className="relative before:absolute before:bottom-6 before:left-[22.5px] before:top-0 before:w-px before:bg-gold/30">{children}</div>
+          <div className="relative before:absolute before:bottom-6 before:left-[21px] before:top-0 before:w-1 before:rounded before:bg-line">{children}</div>
         </div>
       )}
     </li>
@@ -295,13 +299,14 @@ function StepIcon({ name }) {
   );
 }
 
+const TONES = ['bg-[#ff9d94]', 'bg-[#8fe0d6]', 'bg-[#ffd27a]', 'bg-[#a9d8ff]', 'bg-[#cdb8ff]', 'bg-[#b5ecab]'];
 /** A group's round mark: its number, or a tick once all of it is done. */
 function Mark({ done = false, quiet = false, children }) {
   return (
     <span
       aria-hidden="true"
-      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border font-display text-[1.02rem] ${
-        quiet ? 'border-line text-ivory/55' : done ? 'border-gold-hi bg-gold text-ink' : 'border-line bg-night text-gold-hi'
+      className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border font-display text-[1.1rem] font-extrabold ${
+        quiet ? 'border-transparent bg-card text-ivory/70' : done ? 'border-transparent bg-gold text-ink' : `border-transparent text-ink ${typeof children === 'number' ? TONES[children % TONES.length] : 'bg-gold'}`
       }`}
     >
       {done ? <Icon name="check" className="h-4 w-4" /> : children}

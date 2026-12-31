@@ -7,11 +7,7 @@
   "arabic": "الريح",
   "source": "quran",
   "ayahs": ["69:6-7"],
-  "art": [
-    "No one is shown suffering: the punishment is shown through the city, the sand and the wind alone, and the lights of the city simply go out.",
-    "The numerals counting the nights and days are drawn from the verse's \"seven nights and eight days\".",
-    "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
-  ],
+  "art": ["The count of nights and days is from the verse's \"seven nights and eight days\".", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["roar", "storm"],
   "base": "#0e0f14",
   "captions": "parchment",

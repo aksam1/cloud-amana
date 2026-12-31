@@ -110,7 +110,7 @@ const sceneOfPart = (chapter, part) => {
 
 function Shell({ children, scene = null }) {
   return (
-    <main className="parchment-night thin-scroll relative grid h-full w-full place-items-center overflow-y-auto px-2.5 pb-4 pt-[132px] sm:px-4 sm:pb-8 sm:pt-[190px] short:pt-14">
+    <main className="parchment-night thin-scroll relative grid h-full w-full place-items-[start_center] overflow-y-auto px-2.5 pb-4 pt-[132px] sm:px-4 sm:pb-8 sm:pt-[190px] short:pt-14">
       {scene ? <Banner art={[scene.id, 1]} /> : <GeoField />}
       <article className="parchment ruled cartouche relative z-10 w-full max-w-[600px] px-4 pb-5 pt-5 sm:px-8">{children}</article>
     </main>

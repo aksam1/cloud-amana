@@ -7,9 +7,7 @@
   "arabic": "صالح بين قومه",
   "source": "quran",
   "ayahs": ["11:61"],
-  "art": [
-    "Salih is shown only as a figure of steady white-gold light, from far away and from behind; his walk into the city and the rock he stands on are imagined."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["city", "desert"],
   "base": "#e8c8a0",
   "captions": "parchment",

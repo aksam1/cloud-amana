@@ -7,7 +7,7 @@
   "arabic": "الملك المجادل",
   "source": "quran",
   "ayahs": ["2:258"],
-  "art": ["The Quran does not name the king; he appears only as a dark figure on his throne, Ibrahim as a steady light, and the hall is imagined.", "The throne room is drawn in glazed brick; its look is imagined."],
+  "art": ["The Quran does not name the king.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["echo", "voice"],
   "base": "#10141e",
   "captions": "parchment",

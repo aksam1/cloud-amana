@@ -7,7 +7,7 @@
   "arabic": "شيث",
   "source": "quran",
   "ayahs": ["4:1"],
-  "art": ["Adam and his family appear only as figures of light. The gathering is imagined, and no one is singled out. The Quran tells that from Adam and his mate God spread many men and women (4:1)."],
+  "art": ["The Quran tells that from Adam and his mate God spread many men and women (4:1).", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["fire", "wind"],
   "base": "#1b130d",
   "renderer": "gl",

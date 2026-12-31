@@ -7,7 +7,7 @@
   "arabic": "خروج يونس",
   "source": "quran",
   "ayahs": ["37:139-140"],
-  "art": ["The prophets appear only as steady lights; the people and sailors as dim figures of light. The look of the lands is imagined.", "The Quran does not name the city; it tells that he went off in anger (21:87).", "The city's look is imagined.", "The wall of baked brick is imagined."],
+  "art": ["The Quran does not name the city; it tells that he went off in anger (21:87).", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["city", "wind"],
   "base": "#a8b4c0",
   "captions": "parchment",

@@ -7,9 +7,7 @@
   "arabic": "الفجر الأخير",
   "source": "quran",
   "ayahs": ["11:67-68"],
-  "art": [
-    "No one is shown suffering: the punishment is shown through the rock, the dust and the light alone, and the lights simply go out."
-  ],
+  "art": ["No one is shown suffering.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["air", "desert"],
   "base": "#2a2426",
   "captions": "parchment",

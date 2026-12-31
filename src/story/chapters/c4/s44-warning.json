@@ -7,10 +7,7 @@
   "arabic": "الإنذار الأخير",
   "source": "quran",
   "ayahs": ["11:56"],
-  "art": [
-    "The crowd's scorn is drawn as jagged strokes, never words; Hud and those who believed appear only as steady lights, seen from far away as they leave the city.",
-    "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crowd", "jeer", "dry"],
   "base": "#2a1e16",
   "captions": "parchment",

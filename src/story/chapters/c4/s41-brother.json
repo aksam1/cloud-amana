@@ -7,10 +7,7 @@
   "arabic": "هود بين قومه",
   "source": "quran",
   "ayahs": ["7:65"],
-  "art": [
-    "Hud is shown only as a figure of steady white-gold light, from behind and far away; where he stands and walks is imagined.",
-    "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["city", "crowd", "desert"],
   "base": "#2a1a14",
   "captions": "parchment",

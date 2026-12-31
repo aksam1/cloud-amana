@@ -7,10 +7,7 @@
   "arabic": "المهلة",
   "source": "quran",
   "ayahs": ["11:65"],
-  "art": [
-    "The numerals counting the days come from the verse's \"three days\"; the departure is imagined; 11:66 tells that they were saved.",
-    "Salih and those who believed appear only as steady lights, from behind and far away."
-  ],
+  "art": ["The count of days comes from the verse's \"three days\"; 11:66 tells that they were saved.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "air"],
   "base": "#3a2a30",
   "captions": "parchment",

@@ -7,10 +7,7 @@
   "arabic": "الخليل",
   "source": "quran",
   "ayahs": ["4:125"],
-  "art": [
-    "Ibrahim appears only as a steady light, far away and from behind. His prayers in the valley, his thanks for Ismail and Ishaq and his prayer for a messenger from among his descendants, are told in the Quran (14:35-41 and 2:129).",
-    "The closing hill and its sky echo the night of his search; they are imagined."
-  ],
+  "art": ["Ibrahim's prayers in the valley, his thanks for Ismail and Ishaq and his prayer for a messenger from among his descendants, are told in the Quran (14:35-41 and 2:129).", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "air"],
   "base": "#1a1822",
   "captions": "parchment",

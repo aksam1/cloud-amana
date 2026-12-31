@@ -7,9 +7,7 @@
   "arabic": "خيرات الوادي",
   "source": "quran",
   "ayahs": ["26:146-149"],
-  "art": [
-    "The groves, fields and springs of the valley are drawn from Salih's words to his people (26:146–149); their look is imagined, and the people appear only as dim lights."
-  ],
+  "art": ["The groves, fields and springs of the valley are drawn from Salih's words to his people (26:146–149); their look is imagined.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["spring", "birds"],
   "base": "#e8cca0",
   "captions": "parchment",

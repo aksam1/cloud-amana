@@ -7,9 +7,7 @@
   "arabic": "وادي الحجر",
   "source": "quran",
   "ayahs": ["89:9"],
-  "art": [
-    "The carved homes follow the tombs of al-Hijr (Hegra) in north-west Arabia; the Prophet ﷺ passed through al-Hijr, the land of Thamud, on the way to Tabuk (Sahih al-Bukhari 3379). The people of Thamud appear only as figures of dim light."
-  ],
+  "art": ["The carved homes follow the tombs of al-Hijr (Hegra) in north-west Arabia.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "echo"],
   "base": "#e8c8a0",
   "captions": "parchment",

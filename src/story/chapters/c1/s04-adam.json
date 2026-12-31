@@ -7,7 +7,7 @@
   "arabic": "خلق آدم",
   "source": "hadith",
   "ayahs": ["15:28-29", "2:31-32", "18:50"],
-  "art": ["Adam is shown only as a figure of light within the clay, never in detail; Iblis only as a shadow in a smouldering glow.", "No light stands for God.", "That Iblis circled around the form is from Sahih Muslim 2611; that he was of the jinn is from 18:50."],
+  "art": ["That Iblis circled around the form is from Sahih Muslim 2611; that he was of the jinn is from 18:50.", "No light in the picture stands for God.", "Iblis is shown only as a flame.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["air"],
   "base": "#0a0806",
   "renderer": "gl",

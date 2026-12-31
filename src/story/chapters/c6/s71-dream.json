@@ -7,10 +7,7 @@
   "arabic": "رؤيا إبراهيم",
   "source": "quran",
   "ayahs": ["37:102"],
-  "art": [
-    "Ibrahim and Ismail appear only as steady lights, far away. The dream is shown only as the night sky.",
-    "That a tribe (Jurhum) settled by the spring is told in Sahih al-Bukhari 3364; that the dreams of prophets are revelation is said by Ubaid ibn Umair in Sahih al-Bukhari 859, reciting 37:102."
-  ],
+  "art": ["That a tribe (Jurhum) settled by the spring is told in Sahih al-Bukhari 3364; that the dreams of prophets are revelation is said by Ubaid ibn Umair in Sahih al-Bukhari 859, reciting 37:102.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["desert", "voices"],
   "base": "#2a2230",
   "captions": "parchment",

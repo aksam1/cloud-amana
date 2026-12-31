@@ -7,11 +7,7 @@
   "arabic": "مدن السهل",
   "source": "quran",
   "ayahs": ["29:28"],
-  "art": [
-    "The cities and their place are imagined: the Quran does not say where they stood.",
-    "The people appear as dim lights and their mockery as jagged strokes; their deeds are named, never shown. Lut appears only as a steady light, far away.",
-    "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."
-  ],
+  "art": ["The cities and their place are imagined: the Quran does not say where they stood.", "Their deeds are named, never shown.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "water"],
   "base": "#1e1a22",
   "captions": "parchment",

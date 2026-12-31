@@ -55,8 +55,8 @@ function diagram(labels) {
   const stars = STARS.map(([x, y, r], i) => `<circle class="py-star" style="--d:${(i * 0.37).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}" fill="${['#ffd968', '#fff', '#b9a2ff'][i % 3]}"/>`).join('');
   return `<svg class="mono" viewBox="0 0 400 384" role="group" aria-label="The pyramid: Islam at the base, Iman in the middle, Ihsan at the peak">
 ${stars}
-<path d="M-6 352 C 80 334 150 346 214 340 C 290 334 340 350 406 338 V384 H-6Z" fill="#3b29a8"/>
-<path d="M-6 366 C 90 352 170 366 250 358 C 320 352 360 364 406 356 V384 H-6Z" fill="#2a1b80"/>
+<ellipse cx="200" cy="360" rx="198" ry="20" fill="#3b29a8"/>
+<ellipse cx="200" cy="366" rx="150" ry="12" fill="#2a1b80"/>
 ${tier('islam', labels.islam)}${tier('iman', labels.iman)}${tier('ihsan', labels.ihsan)}
 </svg>`;
 }

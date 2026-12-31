@@ -7,11 +7,7 @@
   "arabic": "الخروج ليلاً",
   "source": "quran",
   "ayahs": ["15:65"],
-  "art": [
-    "Lut appears only as a steady light, his family as small lights and the angels as radiance. That his wife remained behind is told in the Quran; it is shown only as her light turning back.",
-    "The city and the road are imagined.",
-    "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["air", "crickets"],
   "base": "#12101a",
   "captions": "parchment",

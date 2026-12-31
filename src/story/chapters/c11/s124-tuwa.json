@@ -7,7 +7,7 @@
   "arabic": "النار في الطور",
   "source": "quran",
   "ayahs": ["28:30"],
-  "art": ["Musa appears only as a steady light; Pharaoh, his household and the people as dim figures of light, Pharaoh's cold and grey. Egypt's look is imagined.", "The fire is shown only as Musa saw it, a fire on the mountainside; God is not depicted in it or in any form. The call is told in words, never shown."],
+  "art": ["The fire is shown only as Musa saw it, a fire on the mountainside; God is not depicted in it or in any form.", "The call is told in words, never shown.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "air"],
   "base": "#0c0e16",
   "captions": "parchment",

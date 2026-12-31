@@ -7,7 +7,7 @@
   "arabic": "في بيت فرعون",
   "source": "quran",
   "ayahs": ["28:9"],
-  "art": ["Musa appears only as a steady light; Pharaoh, his household and the people as dim figures of light, Pharaoh's cold and grey. Egypt's look is imagined.", "Pharaoh's wife is named Asiya in Sahih al-Bukhari 3411; she appears only as a soft light, her women as dim lights.", "Egypt's look is imagined; its ochre limestone houses and flat roofs are of the kind built on the Nile.", "The pylon gate is imagined; its battered sides and ochre limestone are of the kind built at the gates of Egypt's temples.", "The columns are imagined; bundled papyrus shafts with open capitals, of the kind built in Egypt."],
+  "art": ["Pharaoh's wife is named Asiya in Sahih al-Bukhari 3411.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["water", "birds"],
   "base": "#d8c8a8",
   "captions": "parchment",

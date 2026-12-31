@@ -7,10 +7,7 @@
   "arabic": "عند الباب",
   "source": "quran",
   "ayahs": ["54:37"],
-  "art": [
-    "The angels appear only as radiance and Lut as a steady light; the crowd as dim lights and its demands as jagged strokes. The blinding is shown only as their lights faltering and scattering.",
-    "The street and the house are imagined."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crowd", "jeer"],
   "base": "#14121a",
   "captions": "parchment",

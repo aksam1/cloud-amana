@@ -7,9 +7,7 @@
   "arabic": "تحدي القوم",
   "source": "quran",
   "ayahs": ["26:153-154"],
-  "art": [
-    "The crowd's scorn is drawn as jagged strokes, never words; the chiefs and the crowd appear only as dim figures of light, and Salih only as a steady light seen from far away."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crowd", "jeer"],
   "base": "#e8c09a",
   "captions": "parchment",

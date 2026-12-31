@@ -7,7 +7,7 @@
   "arabic": "خلق الجن",
   "source": "quran",
   "ayahs": ["15:27", "55:15"],
-  "art": ["The jinn are shown only as flames of fire, never as figures."],
+  "art": ["The jinn are shown only as flames of fire, never as figures.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "fire"],
   "base": "#0d0710",
   "renderer": "gl",

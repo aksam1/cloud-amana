@@ -7,7 +7,7 @@
   "arabic": "القرعة",
   "source": "quran",
   "ayahs": ["37:141-142"],
-  "art": ["The prophets appear only as steady lights; the people and sailors as dim figures of light. The look of the lands is imagined.", "Casting lots is from 37:141. Yunus going into the sea is shown only as his light slipping from the deck into the dark."],
+  "art": ["Casting lots is from 37:141.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["storm", "sea"],
   "base": "#2a3038",
   "captions": "parchment",

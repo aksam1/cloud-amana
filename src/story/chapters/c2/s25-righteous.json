@@ -7,7 +7,7 @@
   "arabic": "الصالحون",
   "source": "hadith",
   "ayahs": ["71:23"],
-  "art": ["The five and the townspeople appear only as figures of light, and what each one does is imagined. That they were righteous men of Nuh's people, and their names, are from Ibn Abbas, in Sahih al-Bukhari 4920, and 71:23.", "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."],
+  "art": ["That they were righteous men of Nuh's people, and their names, are from Ibn Abbas, in Sahih al-Bukhari 4920, and 71:23.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "voices"],
   "base": "#4a3e5e",
   "renderer": "gl",

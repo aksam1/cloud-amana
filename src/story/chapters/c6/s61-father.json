@@ -7,10 +7,7 @@
   "arabic": "حوار مع الأب",
   "source": "quran",
   "ayahs": ["19:47"],
-  "art": [
-    "The scene is imagined from 19:42–47; Azar appears only as a dim figure and Ibrahim as a steady light. His father's anger is drawn as jagged strokes, never words.",
-    "The wall of baked brick is imagined; its fine courses are of the kind built in Mesopotamia and in Assyria."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["fire", "voice"],
   "base": "#140e0c",
   "captions": "parchment",

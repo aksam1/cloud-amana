@@ -47,10 +47,10 @@ export function buildLand(world) {
       const things = [];
       if (L.things[0] !== 'star') {
         // the middle of the land is kept for the path and its names; most things stand at the sides
-        for (const [x0, x1, m] of [[20, 330, 3], [1370, 1680, 3], [360, 1340, 1]])
+        for (const [x0, x1, m] of [[20, 330, 3], [1370, 1680, 3], [380, 1320, 2]])
           for (let i = 0; i < m; i++) {
             const x = x0 + ((i + 0.15 + r() * 0.7) * (x1 - x0)) / m;
-            things.push({ kind: L.things[Math.floor(r() * L.things.length)], x, y: edge(x) + 5, s: (0.8 + r() * 0.6) * (m === 1 ? 0.75 : 1) });
+            things.push({ kind: L.things[Math.floor(r() * L.things.length)], x, y: edge(x) + 5, s: (1.5 + r() * 0.9) * (m === 2 ? 0.62 : 1) });
           }
         things.sort((p, q) => p.y - q.y);
       }

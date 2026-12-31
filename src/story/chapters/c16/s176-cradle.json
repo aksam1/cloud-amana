@@ -7,7 +7,7 @@
   "arabic": "الطفل يتكلم",
   "source": "quran",
   "ayahs": ["19:30"],
-  "art": ["Prophets appear only as steady lights; Maryam and her mother as soft lights; the people as dim figures of light. Angels are columns of light, never figures. The look of the temple and the land is imagined.", "The people's reproach is drawn as jagged strokes; the infant's words are given as the Quran gives them (19:30–33).", "The look of the town is imagined; its lime-plastered stone houses, low and plain, are of the kind built in Galilee.", "The dressed stone is imagined; its long blocks and chevron course are of the kind cut in the Levant and in Egypt's quarries."],
+  "art": ["The infant's words are given as the Quran gives them (19:30–33).", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crowd", "jeer"],
   "base": "#c8c0b0",
   "captions": "parchment",

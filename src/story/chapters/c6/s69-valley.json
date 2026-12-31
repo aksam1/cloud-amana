@@ -7,10 +7,7 @@
   "arabic": "الوادي القاحل",
   "source": "quran",
   "ayahs": ["14:37"],
-  "art": [
-    "The valley is the place that became Makkah; its look is imagined. Hajar appears as a dim figure of light, the infant Ismail as a small light, Ibrahim as a steady light, far away and from behind.",
-    "Hajar's question and Ibrahim's prayer at the pass are told in Sahih al-Bukhari 3364."
-  ],
+  "art": ["The valley is the place that became Makkah; its look is imagined.", "Hajar's question and Ibrahim's prayer at the pass are told in Sahih al-Bukhari 3364.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["desert", "wind"],
   "base": "#d8c0a0",
   "captions": "parchment",

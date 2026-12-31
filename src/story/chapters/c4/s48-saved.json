@@ -7,10 +7,7 @@
   "arabic": "نجاة هود",
   "source": "quran",
   "ayahs": ["11:58"],
-  "art": [
-    "The hidden valley and its spring are imagined; Hud and those who believed appear only as steady lights.",
-    "The closing journey to the red cliffs looks ahead to the next chapter, the story of Salih and the people of Thamud."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["desert", "air"],
   "base": "#20221a",
   "captions": "parchment",

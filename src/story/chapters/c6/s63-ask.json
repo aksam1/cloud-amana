@@ -7,11 +7,7 @@
   "arabic": "المواجهة",
   "source": "quran",
   "ayahs": ["21:63"],
-  "art": [
-    "The crowd's anger is drawn as jagged strokes, never words; the people appear as dim lights and Ibrahim as a steady light. The broken idols lie as they fell.",
-    "The wall of baked brick is imagined; its fine courses are of the kind built in Mesopotamia and in Assyria.",
-    "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crowd", "jeer"],
   "base": "#1a1410",
   "captions": "parchment",

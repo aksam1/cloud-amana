@@ -7,10 +7,7 @@
   "arabic": "الناقة",
   "source": "quran",
   "ayahs": ["7:73"],
-  "art": [
-    "The she-camel is God's sign to them (7:73, 26:155); where she came from is not shown. She is drawn as a creature of soft light.",
-    "Salih appears only as a steady light seen from behind; the people as dim lights."
-  ],
+  "art": ["The she-camel is God's sign to them (7:73, 26:155); where she came from is not shown.", "The she-camel is shown only by her tracks.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crowd", "air"],
   "base": "#e0c4b0",
   "captions": "parchment",

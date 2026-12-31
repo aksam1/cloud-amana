@@ -7,7 +7,7 @@
   "arabic": "خلق السماوات والأرض",
   "source": "quran",
   "ayahs": ["21:30", "41:11", "67:3", "78:6-7"],
-  "art": ["Creation is shown as light, smoke and colour only; nothing in it stands for God.", "The six days are compressed into moments, in the order the verses shown describe (21:30, 41:11, 67:3, 78:6–7)."],
+  "art": ["The six days are compressed into moments, in the order the verses shown describe (21:30, 41:11, 67:3, 78:6–7).", "Nothing in the picture stands for God.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["air"],
   "base": "#020206",
   "renderer": "gl",

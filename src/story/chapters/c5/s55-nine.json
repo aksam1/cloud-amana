@@ -7,10 +7,7 @@
   "arabic": "ليلة التسعة",
   "source": "quran",
   "ayahs": ["91:11-14"],
-  "art": [
-    "The nine men of 27:48 and the one who went out against the she-camel (91:12) appear only as dark embers; the act itself is never shown: her light simply goes out.",
-    "The fire and the night gathering are imagined."
-  ],
+  "art": ["The nine men are from 27:48 and the one who went out against the she-camel from 91:12; the act itself is never shown.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crickets", "voices"],
   "base": "#0c0e18",
   "captions": "parchment",

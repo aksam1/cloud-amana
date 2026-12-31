@@ -7,11 +7,7 @@
   "arabic": "قوة عاد",
   "source": "quran",
   "ayahs": ["26:128-130"],
-  "art": [
-    "The great size of the people of ʿAd follows the Quran's word that they were increased in stature (7:69); they appear only as figures of dim amber light.",
-    "The shapes of the monuments, the palace hall and the army are imagined from 26:128–130.",
-    "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["desert", "stone", "chant"],
   "base": "#2a1a14",
   "captions": "parchment",

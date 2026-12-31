@@ -7,9 +7,7 @@
   "arabic": "الهجرة",
   "source": "quran",
   "ayahs": ["37:99"],
-  "art": [
-    "The route is imagined; Ibrahim, Lut and Sarah appear only as steady lights, far away and from behind."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["water", "air"],
   "base": "#e0c8a8",
   "captions": "parchment",

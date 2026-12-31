@@ -7,7 +7,7 @@
   "arabic": "إبليس يأبى",
   "source": "quran",
   "ayahs": ["2:34", "7:11-12", "18:50"],
-  "art": ["Adam appears only as a figure of light; Iblis only as a shadow in a smouldering glow; the angels as columns of light. No light stands for God."],
+  "art": ["No light in the picture stands for God.", "Iblis is shown only as a flame.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["air"],
   "base": "#0e0b06",
   "renderer": "gl",

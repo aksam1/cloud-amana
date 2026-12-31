@@ -7,9 +7,7 @@
   "arabic": "نحو مدن لوط",
   "source": "quran",
   "ayahs": ["51:31-32"],
-  "art": [
-    "The angels appear only as radiance and Ibrahim as a steady light, far away; the sea and the cities by it are imagined, looking ahead to the next chapter, the story of Lut."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "air"],
   "base": "#2a2a36",
   "captions": "parchment",

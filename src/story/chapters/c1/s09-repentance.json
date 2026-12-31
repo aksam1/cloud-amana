@@ -7,7 +7,7 @@
   "arabic": "التوبة",
   "source": "quran",
   "ayahs": ["7:23", "2:37"],
-  "art": ["Adam and Hawwa appear only as figures of light. No light stands for God: the dawn, and their own glow returning, show that they were forgiven."],
+  "art": ["No light in the picture stands for God.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind"],
   "base": "#2a3540",
   "renderer": "gl",

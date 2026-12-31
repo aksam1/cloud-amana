@@ -179,7 +179,6 @@ function building(c, { t, k }) {
 function boarding(c, { t, k }) {
   const out = k(1, 0, 2.6, E.io);
   const pairs = k(2, 0.4, 8, E.lin);
-  const load = k(3, 2, 5, E.io);
   if (out < 1) group(c, { a: 1 - clamp(out * 1.6 - 0.3), x: 450, y: 700, s: 1 + out * 0.3 }, (g) => {
     g.translate(-450, -700);
     room(g, t, { M: MAT.mud, y: 860, floor: ['#b0607a', '#3a1a50'], win: [180, 560, 110, 170, '#8f8cc0'] });
@@ -204,8 +203,8 @@ function boarding(c, { t, k }) {
     back(c, t, p, { seed: 32, y: 820, peaks: 0.7, pk: 'mesa', kind: 'dune', amp: 26, cl: 0 });
     clouds(c, t * 3, p.cloud, { n: 7, y0: 160, y1: 460, s: 1.5, seed: 4 });
     front(c, t, p, { y: 930, amp: 14, seed: 6, kind: 'dune' });
-    ark(c, 450, 960, 0.94, { lit: 0.85, ramp: 1 - load });
-    // two by two: only their tracks are shown, from every side, to the ramp
+    ark(c, 450, 960, 0.94, { lit: 0.85 });
+    // two by two: only their tracks are shown, from every side, to the ship
     const W = [[[-60, 1180], [180, 1120], [420, 1050], [600, 1000]], [[960, 1120], [860, 1060], [720, 1010]], [[300, 1300], [470, 1160], [560, 1070], [640, 1010]], [[900, 1270], [780, 1140], [690, 1030]]];
     W.forEach((L, j) => { const C = curve(L, 14); const n = C.length; for (let i = 0; i < n * clamp(pairs * 1.6 - j * 0.15); i += 2) { const [x, y] = C[i]; const s = mix(1.2, 0.5, i / n); for (const d of [-1, 1]) paw(c, x + d * 22 * s, y + (i % 4 ? 8 : 0) * s, s, j, C[Math.min(n - 1, i + 1)], [x, y]); } });
     rain(c, t, { a: k(3, 3, 4) * 0.7, n: 60 });
@@ -344,7 +343,6 @@ function plea(c, { t, k }) {
 
 // Peace on a washed earth
 function descend(c, { t, k }) {
-  const ramp = k(0, 0.6, 3, E.io);
   const out = k(1, 0.4, 8, E.lin);
   const bow = k(2, 0, 5, E.io);
   const grow = k(4, 0, 6, E.io);
@@ -354,7 +352,7 @@ function descend(c, { t, k }) {
     const g = back(c, t, p, { seed: 38, y: 760, peaks: 0.9, sun: [180, 300, 54] });
     motes(c, t, { n: 26, a: bow, y0: 340, y1: 900 });
     grove(c, t, g, p.leaf, [['round', 60, 0.36], ['cyp', 130, 0.34], ['wide', 850, 0.44]]);
-    ark(c, 330, 850, 0.72, { ramp });
+    ark(c, 330, 850, 0.72, {});
     front(c, t, p, { y: 900, amp: 16, seed: 5 });
     const W = [[[540, 970], [650, 1010], [780, 1010], [960, 960]], [[540, 980], [560, 1060], [700, 1130], [900, 1160]], [[530, 980], [440, 1050], [260, 1080], [-60, 1060]], [[530, 985], [470, 1130], [380, 1300]]];
     W.forEach((L, j) => { const C = curve(L, 14); for (let i = 0; i < C.length * clamp(out * 1.7 - j * 0.2); i += 2) for (const d of [-1, 1]) paw(c, C[i][0] + d * 18, C[i][1] + (i % 4 ? 7 : 0), 0.7, j, C[Math.min(C.length - 1, i + 1)], C[i]); });

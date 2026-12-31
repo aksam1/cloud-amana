@@ -7,10 +7,7 @@
   "arabic": "النداء إلى الحج",
   "source": "quran",
   "ayahs": ["22:27"],
-  "art": [
-    "Ibrahim appears only as a steady light, far away and from behind; the pilgrims as lights.",
-    "In the last shots the House stands as it does today, robed in black with a band of gold; the band's pattern is drawn as shapes, never letters."
-  ],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["wind", "air"],
   "base": "#1a1820",
   "captions": "parchment",

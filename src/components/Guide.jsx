@@ -342,7 +342,7 @@ function Start({ up }) {
 /** Every place in the app, what it is in a line and where it waits: the guide for readers rather than doers. */
 export const PLACES = [
   { id: 'stories', icon: 'book', title: 'Your journey', line: 'The prophets, from the first light to the Last Day, told one moment at a time.', where: 'Journey, in the menu: every step in order, and where you are.', open: { label: 'Open your journey', to: '/story' } },
-  { id: 'map', icon: 'map', title: 'The map of time', line: 'Every story on one thread of light, from the Creation to the Hour. Tap a seal to see its stories.', where: 'Explore, in the menu.', open: { label: 'Open the map', to: '/map' } },
+  { id: 'map', icon: 'map', title: 'The map of time', line: 'Every story on one path, from the Creation to the Hour. Tap a seal to see its stories.', where: 'Explore, in the menu.', open: { label: 'Open the map', to: '/map' } },
   { id: 'lessons', icon: 'check', title: 'Short lessons', line: 'After each part of the story: what to remember, a verse, a question to think about.', where: 'In Journey, after each part. Any you leave also wait in Progress.' },
   { id: 'pyramid', icon: 'pyramid', title: 'The pyramid', line: 'Three levels of faith, each made of short lessons. A few private questions can suggest where to begin. Never a grade.', where: 'Explore, in the menu.', open: { label: 'See the pyramid', to: '/pyramid' } },
   { id: 'paths', icon: 'list', title: 'Paths', line: 'Other ways through the same stories: the women in them, the creatures, the dreams, the prayers.', where: 'Explore, in the menu.', open: { label: 'Open the paths', to: '/paths' } },

@@ -7,7 +7,7 @@
   "arabic": "أول دم",
   "source": "quran",
   "ayahs": ["5:30"],
-  "art": ["No violence is shown: the moment happens off screen, marked only by a single drop of ink, and the brother's light is simply gone."],
+  "art": ["No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["storm"],
   "base": "#0e0e12",
   "renderer": "gl",

@@ -7,12 +7,7 @@
   "arabic": "تحطيم الأصنام",
   "source": "quran",
   "ayahs": ["21:58"],
-  "art": [
-    "The idols are carved stone, wood and clay with blank faces; the temple is imagined. Ibrahim appears only as a steady light, from behind.",
-    "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time.",
-    "The wall of baked brick is imagined; its fine courses are of the kind built in Mesopotamia and in Assyria.",
-    "The piers are imagined; plain square brick piers of the kind built in the Levant and in Mesopotamia."
-  ],
+  "art": ["The idols have blank faces.", "No prophet, angel or person is drawn. How the places and things look is imagined."],
   "ambient": ["crowd", "voices"],
   "base": "#1a1410",
   "captions": "parchment",

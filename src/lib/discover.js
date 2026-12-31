@@ -12,7 +12,7 @@ import { SCENES, scenesOf } from './sceneIndex.js';
 
 /** The doors in Explore that open as you go, in the order they usually open. */
 export const DOORS = [
-  { id: 'map', title: 'The map of time', line: 'Every prophet on one thread of light. Tap a seal to watch its stories.', icon: 'map', to: '/map', opens: 'Opens with your first story.' },
+  { id: 'map', title: 'The map of time', line: 'Every prophet on one path. Tap a seal to watch its stories.', icon: 'map', to: '/map', opens: 'Opens with your first story.' },
   { id: 'paths', title: 'Paths', line: 'The same stories by a theme: the women in them, the creatures, the dreams, the prayers.', icon: 'list', to: '/paths', opens: 'Opens when the story reaches the Garden.' },
   { id: 'pyramid', title: 'The pyramid', line: 'Three levels of faith, made of short lessons. A few private questions can suggest where to begin.', icon: 'pyramid', to: '/pyramid', opens: 'Opens with your first lesson.' },
   { id: 'abodes', title: 'The two abodes', line: 'Paradise and the Fire as the Quran describes them. Verses only.', icon: 'diamond', to: '/abodes', opens: 'Opens when the first chapter ends.' },
