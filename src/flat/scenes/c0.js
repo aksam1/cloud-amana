@@ -170,7 +170,7 @@ export default {
   'between-1': near(1.5, 860, wallDoor),
   'between-2': near(1.7, 800, heights),
   ...many('fire', 7, (i) => near(1.8, 860, fire(i))),
-  'fire-7': near(1.15, 850, gates),
+  'fire-7': near(2.1, 850, gates),
   'fire-8': near(1.3, 760, depths),
   'level-islam': near(1.7, 760, pillars('islam')),
   'level-iman': near(1.7, 760, pillars('iman')),

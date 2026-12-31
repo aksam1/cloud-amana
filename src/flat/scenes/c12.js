@@ -208,7 +208,7 @@ function closes(c, { t, k }) {
     poly(c, [P[0], ...C, P[P.length - 1]], col);
     if (foam) { const F = C.slice(8, 52); line(c, F, 30, '#ffffff'); F.forEach(([x, y], i) => { if (i % 3 === 0) disc(c, x - d * 14, y + 8, 22 + 12 * Math.sin(i * 2 + t * 2), '#ffffff'); }); }
   };
-  { W(-1, 70, '#0a5f86', 0); W(1, 90, '#0a5f86', 0); W(-1, 0, '#1492b4', 1); W(1, 20, '#0f7fa4', 1); }
+  { W(-1, 70, '#0a5f86', 0); W(1, 90, '#0a5f86', 0); const z = clamp((s - 0.72) * 5); if (z > 0) { c.save(); c.globalAlpha *= z; band(c, 520 + q * 60, V.bot + 20, '#0f7fa4'); c.restore(); } W(-1, 0, '#1492b4', 1); W(1, 20, '#0f7fa4', 1); }
   if (s > 0.6) for (let i = 0; i < 26; i++) { const a = -Math.PI * rnd(i); const r = 380 * (s - 0.6) * 2.5 * (0.4 + 0.6 * rnd(i * 3)) * (1 - q * 0.6); disc(c, 450 + Math.cos(a) * r, 420 + Math.sin(a) * r, (8 + 22 * rnd(i * 5)) * (1 - q), '#ffffff'); }
   if (q > 0) for (let i = 0; i < 7; i++) { const y = 700 + i * 96; line(c, curve([[V.l - 20, y], [150, y + 16 * Math.sin(t + i)], [450, y - 16 * Math.sin(t + i)], [750, y + 16 * Math.sin(t + i + 1)], [V.r + 20, y]], 8), 12, '#7fd4e4', 0.6 * q); }
 }

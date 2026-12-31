@@ -222,7 +222,7 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         <polygon points={shade(G_HALF, PF, PB)} fill="#0f6a6a" opacity=".22" />
         <path d={`M${C} ${PF} C${C - 12} ${PF + 50} ${C + 12} ${PF + 120} ${C} ${PB}`} stroke="#3fc0e8" strokeWidth="9" fill="none" />
         {[-1, 1].map((s) => (
-          <path key={s} d={`M${C + s * 8} ${PF} C${C + s * 20} ${PF + 14} ${r1(C + s * G_HALF(PF + 66) * 0.9)} ${PF + 58} ${r1(C + s * G_HALF(PF + 66) * 0.6)} ${PF + 66} S${r1(C + s * G_HALF(PB) * 0.2)} ${PF + 132} ${r1(C + s * G_HALF(PB) * 0.94)} ${PF + 134}`} stroke="#3fc0e8" strokeWidth="5" fill="none" opacity=".9" />
+          <path key={s} d={`M${C + s * 8} ${PF} C${C + s * 20} ${PF + 14} ${r1(C + s * G_HALF(PF + 66) * 0.9)} ${PF + 58} ${r1(C + s * G_HALF(PF + 66) * 0.6)} ${PF + 66} S${r1(C + s * G_HALF(PB) * 0.2)} ${PF + 132} ${r1(C + s * G_HALF(PF + 132) * 0.97)} ${PF + 134}`} stroke="#3fc0e8" strokeWidth="5" fill="none" opacity=".9" />
         ))}
       </g>
       <Trees />
@@ -260,7 +260,7 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         <polygon points={slab(F_HALF, FG, FD)} fill="url(#abf)" />
         <polygon points={shade(F_HALF, FG, FD)} fill="#2a0838" opacity=".3" />
         {[[-1, FG + 46], [1, FG + 50], [-1, FG + 96], [1, FG + 100], [1, FG + 6], [-1, FG + 4]].map(([s, y0], k) => {
-          let x = C + s * (F_HALF(y0) - 12);
+          let x = C + s * (F_HALF(y0 + 40) - 12);
           let y = y0;
           let d = `M${r1(x)} ${y}`;
           for (let j = 0; j < 4; j++) {
