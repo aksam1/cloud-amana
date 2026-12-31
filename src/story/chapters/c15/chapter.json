@@ -8,10 +8,10 @@
     { "title": "Yunus", "from": 164, "to": 168 }
   ],
   "bridge": {
-    "where": "Among the Children of Israel, and the city of Yunus",
-    "line": ["Sulayman", "…", "Ilyas", "Al-Yasa'"],
+    "where": "",
+    "line": ["Ilyas", "Al-Yasa'", "Yunus"],
     "text": [
-      "After Sulayman, many in Israel turn to idols again. Ilyas, known as Elijah, calls them back. Al-Yasa', known as Elisha, is named among the outstanding.",
+      "Ilyas, known as Elijah, calls his people away from an idol named Ba'l. Al-Yasa', known as Elisha, is named among the outstanding.",
       "Yunus, known as Jonah, leaves the city that rejects him before God gives him leave."
     ]
   }
