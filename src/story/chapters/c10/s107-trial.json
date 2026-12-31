@@ -10,7 +10,7 @@
     "21:83"
   ],
   "art": [
-    "Ayyub appears only as a steady light; his wife and children as dim figures of light. His wealth, herds and family before the trial are told in the commentaries; the Quran names his trial, his prayer and his patience. His illness is never shown: his light only dims. His land is drawn as the wheat plains of the Hauran, where tradition places him; his farmhouse is imagined.",
+    "Ayyub appears only as a steady light; his wife and children as dim figures of light. The Quran names his trial, his prayer and his patience, and tells that God gave him back his family (21:84). His illness is never shown: his light only dims. His land and farmhouse are imagined.",
     "His children's lights simply go out."
   ],
   "ambient": [
@@ -46,7 +46,7 @@
       -3000
     ]
   },
-  "imagePrompt": "The same wheat plain; the herds fade away, the trees wither, the wheat dries to cracked earth, and the small lights of children go out one by one; then time passing in the sky while a dimmed grey light kneels before a dark farmhouse with one faithful amber light beside him; ink-wash and parchment texture.",
+  "imagePrompt": "The same wheat plain; the small lights of children go out one by one; then time passing in the sky while a dimmed grey light kneels before a dark farmhouse with one faithful amber light beside him; ink-wash and parchment texture.",
   "layers": [
     {
       "type": "heavens",
@@ -201,143 +201,6 @@
       }
     },
     {
-      "type": "animals",
-      "depth": 0.3,
-      "fade": "none",
-      "area": [
-        1100,
-        680,
-        1720,
-        830
-      ],
-      "pairs": [
-        {
-          "kind": "sheep",
-          "solo": true,
-          "s": 0.62,
-          "path": [
-            [
-              1180,
-              770
-            ]
-          ],
-          "face": 1
-        },
-        {
-          "kind": "sheep",
-          "solo": true,
-          "s": 0.62,
-          "path": [
-            [
-              1250,
-              778
-            ]
-          ],
-          "face": -1
-        },
-        {
-          "kind": "sheep",
-          "solo": true,
-          "s": 0.62,
-          "path": [
-            [
-              1320,
-              770
-            ]
-          ],
-          "face": -1
-        },
-        {
-          "kind": "sheep",
-          "solo": true,
-          "s": 0.62,
-          "path": [
-            [
-              1390,
-              778
-            ]
-          ],
-          "face": 1
-        },
-        {
-          "kind": "sheep",
-          "solo": true,
-          "s": 0.62,
-          "path": [
-            [
-              1460,
-              770
-            ]
-          ],
-          "face": -1
-        },
-        {
-          "kind": "sheep",
-          "solo": true,
-          "s": 0.62,
-          "path": [
-            [
-              1530,
-              778
-            ]
-          ],
-          "face": -1
-        },
-        {
-          "kind": "sheep",
-          "solo": true,
-          "s": 0.62,
-          "path": [
-            [
-              1600,
-              770
-            ]
-          ],
-          "face": 1
-        },
-        {
-          "kind": "cow",
-          "solo": true,
-          "s": 0.82,
-          "path": [
-            [
-              1220,
-              784
-            ]
-          ],
-          "face": -1
-        },
-        {
-          "kind": "cow",
-          "solo": true,
-          "s": 0.82,
-          "path": [
-            [
-              1380,
-              784
-            ]
-          ],
-          "face": -1
-        },
-        {
-          "kind": "cow",
-          "solo": true,
-          "s": 0.82,
-          "path": [
-            [
-              1540,
-              784
-            ]
-          ],
-          "face": -1
-        }
-      ],
-      "show": [
-        0,
-        1
-      ]
-    },
-    {
       "type": "crowd",
       "area": [
         1010,
@@ -451,7 +314,7 @@
           -3000
         ]
       },
-      "say": "Then came the test. One after another, his herds, his harvests and his children were taken from him."
+      "say": "Then came the test, and his family was taken from him."
     },
     {
       "dur": 11000,
