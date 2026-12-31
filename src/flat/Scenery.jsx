@@ -14,7 +14,7 @@ export const ART = {
   explore: ['twoseas', 1],
   progress: ['search', 2],
   paths: ['valley', 2],
-  worth: ['atom', 1],
+  worth: ['measure', 1],
   about: ['shore', 1],
   settings: ['search', 0],
   basics: ['righteous', 1],

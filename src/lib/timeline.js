@@ -45,6 +45,6 @@ export const EVENTS = [
   ['wafat', 'messenger', 'The passing of the Prophet ﷺ', '632 CE', 'He passes away in Medina.', 'The Quran calls him the Messenger of God and last of the prophets (33:40).', null, null],
   ['minor', 'lastday', 'The minor signs', 'Before the Hour', 'Small signs that come before the end.', 'Lamps going out, one by one.', 'lamps', ['lamps', 1]],
   ['major', 'lastday', 'The major signs', 'Near the Hour', 'The great signs, among them Isa’s return.', 'Light coming down at dawn.', 'dawn', ['dawn', 1]],
-  ['judgment', 'lastday', 'The Day of Judgment', 'The Hour', 'Every soul is shown what it carried of the Trust.', 'The earth is levelled, and all are gathered.', 'earth', ['atom', 1]],
+  ['judgment', 'lastday', 'The Day of Judgment', 'The Hour', 'Every soul is shown what it carried of the Trust.', 'The earth is levelled, and all are gathered.', 'earth', ['moths', 1]],
 ];
 
