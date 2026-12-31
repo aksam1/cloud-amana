@@ -21,7 +21,7 @@ export const EVENTS = [
   ['hud', 'prophets', 'Prophet Hud', '', 'Sent to the proud people of ʿAd.', 'They built tall and thought themselves strong. A wind came for seven nights and eight days.', 'dunes', null],
   ['salih', 'prophets', 'Prophet Salih', '', 'Sent to Thamud, who carved homes in the rock.', 'They were given the she-camel as a sign, and they harmed her.', 'hijr', null],
   ['ibrahim', 'prophets', 'Prophet Ibrahim', '', 'He searches the sky and finds the One who made it.', 'The star, the moon and the sun all set. Ibrahim turns to their Maker, and later stands in the fire unharmed.', 'ur', 'search'],
-  ['lut', 'prophets', 'Prophet Lut', '', 'Sent to the cities of the plain.', 'He warns his people, and is taken out with his family before the morning.', 'plain', null],
+  ['lut', 'prophets', 'Prophet Lut', '', 'Sent to his own people.', 'He warns his people, and is taken out with his family before the morning.', 'plain', null],
   ['ismail', 'prophets', 'Prophet Ismail', '', 'Ibrahim’s son, who helps raise the House.', 'A truthful messenger, remembered with his father at the Kaaba.', 'promise', null],
   ['ishaq', 'prophets', 'Prophet Ishaq', '', 'A son promised to Ibrahim and Sarah in their old age.', 'Father of Yaqub, and a prophet in his own right.', 'isaac', null],
   ['yaqub', 'prophets', 'Prophet Yaqub', '', 'Ishaq’s son, also known as Israel.', 'His sons become the twelve tribes.', 'household', null],

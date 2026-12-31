@@ -3,7 +3,7 @@
   "chapter": 7,
   "order": 78,
   "node": "lut",
-  "title": "The Cities of the Plain",
+  "title": "Lut's People",
   "arabic": "مدن السهل",
   "source": "quran",
   "ayahs": ["29:28"],
@@ -50,7 +50,7 @@
   ],
   "beats": [
     { "dur": 10000, "ambient": ["wind", "water"], "cam": { "pos": [800, 520, 1150], "look": [800, 570, -3000] },
-      "say": "Lut had been sent as a messenger to the cities of the plain." },
+      "say": "Lut had been sent as a messenger to his people." },
     { "dur": 9000, "ambient": ["crowd", "jeer"], "cam": { "dx": 6000, "from": { "pos": [800, 540, 1150], "look": [800, 600, -3000] }, "pos": [800, 540, 1000], "look": [800, 620, -3000] },
       "say": "Their people robbed travellers on the roads and did shameful things openly, in their gatherings." },
     { "dur": 9000, "ambient": ["crowd", "voice"], "cam": { "dx": 6000, "pos": [800, 545, 960], "look": [800, 640, -3000] },
