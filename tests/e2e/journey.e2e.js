@@ -295,8 +295,16 @@ test('every pyramid lesson can be walked to its end', async ({ page }) => {
     await page.getByRole('button', { name: /I know this story/ }).click();
     await page.getByRole('radio').nth(2).click();
     await page.getByRole('button', { name: /See what is taught/ }).click();
-    for (let k = 0; k < 3; k++) await page.getByRole('button', { name: /^(Next|Check your understanding)$/ }).click();
-    for (let k = 0; k < 5; k++) {
+    // the teaching has one short page for each kind of source the lesson has (a lesson with no hadith has no Sunnah page)
+    for (;;) {
+      const on = page.getByRole('button', { name: /^(Next|Check your understanding)$/ });
+      const check = (await on.textContent()).includes('Check');
+      await on.click();
+      if (check) break;
+    }
+    // the check asks 3 to 5 questions
+    const total = Number((await page.getByText(/^1 of [3-5]$/).textContent()).split(' of ')[1]);
+    for (let k = 0; k < total; k++) {
       await page.locator('section button').nth(1).click();
       await page.getByRole('button', { name: /^(Next|On to reflection)$/ }).click();
     }
