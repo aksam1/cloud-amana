@@ -152,7 +152,7 @@ export default function Timeline() {
           </div>
           <h1>The story of time</h1>
           <p>From the first light to the Last Day. Scroll, and the ages pass.</p>
-          <p className="tl-note">The dates are rough estimates. Historians and scholars differ on them, and the earliest are known only to God.</p>
+          <p className="tl-note">The dates are rough estimates. Historians and scholars differ on them.</p>
           <nav aria-label="The five ages">
             <ol className="tl-ages">
               {counts.map(([k, n]) => (

@@ -87,11 +87,11 @@ const fmt = (v) => v.toLocaleString('en-US');
 // Published figures on Muslims, beside the questions they speak to. Only questions with a reliable survey have one.
 const STATS = {
   prayer: [
-    { v: 63, text: 'of Muslims say they pray all five daily prayers', note: 'Median across 39 countries. Pew Research Center, The World’s Muslims, 2012.' },
+    { v: 63, text: 'of Muslims say they pray all five daily prayers', note: 'Median across 39 countries. Pew Research Center, 2013.' },
     { v: 42, text: 'of Muslims in the United States say they pray all five', note: 'Pew Research Center, survey of U.S. Muslims, 2017.' },
   ],
   giving: [{ v: 77, text: 'of Muslims say they give zakat', note: 'Median across 39 countries. Pew Research Center, 2013.' }],
-  quran: [{ v: 52, text: 'read or listen to the Quran every day in Jordan, the highest of the countries reported; 15% in Bangladesh', note: 'Pew Research Center, The World’s Muslims, 2012.' }],
+  quran: [{ v: 52, text: 'read or listen to the Quran every day in Jordan, and 15% in Bangladesh', note: 'Pew Research Center, The World’s Muslims, 2012.' }],
 };
 // When an answer leaves room to grow, the story that teaches it: the pyramid lesson that tells it.
 const STORY = {
