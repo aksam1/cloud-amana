@@ -23,9 +23,9 @@
     {"type": "calligraphy", "show": [3, null], "ref": "11:28", "ar": [1, 8], "x": 900, "y": 160, "size": 50, "color": "#fffaf0", "w": 700, "dur": 3600}
   ],
   "beats": [
-    {"dur": 6500, "ambient": ["crowd", "wind"], "cam": {"pos": [800, 450, 1000], "look": [800, 450, -3000]}, "say": "From their terrace, the chiefs of his people looked down on Nuh and the few who followed him."},
+    {"dur": 6500, "ambient": ["crowd", "wind"], "cam": {"pos": [800, 450, 1000], "look": [800, 450, -3000]}, "say": "The chiefs of his people looked down on Nuh and the few who followed him."},
     {"dur": 9000, "ambient": ["jeer", "wind"], "cam": {"pos": [800, 445, 900], "look": [800, 440, -3000]}, "verse": {"ref": "11:27", "ar": [6, 17], "place": "lower", "en": "\"We do not see you but as a man like ourselves, and we do not see you followed except by those who are the lowest of us…\""}},
-    {"dur": 5500, "ambient": ["wind"], "cam": {"pos": [760, 520, 700], "look": [680, 684, -1000.0], "dx": 9000, "cut": true}, "say": "Nuh answered them calmly."},
+    {"dur": 5500, "ambient": ["wind"], "cam": {"pos": [760, 520, 700], "look": [680, 684, -1000.0], "dx": 9000, "cut": true}, "say": "Nuh answered them."},
     {"dur": 9500, "ambient": ["wind", "voice"], "cam": {"pos": [760, 520, 660], "look": [675, 706, -1000.0], "dx": 9000}, "verse": {"ref": "11:28", "ar": [1, 8], "place": "lower", "en": "\"O my people have you considered: if I should be upon clear evidence from my Lord…"}}
   ]
 }

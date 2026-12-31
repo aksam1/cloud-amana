@@ -7,7 +7,7 @@
   "arabic": "الفلك",
   "source": "quran",
   "ayahs": ["11:38"],
-  "art": ["The ark's shape, the tools and the seasons are imagined; Nuh and the believers appear only as figures and hands of light. The mockers' words are loose strokes, never letters.", "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."],
+  "art": ["The ark's shape, the tools, the seasons and the helpers are imagined; the Quran tells that Nuh built the ship while his people mocked him (11:37–38). Nuh appears only as a figure of light. The mockers' words are loose strokes, never letters.", "The look of the town is imagined; its mud-brick walls and flat roofs are of the kind built in this people's time."],
   "ambient": ["work", "wind"],
   "base": "#7ea6d0",
   "captions": "parchment",
@@ -48,10 +48,10 @@
     {"type": "tint", "show": [3, 4], "color": "#9db3c6", "amount": 0.2, "blend": "soft-light"}
   ],
   "beats": [
-    {"dur": 6000, "ambient": ["work", "wind"], "cam": {"pos": [800, 520, 900], "look": [900, 1168, -4000.0]}, "say": "Far from any sea, Nuh and the few who believed began to build."},
+    {"dur": 6000, "ambient": ["work", "wind"], "cam": {"pos": [800, 520, 900], "look": [900, 1168, -4000.0]}, "say": "So Nuh began to build the ship."},
     {"dur": 7000, "ambient": ["work", "wind"], "cam": {"pos": [800, 520, 600], "look": [900, 1162, -4000.0], "ease": "inOut"}},
     {"dur": 4500, "ambient": ["work", "wind"], "world": {"fog": "#e0c0a0"}, "cam": {"pos": [780, 520, 700], "look": [900, 1164, -4000.0]}},
-    {"dur": 4500, "ambient": ["work", "jeer", "wind"], "world": {"fog": "#d0d4d8", "haze": 0.05}, "cam": {"pos": [760, 520, 800], "look": [946, 1166, -4000.0]}, "say": "Season after season, the great ship rose on the dry plain."},
+    {"dur": 4500, "ambient": ["work", "jeer", "wind"], "world": {"fog": "#d0d4d8", "haze": 0.05}, "cam": {"pos": [760, 520, 800], "look": [946, 1166, -4000.0]}, "say": "Whenever the chiefs of his people passed by, they mocked him."},
     {"dur": 9500, "ambient": ["jeer", "wind"], "world": {"fog": "#e0d0b0", "haze": 0.15}, "cam": {"pos": [800, 600, 900], "look": [900, 1670, -4000.0]}, "verse": {"ref": "11:38", "ar": [0, 9], "place": "lower", "en": "And he constructed the ship, and whenever an assembly of the eminent of his people passed by him, they ridiculed him…"}}
   ]
 }

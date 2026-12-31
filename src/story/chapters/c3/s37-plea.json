@@ -28,9 +28,9 @@
     {"type": "calligraphy", "show": [2, null], "ref": "11:46", "ar": [1, 5], "x": 980, "y": 200, "size": 66, "color": "#ffe9b8", "w": 860, "dur": 4000}
   ],
   "beats": [
-    {"dur": 6500, "ambient": ["wind", "water"], "cam": {"pos": [800, 470, 900], "look": [790, 681, -1500.0]}, "say": "At dusk, Nuh knelt at the edge of the deck, looking toward where his son was lost."},
+    {"dur": 6500, "ambient": ["wind", "water"], "cam": {"pos": [800, 470, 900], "look": [790, 681, -1500.0]}, "say": "Nuh called to his Lord about his son."},
     {"dur": 9500, "ambient": ["wind", "water"], "cam": {"pos": [800, 480, 760], "look": [948, 1004, -1500.0]}, "verse": {"ref": "11:45", "ar": [0, 8], "place": "lower", "en": "And Noah called to his Lord and said, \"My Lord, indeed my son is of my family…"}},
     {"dur": 10000, "ambient": ["wind"], "sfx": {"name": "swell", "at": 600}, "cam": {"pos": [800, 480, 740], "look": [943, 1004, -1500.0]}, "verse": {"ref": "11:46", "ar": [0, 10], "place": "lower", "en": "He said, \"O Noah, indeed he is not of your family; indeed, he is [one whose] work was other than righteous…"}},
-    {"dur": 7000, "ambient": ["wind", "water"], "cam": {"pos": [800, 470, 820], "look": [779, 783, -1500.0]}, "say": "Nuh lowered his head, and his light grew calm and steady again."}
+    {"dur": 7000, "ambient": ["wind", "water"], "cam": {"pos": [800, 470, 820], "look": [779, 783, -1500.0]}, "say": "Nuh asked his Lord's forgiveness."}
   ]
 }

@@ -8,8 +8,8 @@
     { "title": "The Ark and the Flood", "from": 32, "to": 38 }
   ],
   "bridge": {
-    "when": "Many generations after Idris",
-    "where": "Often placed in Mesopotamia",
+    "when": "",
+    "where": "",
     "line": ["Adam", "…", "Idris", "…", "Nuh"],
     "text": [
       "The statues have become idols. God sends Nuh, known as Noah in the Bible, to call his people back.",
