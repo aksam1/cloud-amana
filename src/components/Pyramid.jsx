@@ -313,6 +313,7 @@ function Home() {
   const reduce = useReducedMotion();
   const still = usePoster(!reduce);
   const [verse, setVerse] = useState(false);
+  const page = useRef(null);
   const below = useRef(null);
   // the line names Allah for everyone who has not asked for the exploring view
   const view = mode || 'muslim';
@@ -324,7 +325,7 @@ function Home() {
   }, []);
 
   return (
-    <main className="thin-scroll relative h-full w-full overflow-y-auto overflow-x-hidden bg-[#05060d]">
+    <main ref={page} className="thin-scroll relative h-full w-full overflow-y-auto overflow-x-hidden bg-[#05060d]">
       <section className="relative flex min-h-full flex-col" aria-labelledby="weigh">
         <div className={`poster ${reduce ? 'still' : ''}`} aria-hidden="true">
           {POSTER.slice(0, still.warm ? POSTER.length : 1).map((p, i) => (
@@ -338,7 +339,7 @@ function Home() {
         <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col px-6 pb-[calc(68px+env(safe-area-inset-bottom))] pt-[max(8px,env(safe-area-inset-top))] sm:px-12 sm:pb-5 sm:pt-5 short:px-8 short:pb-3 short:pt-3">
           <header className="flex items-center justify-between gap-6">
             <span className="inline-flex min-h-[44px] items-center font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">Amanah</span>
-            <Nav here="home" />
+            <Nav here="home" onAgain={() => page.current?.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })} />
           </header>
 
           <div className="mt-auto w-full max-w-[40rem] pt-8 short:pt-2">

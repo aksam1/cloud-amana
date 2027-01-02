@@ -42,9 +42,12 @@ test('the first screen has one thing to do, and the rest of the site waits under
     await expect(page.getByRole('link', { name: new RegExp(`^${name}`) })).toHaveAttribute('href', `#/${to}`);
   }
   await expect(page.getByRole('button', { name: 'Privacy', exact: true })).toBeVisible();
+  // the menu's Home goes back up, and leads back here from any other page
+  await menu.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(start).toBeInViewport();
   await page.getByRole('link', { name: /^The two abodes/ }).click();
   await expect(page).toHaveURL(/#\/abodes$/);
-  // and the menu's Home leads back to it
+  await expect(page.locator('[data-level="saqar"]')).toBeVisible();
   await menu.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(start).toBeInViewport();
 });
