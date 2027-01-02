@@ -17,7 +17,7 @@ test('the home page and Explore lead to the calendar, which opens on today', asy
   await expect(page).toHaveURL(/#\/calendar$/);
   await expect(page.getByRole('heading', { name: /^Rajab 1448/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: /^Today, 24 Rajab/ })).toContainText('Saturday, January 2, 2027');
-  await expect(page.getByRole('button', { name: /^Ramadan begins.*Mon, Feb 8.*in 37 days/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Ramadan begins Mon, Feb 8 in 37 days/ })).toBeVisible();
   await page.goto('/#/explore');
   await page.getByRole('button', { name: /^The Islamic calendar/ }).click();
   await expect(page).toHaveURL(/#\/calendar$/);
@@ -76,7 +76,7 @@ test('the keyboard walks the days, and a masjid a day later is remembered', asyn
   await page.getByRole('button', { name: 'A day later' }).click();
   await page.reload();
   await expect(page.getByRole('heading', { name: /^Today, 23 Rajab/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Ramadan begins.*Tue, Feb 9.*in 38 days/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Ramadan begins Tue, Feb 9 in 38 days/ })).toBeVisible();
 });
 
 test('what happened opens its source, goes to its day, and the left-out dates are named', async ({ page }) => {
