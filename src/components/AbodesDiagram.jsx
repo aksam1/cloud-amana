@@ -57,10 +57,45 @@ const ROOM = {
 };
 const OTHERS = PARADISE.filter((l) => l.id !== 'firdaus');
 
-// a name that fits its room: smaller type only when a long name (an English meaning, say) would overrun it
-function fit(text, width, max = 16) {
-  const est = text.length * 0.47; // the body face's average letter, as a share of its size
-  return Math.max(11, Math.min(max, (width * 0.9) / est));
+const WIDTH = { paradise: [100, 100, 130, 130, 160, 160], fire: [104, 104, 104, 124, 124, 104, 104] };
+const NAME_SIZE = 14.5;
+
+/** Every part of the picture that opens a stop: where its name stands and how wide its room is. */
+export const PLACES = [
+  { id: 'firdaus', side: 'paradise', x: C, y: (PT + PF) / 2, w: r1(2 * G_HALF(PT)) },
+  ...OTHERS.map((l, k) => ({ id: l.id, side: 'paradise', x: ROOM.paradise[k][0], y: ROOM.paradise[k][1], w: WIDTH.paradise[k] })),
+  { id: GATES.id, side: 'fire', x: C, y: (FT + FG) / 2, w: r1(2 * F_HALF((FT + FG) / 2) - 24) },
+  ...FIRE.map((l, k) => ({ id: l.id, side: 'fire', x: ROOM.fire[k][0], y: ROOM.fire[k][1], w: WIDTH.fire[k] })),
+  { id: DEPTHS.id, side: 'fire', x: C, y: (FD + FB) / 2, w: r1(2 * F_HALF(FD)) },
+];
+const placeOf = Object.fromEntries(PLACES.map((p) => [p.id, p]));
+
+/** A name on one line, or on two when it would overrun its room: split where the longer line is shortest. */
+export function wrap(text, width, size) {
+  const long = (t) => t.length * size * 0.52 > width - 14;
+  if (!long(text) || !text.includes(' ')) return [text];
+  const words = text.split(' ');
+  let best = null;
+  for (let i = 1; i < words.length; i++) {
+    const two = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+    const most = Math.max(two[0].length, two[1].length);
+    if (!best || most < best.most) best = { two, most };
+  }
+  return best.two;
+}
+
+/** A name's lines, centred on a point. */
+function Lines({ text, x, y, width, className }) {
+  const lines = wrap(text, width, NAME_SIZE);
+  return (
+    <text x={x} y={y + 5 - (lines.length - 1) * 8} textAnchor="middle" className={className} style={{ fontSize: `${NAME_SIZE}px` }}>
+      {lines.map((l, k) => (
+        <tspan key={k} x={x} dy={k ? 16 : 0}>
+          {l}
+        </tspan>
+      ))}
+    </text>
+  );
 }
 
 function act(fn) {
@@ -76,15 +111,15 @@ function act(fn) {
 }
 
 /** One name standing on its side, as a button: a soft plate of light behind it so it reads on the painting. */
-function Name({ id, name, x, y, width, fire, onPick, d }) {
-  const size = fit(name, width);
-  const w = Math.min(width, name.length * size * 0.5 + 18);
+function Name({ id, name, fire, onPick, d }) {
+  const { x, y, w } = placeOf[id];
+  const lines = wrap(name, w, NAME_SIZE);
+  const h = lines.length > 1 ? 40 : 26;
+  const pw = Math.min(w, Math.max(...lines.map((l) => l.length)) * NAME_SIZE * 0.52 + 20);
   return (
     <g className={`ab-hit ab-dlv ${fire ? 'ab-dlv-f' : ''}`} style={{ '--d': `${d}ms` }} data-level={id} role="button" tabIndex={0} aria-label={name} {...act(() => onPick(id))}>
-      <rect x={r1(x - w / 2)} y={y - 13} width={r1(w)} height="26" rx="13" className="ab-course" fill={fire ? '#1a0b08' : '#fff6d6'} opacity={fire ? 0.55 : 0.42} stroke={fire ? '#ff8a45' : '#fff2c4'} strokeOpacity=".35" />
-      <text x={x} y={y + 5} textAnchor="middle" className={fire ? 'ab-t-f' : 'ab-t-g'} style={{ fontSize: `${size}px` }}>
-        {name}
-      </text>
+      <rect x={r1(x - pw / 2)} y={r1(y - h / 2)} width={r1(pw)} height={h} rx="13" className="ab-course" fill={fire ? '#1a0b08' : '#fff6d6'} opacity={fire ? 0.55 : 0.42} stroke={fire ? '#ff8a45' : '#fff2c4'} strokeOpacity=".35" />
+      <Lines text={name} x={x} y={y} width={w} className={fire ? 'ab-t-f' : 'ab-t-g'} />
     </g>
   );
 }
@@ -132,13 +167,11 @@ function Paradise({ mode, onPick }) {
         <polygon points={top} fill="#fffdf2" opacity=".45" />
         <polygon points={top} fill="url(#ab-gold-side)" opacity=".4" />
         <path d={`M${r1(C - G_HALF(PT) + 3)} ${PT + 0.6} H${r1(C + G_HALF(PT) - 3)}`} stroke="#fff2c4" strokeWidth="2" opacity=".8" filter="url(#ab-ember)" />
-        <text x={C} y={PF - 13} textAnchor="middle" className="ab-t-g" style={{ fontSize: `${fit(fname, G_HALF(PT) * 1.7, 17)}px` }}>
-          {fname}
-        </text>
+        <Lines text={fname} x={C} y={placeOf.firdaus.y} width={placeOf.firdaus.w} className="ab-t-g" />
       </g>
       <ellipse cx={C} cy={PF + 1} rx={G_HALF(PF) * 0.85} ry="2" fill="#fffaf0" opacity=".3" filter="url(#ab-mist)" pointerEvents="none" />
       {OTHERS.map((l, k) => (
-        <Name key={l.id} id={l.id} name={stopName(stopById[l.id], mode)} x={ROOM.paradise[k][0]} y={ROOM.paradise[k][1]} width={k < 2 ? 100 : k < 4 ? 130 : 160} onPick={onPick} d={(k + 1) * 55} />
+        <Name key={l.id} id={l.id} name={stopName(stopById[l.id], mode)} onPick={onPick} d={(k + 1) * 55} />
       ))}
     </>
   );
@@ -199,15 +232,13 @@ function Fire({ mode, onPick }) {
         {cracks}
       </g>
       {FIRE.map((l, k) => (
-        <Name key={l.id} id={l.id} name={stopName(stopById[l.id], mode)} x={ROOM.fire[k][0]} y={ROOM.fire[k][1]} width={k < 3 ? 104 : 124} fire onPick={onPick} d={(9 + k) * 55} />
+        <Name key={l.id} id={l.id} name={stopName(stopById[l.id], mode)} fire onPick={onPick} d={(9 + k) * 55} />
       ))}
       <g className="ab-hit ab-dlv ab-dlv-f" style={{ '--d': '880ms' }} data-level={DEPTHS.id} role="button" tabIndex={0} aria-label={DEPTHS.title} {...act(() => onPick(DEPTHS.id))}>
         <polygon points={trap(FD, FB, F_HALF)} fill="url(#ab-fs6)" className="ab-course" filter="url(#ab-shadow)" />
         <polygon points={trap(FD, FB, F_HALF)} fill="url(#ab-pat-rock)" opacity=".5" />
         <path d={`M${r1(C - F_HALF(FD) + 3)} ${FD + 0.8} H${r1(C + F_HALF(FD) - 3)}`} stroke="#ff8a45" strokeWidth="2.2" opacity=".8" filter="url(#ab-ember)" />
-        <text x={C} y={FB - 13} textAnchor="middle" className="ab-t-f" style={{ fontSize: '15px' }}>
-          {DEPTHS.title}
-        </text>
+        <Lines text={DEPTHS.title} x={C} y={placeOf.depths.y} width={placeOf.depths.w} className="ab-t-f" />
       </g>
     </>
   );
@@ -303,7 +334,7 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         The Fire
       </text>
       <text x={12} y={FB - 1} className="ab-t-hint">
-        seven gates
+        seven gates at the top
       </text>
       <text x={W - 12} y={FB - 1} textAnchor="end" className="ab-t-hint">
         names in no order
