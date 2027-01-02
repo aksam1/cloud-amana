@@ -240,7 +240,7 @@ export const can3d = () => {
  * A viewer on a canvas. `calm` holds everything still (reduced motion). `onMarks(list)` is called each frame with
  * where each mark falls on the screen (0 to 1 from the top left). Null when the browser has no WebGL 2.
  */
-export function createViewer(canvas, { calm = false, dpr = null, onMarks = null, onSlow = null, keep = false } = {}) {
+export function createViewer(canvas, { calm = false, dpr = null, onMarks = null, keep = false } = {}) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: keep });
   if (!gl) return null;
   const progs = [];
@@ -327,6 +327,8 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
   let raf = 0;
   let ratio = dpr ?? Math.min(window.devicePixelRatio || 1, 2);
   let slow = 0;
+  let heavy = 0;
+  let resting = calm; // with reduced motion nothing moves by itself, so nothing needs drawing again
   let lastSun = '';
   let lost = false;
   const mover = new Mover();
@@ -692,7 +694,11 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
 
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.1, (now - last) / 1000 || 0);
+    // a device far too slow for moving pictures is given still ones, drawn again twice a second and while it is turned
+    const moving = held || Math.abs(vy) + Math.abs(vp) > 1 || Math.abs(shiftTo[0] - shift[0]) + Math.abs(shiftTo[1] - shift[1]) > 0.004;
+    if (resting && !moving && now - last < 500) return;
+    const gap = (now - last) / 1000 || 0;
+    const dt = Math.min(resting ? 0.5 : 0.1, gap);
     last = now;
     if (!calm) time += dt;
     const ease = calm ? 1 : 1 - Math.exp(-dt * 7);
@@ -707,13 +713,17 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
       if (!touched && !calm) yaw = place.view.yaw + 7 * Math.sin((age += dt) * 0.42);
     }
     draw();
-    // a phone that cannot keep up gets fewer pixels, never fewer things
-    if (!dpr && dt > 0.034) slow++;
-    else slow = Math.max(0, slow - 0.5);
+    // a phone that cannot keep up gets fewer pixels first, never fewer things
+    if (dpr || resting) return;
+    slow = gap > 0.034 ? slow + 1 : Math.max(0, slow - 0.5);
     if (slow > 24 && ratio > 1) {
       ratio = Math.max(1, ratio * 0.8);
       slow = 0;
-      onSlow?.(ratio);
+    }
+    heavy = gap > 0.22 ? heavy + 1 : 0;
+    if (heavy > 4) {
+      resting = true;
+      ratio = Math.min(ratio, 0.75);
     }
   };
 

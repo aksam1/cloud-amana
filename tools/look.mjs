@@ -7,6 +7,7 @@ const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftsha
 const open = async (w, h, scale, touch = true) => {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, hasTouch: touch, isMobile: touch, serviceWorkers: 'block', userAgent: touch ? devices['Pixel 7'].userAgent : undefined });
   const p = await c.newPage();
+  p.setDefaultTimeout(60000);
   p.on('pageerror', (e) => console.log('ERROR', String(e).slice(0, 400)));
   p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log('CONSOLE', m.text().slice(0, 300)));
   await p.goto('http://localhost:5211/');
@@ -17,12 +18,12 @@ const shot = (p, n) => p.screenshot({ path: `pictures/${n}.jpg`, type: 'jpeg', q
 const at = async (p, hash) => {
   await p.goto(`http://localhost:5211/#/${hash}`);
   if (hash.startsWith('hadith/')) await p.locator('.place[data-shown], .place[data-flat]').waitFor({ state: 'attached', timeout: 40000 }).catch(() => console.log('NOT SHOWN', hash));
-  await p.waitForTimeout(1600);
+  await p.waitForTimeout(hash.startsWith('hadith/') ? 6000 : 1200);
 };
 const name = async (p, t) => { await p.getByRole('button', { name: t, exact: true }).click(); await p.waitForTimeout(900); };
 const jobs = [
   async () => {
-    const p = await open(412, 839, 1.5);
+    const p = await open(412, 839, 1);
     await at(p, 'explore'); await p.evaluate(() => (document.querySelector('.thin-scroll').scrollTop = 420)); await p.waitForTimeout(400); await shot(p, '01-explore');
     await at(p, 'hadith'); await shot(p, '02-list');
     await p.evaluate(() => (document.querySelector('.thin-scroll').scrollTop = 900)); await p.waitForTimeout(900); await shot(p, '03-list-down');
@@ -33,13 +34,13 @@ const jobs = [
     await name(p, 'Hide the words'); await shot(p, '06-river-folded');
   },
   async () => {
-    const p = await open(412, 839, 1.5);
+    const p = await open(412, 839, 1);
     await at(p, 'hadith/bukhari-79'); await shot(p, '07-long');
     await name(p, 'Read all of it'); await shot(p, '08-long-open');
     for (const [i, id] of ['bukhari-5427', 'bukhari-2215', 'muslim-244'].entries()) { await at(p, `hadith/${id}`); await shot(p, `${10 + i}-${id}`); }
   },
   async () => {
-    const p = await open(360, 640, 1.5);
+    const p = await open(360, 640, 1);
     await at(p, 'hadith'); await shot(p, '20-small-list');
     await at(p, 'hadith/bukhari-2363'); await shot(p, '21-small');
     const q = await open(844, 390, 1);
