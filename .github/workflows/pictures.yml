@@ -1,0 +1,21 @@
+name: Pictures
+on:
+  push:
+    branches: [claude/islamic-calendar]
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: VITE_TARGET=web npm run build
+      - run: |
+          npx vite preview --port 5211 > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5211/ > /dev/null && break; sleep 1; done
+          node tools/pictures.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pictures, path: pictures/, retention-days: 3 }

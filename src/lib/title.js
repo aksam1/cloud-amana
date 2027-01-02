@@ -9,6 +9,7 @@ export const HOME = 'Amanah: the stories of the prophets';
 const NAMES = {
   story: 'Your journey',
   timeline: 'The story of time',
+  calendar: 'The Islamic calendar',
   explore: 'Explore',
   basics: 'Three basics',
   stories: 'Back to the story',

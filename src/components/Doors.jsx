@@ -5,6 +5,7 @@ import { DoorMark } from './Ornaments.jsx';
 const DOORS = {
   stories: { title: 'The stories', line: 'From the first light to the Last Day', icon: 'play', to: '/stories' },
   timeline: { title: 'The story of time', line: 'Every age on one scroll', icon: 'list', to: '/timeline' },
+  calendar: { title: 'The Islamic calendar', line: 'Today’s date, and the days to fast and pray', icon: 'moon', to: '/calendar', wide: true },
   pyramid: { title: 'The pyramid', line: 'The three levels of faith', icon: 'pyramid', to: '/pyramid' },
   abodes: { title: 'The two abodes', line: 'As the Quran describes them', icon: 'diamond', to: '/abodes' },
   explore: { title: 'More ways in', line: 'The map, the paths and the guide', icon: 'map', to: '/explore' },
@@ -18,14 +19,14 @@ export default function Doors({ ids, className = '' }) {
       {ids.map((id) => {
         const d = DOORS[id];
         return (
-          <li key={id}>
+          <li key={id} className={d.wide ? 'col-span-2' : ''}>
             <a
               href={`#${d.to}`}
               onClick={(e) => {
                 e.preventDefault();
                 go(d.to);
               }}
-              className="flex h-full flex-col items-start gap-2 rounded-xl border border-gold/35 bg-black/30 p-3.5 transition-colors hover:border-gold-hi"
+              className={`flex h-full gap-2 rounded-xl border border-gold/35 bg-black/30 p-3.5 transition-colors hover:border-gold-hi ${d.wide ? 'items-center gap-3.5' : 'flex-col items-start'}`}
             >
               <DoorMark icon={d.icon} />
               <span>

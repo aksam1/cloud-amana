@@ -10,6 +10,9 @@ const WORTH_DOOR = { id: 'worth', title: 'Weigh your deeds', line: 'Ten quick qu
 // Open to everyone from the start: the whole story on one scroll, oldest first.
 const TIMELINE_DOOR = { id: 'timeline', title: 'The story of time', line: 'Every age and prophet on one scroll, oldest first.', icon: 'list', to: '/timeline' };
 
+// Open to everyone too: today's Islamic date and the days that come back every year.
+const CALENDAR_DOOR = { id: 'calendar', title: 'The Islamic calendar', line: 'Today’s date, the days to fast and pray, and what happened when.', icon: 'moon', to: '/calendar' };
+
 /**
  * #/explore: the other ways into the same stories. None of them is a step on the path: the path is Journey.
  *
@@ -32,7 +35,7 @@ export default function Explore() {
       <h1 className="mt-4 font-display text-[1.8rem] font-semibold leading-tight text-gold-hi">Explore</h1>
       <p className="mt-2 font-body text-[1.1rem] leading-snug text-ivory/80">Other ways into the same stories. Nothing here is required.</p>
       <ul className="mt-5 grid gap-3">
-        {[TIMELINE_DOOR, ...ready, WORTH_DOOR, GUIDE_DOOR].map((d) => (
+        {[CALENDAR_DOOR, TIMELINE_DOOR, ...ready, WORTH_DOOR, GUIDE_DOOR].map((d) => (
           <li key={d.id}>
             <button type="button" onClick={() => go(d.to)} className="flex w-full items-start gap-3 rounded-xl border border-gold/35 bg-black/30 px-4 py-3 text-left transition-colors hover:border-gold-hi">
               <DoorMark icon={d.icon} />

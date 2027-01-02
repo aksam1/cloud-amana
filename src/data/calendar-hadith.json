@@ -1,0 +1,723 @@
+{
+  "_note": "The sayings behind the calendar (#/calendar, src/data/calendar.json), in the same form and under the same rules as hadith.json: sahih only, `grade` must begin with \"Sahih\", and outside Bukhari and Muslim `gradedBy` names who graded it. Kept in a file of their own so that only the calendar's page loads them. calendar.test.js checks them. No scholar has reviewed the wording (status 'draft').",
+  "bukhari-3934": {
+    "collection": "Sahih al-Bukhari",
+    "number": "3934",
+    "narrator": "Sahl ibn Saʿd",
+    "en": "They did not count from when the Prophet ﷺ was sent, nor from his death. They counted only from his arrival in Medina.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-3197": {
+    "collection": "Sahih al-Bukhari",
+    "number": "3197",
+    "narrator": "Abu Bakrah",
+    "en": "The year is twelve months, and four of them are sacred: three in a row, Dhul-Qaʿdah, Dhul-Hijjah and Muharram, and Rajab of Mudar, which is between Jumada and Shaʿban.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1909": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1909",
+    "narrator": "Abu Hurayrah",
+    "en": "Fast when you see it, and break your fast when you see it. If it is hidden from you, complete thirty days of Shaʿban.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-2027": {
+    "collection": "Sahih al-Bukhari",
+    "number": "2027",
+    "narrator": "Abu Saʿid al-Khudri",
+    "context": "On how the Prophet ﷺ spent the middle ten nights of Ramadan in the mosque one year. The night is named for the day that follows it.",
+    "en": "…until it was the night of the twenty-first, the night on whose morning he used to come out of his retreat.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1163": {
+    "collection": "Sahih Muslim",
+    "number": "1163",
+    "narrator": "Abu Hurayrah",
+    "en": "The best fast after Ramadan is the month of Allah, Muharram, and the best prayer after the obligatory prayer is prayer at night.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-3397": {
+    "collection": "Sahih al-Bukhari",
+    "number": "3397",
+    "narrator": "Ibn Abbas",
+    "context": "“They” are the Jews of Medina.",
+    "en": "When the Prophet ﷺ came to Medina he found them fasting a day, Ashura. They said: This is a great day, the day Allah saved Musa and drowned the people of Pharaoh, and Musa fasted it in thanks to Allah. He said: I am closer to Musa than they are. So he fasted it and told people to fast it.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1162-ashura": {
+    "collection": "Sahih Muslim",
+    "number": "1162",
+    "narrator": "Abu Qatadah",
+    "en": "Fasting the day of Ashura, I hope that Allah will wipe away by it the sins of the year before it.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1162-arafah": {
+    "collection": "Sahih Muslim",
+    "number": "1162",
+    "narrator": "Abu Qatadah",
+    "en": "Fasting the day of Arafah, I hope that Allah will wipe away by it the sins of the year before it and the year after it.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1162-monday": {
+    "collection": "Sahih Muslim",
+    "number": "1162",
+    "narrator": "Abu Qatadah",
+    "en": "He was asked about fasting on Monday, and he said: On it I was born, and on it revelation came down to me.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1134": {
+    "collection": "Sahih Muslim",
+    "number": "1134",
+    "narrator": "Ibn Abbas",
+    "context": "When he fasted Ashura and told people to fast it, they said that others honour that day too. He passed away before the next year came.",
+    "en": "When the next year comes, God willing, we will fast the ninth day.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1969": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1969",
+    "narrator": "Aisha",
+    "en": "I never saw the Messenger of Allah ﷺ complete the fast of a month except Ramadan, and I never saw him fast more in any month than in Shaʿban.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1914": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1914",
+    "narrator": "Abu Hurayrah",
+    "en": "None of you should go ahead of Ramadan by fasting a day or two before it, except someone who already keeps a fast: let him fast that day.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-37": {
+    "collection": "Sahih al-Bukhari",
+    "number": "37",
+    "narrator": "Abu Hurayrah",
+    "en": "Whoever stands in prayer in the nights of Ramadan, out of faith and hoping for its reward, his past sins are forgiven.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1782": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1782",
+    "narrator": "Ibn Abbas",
+    "context": "Said to a woman of the Ansar who had missed the Hajj with him. The narrator adds: or something like what he said.",
+    "en": "When Ramadan comes, perform umrah in it, for an umrah in Ramadan is a hajj.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-2017": {
+    "collection": "Sahih al-Bukhari",
+    "number": "2017",
+    "narrator": "Aisha",
+    "en": "Seek Laylatul Qadr in the odd nights of the last ten nights of Ramadan.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1901": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1901",
+    "narrator": "Abu Hurayrah",
+    "en": "Whoever stands in prayer on Laylatul Qadr, out of faith and hoping for its reward, his past sins are forgiven.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-2024": {
+    "collection": "Sahih al-Bukhari",
+    "number": "2024",
+    "narrator": "Aisha",
+    "en": "When the last ten nights began, the Prophet ﷺ would tighten his belt, spend his night in worship, and wake his family.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-2026": {
+    "collection": "Sahih al-Bukhari",
+    "number": "2026",
+    "narrator": "Aisha",
+    "en": "The Prophet ﷺ used to stay in the mosque for worship in the last ten days of Ramadan until Allah took his soul. Then his wives did so after him.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-762": {
+    "collection": "Sahih Muslim",
+    "number": "762",
+    "narrator": "Zirr ibn Hubaysh, from Ubayy ibn Kaʿb",
+    "context": "The words of Ubayy ibn Kaʿb, a Companion, about Laylatul Qadr.",
+    "en": "By Allah, I know which night it is. It is the night the Messenger of Allah ﷺ told us to spend in prayer: the night before the morning of the twenty-seventh.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1503": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1503",
+    "narrator": "Ibn Umar",
+    "en": "The Messenger of Allah ﷺ made zakat al-fitr a duty: a measure of dates or a measure of barley, for the slave and the free, the man and the woman, the young and the old among the Muslims. He told them to give it before people go out to the prayer.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-956": {
+    "collection": "Sahih al-Bukhari",
+    "number": "956",
+    "narrator": "Abu Saʿid al-Khudri",
+    "en": "The Prophet ﷺ used to go out to the prayer ground on the day of Fitr and the day of Adha, and the first thing he began with was the prayer.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1990": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1990",
+    "narrator": "Umar ibn al-Khattab",
+    "en": "These are two days that the Messenger of Allah ﷺ forbade people to fast: the day you break your fast after Ramadan, and the day you eat from your sacrifice.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1164": {
+    "collection": "Sahih Muslim",
+    "number": "1164",
+    "narrator": "Abu Ayyub al-Ansari",
+    "en": "Whoever fasts Ramadan, then follows it with six days of Shawwal, it is like fasting always.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "abudawud-2438": {
+    "collection": "Sunan Abi Dawud",
+    "number": "2438",
+    "narrator": "Ibn Abbas",
+    "en": "There are no days on which good deeds are more loved by Allah than these days, the ten days. They asked: Not even striving in the cause of Allah? He said: Not even striving in the cause of Allah, except a man who goes out with his life and his wealth and returns with none of it.",
+    "also": "Sahih al-Bukhari 969",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "gradedBy": "al-Albani, Shuʿayb al-Arnaʾut, Muhammad Muhyi al-Din Abd al-Hamid",
+    "gradeNote": "No lower grading is listed in the hadith-api dataset. Sahih al-Bukhari 969 carries the same hadith, in words some copies read differently, so this clearer narration is quoted.",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1977": {
+    "collection": "Sahih Muslim",
+    "number": "1977",
+    "narrator": "Umm Salamah",
+    "en": "When you see the new moon of Dhul-Hijjah and one of you means to offer a sacrifice, let him leave his hair and his nails.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1653": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1653",
+    "narrator": "Abd al-Aziz ibn Rufayʿ",
+    "context": "The day of Tarwiyah is 8 Dhul-Hijjah.",
+    "en": "I asked Anas ibn Malik: Where did the Prophet ﷺ pray Dhuhr and Asr on the day of Tarwiyah? He said: At Mina.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1348": {
+    "collection": "Sahih Muslim",
+    "number": "1348",
+    "narrator": "Aisha",
+    "en": "There is no day on which Allah frees more servants from the Fire than the day of Arafah.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1988": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1988",
+    "narrator": "Umm al-Fadl bint al-Harith",
+    "en": "Some people were unsure on the day of Arafah whether the Prophet ﷺ was fasting. So I sent him a cup of milk while he was standing there on his camel, and he drank it.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-965": {
+    "collection": "Sahih al-Bukhari",
+    "number": "965",
+    "narrator": "al-Bara ibn Azib",
+    "en": "The first thing we begin with on this day of ours is to pray, then we go back and make the sacrifice. Whoever does so has followed our way.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1141": {
+    "collection": "Sahih Muslim",
+    "number": "1141",
+    "narrator": "Nubayshah al-Hudhali",
+    "en": "The days of Tashriq are days of eating, drinking and remembering Allah.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1997": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1997",
+    "narrator": "Aisha and Ibn Umar",
+    "en": "No one was allowed to fast on the days of Tashriq, except someone who could not find an animal to offer.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1979": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1979",
+    "narrator": "Abdullah ibn Amr",
+    "context": "Three days of each month. He said it to a man who fasted every day.",
+    "en": "Fasting three days is like fasting all the time.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1981": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1981",
+    "narrator": "Abu Hurayrah",
+    "context": "Al-Bukhari placed this under the title “Fasting the white days: the thirteenth, fourteenth and fifteenth”.",
+    "en": "My close friend ﷺ advised me to do three things: to fast three days of every month, to pray the two units of the forenoon, and to pray witr before I sleep.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "tirmidhi-745": {
+    "collection": "Jamiʿ at-Tirmidhi",
+    "number": "745",
+    "narrator": "Aisha",
+    "en": "The Prophet ﷺ used to take care to fast on Mondays and Thursdays.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "gradedBy": "al-Albani, Ahmad Shakir",
+    "gradeNote": "Zubair Ali Zai: isnad sahih. No lower grading is listed in the hadith-api dataset.",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-854": {
+    "collection": "Sahih Muslim",
+    "number": "854",
+    "narrator": "Abu Hurayrah",
+    "en": "The best day on which the sun has risen is Friday.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-935": {
+    "collection": "Sahih al-Bukhari",
+    "number": "935",
+    "narrator": "Abu Hurayrah",
+    "context": "He was speaking of Friday, and he showed with his hand how short that hour is.",
+    "en": "On it there is an hour when no Muslim stands in prayer asking Allah for something but He gives it to him.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1985": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1985",
+    "narrator": "Abu Hurayrah",
+    "en": "None of you should fast on Friday, unless he fasts a day before it or after it.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1145": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1145",
+    "narrator": "Abu Hurayrah",
+    "en": "Our Lord, blessed and exalted, comes down every night to the lowest heaven when the last third of the night remains. He says: Who calls on Me, so that I may answer him? Who asks Me, so that I may give to him? Who seeks My forgiveness, so that I may forgive him?",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-3906": {
+    "collection": "Sahih al-Bukhari",
+    "number": "3906",
+    "narrator": "Urwah ibn az-Zubayr",
+    "context": "From the long account of the Hijra, as the Prophet ﷺ reaches Quba, at the edge of Medina.",
+    "en": "He turned with them to the right until he stopped among the family of Amr ibn Awf. That was on a Monday, in the month of Rabi al-Awwal.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-40": {
+    "collection": "Sahih al-Bukhari",
+    "number": "40",
+    "narrator": "al-Bara ibn Azib",
+    "context": "On the time after the Prophet ﷺ came to Medina.",
+    "en": "He prayed toward Jerusalem for sixteen or seventeen months, and he wished that his qiblah could be toward the House.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-4251": {
+    "collection": "Sahih al-Bukhari",
+    "number": "4251",
+    "narrator": "al-Bara ibn Azib",
+    "context": "The three days were for the following year.",
+    "en": "The Prophet ﷺ set out for umrah in Dhul-Qaʿdah, and the people of Mecca refused to let him enter Mecca, until he agreed with them that he would stay in it for three days.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-4148": {
+    "collection": "Sahih al-Bukhari",
+    "number": "4148",
+    "narrator": "Anas ibn Malik",
+    "en": "The Messenger of Allah ﷺ made four umrahs, all of them in Dhul-Qaʿdah except the one with his Hajj: an umrah from al-Hudaybiyah in Dhul-Qaʿdah, an umrah the next year in Dhul-Qaʿdah, and an umrah from al-Jiʿranah in Dhul-Qaʿdah.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-4275": {
+    "collection": "Sahih al-Bukhari",
+    "number": "4275",
+    "narrator": "Ibn Abbas",
+    "context": "The year is from a chapter title in the same book, which puts the siege of Taʾif, the next month, in “Shawwal, year eight”.",
+    "en": "The Messenger of Allah ﷺ went out for the opening of Mecca in Ramadan.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1622": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1622",
+    "narrator": "Abu Hurayrah",
+    "en": "In the Hajj that the Messenger of Allah ﷺ put Abu Bakr in charge of, before the Farewell Hajj, Abu Bakr sent me on the day of sacrifice, in a group, to announce to the people: No idolater may make the Hajj after this year, and no one may circle the House unclothed.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "muslim-1218": {
+    "collection": "Sahih Muslim",
+    "number": "1218",
+    "narrator": "Jabir ibn Abdullah",
+    "en": "The Messenger of Allah ﷺ stayed nine years without making the Hajj. Then, in the tenth year, it was announced to the people that the Messenger of Allah ﷺ was going to make the Hajj.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1545": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1545",
+    "narrator": "Ibn Abbas",
+    "en": "He reached Mecca when four nights of Dhul-Hijjah had passed, and he circled the House and walked between Safa and Marwa.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-45": {
+    "collection": "Sahih al-Bukhari",
+    "number": "45",
+    "narrator": "Umar ibn al-Khattab",
+    "context": "About the verse “This day I have perfected for you your religion” (5:3).",
+    "en": "We know that day, and the place where it came down to the Prophet ﷺ: he was standing at Arafah, on a Friday.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1741": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1741",
+    "narrator": "Abu Bakrah",
+    "context": "From his words to the people on the day of sacrifice.",
+    "en": "Your blood and your property are sacred to you, like the sanctity of this day of yours, in this month of yours, in this town of yours, until the day you meet your Lord.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-1387": {
+    "collection": "Sahih al-Bukhari",
+    "number": "1387",
+    "narrator": "Aisha",
+    "en": "Abu Bakr asked: On which day did the Messenger of Allah ﷺ pass away? I said: On a Monday.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
+  "bukhari-3851": {
+    "collection": "Sahih al-Bukhari",
+    "number": "3851",
+    "narrator": "Ibn Abbas",
+    "en": "Revelation came down to the Messenger of Allah ﷺ when he was forty. He stayed in Mecca for thirteen years, then he was told to migrate. He migrated to Medina and stayed there for ten years, then he passed away.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  }
+}

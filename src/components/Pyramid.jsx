@@ -391,7 +391,7 @@ function Home() {
 
         <section className="mt-9" aria-labelledby="home-more">
           <h2 id="home-more" className={BELOW}>More to see</h2>
-          <Doors ids={['timeline', 'pyramid', 'abodes', 'explore']} className="mt-3" />
+          <Doors ids={['calendar', 'timeline', 'pyramid', 'abodes', 'explore']} className="mt-3" />
         </section>
 
         <Trust mode={view} onVerse={() => setVerse(true)} />

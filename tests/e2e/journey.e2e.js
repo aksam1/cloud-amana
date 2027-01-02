@@ -38,7 +38,7 @@ test('the first screen has one thing to do, and the rest of the site waits under
   // one quiet way down, to the stories and every other door
   await page.getByRole('button', { name: 'Or see the stories' }).click();
   await expect(page.getByRole('button', { name: 'Watch the first story' })).toBeInViewport();
-  for (const [name, to] of [['The story of time', 'timeline'], ['The pyramid', 'pyramid'], ['The two abodes', 'abodes'], ['More ways in', 'explore']]) {
+  for (const [name, to] of [['The Islamic calendar', 'calendar'], ['The story of time', 'timeline'], ['The pyramid', 'pyramid'], ['The two abodes', 'abodes'], ['More ways in', 'explore']]) {
     await expect(page.getByRole('link', { name: new RegExp(`^${name}`) })).toHaveAttribute('href', `#/${to}`);
   }
   await expect(page.getByRole('button', { name: 'Privacy', exact: true })).toBeVisible();

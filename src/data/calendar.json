@@ -1,0 +1,942 @@
+{
+  "_note": "The calendar (#/calendar, src/components/Calendar.jsx): what comes back every year, and what happened when. Our own plain words only: write \"God\" (the Muslim view shows Allah), and type no Arabic except the Prophet's salawat sign. Every entry stands on a verse (ayahs.json, whole or by word range) or a sahih hadith (calendar-hadith.json, hadith.json); calendar.test.js checks it. `m` and `d` are the Islamic month and day, a negative day counts from the month's end. `in` is the highlight it belongs to. `stop`: no voluntary fast is suggested that day. `night`: it is the night before that day. Dates only historians give are left out on purpose, and `absent` says so.",
+  "days": [
+    {
+      "id": "newyear",
+      "title": "The Islamic year begins",
+      "m": 1,
+      "d": [
+        1,
+        1
+      ],
+      "tone": "new",
+      "in": [],
+      "next": "The Islamic year begins",
+      "line": "The years are counted from the Prophet’s ﷺ move to Medina.",
+      "sources": [
+        {
+          "hadith": "bukhari-3934"
+        }
+      ]
+    },
+    {
+      "id": "ninth",
+      "title": "The day before Ashura",
+      "m": 1,
+      "d": [
+        9,
+        9
+      ],
+      "tone": "fast",
+      "in": [
+        "fasting"
+      ],
+      "line": "The Prophet ﷺ meant to fast this day as well as Ashura.",
+      "sources": [
+        {
+          "hadith": "muslim-1134"
+        }
+      ]
+    },
+    {
+      "id": "ashura",
+      "title": "The day of Ashura",
+      "m": 1,
+      "d": [
+        10,
+        10
+      ],
+      "tone": "fast",
+      "strong": true,
+      "in": [
+        "fasting"
+      ],
+      "next": "The day of Ashura",
+      "line": "A day to fast. The Prophet ﷺ hoped God would forgive the sins of the year before.",
+      "sources": [
+        {
+          "hadith": "muslim-1162-ashura"
+        },
+        {
+          "hadith": "bukhari-3397"
+        }
+      ]
+    },
+    {
+      "id": "early",
+      "title": "Too early to start Ramadan",
+      "m": 8,
+      "d": [
+        -2,
+        -1
+      ],
+      "tone": "nofast",
+      "in": [
+        "fasting"
+      ],
+      "line": "No fasting the day or two before Ramadan, unless it is a fast you already keep.",
+      "sources": [
+        {
+          "hadith": "bukhari-1914"
+        }
+      ]
+    },
+    {
+      "id": "ramadan",
+      "title": "Ramadan, the month of fasting",
+      "m": 9,
+      "d": [
+        1,
+        -1
+      ],
+      "tone": "ramadan",
+      "strong": true,
+      "in": [
+        "fasting"
+      ],
+      "next": "Ramadan begins",
+      "line": "Muslims fast from dawn to sunset. Whoever is ill or travelling makes the days up later.",
+      "sources": [
+        {
+          "ref": "2:183"
+        },
+        {
+          "ref": "2:187",
+          "ar": [
+            34,
+            51
+          ],
+          "en": "And eat and drink until the white thread of dawn becomes distinct to you from the black thread [of night]. Then complete the fast until the sunset."
+        },
+        {
+          "ref": "2:185",
+          "ar": [
+            19,
+            28
+          ],
+          "en": "and whoever is ill or on a journey - then an equal number of other days."
+        },
+        {
+          "hadith": "bukhari-38"
+        }
+      ]
+    },
+    {
+      "id": "nights",
+      "title": "Prayer in the nights of Ramadan",
+      "m": 9,
+      "d": [
+        1,
+        -1
+      ],
+      "night": true,
+      "tone": "pray",
+      "in": [
+        "prayer"
+      ],
+      "line": "Extra prayer each night of the month, with faith and hope in its reward.",
+      "sources": [
+        {
+          "hadith": "bukhari-37"
+        }
+      ]
+    },
+    {
+      "id": "lastten",
+      "title": "The last ten nights",
+      "m": 9,
+      "d": [
+        21,
+        -1
+      ],
+      "night": true,
+      "tone": "pray",
+      "strong": true,
+      "in": [
+        "prayer"
+      ],
+      "next": "The last ten nights of Ramadan",
+      "line": "The Prophet ﷺ spent these nights in worship and woke his family for it.",
+      "sources": [
+        {
+          "hadith": "bukhari-2024"
+        },
+        {
+          "hadith": "bukhari-2026"
+        }
+      ]
+    },
+    {
+      "id": "qadr",
+      "title": "It may be Laylatul Qadr",
+      "m": 9,
+      "odd": true,
+      "d": [
+        21,
+        -1
+      ],
+      "night": true,
+      "tone": "qadr",
+      "strong": true,
+      "in": [
+        "qadr",
+        "prayer"
+      ],
+      "line": "Better than a thousand months. Seek it in the odd nights of the last ten: which one is not fixed.",
+      "sources": [
+        {
+          "ref": "97:1-5"
+        },
+        {
+          "hadith": "bukhari-2017"
+        },
+        {
+          "hadith": "bukhari-1901"
+        }
+      ],
+      "also": {
+        "27": {
+          "line": "Ubayy ibn Kaʿb, a Companion, was sure it is this one.",
+          "sources": [
+            {
+              "hadith": "muslim-762"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fitr",
+      "title": "Eid al-Fitr",
+      "m": 10,
+      "d": [
+        1,
+        1
+      ],
+      "tone": "eid",
+      "strong": true,
+      "in": [
+        "eid",
+        "prayer",
+        "fasting"
+      ],
+      "stop": true,
+      "next": "Eid al-Fitr",
+      "line": "The Eid prayer comes first. It is not a day to fast.",
+      "sources": [
+        {
+          "hadith": "bukhari-956"
+        },
+        {
+          "hadith": "bukhari-1990"
+        },
+        {
+          "ref": "2:185",
+          "ar": [
+            38,
+            44
+          ],
+          "en": "for you to complete the period and to glorify Allah for that [to] which He has guided you"
+        }
+      ]
+    },
+    {
+      "id": "zakatfitr",
+      "title": "Zakat al-Fitr",
+      "m": 10,
+      "d": [
+        1,
+        1
+      ],
+      "tone": "eid",
+      "in": [
+        "eid"
+      ],
+      "line": "The gift of food that is given before people go out to the Eid prayer.",
+      "sources": [
+        {
+          "hadith": "bukhari-1503"
+        }
+      ]
+    },
+    {
+      "id": "six",
+      "title": "Six days of Shawwal",
+      "m": 10,
+      "d": [
+        2,
+        -1
+      ],
+      "tone": "fast",
+      "window": true,
+      "in": [
+        "fasting"
+      ],
+      "line": "Fast six days of this month after Ramadan, and it is like fasting always.",
+      "sources": [
+        {
+          "hadith": "muslim-1164"
+        }
+      ]
+    },
+    {
+      "id": "ten",
+      "title": "The ten days of Dhul-Hijjah",
+      "m": 12,
+      "d": [
+        1,
+        10
+      ],
+      "tone": "good",
+      "window": true,
+      "in": [
+        "hajj"
+      ],
+      "next": "The ten days of Dhul-Hijjah begin",
+      "line": "Good deeds are loved by God on these days more than on any others.",
+      "sources": [
+        {
+          "hadith": "abudawud-2438"
+        }
+      ]
+    },
+    {
+      "id": "hair",
+      "title": "If you will offer a sacrifice",
+      "m": 12,
+      "d": [
+        1,
+        1
+      ],
+      "tone": "good",
+      "in": [
+        "hajj"
+      ],
+      "line": "Leave your hair and nails from the new moon.",
+      "sources": [
+        {
+          "hadith": "muslim-1977"
+        }
+      ]
+    },
+    {
+      "id": "tarwiyah",
+      "title": "The day of Tarwiyah",
+      "m": 12,
+      "d": [
+        8,
+        8
+      ],
+      "tone": "hajj",
+      "strong": true,
+      "in": [
+        "hajj"
+      ],
+      "line": "Pilgrims go out to Mina, as the Prophet ﷺ did.",
+      "sources": [
+        {
+          "hadith": "bukhari-1653"
+        }
+      ]
+    },
+    {
+      "id": "arafah",
+      "title": "The day of Arafah",
+      "m": 12,
+      "d": [
+        9,
+        9
+      ],
+      "tone": "fast",
+      "strong": true,
+      "in": [
+        "fasting",
+        "hajj"
+      ],
+      "next": "The day of Arafah",
+      "line": "A day to fast, for those not on Hajj. Pilgrims stand at Arafah, where the Prophet ﷺ did not fast.",
+      "sources": [
+        {
+          "hadith": "muslim-1162-arafah"
+        },
+        {
+          "hadith": "muslim-1348"
+        },
+        {
+          "hadith": "bukhari-1988"
+        }
+      ]
+    },
+    {
+      "id": "adha",
+      "title": "Eid al-Adha",
+      "m": 12,
+      "d": [
+        10,
+        10
+      ],
+      "tone": "eid",
+      "strong": true,
+      "in": [
+        "eid",
+        "prayer",
+        "fasting",
+        "hajj"
+      ],
+      "stop": true,
+      "next": "Eid al-Adha",
+      "line": "The Eid prayer comes first, then the sacrifice. It is not a day to fast.",
+      "sources": [
+        {
+          "hadith": "bukhari-965"
+        },
+        {
+          "ref": "108:2"
+        },
+        {
+          "hadith": "bukhari-1990"
+        }
+      ]
+    },
+    {
+      "id": "tashriq",
+      "title": "The days of Tashriq",
+      "m": 12,
+      "d": [
+        11,
+        13
+      ],
+      "tone": "nofast",
+      "strong": true,
+      "in": [
+        "fasting",
+        "hajj"
+      ],
+      "stop": true,
+      "line": "Days to eat, drink and remember God. No fasting, except for a pilgrim with no animal to offer.",
+      "sources": [
+        {
+          "hadith": "muslim-1141"
+        },
+        {
+          "hadith": "bukhari-1997"
+        },
+        {
+          "ref": "2:203",
+          "ar": [
+            1,
+            5
+          ],
+          "en": "And remember Allah during [specific] numbered days."
+        }
+      ]
+    }
+  ],
+  "weekly": [
+    {
+      "id": "friday",
+      "title": "Friday prayer",
+      "weekday": 5,
+      "tone": "pray",
+      "in": [
+        "prayer"
+      ],
+      "line": "Leave work when the call is made. There is a short hour today when God gives what is asked.",
+      "sources": [
+        {
+          "ref": "62:9"
+        },
+        {
+          "hadith": "bukhari-935"
+        },
+        {
+          "hadith": "muslim-854"
+        }
+      ]
+    },
+    {
+      "id": "fridayfast",
+      "title": "Friday is not fasted alone",
+      "weekday": 5,
+      "tone": "nofast",
+      "quiet": true,
+      "in": [
+        "fasting"
+      ],
+      "line": "If you fast it, fast the day before or the day after too.",
+      "sources": [
+        {
+          "hadith": "bukhari-1985"
+        }
+      ]
+    },
+    {
+      "id": "monday",
+      "title": "Monday",
+      "weekday": 1,
+      "tone": "fast",
+      "in": [
+        "fasting"
+      ],
+      "line": "A day the Prophet ﷺ took care to fast. He was born on a Monday.",
+      "sources": [
+        {
+          "hadith": "tirmidhi-745"
+        },
+        {
+          "hadith": "muslim-1162-monday"
+        }
+      ]
+    },
+    {
+      "id": "thursday",
+      "title": "Thursday",
+      "weekday": 4,
+      "tone": "fast",
+      "in": [
+        "fasting"
+      ],
+      "line": "A day the Prophet ﷺ took care to fast.",
+      "sources": [
+        {
+          "hadith": "tirmidhi-745"
+        }
+      ]
+    }
+  ],
+  "monthly": [
+    {
+      "id": "white",
+      "title": "Three fasts a month",
+      "d": [
+        13,
+        15
+      ],
+      "tone": "fast",
+      "in": [
+        "fasting"
+      ],
+      "line": "Three fasts a month are like fasting always. Al-Bukhari’s title for the saying names the 13th, 14th and 15th.",
+      "sources": [
+        {
+          "hadith": "bukhari-1979"
+        },
+        {
+          "hadith": "bukhari-1981"
+        }
+      ]
+    }
+  ],
+  "nightly": {
+    "id": "lastthird",
+    "title": "The last third of the night",
+    "line": "God answers whoever calls on Him then, every night of the year.",
+    "sources": [
+      {
+        "hadith": "bukhari-1145"
+      }
+    ]
+  },
+  "months": {
+    "1": {
+      "sacred": true,
+      "line": "The best month to fast after Ramadan.",
+      "sources": [
+        {
+          "hadith": "muslim-1163"
+        },
+        {
+          "ref": "9:36",
+          "ar": [
+            0,
+            17
+          ],
+          "en": "Indeed, the number of months with Allah is twelve [lunar] months in the register of Allah [from] the day He created the heavens and the earth; of these, four are sacred."
+        },
+        {
+          "hadith": "bukhari-3197"
+        }
+      ]
+    },
+    "7": {
+      "sacred": true,
+      "sources": [
+        {
+          "ref": "9:36",
+          "ar": [
+            0,
+            17
+          ],
+          "en": "Indeed, the number of months with Allah is twelve [lunar] months in the register of Allah [from] the day He created the heavens and the earth; of these, four are sacred."
+        },
+        {
+          "hadith": "bukhari-3197"
+        }
+      ]
+    },
+    "8": {
+      "line": "The Prophet ﷺ fasted more in this month than in any other but Ramadan.",
+      "sources": [
+        {
+          "hadith": "bukhari-1969"
+        }
+      ]
+    },
+    "9": {
+      "line": "The Quran was sent down in this month. An umrah in it is a hajj in reward.",
+      "sources": [
+        {
+          "ref": "2:185",
+          "ar": [
+            0,
+            11
+          ],
+          "en": "The month of Ramadhan [is that] in which was revealed the Qur'an, a guidance for the people and clear proofs of guidance and criterion."
+        },
+        {
+          "hadith": "bukhari-1782"
+        }
+      ]
+    },
+    "11": {
+      "sacred": true,
+      "sources": [
+        {
+          "ref": "9:36",
+          "ar": [
+            0,
+            17
+          ],
+          "en": "Indeed, the number of months with Allah is twelve [lunar] months in the register of Allah [from] the day He created the heavens and the earth; of these, four are sacred."
+        },
+        {
+          "hadith": "bukhari-3197"
+        }
+      ]
+    },
+    "12": {
+      "sacred": true,
+      "line": "The month of the Hajj.",
+      "sources": [
+        {
+          "ref": "9:36",
+          "ar": [
+            0,
+            17
+          ],
+          "en": "Indeed, the number of months with Allah is twelve [lunar] months in the register of Allah [from] the day He created the heavens and the earth; of these, four are sacred."
+        },
+        {
+          "hadith": "bukhari-3197"
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "musa",
+      "m": 1,
+      "d": 10,
+      "year": null,
+      "when": "10 Muharram",
+      "title": "Musa and his people are saved",
+      "line": "God saves them from Pharaoh, and Musa fasts the day in thanks.",
+      "sources": [
+        {
+          "hadith": "bukhari-3397"
+        }
+      ],
+      "scene": "sea"
+    },
+    {
+      "id": "birth",
+      "year": null,
+      "when": "A Monday",
+      "title": "The Prophet ﷺ is born",
+      "line": "The hadith gives the day of the week. It gives no date.",
+      "sources": [
+        {
+          "hadith": "muslim-1162-monday"
+        }
+      ]
+    },
+    {
+      "id": "quran",
+      "m": 9,
+      "year": null,
+      "when": "Ramadan, on the Night of Decree",
+      "title": "The Quran is sent down",
+      "line": "Revelation first came to the Prophet ﷺ on a Monday. He was forty, and he stayed in Mecca thirteen more years.",
+      "sources": [
+        {
+          "ref": "2:185",
+          "ar": [
+            0,
+            11
+          ],
+          "en": "The month of Ramadhan [is that] in which was revealed the Qur'an, a guidance for the people and clear proofs of guidance and criterion."
+        },
+        {
+          "ref": "97:1"
+        },
+        {
+          "hadith": "muslim-1162-monday"
+        },
+        {
+          "hadith": "bukhari-3851"
+        }
+      ]
+    },
+    {
+      "id": "hijra",
+      "m": 3,
+      "year": 1,
+      "when": "A Monday in Rabi al-Awwal",
+      "title": "The Prophet ﷺ reaches Medina",
+      "line": "The Hijra. The Companions counted the years from here.",
+      "sources": [
+        {
+          "hadith": "bukhari-3906"
+        },
+        {
+          "hadith": "bukhari-3934"
+        }
+      ]
+    },
+    {
+      "id": "qiblah",
+      "year": 2,
+      "when": "Sixteen or seventeen months after the Hijra",
+      "title": "The prayer turns to the Kaaba",
+      "line": "Until then the Muslims had prayed toward Jerusalem.",
+      "sources": [
+        {
+          "hadith": "bukhari-40"
+        },
+        {
+          "ref": "2:144",
+          "ar": [
+            0,
+            15
+          ],
+          "en": "We have certainly seen the turning of your face, [O Muhammad], toward the heaven, and We will surely turn you to a qiblah with which you will be pleased. So turn your face toward al-Masjid al-Haram."
+        }
+      ]
+    },
+    {
+      "id": "hudaybiyah",
+      "m": 11,
+      "year": null,
+      "after": 2,
+      "when": "Dhul-Qaʿdah",
+      "title": "The treaty of al-Hudaybiyah",
+      "line": "Kept from the Kaaba, the Prophet ﷺ makes peace, and will return the next year. The hadith gives no year.",
+      "sources": [
+        {
+          "hadith": "bukhari-4251"
+        },
+        {
+          "hadith": "bukhari-4148"
+        }
+      ]
+    },
+    {
+      "id": "umrah",
+      "m": 11,
+      "year": null,
+      "after": 2,
+      "when": "Dhul-Qaʿdah, one year later",
+      "title": "The umrah after the treaty",
+      "line": "He enters Mecca and stays three days.",
+      "sources": [
+        {
+          "hadith": "bukhari-4251"
+        },
+        {
+          "hadith": "bukhari-4148"
+        }
+      ]
+    },
+    {
+      "id": "mecca",
+      "m": 9,
+      "year": 8,
+      "when": "Ramadan",
+      "title": "The opening of Mecca",
+      "line": "The Prophet ﷺ returns to the city he had left.",
+      "sources": [
+        {
+          "hadith": "bukhari-4275"
+        }
+      ]
+    },
+    {
+      "id": "abubakr",
+      "m": 12,
+      "d": 10,
+      "year": 9,
+      "when": "10 Dhul-Hijjah",
+      "title": "Abu Bakr leads the Hajj",
+      "line": "It is announced that no idolater will make the Hajj after this year.",
+      "sources": [
+        {
+          "hadith": "bukhari-1622"
+        }
+      ]
+    },
+    {
+      "id": "arrives",
+      "m": 12,
+      "d": 4,
+      "year": 10,
+      "when": "4 Dhul-Hijjah",
+      "title": "The Prophet ﷺ comes for the Farewell Hajj",
+      "line": "He had not made the Hajj in the nine years before.",
+      "sources": [
+        {
+          "hadith": "bukhari-1545"
+        },
+        {
+          "hadith": "muslim-1218"
+        }
+      ]
+    },
+    {
+      "id": "perfected",
+      "m": 12,
+      "d": 9,
+      "year": 10,
+      "when": "Friday, 9 Dhul-Hijjah",
+      "title": "“This day I have perfected for you your religion”",
+      "line": "The verse comes down as the Prophet ﷺ stands at Arafah.",
+      "sources": [
+        {
+          "ref": "5:3",
+          "ar": [
+            42,
+            52
+          ],
+          "en": "This day I have perfected for you your religion and completed My favor upon you and have approved for you Islam as religion."
+        },
+        {
+          "hadith": "bukhari-45"
+        },
+        {
+          "hadith": "muslim-1218"
+        }
+      ]
+    },
+    {
+      "id": "sermon",
+      "m": 12,
+      "d": 10,
+      "year": 10,
+      "when": "10 Dhul-Hijjah",
+      "title": "His words on the day of sacrifice",
+      "line": "He tells the people that their blood and their property are sacred to one another.",
+      "sources": [
+        {
+          "hadith": "bukhari-1741"
+        },
+        {
+          "hadith": "muslim-1218"
+        }
+      ]
+    },
+    {
+      "id": "passing",
+      "year": 11,
+      "when": "A Monday",
+      "title": "The Prophet ﷺ passes away",
+      "line": "He had lived in Medina for ten years.",
+      "sources": [
+        {
+          "hadith": "bukhari-1387"
+        },
+        {
+          "hadith": "bukhari-3851"
+        }
+      ]
+    }
+  ],
+  "absent": {
+    "title": "Days you may look for",
+    "line": "They are not marked, because we found no sahih hadith that gives their date.",
+    "items": [
+      {
+        "title": "The Prophet’s ﷺ birthday",
+        "line": "The hadith gives a Monday and no date. Historians differ on it."
+      },
+      {
+        "title": "The Night Journey",
+        "line": "The Quran and the hadith tell it and give no date. Historians differ on it."
+      },
+      {
+        "title": "The middle night of Shaʿban",
+        "line": "Scholars do not agree that the reports about it are sahih."
+      },
+      {
+        "title": "The battle of Badr",
+        "line": "The Quran names it. 17 Ramadan, year 2, is from the historians."
+      }
+    ]
+  },
+  "method": {
+    "moon": {
+      "title": "When a month begins",
+      "line": "These are the dates of the Umm al-Qura calendar. A month begins when its new moon is seen, so yours can be a day earlier or later. Follow your masjid.",
+      "sources": [
+        {
+          "ref": "2:185",
+          "ar": [
+            13,
+            17
+          ],
+          "en": "So whoever sights [the new moon of] the month, let him fast it"
+        },
+        {
+          "hadith": "bukhari-1909"
+        },
+        {
+          "ref": "2:189",
+          "ar": [
+            1,
+            9
+          ],
+          "en": "They ask you, [O Muhammad], about the new moons. Say, \"They are measurements of time for the people and for Hajj.\""
+        }
+      ]
+    },
+    "sunset": {
+      "title": "When a day begins",
+      "line": "At sunset. Each night belongs to the day after it: the night of the 21st starts at sunset on the 20th.",
+      "sources": [
+        {
+          "hadith": "bukhari-2027"
+        }
+      ]
+    },
+    "year": {
+      "title": "Why it moves",
+      "line": "Twelve moons make 354 or 355 days, so each year comes about eleven days earlier than the last.",
+      "sources": [
+        {
+          "ref": "10:5",
+          "ar": [
+            0,
+            12
+          ],
+          "en": "It is He who made the sun a shining light and the moon a derived light and determined for it phases - that you may know the number of years and account [of time]."
+        },
+        {
+          "ref": "9:36",
+          "ar": [
+            0,
+            17
+          ],
+          "en": "Indeed, the number of months with Allah is twelve [lunar] months in the register of Allah [from] the day He created the heavens and the earth; of these, four are sacred."
+        }
+      ]
+    }
+  }
+}

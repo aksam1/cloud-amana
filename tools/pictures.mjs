@@ -1,0 +1,51 @@
+import { chromium, devices } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+mkdirSync('pictures', { recursive: true });
+const b = await chromium.launch();
+const errors = [];
+async function page(w, h, scale, when = '2027-01-02T15:10:00', touch = true) {
+  const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, hasTouch: touch, isMobile: touch, timezoneId: 'America/New_York', userAgent: touch ? devices['Pixel 7'].userAgent : undefined });
+  const p = await c.newPage();
+  p.on('pageerror', (e) => errors.push(String(e)));
+  p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await p.clock.setFixedTime(new Date(when));
+  await p.goto('http://localhost:5211/');
+  await p.evaluate(() => localStorage.setItem('amanah:v1', JSON.stringify({ seen: { heavens: true }, last: 'heavens', prefs: { usage: false, usageAsked: true, mode: 'muslim', guide: 'done', installAsked: true } })));
+  await p.goto('http://localhost:5211/#/calendar');
+  await p.reload();
+  await p.getByRole('heading', { name: 'The Islamic calendar', level: 1 }).waitFor();
+  await p.waitForTimeout(1500);
+  return p;
+}
+const shot = (p, n, o = {}) => p.screenshot({ path: `pictures/${n}.png`, ...o });
+const scroll = (p, sel, off = 8) => p.evaluate(([s, o]) => { const sc = document.querySelector('.thin-scroll'); const el = document.querySelector(s); sc.scrollTop += el.getBoundingClientRect().top - o; }, [sel, off]);
+
+const p = await page(412, 839, 2);
+await shot(p, '01-top');
+await scroll(p, '.cal-main'); await p.waitForTimeout(300); await shot(p, '02-month');
+await p.getByRole('button', { name: 'Fasting', exact: true }).click(); await p.waitForTimeout(400); await shot(p, '03-month-fasting');
+await p.getByRole('button', { name: 'Fasting', exact: true }).click();
+await p.getByRole('button', { name: 'Ramadan 1448', exact: true }).click(); await p.waitForTimeout(1200);
+await p.evaluate(() => (document.querySelector('.thin-scroll').scrollTop = 0)); await p.waitForTimeout(300); await shot(p, '04-ramadan-top');
+await p.getByRole('button', { name: /^27 Ramadan/ }).click();
+await scroll(p, '.cal-main'); await p.waitForTimeout(400); await shot(p, '05-ramadan-month');
+await p.getByRole('region', { name: /27 Ramadan/ }).getByRole('button', { name: /^Quran 97:1-5/ }).click();
+await scroll(p, '.cal-day'); await p.waitForTimeout(400); await shot(p, '06-qadr-sources');
+await p.getByRole('button', { name: 'Shawwal 1448', exact: true }).click(); await p.waitForTimeout(900); await scroll(p, '.cal-main'); await p.waitForTimeout(300); await shot(p, '07-shawwal');
+await p.getByRole('button', { name: 'Dhul-Hijjah 1448', exact: true }).click(); await p.waitForTimeout(900);
+await p.getByRole('button', { name: /^9 Dhul-Hijjah/ }).click(); await scroll(p, '.cal-main'); await p.waitForTimeout(300); await shot(p, '08-hajj');
+await scroll(p, '#cal-ahead'); await p.waitForTimeout(300); await shot(p, '09-ahead');
+await p.getByRole('button', { name: /^Friday, 9 Dhul-Hijjah/ }).click();
+await scroll(p, '#cal-past'); await p.waitForTimeout(300); await shot(p, '10-past');
+await p.getByText('How these dates are worked out').click(); await p.getByText('Days you may look for').click();
+await scroll(p, '.cal-folds'); await p.waitForTimeout(300); await shot(p, '11-folds');
+await p.goto('http://localhost:5211/#/explore'); await p.waitForTimeout(1200); await shot(p, '12-explore');
+await p.goto('http://localhost:5211/#/'); await p.waitForTimeout(1500); await p.evaluate(() => document.querySelector('#home-more').scrollIntoView()); await p.waitForTimeout(500); await shot(p, '13-home');
+// the whole page on one long picture
+const long = await page(412, 5200, 1); await shot(long, '14-whole');
+const small = await page(360, 640, 2); await shot(small, '15-small'); await scroll(small, '.cal-main'); await small.waitForTimeout(300); await shot(small, '16-small-month');
+const side = await page(844, 390, 1.5); await shot(side, '17-sideways');
+const desk = await page(1366, 800, 1, '2027-03-01T12:00:00', false); await shot(desk, '18-desktop');
+const qadr = await page(412, 839, 2, '2027-02-27T21:00:00'); await shot(qadr, '19-eve');
+console.log('errors', errors);
+await b.close();

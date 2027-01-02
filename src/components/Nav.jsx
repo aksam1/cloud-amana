@@ -19,7 +19,7 @@ const ALWAYS = new Set(['home', 'story']);
 // Progress) glows in once, rather than every time a page draws the menu.
 let shown = null;
 // the pages that live under a tab without being it
-const UNDER = { stories: 'story', timeline: 'story', pyramid: 'explore', map: 'explore', paths: 'explore', abodes: 'explore', worth: 'home', guide: 'explore' };
+const UNDER = { stories: 'story', timeline: 'story', pyramid: 'explore', map: 'explore', paths: 'explore', abodes: 'explore', calendar: 'explore', worth: 'home', guide: 'explore' };
 
 /**
  * The one menu every page shares. On a phone it is a tab bar flush with the bottom edge, where a thumb reaches

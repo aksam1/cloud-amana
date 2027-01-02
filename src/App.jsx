@@ -13,6 +13,7 @@ import { lazyPage } from './lib/lazyPage.js';
 // Every page loads on demand, so the home page never waits for the whole story (about 1 MB) to download.
 const Stories = lazyPage(() => import('./components/Stories.jsx'));
 const Timeline = lazyPage(() => import('./components/Timeline.jsx'));
+const Calendar = lazyPage(() => import('./components/Calendar.jsx'));
 const StoryPage = lazyPage(() => import('./components/StoryPage.jsx'));
 const Explore = lazyPage(() => import('./components/Explore.jsx'));
 const Basics = lazyPage(() => import('./components/Basics.jsx'));
@@ -247,6 +248,8 @@ export default function App() {
             <Stories />
           ) : route.name === 'timeline' ? (
             <Timeline />
+          ) : route.name === 'calendar' ? (
+            <Calendar />
           ) : route.name === 'story' ? (
             <StoryPage />
           ) : route.name === 'explore' ? (
