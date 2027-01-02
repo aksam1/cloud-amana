@@ -21,33 +21,14 @@ const at = async (p, hash) => {
   await p.waitForTimeout(hash.startsWith('hadith/') ? 6000 : 1200);
 };
 const name = async (p, t) => { await p.getByRole('button', { name: t, exact: true }).click(); await p.waitForTimeout(900); };
+const sharp = async (p) => p.route(/place-engine.*\.js$/, async (r) => { const res = await r.fetch(); const t = await res.text(); const n = t.replace(/Math\.min\((\w+),\.75\)/, '$1'); console.log('SIZE sharp', n !== t); await r.fulfill({ response: res, body: n }); });
 const jobs = [
   async () => {
-    const p = await open(412, 839, 1);
+    const p = await open(412, 839, 2);
+    await sharp(p);
     await at(p, 'explore'); await p.evaluate(() => (document.querySelector('.thin-scroll').scrollTop = 420)); await p.waitForTimeout(400); await shot(p, '01-explore');
-    await at(p, 'hadith'); await shot(p, '02-list');
-    await p.evaluate(() => (document.querySelector('.thin-scroll').scrollTop = 900)); await p.waitForTimeout(900); await shot(p, '03-list-down');
-    await p.evaluate(() => (document.querySelector('.thin-scroll').scrollTop = 99999)); await p.waitForTimeout(900); await shot(p, '04-list-end');
-    await at(p, 'hadith/bukhari-528'); await shot(p, '05-river');
-    await name(p, 'Next'); await p.waitForTimeout(3000); await name(p, 'All the hadith'); await p.waitForTimeout(900); await shot(p, '05b-back-on-list'); await at(p, 'hadith/bukhari-528');
-    console.log('CARD', await p.evaluate(() => { const r = document.querySelector('.place-card').getBoundingClientRect(); return [r.top, r.height, innerHeight]; }));
-    await name(p, 'Hide the words'); await shot(p, '06-river-folded');
-  },
-  async () => {
-    const p = await open(412, 839, 1);
-    await at(p, 'hadith/bukhari-79'); await shot(p, '07-long');
-    await name(p, 'Read all of it'); await shot(p, '08-long-open');
-    for (const [i, id] of ['bukhari-5427', 'bukhari-2215', 'muslim-244'].entries()) { await at(p, `hadith/${id}`); await shot(p, `${10 + i}-${id}`); }
-  },
-  async () => {
-    const p = await open(360, 640, 1);
-    await at(p, 'hadith'); await shot(p, '20-small-list');
-    await at(p, 'hadith/bukhari-2363'); await shot(p, '21-small');
-    const q = await open(844, 390, 1);
-    await at(q, 'hadith/bukhari-2215'); await shot(q, '22-sideways');
-    const d = await open(1366, 800, 1, false);
-    await at(d, 'hadith'); await shot(d, '23-desk-list');
-    await at(d, 'hadith/bukhari-3535'); await shot(d, '24-desk');
+    await at(p, 'hadith'); await p.waitForTimeout(2000); await shot(p, '02-list');
+    for (const [i, id] of ['bukhari-528', 'bukhari-2363', 'bukhari-2493', 'bukhari-3868', 'bukhari-3535', 'bukhari-5534'].entries()) { await at(p, `hadith/${id}`); await p.waitForTimeout(3000); await shot(p, `1${i}-${id}`).catch((e) => console.log('FAILED', id, String(e).slice(0, 100))); }
   },
 ];
 for (const j of jobs) await j().catch((e) => console.log('FAILED', String(e).slice(0, 500)));
