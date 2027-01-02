@@ -143,27 +143,27 @@ function noFire(s) {
   ground(s, { earth: ['#b39163', '#98764b'], hills: 6, from: 40, bump: 0.06 });
   const P = 36;
   const b = { ...SKY.night, sunI: 0.7, ambI: 0.8, az: -14, el: 30, moon: 0.036, moonAz: -4, moonPhase: 0.24, moonI: 2.6, stars: 1, cover: 0.12, zen: '#0c1534', hor: '#3a4672' };
-  const c = (t0, n) => [[t0, { ...b, moonEl: 40, moonI: 0 }], [t0 + 2, { ...b, moonEl: 35, moonI: 2.6 }], [t0 + 9, { ...b, moonEl: 20, moonI: 2.6 }], [t0 + 11, { ...b, moonEl: 16, moonI: 0 }]];
-  s.sky(b).look(-2, 3).stand(0, 1.56, 1).hear('crickets');
+  const c = (t0, n) => [[t0, { ...b, moonEl: 31, moonI: 0 }], [t0 + 2, { ...b, moonEl: 27, moonI: 2.6 }], [t0 + 9, { ...b, moonEl: 15, moonI: 2.6 }], [t0 + 11, { ...b, moonEl: 12, moonI: 0 }]];
+  s.sky(b).look(-2, -2).stand(0, 1.56, 1).hear('crickets');
   s.day(P, [...c(0), ...c(12), ...c(24)]);
   s.add((g) => {
     for (const [x, z, a, w] of [[-3.9, -4.4, 0.75, 4], [4.1, -4.2, -0.75, 4], [-5.4, 0.8, 1.57, 4], [5.5, 1, -1.57, 4]]) g.stand(x, z, a, 1, (k) => house(k, { w, h: 2.3, d: 3.4, roof: 'palm', windows: 0, dh: 1.75 }));
     fence(g, [-2.4, -6.4], [2.6, -6.5], { stone: false, h: 1.15, col: '#b98f5b' });
     // the hearth, cold
-    g.stand(0.85, -2.7, 0, 1.15, (k) => { campfire(k, { lit: false, r: 0.42, stones: 8 }); k.col('#8f8a84').put([0, 0.02, 0], 0, [1, 0.12, 1], (q) => q.ball(0.34, { n: 12 })); });
-    g.stand(1.75, -3.3, 0, 1, (k) => { k.push().rz(1.35).at(0, -0.1, 0).col('#4a4038', 0.3).lathe([[0.1, 0], [0.24, 0.07], [0.28, 0.18], [0.24, 0.31], [0.25, 0.36], [0.23, 0.36], [0.2, 0.3]], 16).pop(); });
+    g.stand(0.85, -3.3, 0, 1.15, (k) => { campfire(k, { lit: false, r: 0.42, stones: 8 }); k.col('#8f8a84').put([0, 0.02, 0], 0, [1, 0.12, 1], (q) => q.ball(0.34, { n: 12 })); });
+    g.stand(1.75, -3.8, 0, 1, (k) => { k.push().rz(1.35).at(0, -0.1, 0).col('#4a4038', 0.3).lathe([[0.1, 0], [0.24, 0.07], [0.28, 0.18], [0.24, 0.31], [0.25, 0.36], [0.23, 0.36], [0.2, 0.3]], 16).pop(); });
     // dates and water
-    g.stand(-0.55, -2.3, 0.1, 1, (k) => rug(k, { w: 1.25, l: 1.0, plain: true, a: '#a98a50', b: '#d8c088' }));
-    g.stand(-0.72, -2.3, 0, 1, (k) => { k.at(0, 0.03, 0); plate(k, { r: 0.22, metal: false, col: '#a5734a' }); dates(k, 20, 0.14, { y: 0.03, col: '#3f2214' }); });
-    g.stand(-0.24, -2.25, 0, 1, (k) => k.at(0, 0.02, 0) && bowl(k, { r: 0.14, h: 0.1, fill: '#7fa9b0' }));
+    g.stand(-0.55, -2.95, 0.1, 1, (k) => rug(k, { w: 1.25, l: 1.0, plain: true, a: '#a98a50', b: '#d8c088' }));
+    g.stand(-0.72, -2.95, 0, 1, (k) => { k.at(0, 0.03, 0); plate(k, { r: 0.22, metal: false, col: '#a5734a' }); dates(k, 20, 0.14, { y: 0.03, col: '#3f2214' }); });
+    g.stand(-0.24, -2.9, 0, 1, (k) => k.at(0, 0.02, 0) && bowl(k, { r: 0.14, h: 0.1, fill: '#7fa9b0' }));
     town(g, { n: 16, from: -180, to: 180, near: 14, far: 28, palms: 0.12 });
     for (const [x, z] of [[-5.4, -8.4], [5.6, -9]]) g.stand(x, z, 0, 1, (k) => palm(k, { h: 6.4 }));
   });
   // milk from the neighbours
-  s.mover((g) => { bowl(g, { r: 0.18, h: 0.13, fill: '#f6f0e2', col: '#8a5a34' }); }, (t, m) => { const k = smooth(13, 18, t % P) * smooth(P - 0.3, P - 2, t % P); m.sc(smooth(0, 0.1, k)).at(mix(1.6, 0.18, k), mix(1.2, 0.02, smooth(0.25, 1, k)), mix(-6.4, -2.15, k)); });
-  s.lamp([-0.6, 1.0, -1.6], { col: '#9db4e0', i: 1.6, r: 5, glow: 0, flick: 0 });
+  s.mover((g) => { bowl(g, { r: 0.18, h: 0.13, fill: '#f6f0e2', col: '#8a5a34' }); }, (t, m) => { const k = smooth(13, 18, t % P) * smooth(P - 0.3, P - 2, t % P); m.sc(smooth(0, 0.1, k)).at(mix(1.6, 0.18, k), mix(1.2, 0.02, smooth(0.25, 1, k)), mix(-6.4, -2.8, k)); });
+  s.lamp([-0.6, 1.0, -2.2], { col: '#9db4e0', i: 1.6, r: 5, glow: 0, flick: 0 });
   s.from = 4;
-  s.mark('No fire', [0.85, 0.72, -2.7]).mark('Dates and water', [-0.6, 0.45, -2.25]);
+  s.mark('No fire', [0.85, 0.72, -3.3]).mark('Dates and water', [-0.6, 0.4, -2.95]);
 }
 
 function oneDate(s) {

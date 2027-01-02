@@ -246,10 +246,10 @@ function whale(s) {
   });
   // a camel that passes beneath and comes back
   const T = 30;
-  const go = (t) => { const q = (t % T) / T; return q < 0.5 ? mix(-9, 9, q * 2) : mix(9, -9, q * 2 - 1); };
-  s.mover((g) => camel(g, { walk: true, saddle: '#8f3a2a' }), (t, m) => { const fwd = (t % T) / T < 0.5; const z = go(t); m.ry(heading(0, fwd ? 1 : -1)).at(0.2, h(0.2, -4.6 + z), -4.6 + z); }, { gait: 4.4, step: 0.26 });
+  const way = course([[-11, -6.6], [-5, -6.8], [-1, -6.2], [0.3, -4.6], [0.9, -2.9], [3.2, -0.6], [7, 1.2]], 60).L; // along the sand, under it, and off to the side
+  s.mover((g) => camel(g, { walk: true, saddle: '#8f3a2a' }), (t, m) => { const q = (t % T) / T; const on = q < 0.5; const k = (on ? q * 2 : 2 - q * 2) * (way.length - 1.001); const c = way[Math.floor(k)]; const d = way[Math.floor(k) + 1]; const x = mix(c[0], d[0], k % 1); const z = mix(c[1], d[1], k % 1); const e = on ? 1 : -1; m.ry(heading((d[0] - c[0]) * e, (d[1] - c[1]) * e)).at(x, h(x, z), z); }, { gait: 4.4, step: 0.26 });
   s.live = true;
-  s.from = 6.4;
+  s.from = 5;
   s.mover((g) => flock(g, { n: 6, spread: 6, col: '#efece2', s: 2 }), circling(20, 10, 0.12), { gait: 5, flap: 0.15, cast: false });
   s.mark('One of its ribs', [0.6, 4.6, -4.6]).mark('What the sea cast up', [11.5, 3.4, -9.5]);
 }
