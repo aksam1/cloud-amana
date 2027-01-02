@@ -34,7 +34,7 @@
   ],
   "beats": [
     {"dur": 10000, "ambient": ["storm", "sea"], "sfx": [{"name": "thunder", "at": 1500}, {"name": "wave", "at": 4000}], "cam": {"pos": [820, 500, 900], "look": [840, 640, -3000]}, "say": "On the ship, lots were cast, and the lot fell on Yunus."},
-    {"dur": 11000, "ambient": ["storm", "sea"], "sfx": [{"name": "wave", "at": 3600}], "world": {"shake": 1.0}, "cam": {"pos": [860, 505, 900], "look": [880, 650, -3000]}, "say": "He went into the sea, and a great whale swallowed him."},
+    {"dur": 11000, "ambient": ["storm", "sea"], "sfx": [{"name": "wave", "at": 3600}], "world": {"shake": 1.0}, "cam": {"pos": [860, 505, 900], "look": [880, 650, -3000]}, "say": "He went into the sea, and a great fish swallowed him."},
     {"dur": 12000, "ambient": ["sea", "wind"], "cam": {"pos": [840, 505, 950], "look": [860, 640, -3000]}, "verse": { "ref": "37:141-142", "place": "sky", "en": "And he drew lots and was among the losers. Then the fish swallowed him, while he was blameworthy." }}
   ]
 }

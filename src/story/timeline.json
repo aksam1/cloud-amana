@@ -1,5 +1,5 @@
 {
-  "source": "Sequence and details from timelinev1.netlify.app (islamic_timeline_data.js), oldest first. A date is shown only where one is reasonably known; the map spaces every stop evenly.",
+  "source": "Sequence and details from timelinev1.netlify.app (islamic_timeline_data.js), oldest first. No date is given, because neither the Quran nor a sahih hadith gives one; the map spaces every stop evenly.",
   "eras": [
     { "id": "creation", "title": "Creation", "short": "Creation", "arabic": "الخلق", "tone": "#2a3a6b" },
     { "id": "adam", "title": "Adam and His Children", "short": "Adam", "arabic": "آدم وبنوه", "tone": "#4c6a3a" },
@@ -8,7 +8,7 @@
     { "id": "lastday", "title": "The Last Day", "short": "Last Day", "arabic": "اليوم الآخر", "tone": "#6b2a22" }
   ],
   "nodes": [
-    { "id": "earth", "era": "creation", "title": "The Heavens and the Earth", "short": "Earth", "arabic": "السماوات والأرض", "date": "≈ 4.54 billion years", "summary": "The earth is created." },
+    { "id": "earth", "era": "creation", "title": "The Heavens and the Earth", "short": "Earth", "arabic": "السماوات والأرض", "summary": "The earth is created." },
     { "id": "jinn", "era": "creation", "title": "The Jinn", "short": "Jinn", "arabic": "الجن", "summary": "The jinn are created from fire. Iblis was one of them (18:50)." },
     { "id": "adam", "era": "adam", "title": "Adam and Hawwa", "short": "Adam & Hawwa", "arabic": "آدم وحواء", "summary": "The creation of the first humans according to Islamic belief: the khalifah, the Garden, the whisper, repentance and the descent to earth." },
     { "id": "humanity", "era": "adam", "title": "The Beginning of Humanity", "short": "Humanity", "arabic": "بنو آدم", "summary": "Adam's family on earth: the first home, the two sons of Adam, the first murder, the crow, and many men and women spread across the earth." },
@@ -26,19 +26,19 @@
     { "id": "shuayb", "era": "prophets", "title": "Prophet Shuʿayb", "short": "Shuʿayb", "arabic": "شعيب", "prophet": true, "summary": "Sent to the people of Madyan." },
     { "id": "musa", "era": "prophets", "title": "Prophet Musa", "short": "Musa", "alt": "Moses", "arabic": "موسى", "prophet": true, "summary": "Received the Torah and led the Children of Israel out of Egypt." },
     { "id": "harun", "era": "prophets", "title": "Prophet Harun", "short": "Harun", "alt": "Aaron", "arabic": "هارون", "prophet": true, "summary": "Brother of Musa and his helper in prophethood." },
-    { "id": "dhulkifl", "era": "prophets", "title": "Prophet Dhul-Kifl", "short": "Dhul-Kifl", "arabic": "ذو الكفل", "prophet": true, "summary": "Mentioned in the Quran; his identity is debated among scholars." },
+    { "id": "dhulkifl", "era": "prophets", "title": "Prophet Dhul-Kifl", "short": "Dhul-Kifl", "arabic": "ذو الكفل", "prophet": true, "summary": "Named in the Quran among the patient." },
     { "id": "dawud", "era": "prophets", "title": "Prophet Dawud", "short": "Dawud", "alt": "David", "arabic": "داود", "prophet": true, "summary": "King and prophet, given the Zabur (Psalms)." },
     { "id": "sulayman", "era": "prophets", "title": "Prophet Sulayman", "short": "Sulayman", "alt": "Solomon", "arabic": "سليمان", "prophet": true, "summary": "Son of Dawud, known for his wisdom and power." },
     { "id": "ilyas", "era": "prophets", "title": "Prophet Ilyas", "short": "Ilyas", "alt": "Elijah", "arabic": "إلياس", "prophet": true, "summary": "Sent to his people, who worshipped Ba'l." },
     { "id": "alyasa", "era": "prophets", "title": "Prophet Al-Yasaʿ", "short": "Al-Yasaʿ", "alt": "Elisha", "arabic": "اليسع", "prophet": true, "summary": "Named among the outstanding (38:48)." },
-    { "id": "yunus", "era": "prophets", "title": "Prophet Yunus", "short": "Yunus", "alt": "Jonah", "arabic": "يونس", "prophet": true, "summary": "Known for his story with the whale." },
+    { "id": "yunus", "era": "prophets", "title": "Prophet Yunus", "short": "Yunus", "alt": "Jonah", "arabic": "يونس", "prophet": true, "summary": "Known for his story with the great fish." },
     { "id": "zakariya", "era": "prophets", "title": "Prophet Zakariya", "short": "Zakariya", "alt": "Zechariah", "arabic": "زكريا", "prophet": true, "summary": "Father of Yahya and guardian of Maryam." },
     { "id": "yahya", "era": "prophets", "title": "Prophet Yahya", "short": "Yahya", "alt": "John", "arabic": "يحيى", "prophet": true, "summary": "Son of Zakariya, a contemporary of Isa." },
-    { "id": "isa", "era": "prophets", "title": "Prophet Isa", "short": "Isa", "alt": "Jesus", "arabic": "عيسى", "prophet": true, "date": "≈ 4 BCE", "summary": "Born to Maryam and given the Injil (Gospel)." },
+    { "id": "isa", "era": "prophets", "title": "Prophet Isa", "short": "Isa", "alt": "Jesus", "arabic": "عيسى", "prophet": true, "summary": "Born to Maryam and given the Injil (Gospel)." },
     { "id": "wisdom", "era": "prophets", "title": "Stories of Wisdom", "short": "Wisdom", "arabic": "قصص وعبر", "summary": "The People of the Cave, Dhul-Qarnayn, the two gardens, the man who slept a hundred years, Luqman's advice, the town by the sea, and the companions of the trench." },
-    { "id": "mawlid", "era": "messenger", "title": "Birth of Prophet Muhammad ﷺ", "short": "His birth", "arabic": "المولد", "date": "570 CE", "summary": "The final messenger is born in Mecca." },
-    { "id": "revelation", "era": "messenger", "title": "The First Revelation", "short": "Revelation", "arabic": "اقرأ", "date": "610 CE", "summary": "Prophet Muhammad ﷺ receives the first revelation of the Quran in the Cave of Hira." },
-    { "id": "wafat", "era": "messenger", "title": "Death of Prophet Muhammad ﷺ", "short": "His passing", "arabic": "الوفاة", "date": "632 CE", "summary": "The Prophet ﷺ passes away in Medina, marking the end of prophethood." },
+    { "id": "mawlid", "era": "messenger", "title": "Birth of Prophet Muhammad ﷺ", "short": "His birth", "arabic": "المولد", "summary": "The final messenger is born in Mecca." },
+    { "id": "revelation", "era": "messenger", "title": "The First Revelation", "short": "Revelation", "arabic": "اقرأ", "summary": "Prophet Muhammad ﷺ receives the first revelation of the Quran in the Cave of Hira." },
+    { "id": "wafat", "era": "messenger", "title": "Death of Prophet Muhammad ﷺ", "short": "His passing", "arabic": "الوفاة", "summary": "The Prophet ﷺ passes away in Medina, marking the end of prophethood." },
     { "id": "minor", "era": "lastday", "title": "The Minor Signs", "short": "Minor signs", "arabic": "العلامات الصغرى", "date": "Before the Hour", "summary": "Qiyamah (end times): the signs that come before the Hour." },
     { "id": "major", "era": "lastday", "title": "The Major Signs", "short": "Major signs", "arabic": "العلامات الكبرى", "date": "Near the Hour", "summary": "The great signs that come just before the Hour, among them Isa's return." },
     { "id": "judgment", "era": "lastday", "title": "The Day of Judgment", "short": "Judgment", "arabic": "يوم القيامة", "date": "The Hour", "summary": "The Day when every soul is shown what it carried of the Trust.", "see": { "label": "The two abodes", "to": "/abodes" } }

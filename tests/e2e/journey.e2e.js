@@ -78,7 +78,7 @@ test('finishing a unit lights its stone, and progress can be deleted', async ({ 
   await page.getByRole('radio').nth(2).click();
   await page.getByRole('button', { name: /See what is taught/ }).click();
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /^(Next|Check your understanding)$/ }).click();
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     await page.locator('section button').nth(1).click();
     await page.getByRole('button', { name: /^(Next|On to reflection)$/ }).click();
   }

@@ -1,7 +1,7 @@
 // The Two Abodes page's rules (docs/ABODES-BLUEPRINT.md), checked on every run of `npm test`.
 import { describe, expect, it } from 'vitest';
-import { ABODES, ayat, cardSources, expandRef, FIRE, hadithById, PARADISE, STOPS, stopById, wayBackOf } from './abodes.js';
-import { H, LEVELS as COURSES, W } from '../components/AbodesDiagram.jsx';
+import { ABODES, ayat, cardSources, DEPTHS, expandRef, FIRE, GATES, hadithById, PARADISE, STOPS, stopById, wayBackOf } from './abodes.js';
+import { H, PLACES, W, wrap } from '../components/AbodesDiagram.jsx';
 
 const LEVELS = [...PARADISE, ...FIRE];
 
@@ -13,17 +13,19 @@ function strings(node, path = '') {
   return [];
 }
 
-describe('the seven levels on either side', () => {
-  it('has seven levels in Paradise and seven in the Fire, ranked 1 to 7 from the top', () => {
-    for (const side of [PARADISE, FIRE]) {
-      expect(side).toHaveLength(7);
-      expect(side.map((l) => l.rank)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    }
-    expect(PARADISE[0].id).toBe('firdaus'); // the one placing a sahih hadith gives: the highest garden
+describe('the names on either side', () => {
+  it('ranks nothing but what the sources place: al-Firdaus the highest, the seven gates and the lowest depths', () => {
+    for (const l of LEVELS) expect(l, l.id).not.toHaveProperty('rank');
+    expect(PARADISE[0].id).toBe('firdaus'); // the one placing a sahih hadith gives: the highest
+    expect(ABODES.paradise.hundred.hadith).toEqual(['bukhari-7423']);
+    expect(GATES.refs).toEqual(['15:43-44']);
+    expect(DEPTHS.refs).toEqual(['4:145']);
     expect(new Set(LEVELS.map((l) => l.id)).size).toBe(14);
+    // no name is tied to the lowest depths, or to a gate
+    for (const l of FIRE) expect(JSON.stringify(l), l.id).not.toMatch(/4:145|15:4[34]|lowest|gate/);
   });
 
-  it('says on every level what leads there and what the Quran says of it, each with its verses', () => {
+  it('says with every name what leads there and what the Quran says of it, each with its verses', () => {
     for (const l of LEVELS) {
       for (const part of ['leads', 'says']) {
         expect(l[part]?.line, `${l.id}.${part}`).toBeTruthy();
@@ -34,20 +36,22 @@ describe('the seven levels on either side', () => {
     }
   });
 
-  it('shows a way back on every level of the Fire (al-Hawiyah its own, 4:146)', () => {
-    for (const l of FIRE) {
+  it('shows a way back with every name of the Fire, and the lowest depths their own (4:146)', () => {
+    for (const l of [...FIRE, DEPTHS]) {
       const w = wayBackOf(l);
       expect(w.line, l.id).toBeTruthy();
       expect(w.refs.length, l.id).toBeGreaterThan(0);
     }
-    expect(wayBackOf(FIRE[6]).refs).toEqual(['4:146']);
+    expect(wayBackOf(DEPTHS).refs).toEqual(['4:146']);
     expect(ABODES.paradise.mercy.hadith).toContain('bukhari-6463');
   });
 
-  it('walks the page top to bottom: the Throne, the gardens, the ground between, the Fire', () => {
-    expect(STOPS).toHaveLength(16);
+  it('walks the page top to bottom: the Throne, Paradise, the ground between, the gates, the names, the lowest depths', () => {
+    expect(STOPS).toHaveLength(18);
     expect(STOPS[0].id).toBe('throne');
     expect(STOPS[8].id).toBe('between');
+    expect(STOPS[9].id).toBe('gates');
+    expect(STOPS[17].id).toBe('depths');
     expect(STOPS.map((s) => s.index)).toEqual(STOPS.map((_, i) => i));
   });
 });
@@ -99,24 +103,31 @@ describe('wording', () => {
     }
   });
 
-  it('says once that the order of the levels is from later scholars, and that only God knows where anyone will be', () => {
-    expect(ABODES.orderNote).toMatch(/later scholars/);
+  it('says once that the names are in no order, and that only God knows where anyone will be', () => {
+    expect(ABODES.orderNote).toMatch(/in no order/);
+    for (const { path, text } of lines) expect(text, path).not.toMatch(/scholar/);
     expect(ABODES.closing).toMatch(/Only God knows/);
   });
 });
 
 describe('the diagram', () => {
-  it('draws the fourteen levels in order, the gardens above and the Fire below, each inside the picture', () => {
-    expect(COURSES.map((c) => c.id)).toEqual(LEVELS.map((l) => l.id));
-    for (const c of COURSES) {
-      expect(c.y1).toBeGreaterThan(c.y0);
-      expect(c.y0).toBeGreaterThan(0);
-      expect(c.y1).toBeLessThan(H);
-    }
-    const lastGarden = COURSES[6];
-    const firstFire = COURSES[7];
-    expect(firstFire.y0).toBeGreaterThan(lastGarden.y1); // the ground between the two lies in the gap
+  it('draws every place inside the picture, al-Firdaus above and the lowest depths below, and no name over another', () => {
+    expect(PLACES.map((p) => p.id).sort()).toEqual([...LEVELS.map((l) => l.id), 'gates', 'depths'].sort());
     expect(W).toBe(400);
+    const y = Object.fromEntries(PLACES.map((p) => [p.id, p.y]));
+    for (const p of PLACES) {
+      expect(p.x - p.w / 2, p.id).toBeGreaterThanOrEqual(0);
+      expect(p.x + p.w / 2, p.id).toBeLessThanOrEqual(W);
+      expect(p.y, p.id).toBeGreaterThan(0);
+      expect(p.y, p.id).toBeLessThan(H);
+      if (p.side === 'paradise' && p.id !== 'firdaus') expect(y.firdaus, p.id).toBeLessThan(p.y);
+      if (p.side === 'fire' && p.id !== 'depths') expect(y.depths, p.id).toBeGreaterThan(p.y);
+      for (const q of PLACES) if (p !== q && Math.abs(p.y - q.y) < 40) expect(Math.abs(p.x - q.x), `${p.id} and ${q.id}`).toBeGreaterThanOrEqual((p.w + q.w) / 2);
+    }
+  });
+
+  it('sets a long name on two lines that fit its room', () => {
+    for (const p of PLACES) for (const name of [stopById[p.id].name, (stopById[p.id].entry.en || '').split(',')[0]]) for (const l of wrap(name, p.w, 14.5)) expect(l.length * 14.5 * 0.52, `${p.id}: ${l}`).toBeLessThanOrEqual(p.w);
   });
 
   it('has a stop for every id the page can open', () => {

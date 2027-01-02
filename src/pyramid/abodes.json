@@ -1,12 +1,12 @@
 {
-  "_note": "The Two Abodes page (#/abodes). Plan and rules: docs/ABODES-BLUEPRINT.md. Every verse is shown from src/data/ayahs.json by ref and every hadith from src/data/hadith.json by id; the lines here are our plain wording only. Never place the reader or anyone on a level. The Fire's punishment is told only by its verses, as text: the picture stays dark stone. src/lib/abodes.test.js checks these rules.",
+  "_note": "The Two Abodes page (#/abodes). Plan and rules: docs/ABODES-BLUEPRINT.md. Every verse is shown from src/data/ayahs.json by ref and every hadith from src/data/hadith.json by id; the lines here are our plain wording only. Nothing is ranked but what the sources rank: al-Firdaus the highest (Bukhari 7423), the hundred levels (the same hadith), the lowest depths (4:145). The other names are listed in no order. Never place the reader or anyone on a level. The Fire's punishment is told only by its verses, as text: the picture stays dark stone. src/lib/abodes.test.js checks these rules.",
   "title": "The two abodes",
   "sub": "What the Quran says about Paradise and the Fire, and what leads there.",
   "opening": {
     "ref": "7:156",
     "line": "His mercy encompasses all things."
   },
-  "orderNote": "The names are from the Quran. Their order as levels comes from later scholars: only al-Firdaus as the highest is from a sahih hadith.",
+  "orderNote": "The names are from the Quran, listed here in no order. Only al-Firdaus as the highest, and the lowest depths of the Fire, are placed by the Quran or a sahih hadith.",
   "closing": "Only God knows where anyone will be. This page shows what the verses say. It is not a judgment on anyone.",
   "throne": {
     "id": "throne",
@@ -36,7 +36,6 @@
     "levels": [
       {
         "id": "firdaus",
-        "rank": 1,
         "name": "Al-Firdaus",
         "ar": "الفردوس",
         "en": "The highest garden",
@@ -62,30 +61,51 @@
         }
       },
       {
-        "id": "adn",
-        "rank": 2,
-        "name": "Jannat ʿAdn",
-        "ar": "جنات عدن",
-        "en": "Gardens of perpetual residence",
+        "id": "salam",
+        "name": "Dar as-Salam",
+        "ar": "دار السلام",
+        "en": "The Home of Peace",
         "named": [
-          "13:23"
+          "10:25",
+          "6:127"
         ],
         "leads": {
-          "line": "Keeping God's covenant, joining what He ordered joined, patience for His sake, prayer, giving in secret and in public, and answering evil with good.",
+          "line": "Doing good. God Himself invites to it, and gives the good-doers the best, and more.",
           "refs": [
-            "13:20-22"
+            "10:25-26"
           ]
         },
         "says": {
-          "line": "They enter with the righteous of their families, and angels come in from every gate with peace.",
+          "line": "It is with their Lord, and He is their protecting friend.",
           "refs": [
-            "13:23-24"
+            "6:127"
+          ]
+        }
+      },
+      {
+        "id": "mawa",
+        "name": "Jannat al-Maʾwa",
+        "ar": "جنة المأوى",
+        "en": "Gardens of Refuge",
+        "named": [
+          "79:41",
+          "32:19"
+        ],
+        "leads": {
+          "line": "Fearing the standing before one's Lord, and holding the soul back from its desires.",
+          "refs": [
+            "79:40-41"
+          ]
+        },
+        "says": {
+          "line": "A place of welcome, given for what they used to do.",
+          "refs": [
+            "32:19"
           ]
         }
       },
       {
         "id": "naim",
-        "rank": 3,
         "name": "Jannat an-Naʿim",
         "ar": "جنات النعيم",
         "en": "Gardens of Pleasure",
@@ -109,54 +129,49 @@
         }
       },
       {
-        "id": "mawa",
-        "rank": 4,
-        "name": "Jannat al-Maʾwa",
-        "ar": "جنة المأوى",
-        "en": "Gardens of Refuge",
+        "id": "khuld",
+        "name": "Jannat al-Khuld",
+        "ar": "جنة الخلد",
+        "en": "The Garden of Eternity",
         "named": [
-          "79:41",
-          "32:19"
+          "25:15"
         ],
         "leads": {
-          "line": "Fearing the standing before one's Lord, and holding the soul back from its desires.",
+          "line": "It is promised to the righteous, those mindful of God.",
           "refs": [
-            "79:40-41"
+            "25:15"
           ]
         },
         "says": {
-          "line": "A place of welcome, given for what they used to do.",
+          "line": "Whatever they wish is theirs, for ever: a promise worth asking God for.",
           "refs": [
-            "32:19"
+            "25:16"
           ]
         }
       },
       {
-        "id": "salam",
-        "rank": 5,
-        "name": "Dar as-Salam",
-        "ar": "دار السلام",
-        "en": "The Home of Peace",
+        "id": "adn",
+        "name": "Jannat ʿAdn",
+        "ar": "جنات عدن",
+        "en": "Gardens of perpetual residence",
         "named": [
-          "10:25",
-          "6:127"
+          "13:23"
         ],
         "leads": {
-          "line": "Doing good. God Himself invites to it, and gives the good-doers the best, and more.",
+          "line": "Keeping God's covenant, joining what He ordered joined, patience for His sake, prayer, giving in secret and in public, and answering evil with good.",
           "refs": [
-            "10:25-26"
+            "13:20-22"
           ]
         },
         "says": {
-          "line": "It is with their Lord, and He is their protecting friend.",
+          "line": "They enter with the righteous of their families, and angels come in from every gate with peace.",
           "refs": [
-            "6:127"
+            "13:23-24"
           ]
         }
       },
       {
         "id": "muqamah",
-        "rank": 6,
         "name": "Dar al-Muqamah",
         "ar": "دار المقامة",
         "en": "The home of duration",
@@ -176,30 +191,14 @@
             "35:33-35"
           ]
         }
-      },
-      {
-        "id": "khuld",
-        "rank": 7,
-        "name": "Jannat al-Khuld",
-        "ar": "جنة الخلد",
-        "en": "The Garden of Eternity",
-        "named": [
-          "25:15"
-        ],
-        "leads": {
-          "line": "It is promised to the righteous, those mindful of God.",
-          "refs": [
-            "25:15"
-          ]
-        },
-        "says": {
-          "line": "Whatever they wish is theirs, for ever: a promise worth asking God for.",
-          "refs": [
-            "25:16"
-          ]
-        }
       }
-    ]
+    ],
+    "hundred": {
+      "line": "It has a hundred levels, which God has prepared for those who strive in His cause, each two as far apart as the sky and the earth. The highest is al-Firdaus.",
+      "hadith": [
+        "bukhari-7423"
+      ]
+    }
   },
   "between": {
     "id": "between",
@@ -245,76 +244,7 @@
     },
     "levels": [
       {
-        "id": "jahannam",
-        "rank": 1,
-        "name": "Jahannam",
-        "ar": "جهنم",
-        "en": "Hell, the Fire's general name",
-        "named": [
-          "40:60",
-          "16:29"
-        ],
-        "leads": {
-          "line": "Being too proud to worship God, though He promises to answer whoever calls on Him.",
-          "refs": [
-            "40:60",
-            "16:29"
-          ]
-        },
-        "says": {
-          "line": "It has seven gates, each with its own share.",
-          "refs": [
-            "15:43-44"
-          ]
-        }
-      },
-      {
-        "id": "laza",
-        "rank": 2,
-        "name": "Laza",
-        "ar": "لظى",
-        "en": "The Flame",
-        "named": [
-          "70:15"
-        ],
-        "leads": {
-          "line": "Turning away from the truth, then gathering wealth and hoarding it.",
-          "refs": [
-            "70:17-18"
-          ]
-        },
-        "says": {
-          "line": "A flame that strips away the skin.",
-          "refs": [
-            "70:15-16"
-          ]
-        }
-      },
-      {
-        "id": "hutamah",
-        "rank": 3,
-        "name": "Al-Hutamah",
-        "ar": "الحطمة",
-        "en": "The Crusher",
-        "named": [
-          "104:4"
-        ],
-        "leads": {
-          "line": "Scorning and mocking people, and counting wealth as if it would make one live for ever.",
-          "refs": [
-            "104:1-3"
-          ]
-        },
-        "says": {
-          "line": "God's fire, kept burning, rising over the hearts, closed over them in long columns.",
-          "refs": [
-            "104:4-9"
-          ]
-        }
-      },
-      {
         "id": "sair",
-        "rank": 4,
         "name": "As-Saʿir",
         "ar": "السعير",
         "en": "The Blaze",
@@ -337,8 +267,28 @@
         }
       },
       {
+        "id": "hawiyah",
+        "name": "Al-Hawiyah",
+        "ar": "الهاوية",
+        "en": "The abyss",
+        "named": [
+          "101:9"
+        ],
+        "leads": {
+          "line": "Scales light with good.",
+          "refs": [
+            "101:8"
+          ]
+        },
+        "says": {
+          "line": "An abyss, and a fire burning intensely hot.",
+          "refs": [
+            "101:9-11"
+          ]
+        }
+      },
+      {
         "id": "saqar",
-        "rank": 5,
         "name": "Saqar",
         "ar": "سقر",
         "en": "Saqar",
@@ -359,8 +309,71 @@
         }
       },
       {
+        "id": "jahannam",
+        "name": "Jahannam",
+        "ar": "جهنم",
+        "en": "Hell, the Fire's general name",
+        "named": [
+          "40:60",
+          "16:29"
+        ],
+        "leads": {
+          "line": "Being too proud to worship God, though He promises to answer whoever calls on Him.",
+          "refs": [
+            "40:60"
+          ]
+        },
+        "says": {
+          "line": "A wretched home for the arrogant.",
+          "refs": [
+            "16:29"
+          ]
+        }
+      },
+      {
+        "id": "hutamah",
+        "name": "Al-Hutamah",
+        "ar": "الحطمة",
+        "en": "The Crusher",
+        "named": [
+          "104:4"
+        ],
+        "leads": {
+          "line": "Scorning and mocking people, and counting wealth as if it would make one live for ever.",
+          "refs": [
+            "104:1-3"
+          ]
+        },
+        "says": {
+          "line": "God's fire, kept burning, rising over the hearts, closed over them in long columns.",
+          "refs": [
+            "104:4-9"
+          ]
+        }
+      },
+      {
+        "id": "laza",
+        "name": "Laza",
+        "ar": "لظى",
+        "en": "The Flame",
+        "named": [
+          "70:15"
+        ],
+        "leads": {
+          "line": "Turning away from the truth, then gathering wealth and hoarding it.",
+          "refs": [
+            "70:17-18"
+          ]
+        },
+        "says": {
+          "line": "A flame that strips away the skin.",
+          "refs": [
+            "70:15-16"
+          ]
+        }
+      },
+      {
         "id": "jahim",
-        "rank": 6,
         "name": "Al-Jahim",
         "ar": "الجحيم",
         "en": "Hellfire",
@@ -379,37 +392,29 @@
             "56:92-94"
           ]
         }
-      },
-      {
-        "id": "hawiyah",
-        "rank": 7,
-        "name": "Al-Hawiyah",
-        "ar": "الهاوية",
-        "en": "The abyss",
-        "named": [
-          "101:9",
-          "4:145"
-        ],
-        "leads": {
-          "line": "Scales light with good. The Quran names the hypocrites in the lowest depths of the Fire.",
-          "refs": [
-            "101:8",
-            "4:145"
-          ]
-        },
-        "says": {
-          "line": "An abyss, and a fire burning intensely hot.",
-          "refs": [
-            "101:9-11"
-          ]
-        },
-        "wayBack": {
-          "line": "Except those who repent, put things right, hold fast to God and are sincere: they will be with the believers.",
-          "refs": [
-            "4:146"
-          ]
-        }
       }
-    ]
+    ],
+    "gates": {
+      "id": "gates",
+      "title": "Seven gates",
+      "line": "It has seven gates, each with its own share.",
+      "refs": [
+        "15:43-44"
+      ]
+    },
+    "depths": {
+      "id": "depths",
+      "title": "The lowest depths",
+      "line": "The Quran names the hypocrites in the lowest depths of the Fire.",
+      "refs": [
+        "4:145"
+      ],
+      "wayBack": {
+        "line": "Except those who repent, put things right, hold fast to God and are sincere: they will be with the believers.",
+        "refs": [
+          "4:146"
+        ]
+      }
+    }
   }
 }

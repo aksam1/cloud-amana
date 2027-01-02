@@ -40,7 +40,7 @@
   ],
   "beats": [
     {"dur": 10000, "ambient": ["desert", "voices"], "cam": {"pos": [800, 515, 1000], "look": [800, 640, -3000]}, "say": "In the desert, God shaded them with clouds, and sent down manna and quails for them to eat."},
-    {"dur": 10000, "ambient": ["voices", "birds"], "cam": {"pos": [820, 525, 700], "look": [840, 740, -3000]}, "say": "Eat of the good things We have given you, they were told. Yet many of them complained, and longed for the onions and lentils of Egypt."},
+    {"dur": 10000, "ambient": ["voices", "birds"], "cam": {"pos": [820, 525, 700], "look": [840, 740, -3000]}, "say": "Eat of the good things We have given you, they were told. Yet they complained that they could not bear one kind of food, and asked for what the earth grows: herbs, cucumbers, garlic, lentils and onions."},
     {"dur": 12000, "ambient": ["desert", "air"], "cam": {"pos": [800, 515, 950], "look": [800, 650, -3000]}, "verse": { "ref": "2:57", "ar": [0,12], "place": "sky", "en": "And We shaded you with clouds and sent down to you manna and quails, [saying], \"Eat from the good things with which We have provided you.\"…" }}
   ]
 }

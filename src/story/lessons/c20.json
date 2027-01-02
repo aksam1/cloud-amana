@@ -65,7 +65,7 @@
     },
     {
       "part": 1,
-      "watchFor": "These are the great signs, the last before the Hour. Watch who comes down at dawn, and which way the sun rises.",
+      "watchFor": "These are the great signs, the last before the Hour. Watch who comes down, and which way the sun rises.",
       "questions": [
         {
           "q": "Where does the hadith say Isa will come down?",
@@ -96,7 +96,7 @@
           }
         },
         {
-          "q": "Which direction is the sun said to rise from, in the hadith of the eleven signs?",
+          "q": "Which direction is the sun said to rise from, in the hadith?",
           "options": [
             "The East",
             "The North",

@@ -19,7 +19,7 @@
     {
       "id": "creatures",
       "title": "Creatures in the stories",
-      "blurb": "A crow, an ant, a whale, a dog: the animals that carry a lesson.",
+      "blurb": "A crow, an ant, a great fish, a dog: the animals that carry a lesson.",
       "stops": [
         { "title": "The crow", "line": "A crow scratches at the earth, and a man learns from it.", "from": "crow" },
         { "title": "The she-camel", "line": "A sign sent by God, and the water she shared with a people.", "from": "camel", "to": "drink" },
@@ -29,7 +29,7 @@
         { "title": "The yellow cow", "line": "A people who answer one simple command with question after question.", "from": "cow" },
         { "title": "The ant and the hoopoe", "line": "An ant warns her valley, and a bird brings news of a distant queen.", "from": "ants", "to": "hoopoe" },
         { "title": "The small creature of the earth", "line": "It gnaws through a staff, and the jinn learn they never knew the unseen.", "from": "termite" },
-        { "title": "The whale", "line": "Yunus in the darkness, calling on God.", "from": "lots", "to": "gourd" },
+        { "title": "The great fish", "line": "Yunus in the darkness, calling on God.", "from": "lots", "to": "gourd" },
         { "title": "The birds of clay", "line": "Isa shapes birds from clay and they fly, by God's permission.", "from": "claybirds" },
         { "title": "The dog of the cave", "line": "Young men asleep for three centuries, their dog stretched across the entrance.", "from": "cave", "to": "awakening" },
         { "title": "The donkey", "line": "A man, his food and his donkey, after a hundred years.", "from": "hundred" }
@@ -57,7 +57,7 @@
         { "title": "Musa at the well", "line": "A stranger with nothing, sitting in the shade: my Lord, I am in need of whatever good You send me.", "from": "shepherds" },
         { "title": "Asiya", "line": "My Lord, build for me a house near You in Paradise.", "from": "asiyaprayer" },
         { "title": "Sulayman", "line": "He hears an ant, smiles, and thanks God for His favour.", "from": "ants" },
-        { "title": "Yunus", "line": "From inside the whale: there is no god but You.", "from": "darkness", "to": "gourd" },
+        { "title": "Yunus", "line": "From inside the great fish: there is no god but You.", "from": "darkness", "to": "gourd" },
         { "title": "Zakariya", "line": "An old man asks quietly, in secret, for an heir.", "from": "nightprayer", "to": "tidings" },
         { "title": "The young men of the cave", "line": "Our Lord, grant us mercy from Yourself, and guide us rightly.", "from": "cave" }
       ]

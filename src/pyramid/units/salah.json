@@ -105,8 +105,8 @@
     ],
     "insights": [
       {
-        "who": "From the verses",
-        "text": "There are five daily prayers: at dawn (Fajr), midday (Dhuhr), afternoon (Asr), sunset (Maghrib) and night (Isha). Their times follow the sun, so the day is never long without a return to God.",
+        "who": "From the hadith",
+        "text": "There are five daily prayers: at dawn (Fajr), midday (Dhuhr), afternoon (Asr), sunset (Maghrib) and night (Isha). The Prophet ﷺ set out when each begins and ends (Muslim 612). Their times follow the sun.",
         "status": "draft"
       },
       {
@@ -162,7 +162,8 @@
       "why": "Like bathing in a river five times a day, the five prayers wash away sins."
     },
     {
-      "q": "According to 2:45, what should we seek help through?", "curious": "According to 2:45, what are believers told to seek help through?",
+      "q": "According to 2:45, what should we seek help through?",
+      "curious": "According to 2:45, what are believers told to seek help through?",
       "options": [
         "Wealth and friends",
         "Patience and prayer",

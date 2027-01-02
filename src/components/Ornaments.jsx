@@ -44,8 +44,6 @@ export function Rule({ className = '', color = 'currentColor' }) {
 
 const SOURCE = {
   quran: { label: 'Quran', tone: 'bg-[#6b4a14] text-[#f7e0a3] border-[#c99a45]' },
-  tradition: { label: 'Tradition', tone: 'bg-[#3d2c22] text-[#e8cfae] border-[#8a6a4e]' },
-  mixed: { label: 'Quran + tradition', tone: 'bg-[#4d3418] text-[#f1d8a8] border-[#a98348]' },
   hadith: { label: 'Quran + sahih hadith', tone: 'bg-[#4d3418] text-[#f1d8a8] border-[#a98348]' },
 };
 

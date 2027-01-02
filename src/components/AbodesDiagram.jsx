@@ -1,45 +1,66 @@
-import { FIRE, PARADISE, stopById, stopName } from '../lib/abodes.js';
+import { FIRE, GATES, DEPTHS, PARADISE, stopById, stopName } from '../lib/abodes.js';
 import ThroneCrown from './AbodesThrone.jsx';
 
 /*
  * The first screen of the two abodes (#/abodes): one painted diagram of the whole, sized to fit a phone's screen.
  *
- * At the top, a wide gilded canopy labelled "The Throne, which God created": a created thing, never a point, a sun or
- * a figure, because God is not pictured. Its light falls over the gardens. Under it, the seven gardens as stepped
- * terraces, each with a hedge of trees along its brow, the highest (al-Firdaus) nearest the Throne and brightest; the
- * rivers of Paradise run down from it (Bukhari 7423: "from it the rivers of Paradise gush forth"). At the waist, the
- * bridge over the dark between the two. Below, the Fire's seven levels as strata of cracked rock with ember light in
- * their seams, narrowing to the lowest depth (4:145). No one is drawn anywhere, and no flame is shaped. Each level is
- * a button that takes the reader down the scroll to that level (onPick).
+ * Only what the Quran and a sahih hadith place is placed. At the top, a gilded crown labelled "The Throne, which God
+ * created": a created thing, never a point, a sun or a figure, because God is not pictured. Under it al-Firdaus, the
+ * highest and brightest (Bukhari 7423), with the rivers of Paradise running down from it through the hundred levels of
+ * the same hadith, drawn as fine lines that nobody is asked to count. At the waist, the bridge over the dark between
+ * the two. Below, the Fire: its seven gates in one row (15:44), rock with ember light in its cracks, narrowing to the
+ * lowest depths (4:145). The other names of both sides stand on their side in no order, without a number. No one is
+ * drawn anywhere, and no flame is shaped. Each part is a button that takes the reader down the scroll (onPick).
  */
 
 export const W = 400;
 const C = W / 2;
 const TT = 14; // the canopy's top
 const TB = 80; // the canopy's base
-const LH = 34; // one level's height (about 30 px on a phone)
-const PT = TB + 18; // the gardens' top
-const PB = PT + 7 * LH; // the gardens' foot
+const PT = TB + 18; // the top of al-Firdaus
+const PF = PT + 40; // its foot, where the hundred levels begin
+const PB = PT + 238; // the foot of Paradise
 const BH = 44; // the ground between the two
-const FT = PB + BH; // the Fire's top
-const FB = FT + 7 * LH; // the Fire's foot
+const FT = PB + BH; // the gates' top
+const FG = FT + 40; // their foot
+const FD = FT + 196; // where the lowest depths begin
+const FB = FT + 238; // the Fire's foot
 export const H = FB + 36;
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const rnd = (n) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
-const THRONE_HALF = 44; // the Throne: narrower than the top of al-Firdaus (G_HALF(0) - 14)
-const G_HALF = (i) => 80 + (i * (188 - 80)) / 6; // a garden's half width at its foot: the higher, the smaller
-const F_HALF = (i) => 190 - (i * (190 - 92)) / 6; // a Fire level's half width at its top
+const THRONE_HALF = 44; // the Throne: narrower than the top of al-Firdaus
+// half the width at a height: Paradise narrows upward, the Fire narrows downward
+const G_HALF = (y) => 66 + ((y - PT) * (188 - 66)) / (PB - PT);
+const F_HALF = (y) => 190 - ((y - FT) * (190 - 86)) / (FB - FT);
+const trap = (y0, y1, half) => `${r1(C - half(y0))},${y0} ${r1(C + half(y0))},${y0} ${r1(C + half(y1))},${y1} ${r1(C - half(y1))},${y1}`;
 
-export const LEVELS = [
-  ...PARADISE.map((l, i) => ({ id: l.id, side: 'paradise', i, y0: PT + i * LH, y1: PT + (i + 1) * LH })),
-  ...FIRE.map((l, i) => ({ id: l.id, side: 'fire', i, y0: FT + i * LH, y1: FT + (i + 1) * LH })),
-];
+// where the other names stand: [middle x, middle y]. In no order: the rows only follow the room there is.
+const ROOM = {
+  paradise: [
+    [C - 52, PF + 36],
+    [C + 52, PF + 36],
+    [C - 70, PF + 98],
+    [C + 70, PF + 98],
+    [C - 88, PF + 160],
+    [C + 88, PF + 160],
+  ],
+  fire: [
+    [C - 112, FG + 30],
+    [C, FG + 30],
+    [C + 112, FG + 30],
+    [C - 64, FG + 80],
+    [C + 64, FG + 80],
+    [C - 54, FG + 128],
+    [C + 54, FG + 128],
+  ],
+};
+const OTHERS = PARADISE.filter((l) => l.id !== 'firdaus');
 
-// a name that fits its course: smaller type only when a long name (an English meaning, say) would overrun it
-function fit(text, width, max = 18) {
+// a name that fits its room: smaller type only when a long name (an English meaning, say) would overrun it
+function fit(text, width, max = 16) {
   const est = text.length * 0.47; // the body face's average letter, as a share of its size
-  return Math.max(11.5, Math.min(max, (width * 0.86) / est));
+  return Math.max(11, Math.min(max, (width * 0.9) / est));
 }
 
 function act(fn) {
@@ -54,110 +75,147 @@ function act(fn) {
   };
 }
 
-// ── the gardens ─────────────────────────────────────────
+/** One name standing on its side, as a button: a soft plate of light behind it so it reads on the painting. */
+function Name({ id, name, x, y, width, fire, onPick, d }) {
+  const size = fit(name, width);
+  const w = Math.min(width, name.length * size * 0.5 + 18);
+  return (
+    <g className={`ab-hit ab-dlv ${fire ? 'ab-dlv-f' : ''}`} style={{ '--d': `${d}ms` }} data-level={id} role="button" tabIndex={0} aria-label={name} {...act(() => onPick(id))}>
+      <rect x={r1(x - w / 2)} y={y - 13} width={r1(w)} height="26" rx="13" className="ab-course" fill={fire ? '#1a0b08' : '#fff6d6'} opacity={fire ? 0.55 : 0.42} stroke={fire ? '#ff8a45' : '#fff2c4'} strokeOpacity=".35" />
+      <text x={x} y={y + 5} textAnchor="middle" className={fire ? 'ab-t-f' : 'ab-t-g'} style={{ fontSize: `${size}px` }}>
+        {name}
+      </text>
+    </g>
+  );
+}
 
+// ── Paradise ────────────────────────────────────────────
 
-function Garden({ l, name, onPick }) {
-  const { i, y0, y1 } = l;
-  // one smooth body widening downward, the mirror of the Fire: each garden starts where the one above it ends
-  const top = i === 0 ? G_HALF(0) - 14 : G_HALF(i - 1);
-  const foot = G_HALF(i);
-  const face = `${r1(C - top)},${y0} ${r1(C + top)},${y0} ${r1(C + foot)},${y1} ${r1(C - foot)},${y1}`;
-  // a soft hedge along the brow: one wavy band of leaves, not separate shapes
-  let hedge = `M${r1(C - top + 2)} ${y0 + 1}`;
-  const n = Math.max(8, Math.round((top * 2) / 7));
-  for (let k = 1; k <= n; k++) {
-    const x = C - top + 2 + (k * (top * 2 - 4)) / n;
-    hedge += ` Q${r1(x - (top * 2) / n / 2)} ${r1(y0 - 2.5 - rnd(i * 29 + k) * 3)} ${r1(x)} ${r1(y0 + 0.5)}`;
-  }
-  hedge += ` L${r1(C + top - 1)} ${y0 + 6} Q${C} ${y0 + 8} ${r1(C - top + 1)} ${y0 + 6} Z`;
-  // rivers of light running down from al-Firdaus, the mirror of the Fire's ember cracks
-  const rivers = [-1, 1].map((s) => {
-    const xt = C + s * top * 0.74;
-    const xb = C + s * foot * 0.74;
-    const mid = (y0 + y1) / 2;
-    const d = `M${r1(xt)} ${y0 + 2} Q${r1((xt + xb) / 2 + s * 4)} ${r1(mid)} ${r1(xb)} ${y1}`;
+function Paradise({ mode, onPick }) {
+  const top = trap(PT, PF, G_HALF);
+  const body = trap(PF, PB, G_HALF);
+  // the rivers of light running down from al-Firdaus
+  const rivers = [-1, 1].map((sd) => {
+    const xt = C + sd * G_HALF(PF) * 0.7;
+    const xb = C + sd * G_HALF(PB) * 0.74;
+    const d = `M${r1(xt)} ${PF} Q${r1((xt + xb) / 2 + sd * 10)} ${r1((PF + PB) / 2)} ${r1(xb)} ${PB}`;
     return (
-      <g key={s}>
-        <path d={d} stroke="#eafcff" strokeWidth="1.5" fill="none" opacity=".85" filter="url(#ab-ember)" />
-        <ellipse cx={r1(xb)} cy={y1 - 0.5} rx="5" ry="1.6" fill="#f4fdff" opacity=".6" filter="url(#ab-soft)" />
+      <g key={sd}>
+        <path d={d} stroke="#eafcff" strokeWidth="1.6" fill="none" opacity=".85" filter="url(#ab-ember)" />
+        <ellipse cx={r1(xb)} cy={PB - 0.5} rx="6" ry="1.8" fill="#f4fdff" opacity=".6" filter="url(#ab-soft)" />
       </g>
     );
   });
-  const w = 2 * top * 0.74 - 12; // the room between the two rivers
+  // the hundred levels: fine lines, too many and too faint to be counted
+  const lines = Array.from({ length: 48 }, (_, k) => {
+    const y = r1(PF + 4 + (k * (PB - PF - 6)) / 47);
+    const h = G_HALF(y) - 3;
+    return <path key={k} d={`M${r1(C - h)} ${y} H${r1(C + h)}`} stroke="#fff6d6" strokeWidth=".5" opacity={r1(0.22 - k * 0.003)} />;
+  });
+  const fname = stopName(stopById.firdaus, mode);
   return (
-    <g className="ab-hit ab-dlv" style={{ '--d': `${i * 55}ms` }} data-level={l.id} role="button" tabIndex={0} aria-label={`${name}, garden ${i + 1} of 7`} {...act(() => onPick(l.id))}>
-      {i < 4 && <polygon points={face} fill="#fff3c8" opacity={r1(0.7 - i * 0.16)} filter="url(#ab-bloom)" />}
-      <polygon points={face} fill="url(#ab-paradise)" className="ab-course" />
-      <polygon points={face} fill={`url(#ab-gglow${i})`} />
-      <polygon points={face} fill="url(#ab-pat-leaf)" opacity=".5" />
-      <polygon points={face} fill="url(#ab-plight)" />
-      {/* the higher the garden, the brighter its light */}
-      <polygon points={face} fill="#fffdf2" opacity={r1(Math.max(0, 0.42 - i * 0.07))} />
-      <polygon points={face} fill="url(#ab-gold-side)" opacity=".45" />
-      {rivers}
-      <path d={hedge} fill="#5f8a45" opacity=".6" filter="url(#ab-soft)" />
-      {Array.from({ length: Math.round(top / 9) }, (_, k) => (
-        <circle key={k} cx={r1(C - top + 6 + rnd(i * 41 + k) * (top * 2 - 12))} cy={r1(y0 + rnd(i * 43 + k) * 3)} r={r1(0.8 + rnd(k + i) * 0.9)} fill={k % 3 ? '#fff6d0' : '#f7d6e0'} opacity=".85" />
+    <>
+      <polygon points={trap(PT, PB, G_HALF)} fill="#fff3c8" opacity=".35" filter="url(#ab-bloom)" pointerEvents="none" />
+      <g filter="url(#ab-shadow)" pointerEvents="none">
+        <polygon points={body} fill="url(#ab-paradise)" />
+        <polygon points={body} fill="url(#ab-gglow0)" />
+        <polygon points={body} fill="url(#ab-pat-leaf)" opacity=".5" />
+        <polygon points={body} fill="url(#ab-plight)" />
+        <polygon points={body} fill="url(#ab-gold-side)" opacity=".45" />
+        {lines}
+        {rivers}
+      </g>
+      {/* al-Firdaus, the highest and brightest, under the Throne */}
+      <g className="ab-hit ab-dlv" style={{ '--d': '0ms' }} data-level="firdaus" role="button" tabIndex={0} aria-label={`${fname}, the highest`} {...act(() => onPick('firdaus'))}>
+        <polygon points={top} fill="#fff3c8" opacity=".7" filter="url(#ab-bloom)" />
+        <polygon points={top} fill="url(#ab-paradise)" className="ab-course" />
+        <polygon points={top} fill="#fffdf2" opacity=".45" />
+        <polygon points={top} fill="url(#ab-gold-side)" opacity=".4" />
+        <path d={`M${r1(C - G_HALF(PT) + 3)} ${PT + 0.6} H${r1(C + G_HALF(PT) - 3)}`} stroke="#fff2c4" strokeWidth="2" opacity=".8" filter="url(#ab-ember)" />
+        <text x={C} y={PF - 13} textAnchor="middle" className="ab-t-g" style={{ fontSize: `${fit(fname, G_HALF(PT) * 1.7, 17)}px` }}>
+          {fname}
+        </text>
+      </g>
+      <ellipse cx={C} cy={PF + 1} rx={G_HALF(PF) * 0.85} ry="2" fill="#fffaf0" opacity=".3" filter="url(#ab-mist)" pointerEvents="none" />
+      {OTHERS.map((l, k) => (
+        <Name key={l.id} id={l.id} name={stopName(stopById[l.id], mode)} x={ROOM.paradise[k][0]} y={ROOM.paradise[k][1]} width={k < 2 ? 100 : k < 4 ? 130 : 160} onPick={onPick} d={(k + 1) * 55} />
       ))}
-      {/* the seam of light along the top of each garden */}
-      <path d={`M${r1(C - top + 3)} ${y0 + 0.6} H${r1(C + top - 3)}`} stroke="#fff2c4" strokeWidth="2" opacity={0.75 - i * 0.06} filter="url(#ab-ember)" />
-      <text x={C} y={y1 - 9} textAnchor="middle" className="ab-t-g" style={{ fontSize: `${fit(name, w)}px` }}>
-        {name}
-      </text>
-      <text x={r1(C - foot + 12)} y={y1 - 9} className="ab-t-num">
-        {i + 1}
-      </text>
-    </g>
+    </>
   );
 }
 
 // ── the Fire ────────────────────────────────────────────
 
-function Stratum({ l, name, onPick }) {
-  const { i, y0, y1 } = l;
-  const top = F_HALF(i);
-  const foot = F_HALF(i + 1) + 4;
-  const ledge = `${r1(C - top)},${y0} ${r1(C + top)},${y0} ${r1(C + foot)},${y1} ${r1(C - foot)},${y1}`;
+function Fire({ mode, onPick }) {
+  const body = trap(FG, FD, F_HALF);
   // a few cracks with ember light in them, never shaped as flames
-  const cracks = [];
-  for (let k = 0; k < 3; k++) {
+  const cracks = Array.from({ length: 7 }, (_, k) => {
     const side = k % 2 ? 1 : -1;
-    const x = Math.max(C - foot + 30, Math.min(C + foot - 14, C + side * (top * (0.5 + rnd(i * 7 + k) * 0.3))));
-    const y = y0 + 4;
-    let d = `M${r1(x)} ${y}`;
+    const y0 = FG + 6 + rnd(k * 3) * 60;
+    const x = C + side * F_HALF(y0) * (0.55 + rnd(k * 7) * 0.35);
+    let d = `M${r1(x)} ${r1(y0)}`;
     let cx = x;
-    let cy = y;
-    for (let j = 0; j < 4; j++) {
-      cx += (rnd(i * 11 + k * 5 + j) - 0.5) * 7;
-      cy += LH * (0.12 + rnd(i * 13 + k + j * 3) * 0.1);
-      d += ` L${r1(cx)} ${r1(Math.min(cy, y1 - 2))}`;
-      if (j === 1) d += ` l${r1((rnd(k + j) - 0.5) * 10)} ${r1(LH * 0.1)} M${r1(cx)} ${r1(cy)}`;
+    let cy = y0;
+    for (let j = 0; j < 5; j++) {
+      cx += (rnd(k * 11 + j) - 0.5) * 8;
+      cy += 8 + rnd(k * 13 + j * 3) * 8;
+      d += ` L${r1(cx)} ${r1(Math.min(cy, FD - 2))}`;
     }
-    cracks.push(<path key={k} d={d} stroke="#ff8a45" strokeWidth="1" strokeLinejoin="round" fill="none" opacity={0.6 + i * 0.05} filter="url(#ab-ember)" />);
-  }
-  const w = 2 * foot - 40;
+    return <path key={k} d={d} stroke="#ff8a45" strokeWidth="1" strokeLinejoin="round" fill="none" opacity=".7" filter="url(#ab-ember)" />;
+  });
+  // the seven gates in one row (15:44): arched openings with ember light behind them
+  const gw = ((F_HALF(FT + 20) * 2 - 24) / 7) * 0.7;
+  const gates = Array.from({ length: 7 }, (_, k) => {
+    const span = F_HALF(FT + 20) * 2 - 24;
+    const x = C - span / 2 + (k + 0.5) * (span / 7);
+    const y1 = FG - 7;
+    const y0 = FT + 9;
+    return (
+      <path
+        key={k}
+        d={`M${r1(x - gw / 2)} ${y1} V${r1(y0 + gw / 2)} A${r1(gw / 2)} ${r1(gw / 2)} 0 0 1 ${r1(x + gw / 2)} ${r1(y0 + gw / 2)} V${y1} Z`}
+        fill="#ff7a3a"
+        opacity=".55"
+        stroke="#ffd2a0"
+        strokeOpacity=".5"
+        strokeWidth=".8"
+        filter="url(#ab-ember)"
+      />
+    );
+  });
   return (
-    <g className="ab-hit ab-dlv ab-dlv-f" style={{ '--d': `${(7 + i) * 55}ms` }} data-level={l.id} role="button" tabIndex={0} aria-label={`${name}, level ${i + 1} of 7`} {...act(() => onPick(l.id))}>
-      <polygon points={ledge} fill={`url(#ab-fs${i})`} className="ab-course" />
-      <polygon points={ledge} fill="url(#ab-pat-rock)" opacity=".5" />
-      {/* the seam of ember light along the top of each level */}
-      <path d={`M${r1(C - top + 3)} ${y0 + 0.8} H${r1(C + top - 3)}`} stroke="#ff8a45" strokeWidth="2.2" opacity={0.5 + i * 0.06} filter="url(#ab-ember)" />
-      <path d={`M${r1(C - top + 3)} ${y0 + 0.8} H${r1(C + top - 3)}`} stroke="#ffd2a0" strokeWidth=".6" opacity={0.3 + i * 0.05} />
-      {cracks}
-      <text x={C} y={y1 - 10} textAnchor="middle" className="ab-t-f" style={{ fontSize: `${fit(name, w, 17)}px` }}>
-        {name}
-      </text>
-      <text x={r1(C - foot + 12)} y={y1 - 10} className="ab-t-num ab-t-num-f">
-        {i + 1}
-      </text>
-    </g>
+    <>
+      {/* the glow of the lowest depths, under the Fire */}
+      <ellipse cx={C} cy={FB - 6} rx="92" ry="22" fill="#ff6a2a" opacity=".38" filter="url(#ab-bloom)" pointerEvents="none" />
+      <g className="ab-hit ab-dlv ab-dlv-f" style={{ '--d': '420ms' }} data-level={GATES.id} role="button" tabIndex={0} aria-label={GATES.title} {...act(() => onPick(GATES.id))}>
+        <polygon points={trap(FT, FG, F_HALF)} fill="url(#ab-fs0)" className="ab-course" filter="url(#ab-shadow)" />
+        <polygon points={trap(FT, FG, F_HALF)} fill="url(#ab-pat-rock)" opacity=".5" />
+        <path d={`M${r1(C - F_HALF(FT) + 3)} ${FT + 0.8} H${r1(C + F_HALF(FT) - 3)}`} stroke="#ff8a45" strokeWidth="2.2" opacity=".55" filter="url(#ab-ember)" />
+        {gates}
+      </g>
+      <g filter="url(#ab-shadow)" pointerEvents="none">
+        <polygon points={body} fill="url(#ab-fs3)" />
+        <polygon points={body} fill="url(#ab-pat-rock)" opacity=".5" />
+        {cracks}
+      </g>
+      {FIRE.map((l, k) => (
+        <Name key={l.id} id={l.id} name={stopName(stopById[l.id], mode)} x={ROOM.fire[k][0]} y={ROOM.fire[k][1]} width={k < 3 ? 104 : 124} fire onPick={onPick} d={(9 + k) * 55} />
+      ))}
+      <g className="ab-hit ab-dlv ab-dlv-f" style={{ '--d': '880ms' }} data-level={DEPTHS.id} role="button" tabIndex={0} aria-label={DEPTHS.title} {...act(() => onPick(DEPTHS.id))}>
+        <polygon points={trap(FD, FB, F_HALF)} fill="url(#ab-fs6)" className="ab-course" filter="url(#ab-shadow)" />
+        <polygon points={trap(FD, FB, F_HALF)} fill="url(#ab-pat-rock)" opacity=".5" />
+        <path d={`M${r1(C - F_HALF(FD) + 3)} ${FD + 0.8} H${r1(C + F_HALF(FD) - 3)}`} stroke="#ff8a45" strokeWidth="2.2" opacity=".8" filter="url(#ab-ember)" />
+        <text x={C} y={FB - 13} textAnchor="middle" className="ab-t-f" style={{ fontSize: '15px' }}>
+          {DEPTHS.title}
+        </text>
+      </g>
+    </>
   );
 }
 
 export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className={`ab-diagram ${className}`} role="group" aria-label="The two abodes: the Throne, the seven gardens, the ground between and the seven levels of the Fire">
+    <svg viewBox={`0 0 ${W} ${H}`} className={`ab-diagram ${className}`} role="group" aria-label="The two abodes: the Throne, al-Firdaus and the names of Paradise, the ground between, and the gates, the names and the lowest depths of the Fire">
       <defs>
         <linearGradient id="ab-gold-side" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#000" stopOpacity=".35" />
@@ -212,7 +270,7 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
       <g className="ab-hit ab-throne" data-level="throne" role="button" tabIndex={0} aria-label={say('The Throne, which God created')} {...act(() => onPick('throne'))}>
         {/* the smallest and brightest piece, a crown at the tip: narrower than the top of al-Firdaus, so the outline
             keeps narrowing upward; its label stands in the corner, where it can be read on a phone */}
-        <ThroneCrown p="abt" cx={C} base={TB} half={THRONE_HALF} height={48} joinTo={G_HALF(0) - 14} joinY={PT} />
+        <ThroneCrown p="abt" cx={C} base={TB} half={THRONE_HALF} height={48} joinTo={G_HALF(PT)} joinY={PT} />
         <text x={12} y={TT + 30} className="ab-t-throne ab-t-throne-out">
           The Throne
         </text>
@@ -230,12 +288,13 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         not real size
       </text>
 
+
       {/* the two sides, named in the empty corners */}
       <text x={12} y={PT + 20} className="ab-t-side ab-g">
         Paradise
       </text>
       <text x={12} y={PT + 37} className="ab-t-hint">
-        seven gardens
+        a hundred levels
       </text>
       <text x={W - 12} y={PT + 20} textAnchor="end" className="ab-t-hint">
         the highest
@@ -244,21 +303,13 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         The Fire
       </text>
       <text x={12} y={FB - 1} className="ab-t-hint">
-        seven levels
+        seven gates
       </text>
       <text x={W - 12} y={FB - 1} textAnchor="end" className="ab-t-hint">
-        the lowest depth
+        names in no order
       </text>
 
-      <g filter="url(#ab-shadow)">
-        {LEVELS.filter((l) => l.side === 'paradise').map((l) => (
-          <Garden key={l.id} l={l} name={stopName(stopById[l.id], mode)} onPick={onPick} />
-        ))}
-      </g>
-      {/* mist where one garden meets the next */}
-      {PARADISE.slice(1).map((_, k) => (
-        <ellipse key={k} cx={C} cy={PT + (k + 1) * LH + 1} rx={G_HALF(k) * 0.85} ry="2" fill="#fffaf0" opacity=".25" filter="url(#ab-mist)" pointerEvents="none" />
-      ))}
+      <Paradise mode={mode} onPick={onPick} />
 
       {/* the ground between: a dark gulf with ember light rising from below, and the bridge laid over it */}
       <g className="ab-hit ab-between" data-level="between" role="button" tabIndex={0} aria-label="Between the two: the bridge, the wall with a door and the heights" {...act(() => onPick('between'))}>
@@ -272,13 +323,7 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
         </text>
       </g>
 
-      {/* the glow of the lowest depth, under the last level */}
-      <ellipse cx={C} cy={FB - 6} rx="92" ry="22" fill="#ff6a2a" opacity=".38" filter="url(#ab-bloom)" />
-      <g filter="url(#ab-shadow)">
-        {LEVELS.filter((l) => l.side === 'fire').map((l) => (
-          <Stratum key={l.id} l={l} name={stopName(stopById[l.id], mode)} onPick={onPick} />
-        ))}
-      </g>
+      <Fire mode={mode} onPick={onPick} />
       {/* embers drifting up from below, only round sparks */}
       {Array.from({ length: 14 }, (_, k) => (
         <circle key={k} className="ab-spark" style={{ '--d': `${(k * 0.43) % 4}s` }} cx={r1(C - 110 + rnd(k * 9) * 220)} cy={r1(FT + 40 + rnd(k * 5) * (FB - FT))} r={r1(0.7 + rnd(k) * 1.1)} fill="#ffb070" opacity=".75" pointerEvents="none" />
@@ -287,8 +332,7 @@ export default function AbodesDiagram({ mode, say, onPick, className = '' }) {
   );
 }
 
-// one light over all seven gardens, ivory under the Throne blending down into the green of the lowest, so no garden
-// jumps in colour from the next; each garden adds only a soft brighter band at its foot, like the Fire's glow below
+// one light over all of Paradise, ivory under the Throne blending down into green, so nothing jumps in colour
 const GARDEN_GRADIENTS = [
   <linearGradient key="all" id="ab-paradise" gradientUnits="userSpaceOnUse" x1="0" y1={PT} x2="0" y2={PB}>
     <stop offset="0" stopColor="#fff6d6" />
@@ -302,7 +346,7 @@ const GARDEN_GRADIENTS = [
     <stop offset=".45" stopColor="#fff6d6" stopOpacity=".18" />
     <stop offset="1" stopColor="#fff6d6" stopOpacity="0" />
   </radialGradient>,
-  ...Array.from({ length: 7 }, (_, i) => (
+  ...Array.from({ length: 1 }, (_, i) => (
     <linearGradient key={i} id={`ab-gglow${i}`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stopColor="#3f5f2c" stopOpacity=".22" />
       <stop offset=".5" stopColor="#ffffff" stopOpacity="0" />
