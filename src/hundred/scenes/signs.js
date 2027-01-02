@@ -4,8 +4,8 @@ import { arch, awning, basket, bird, block, bowl, bush, camel, camelFar, circlin
 
 function brick(s) {
   ground(s, { earth: ['#cdb083', '#b39568'], hills: 7, from: 46, bump: 0.1, green: (x, z) => 0.9 * smooth(2.0, 3, Math.abs(x)) * smooth(-7.4, -6.6, z) * smooth(2, 0, z) });
-  s.sky({ ...SKY.morning, az: 148, el: 36, cover: 0.34 }).look(3, 5).stand(0, 1.66, 1.4).hear('birds', 'water');
-  const gap = [2.05, 1.62, -8.28];
+  s.sky({ ...SKY.morning, az: 148, el: 36, cover: 0.34 }).look(19, 5).stand(0, 1.66, 1.4).hear('birds', 'water');
+  const gap = [5.25, 2.6, -8.28]; // in a corner, as the hadith says
   s.add((g) => {
     g.ground = null;
     const r = g.r;
@@ -37,14 +37,13 @@ function brick(s) {
   }, { ground: false });
   s.add((g) => {
     for (const x of [-1.5, 1.5]) for (let z = -1; z > -7; z -= 1.5) g.stand(x, z, 0, 1, (k) => { jar(k, { h: 0.5, r: 0.22, handles: false }); k.put([0, 0.5, 0], 0, 1, (q) => bush(q, { R: 0.3, leaf: '#4f7f34', light: '#a3c35a' })); });
-    for (const [x, z] of [[-4.6, -5.4], [4.8, -5.4], [-6.4, -2], [6.6, -2.2]]) g.stand(x, z, 0, 1, (k) => tree(k, { h: 3.4, spread: 1.6, fruit: '#d8702a' }));
+    for (const [x, z] of [[-4.6, -5.4], [8.4, -6.6], [-6.4, -2], [7.4, -1.6]]) g.stand(x, z, 0, 1, (k) => tree(k, { h: 3.4, spread: 1.6, fruit: '#d8702a' }));
     for (const [x, z] of [[-8.6, -8], [8.8, -8], [-8, 3], [8, 3]]) g.stand(x, z, 0, 1, (k) => palm(k, { h: 8 }));
     scatter(g, 200, 2, 10, (x, z, r) => g.stand(x, z, 0, 1, (k) => flower(k, { col: r.pick(['#ffffff', '#e6a7b8', '#f0d35a', '#c9574a']) })), (x, z) => Math.abs(x) > 2.3 && z > -7.2 && z < 0);
     meadow(g, 1100, 2, 11, { h: 0.18 }, (x, z) => Math.abs(x) > 2.1 && z > -7.4 && z < 1);
     town(g, { n: 12, from: 110, to: 250, near: 15, far: 28 });
   });
-  s.glow([gap[0], gap[1], gap[2] - 0.05], { col: '#ffe2a4', r: 0.6, i: 0.55, flick: 0.2 });
-  s.drift({ mode: 2, n: 22, pos: gap, box: [0.5, 0.3, 0.2], size: 0.012, col: '#fff0c4', a: 1, add: true, bright: 1.8, wob: 0.06 });
+  // the gap is only an empty place: nothing shines in it, since the Prophet ﷺ said the brick is himself
   s.reach = 20; s.centre = [0, 0, -5];
   s.mark('The place of one brick', [gap[0], gap[1] + 0.34, gap[2]]);
 }

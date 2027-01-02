@@ -449,6 +449,10 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
     LVP = mat4.mul(mat4.ortho(R, R, 1, 220), v);
     gl.bindFramebuffer(gl.FRAMEBUFFER, shFb);
     gl.viewport(0, 0, SHADOW, SHADOW);
+    // set here too: this runs before anything else in the first picture, and a place whose sun stands still keeps what is drawn now
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.depthMask(true);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.POLYGON_OFFSET_FILL);
     gl.polygonOffset(1.6, 3);
