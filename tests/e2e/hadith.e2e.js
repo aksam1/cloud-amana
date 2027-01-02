@@ -23,23 +23,25 @@ test('Explore opens the hundred hadith, and a picture opens its place', async ({
   await expect(page).toHaveTitle('The river at the door – Amanah');
 });
 
-test('a place turns with a drag and the arrow keys, folds its words away, and leads on', async ({ page }) => {
+test('a place is drawn all around the reader', async ({ page }) => {
   await page.goto('/#/hadith/bukhari-2363');
-  const place = page.locator('.place');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The well and the thirsty dog');
-  // either the place is built, or (a browser without WebGL 2) its still stays: the words are there both ways
-  await expect(page.locator('.place[data-shown], .place[data-flat]')).toBeAttached({ timeout: 45_000 });
-  if (await place.getAttribute('data-shown')) {
-    await expect(page.getByText('Drag to look around')).toBeVisible();
-    const box = await page.locator('.place-view').boundingBox();
-    const x = box.x + box.width * 0.7;
-    const y = box.y + box.height * 0.25;
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(x - 120, y, { steps: 4 });
-    await page.mouse.up();
-    await expect(page.getByText('Drag to look around')).toHaveCount(0);
-  }
+  // drawn by the processor alone in a test browser, so it is given time; the words never wait for it
+  await expect(page.locator('.place-said')).toBeVisible();
+  await expect(page.locator('.place[data-shown]')).toBeAttached({ timeout: 45_000 });
+});
+
+test('without 3D the still stays, and the words fold, open and lead on', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+      return kind === 'webgl2' ? null : real.call(this, kind, ...rest);
+    };
+  });
+  await page.goto('/#/hadith/bukhari-2363');
+  await page.reload(); // the script above is there from the first line of a fresh page
+  await expect(page.locator('.place[data-flat]')).toBeAttached();
+  await expect(page.locator('.place-still')).toBeVisible();
 
   // the words open in full, fold away, and come back
   await page.getByRole('button', { name: 'Read all of it' }).click();

@@ -328,6 +328,7 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
   let ratio = dpr ?? Math.min(window.devicePixelRatio || 1, 2);
   let slow = 0;
   let heavy = 0;
+  let cost = 0; // how long one picture takes such a device, in ms
   let resting = calm; // with reduced motion nothing moves by itself, so nothing needs drawing again
   let lastSun = '';
   let lost = false;
@@ -438,7 +439,7 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
 
   const shadows = () => {
     const key = `${env.az.toFixed(1)}:${env.el.toFixed(1)}`;
-    if (!place.live && key === lastSun) return;
+    if ((!place.live || resting) && key === lastSun) return;
     lastSun = key;
     const R = place.reach;
     const c = place.centre;
@@ -694,9 +695,10 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
 
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
-    // a device far too slow for moving pictures is given still ones, drawn again twice a second and while it is turned
+    // a device far too slow for moving pictures is given still ones, drawn again now and then and while it is turned,
+    // with time between them for everything else on the page
     const moving = held || Math.abs(vy) + Math.abs(vp) > 1 || Math.abs(shiftTo[0] - shift[0]) + Math.abs(shiftTo[1] - shift[1]) > 0.004;
-    if (resting && !moving && now - last < 500) return;
+    if (resting && now - last < (moving ? cost * 2 : 500 + cost * 3)) return;
     const gap = (now - last) / 1000 || 0;
     const dt = Math.min(resting ? 0.5 : 0.1, gap);
     last = now;
@@ -721,8 +723,9 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
       slow = 0;
     }
     heavy = gap > 0.22 ? heavy + 1 : 0;
-    if (heavy > 4) {
+    if (heavy > 3) {
       resting = true;
+      cost = Math.min(900, gap * 1000);
       ratio = Math.min(ratio, 0.75);
     }
   };
