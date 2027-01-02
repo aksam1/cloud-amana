@@ -102,18 +102,11 @@ export function lit(s, x, y, z, top, opt = {}) {
 /** A slanting shaft of daylight from an opening. `a` and `b` are its two upper corners, `d` the way it falls. */
 export function shaft(s, a, b, tall, d, { col = '#ffdfa6', alpha = 0.16 } = {}) {
   s.veil((g) => {
-    const L = 5.5;
-    for (const k of [0.12, 0.5, 0.88]) {
-      const p = [mix(a[0], b[0], k), a[1], mix(a[2], b[2], k)];
-      const c0 = [p[0], p[1] - tall, p[2]];
-      const q = (v, t) => [v[0] + d[0] * t, v[1] + d[1] * t, v[2] + d[2] * t];
-      g.col(col, 0).quad(p, c0, q(c0, L), q(p, L), null, [1, 1, 0, 0]);
-    }
-    const e = [a, b];
-    for (const y of [0, tall]) {
-      const u = e.map((v) => [v[0], v[1] - y, v[2]]);
-      g.col(col, 0).quad(u[0], u[1], [u[1][0] + d[0] * L, u[1][1] + d[1] * L, u[1][2] + d[2] * L], [u[0][0] + d[0] * L, u[0][1] + d[1] * L, u[0][2] + d[2] * L], null, [1, 1, 0, 0]);
-    }
+    const L = 5;
+    // slices that are bright at heart and fade to nothing at every edge
+    const slice = (at) => g.col(col, 0).sheet([0, 0.25, 0.5, 0.75, 1].map((v) => [0, 0.25, 0.6, 1].map((u) => { const p = at(v); return [p[0] + d[0] * L * u, p[1] + d[1] * L * u, p[2] + d[2] * L * u]; })), { shade: (v, u) => Math.sin(v * Math.PI) * (1 - u) });
+    for (const k of [0.1, 0.3, 0.5, 0.7, 0.9]) slice((v) => [mix(a[0], b[0], k), a[1] - tall * v, mix(a[2], b[2], k)]);
+    for (const k of [0.2, 0.5, 0.8]) slice((v) => [mix(a[0], b[0], v), a[1] - tall * k, mix(a[2], b[2], v)]);
   }, { alpha });
   s.drift({ mode: 2, n: 60, pos: [a[0] + d[0] * 2, a[1] + d[1] * 2 - tall / 2, a[2] + d[2] * 2], box: [2.4, 2, 2.4], size: 0.008, col: '#ffe9bd', a: 0.8, add: true, wob: 0.3 });
 }

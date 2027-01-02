@@ -560,7 +560,7 @@ export function rug(g, { w = 1, l = 1.7, a = '#8c2f22', b = '#dcc08a', c = '#2e3
   }
   g.mat(M.MATTE, 0).sheet(rows, {
     colour: (v, u) => {
-      if (plain) return blend(a, b, (Math.round(u * N) + Math.round(v * Q)) % 2 ? 0.25 : 0.7);
+      if (plain) return Math.min(u, 1 - u) * w < 0.05 || Math.min(v, 1 - v) * l < 0.05 ? blend(a, '#5c4322', 0.55) : blend(a, b, Math.round(v * Q) % 2 ? 0.3 : 0.62);
       const e = Math.min(u, 1 - u) * w;
       const f = Math.min(v, 1 - v) * l;
       const m = Math.min(e, f);
@@ -745,9 +745,10 @@ export function sandals(g, { col = '#7a4f2c', gap = 0.13, turn = 0.12 } = {}) {
         for (const q of [-1, 1]) k.quad([q * w0, 0, z0], [q * w1, 0, z1], [q * w1, 0.022, z1], [q * w0, 0.022, z0]);
       }
       k.col(blend(col, '#3f2817', 0.5));
-      k.tube([[0, 0.024, -0.09], [0.008, 0.05, -0.05], [0.045, 0.04, 0.02], [0.05, 0.018, 0.05]], 0.007, 5);
-      k.tube([[0, 0.024, -0.09], [-0.008, 0.05, -0.05], [-0.045, 0.04, 0.02], [-0.05, 0.018, 0.05]], 0.007, 5);
-      k.tube([[-0.048, 0.02, 0.05], [0, 0.062, 0.055], [0.048, 0.02, 0.05]], 0.008, 5);
+      // the strap: from between the toes over the foot to either side, and a band across
+      const bow = (a, b, c) => Array.from({ length: 9 }, (_, i) => { const t = i / 8; return a.map((v, j) => v * (1 - t) ** 2 + 2 * b[j] * t * (1 - t) + c[j] * t * t); });
+      for (const q of [-1, 1]) k.tube(bow([0, 0.022, -0.088], [q * 0.012, 0.085, -0.02], [q * 0.05, 0.016, 0.045]), (t) => 0.006 + 0.003 * Math.sin(t * Math.PI), 6, { squash: [1.5, 0.7] });
+      k.tube(bow([-0.05, 0.016, 0.045], [0, 0.105, 0.05], [0.05, 0.016, 0.045]), 0.0085, 6, { squash: [1.6, 0.6] });
     });
 }
 /** A bundle tied with a rope: firewood, reeds. */
@@ -1187,6 +1188,25 @@ export function scorpion(g, { s = 1, col = '#6b4a26' } = {}) {
       k.tube([[0.045, 0.02, z * 0.015], [0.085, 0.03, z * 0.045], [0.12, 0.025, z * 0.04], [0.15, 0.022, z * 0.025]], [0.006, 0.006, 0.013, 0.004], 5);
       for (let i = 0; i < 4; i++) k.mat(M.WALK, 0, (i % 2) * 0.5 + (z > 0 ? 0.2 : 0)).tube([[0.03 - i * 0.022, 0.022, z * 0.014], [0.034 - i * 0.03, 0.034, z * 0.045], [0.034 - i * 0.036, 0, z * 0.075]], [0.004, 0.003, 0.002], 3, { cap: false, sways: [0, 0.3, 1] }).mat(M.MATTE, 0);
     }
+  });
+}
+/** A clay oven, its mouth glowing toward +z. */
+export function oven(g, { s = 1, lit = true } = {}) {
+  g.put([0, 0, 0], 0, s, (k) => {
+    k.col('#b57a4c').mat(M.MATTE, 0).lathe([[0.62, 0], [0.64, 0.3], [0.56, 0.62], [0.4, 0.84], [0.27, 0.9], [0.24, 0.86], [0.3, 0.8]], 18, { wob: 0.03 });
+    k.col('#8a5836').put([0, 0.1, 0.56], 0, 1, (q) => q.ball(0.3, { n: 14, sz: 0.35 }));
+    if (lit) { k.col('#ff8a34', 0.25).mat(M.EMIT).put([0, 0.1, 0.6], 0, 1, (q) => q.ball(0.22, { n: 14, sz: 0.32 })); k.put([0, 0.84, 0], 0, 1, (q) => q.lathe([[0.24, 0], [0, 0.01]], 14)); k.mat(M.MATTE, 0); }
+  });
+}
+/** A cushion to sit on. */
+export function cushion(g, { w = 0.5, col = '#9c3d28', trim = '#e0c48a' } = {}) {
+  g.mat(M.MATTE, 0).col(col).put([0, 0.07, 0], 0, [1, 1, 1], (k) => { k.ball(w * 0.5, { n: 18, sy: 0.24 }); k.col(trim).put([0, 0.06, 0], 0, [1, 0.3, 1], (q) => q.ball(0.06, { n: 8 })); });
+}
+export function mouse(g, { s = 1, col = '#7d6a58' } = {}) {
+  g.put([0, 0, 0], 0, s, (k) => {
+    k.col(col).mat(M.MATTE, 0).tube([[-0.05, 0.022, 0], [-0.01, 0.028, 0], [0.03, 0.024, 0], [0.058, 0.016, 0]], [0.012, 0.027, 0.02, 0.005], 9);
+    for (const z of [-1, 1]) k.col(blend(col, '#c99a8a', 0.5)).put([0.022, 0.044, z * 0.014], 0, [0.4, 1, 1], (q) => q.ball(0.011, { n: 7 }));
+    k.col('#b58f80').tube([[-0.05, 0.018, 0], [-0.09, 0.008, 0.012], [-0.13, 0.008, -0.008]], [0.004, 0.003, 0.001], 4);
   });
 }
 /** A plough: a wooden beam with its blade in the earth, along x. */
