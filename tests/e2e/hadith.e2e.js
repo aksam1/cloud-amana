@@ -43,11 +43,6 @@ test('without 3D the still stays, and the words fold, open and lead on', async (
   await expect(page.locator('.place[data-flat]')).toBeAttached();
   await expect(page.locator('.place-still')).toBeVisible();
 
-  // long words open in full on a phone (a wide screen has room for them), fold away, and come back
-  if (page.viewportSize().width < 800) {
-    await page.getByRole('button', { name: 'Read all of it' }).click();
-    await expect(page.getByRole('button', { name: 'Show less' })).toBeVisible();
-  }
   await page.getByRole('button', { name: 'Hide the words' }).click();
   await expect(page.locator('.place-said')).toBeHidden();
   await page.getByRole('button', { name: 'Show the words' }).click();
@@ -56,6 +51,11 @@ test('without 3D the still stays, and the words fold, open and lead on', async (
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page).toHaveURL(/#\/hadith\/bukhari-79$/);
   await expect(page.getByText('3 of 100')).toBeVisible();
+  // one of the longest: on a phone it opens in full (a wide screen has room for it)
+  if (page.viewportSize().width < 800) {
+    await page.getByRole('button', { name: 'Read all of it' }).click();
+    await expect(page.getByRole('button', { name: 'Show less' })).toBeVisible();
+  }
   await page.getByRole('button', { name: 'All the hadith' }).click();
   await expect(page).toHaveURL(/#\/hadith$/);
   await expect(page.getByRole('button', { name: 'Carry on' })).toBeVisible();

@@ -5,6 +5,16 @@ import { awning, basket, bird, block, bowl, bread, bundle, bush, cat, campfire, 
 const steam = (s, at, { n = 30, r = 0.3, a = 0.3, up = 0.55, size = 0.22, fade = null, move = null } = {}) => s.drift({ mode: 1, n, pos: at, box: [r, 0.05, r], vel: [0.06, up, -0.03], life: 3, size, spin: 1.5, shape: 3, col: '#f4efe4', a, wob: 0.16, fade, move });
 const bubbles = (s, at, r, n = 26) => s.drift({ mode: 1, n, pos: at, box: [r, 0.01, r], vel: [0, 0.06, 0], life: 0.7, size: 0.035, spin: 0.6, col: '#f0cf96', a: 0.85, lit: 1, wob: 0.02 });
 
+// a shelf against a wall with a few things of the house on it; `a` turns it to face the room
+const shelf = (g, x, y, z, a, len, things) =>
+  g.put([x, y, z], a, 1, (k) => {
+    k.col('#6e4a2c').box(len, 0.05, 0.3);
+    things.forEach((make, i) => k.put([((i + 0.5) / things.length - 0.5) * (len - 0.15), 0.05, 0], i * 1.7, 1, make));
+  });
+const pot = (h, col = '#a4562f') => (k) => jar(k, { h, r: h * 0.35, col });
+const dish = (r, fill = null) => (k) => bowl(k, { r, h: r * 0.6, fill });
+const woven = (r) => (k) => basket(k, { r, h: r * 0.9 });
+
 function broth(s) {
   ground(s, { earth: ['#c19c68', '#a67f4e'], hills: 6, from: 40, bump: 0.06 });
   s.sky({ ...SKY.late, az: -46, el: 18 }).look(8, -17).stand(0, 1.6, 0.8).hear('fire', 'birds');
@@ -76,6 +86,13 @@ function nightfall(s) {
     g.stand(-1.0, -0.9, 0, 1, (k) => { k.col('#8b6239').box(0.5, 0.36, 0.4, { soft: 0.02 }); k.put([0, 0.36, 0], -0.6, 1, (q) => oilLamp(q, { s: 2, on: false })); });
     for (let i = 0; i < 3; i++) g.stand(1.9, -0.3 + i * 0.9, 1.57, 1, (k) => rug(k, { w: 0.55, l: 1.15, plain: true, a: '#a8743c', b: '#dcc48c' }));
   });
+  s.add((g) => {
+    shelf(g, 2.42, 1.35, 1.9, Math.PI / 2, 1.5, [pot(0.28), dish(0.12), woven(0.12), pot(0.22)]);
+    shelf(g, -0.4, 1.4, 2.93, 0, 2.2, [woven(0.14), pot(0.3), dish(0.13), pot(0.24), dish(0.11)]);
+    g.stand(1.6, 2.6, 0, 1, (k) => k.col('#8b6239').box(1.0, 0.5, 0.5, { soft: 0.02 }));
+    g.stand(-1.9, 2.5, 0, 1, (k) => jar(k, { h: 0.7 }));
+    g.stand(-2.2, 1.5, 0, 1, (k) => basket(k, { r: 0.28, h: 0.3 }));
+  });
   const shut = (t) => smooth(3, 5.4, t % P) * smooth(P - 0.2, P - 2, t % P);
   s.mover((g) => g.at(0.52, 0, 0) && door(g, { w: 1.04, h: 1.98 }), (t, m) => m.ry((1 - shut(t)) * 1.75).at(0.58, 0, -3.15));
   // lids come down, one after another
@@ -100,6 +117,12 @@ function enough(s) {
     // the one dish, and it stays one dish
     g.put([0, 0.03, -1.25], 0, 1, (k) => { plate(k, { r: 0.46 }); k.put([0, 0.05, 0], 0, [1, 0.42, 1], (q) => q.col('#e6c98a').ball(0.34, { n: 18, bump: (x, y, z) => (noise(x * 9, z * 9 + y * 4) - 0.5) * 0.14 })); for (let i = 0; i < 11; i++) k.put([Math.cos(i * 2.4) * 0.17, 0.16, Math.sin(i * 2.4) * 0.17], i, 1, (q) => q.col('#8a4a2a', 0.3).ball(0.05, { n: 7, flat: true })); });
     for (const [x, z] of [[-0.85, -1.9], [0.9, -1.85]]) g.put([x, 0.03, z], 0, 1, (k) => { bread(k, { r: 0.16 }); k.put([0.03, 0.03, 0.02], 0, 1, (q) => bread(q, { r: 0.15 })); });
+    shelf(g, -2.62, 1.3, 0.3, Math.PI / 2, 2.0, [pot(0.3), dish(0.13), pot(0.24), woven(0.13)]);
+    shelf(g, 0.2, 1.35, 3.03, 0, 2.6, [woven(0.15), pot(0.26), dish(0.14), pot(0.32), dish(0.12), woven(0.12)]);
+    g.stand(-2.25, 1.9, 0, 1, (k) => jar(k, { h: 0.85 }));
+    g.stand(2.3, 1.2, 0, 1, (k) => sack(k, { open: '#d8b868' }));
+    g.stand(2.25, 2.0, 0, 1, (k) => sack(k, { h: 0.5 }));
+    g.stand(1.2, 2.75, 0, 1, (k) => jar(k, { h: 0.6, col: '#96502e' }));
     g.stand(-2.2, -2.3, 0, 1, (k) => jar(k, { h: 0.7 }));
     g.stand(2.1, -2.6, 0.2, 1, (k) => k.col('#8b6239').box(0.9, 0.5, 0.42));
   });
@@ -130,6 +153,9 @@ function bed(s) {
       for (let i = 0; i < 70; i++) { const a = k.r() * 6.28; const d = k.r() * 0.17; const x = 0.5 + Math.cos(a) * d; const z = 0.9 + Math.sin(a) * d; k.col(blend('#b08a50', '#6d4f2c', k.r())).tube([[x, 0.03 + k.r() * 0.05, z], [x + (k.r() - 0.5) * 0.14, 0.05 + k.r() * 0.08, z + (k.r() - 0.5) * 0.14], [x + (k.r() - 0.5) * 0.22, 0.015, z + (k.r() - 0.5) * 0.22]], 0.004, 3, { cap: false }); }
     });
     g.put([-2.1, 1.75, 0.2], Math.PI / 2, 0.9, (k) => waterskin(k));
+    // little else in the house
+    g.stand(-1.75, 1.7, 0, 1, (k) => jar(k, { h: 0.72 }));
+    g.stand(1.75, 1.5, 0, 1, (k) => basket(k, { r: 0.24, h: 0.26 }));
     g.stand(0.95, -2.1, 0, 1, (k) => jar(k, { h: 0.56 }));
     g.stand(1.3, -1.7, 0, 1, (k) => bowl(k, { r: 0.13, h: 0.09, fill: '#7fa9b0' }));
     g.stand(1.3, -0.3, 0.1, 1, (k) => rug(k, { w: 0.7, l: 1.3, plain: true, a: '#b99a5e', b: '#dcc48c' }));
@@ -178,6 +204,11 @@ function oneDate(s) {
     for (const x of [-0.34, 0.34]) g.put([x, 0.525, -1.3], 0, 1, (k) => bowl(k, { r: 0.1, h: 0.05, col: '#a5734a' }));
     for (const [x, z, a] of [[-0.42, -2.25, 2.9], [0.02, -2.3, 3.2]]) g.stand(x + 0.25, z, a, 0.62, (k) => sandals(k));
     g.stand(0.92, -2.15, 3.0, 0.95, (k) => sandals(k));
+    // a house with little in it
+    shelf(g, -2.12, 1.15, 0.4, Math.PI / 2, 1.3, [dish(0.12), dish(0.1), pot(0.2)]);
+    g.stand(-0.5, 1.55, 0.08, 1, (k) => rug(k, { w: 1.1, l: 1.5, plain: true, a: '#a98a50', b: '#d8c088' }));
+    g.stand(1.8, 1.9, 0, 1, (k) => jar(k, { h: 0.78 }));
+    g.stand(1.95, 0.9, 0, 1, (k) => jar(k, { h: 0.5, col: '#96502e' }));
     g.stand(-1.8, -2.0, 0, 1, (k) => jar(k, { h: 0.66 }));
     g.stand(1.85, -1.9, 0, 1, (k) => basket(k, { r: 0.26, h: 0.2 }));
   });
@@ -217,7 +248,7 @@ function sandalsAtDoor(s) {
   ground(s, { earth: ['#c8a470', '#ae8856'], hills: 6, from: 40, bump: 0.05, green: (x, z) => 0.8 * smooth(-4, -6, z) });
   s.sky({ ...SKY.late, az: -40, el: 32 }).look(0, -26).stand(0, 0.62, 0.1).hear('birds', 'wind');
   s.add((g) => {
-    g.stand(0, 2.3, Math.PI, 1, (k) => house(k, { w: 7, h: 3, open: 0, windows: 2 }));
+    g.stand(0, 4.0, Math.PI, 1, (k) => house(k, { w: 7, h: 3, open: 0, windows: 2 }));
     // a step of stone, and a worn pair left on it
     g.stand(0, -0.85, 0, 1, (k) => { k.col('#b9a583').box(1.7, 0.14, 0.95, { soft: 0.03 }); });
     g.put([0, 0.14, -0.72], 3.0, 1.35, (k) => sandals(k, { col: '#8a5a32', gap: 0.1 }));
