@@ -59,13 +59,13 @@ function twoHouses(s) {
 
 function nightfall(s) {
   const P = 26;
-  ground(s, { earth: ['#a98d63', '#8c734d'], hills: 7, from: 40, bump: 0.1 });
-  s.ground(() => 0);
+  ground(s, { earth: ['#a98d63', '#8c734d'], hills: 7, from: 40, bump: 0.1, shape: (x, z, y) => y - 0.16 });
+  s.ground((x, z) => (Math.abs(x) < 3.4 && Math.abs(z) < 3.7 ? 0 : -0.14));
   s.sky({ cover: 0.3 }).look(4, -12).stand(0, 1.55, 2.2).hear('crickets');
   const ev = { ...SKY.dusk, az: 14, el: 7, sunI: 1.5, ambI: 0.42, expo: 1.05 };
   const nt = { ...SKY.night, az: 14, el: 22, sunI: 0.8, ambI: 0.34, expo: 1.35 };
   s.day(P, [[0, ev], [3, ev], [9, nt], [P - 2, nt]]);
-  room(s, { w: 5.2, d: 6.2, h: 2.75, holes: [{ side: 0, x: 1.1, y: 0, w: 1.05, h: 2 }, { side: 3, x: -0.6, y: 1.25, w: 0.6, h: 0.75, bars: 2 }] });
+  room(s, { w: 5.2, d: 6.2, h: 2.75, warm: 0, holes: [{ side: 0, x: 1.1, y: 0, w: 1.05, h: 2 }, { side: 3, x: -0.6, y: 1.25, w: 0.6, h: 0.75, bars: 2 }] });
   s.add((g) => {
     g.stand(-1.5, -2.25, 0, 1, (k) => jar(k, { h: 0.8, r: 0.27 }));
     g.stand(-0.85, -2.35, 0, 1, (k) => jar(k, { h: 0.6, r: 0.22, col: '#a4562f' }));
@@ -93,8 +93,8 @@ function enough(s) {
   s.ground(() => 0);
   s.sky({ ...SKY.late, az: 84, el: 30, ambI: 0.95, expo: 0.95 }).look(0, -27).stand(0, 1.6, 1.0).hear('birds');
   room(s, { w: 5.6, d: 6.4, h: 2.8, holes: [{ side: 1, x: -0.9, y: 1.0, w: 1.0, h: 1.05 }, { side: 0, x: -1.3, y: 0, w: 1, h: 2 }] });
-  ground(s, { earth: 'earth', hills: 6, from: 30, bump: 0.05 });
-  s.ground(() => 0);
+  ground(s, { earth: 'earth', hills: 6, from: 30, bump: 0.05, shape: (x, z, y) => y - 0.16 });
+  s.ground((x, z) => (Math.abs(x) < 3.4 && Math.abs(z) < 3.7 ? 0 : -0.14));
   s.add((g) => {
     g.stand(0, -1.25, 0, 1, (k) => rug(k, { w: 2.7, l: 2.6 }));
     // the one dish, and it stays one dish
@@ -115,8 +115,8 @@ function enough(s) {
 }
 
 function bed(s) {
-  ground(s, { earth: 'earth', hills: 6, from: 30, bump: 0.05 });
-  s.ground(() => 0);
+  ground(s, { earth: 'earth', hills: 6, from: 30, bump: 0.05, shape: (x, z, y) => y - 0.16 });
+  s.ground((x, z) => (Math.abs(x) < 3.4 && Math.abs(z) < 3.7 ? 0 : -0.14));
   s.sky({ ...SKY.dawn, az: 120, el: 24, sunI: 3.0, ambI: 0.95, expo: 1.0 }).look(-10, -19).stand(0, 1.5, 1.2).hear('birds');
   room(s, { w: 4.4, d: 5, h: 2.5, roof: 'palm', col: '#bd9666', holes: [{ side: 1, x: 0.5, y: 1.05, w: 0.7, h: 0.8, bars: 2 }, { side: 2, x: 1, y: 0, w: 0.95, h: 1.9 }] });
   s.add((g) => {
@@ -167,8 +167,8 @@ function noFire(s) {
 }
 
 function oneDate(s) {
-  ground(s, { earth: 'earth', hills: 6, from: 30, bump: 0.05 });
-  s.ground(() => 0);
+  ground(s, { earth: 'earth', hills: 6, from: 30, bump: 0.05, shape: (x, z, y) => y - 0.16 });
+  s.ground((x, z) => (Math.abs(x) < 3.4 && Math.abs(z) < 3.7 ? 0 : -0.14));
   s.sky({ ...SKY.morning, az: 12, el: 34, ambI: 0.5, expo: 0.95 }).look(0, -24).stand(0, 1.35, 0.1).hear('birds');
   room(s, { w: 4.6, d: 5, h: 2.5, roof: 'palm', holes: [{ side: 0, x: 0, y: 0, w: 1.3, h: 2.05 }] });
   s.add((g) => {

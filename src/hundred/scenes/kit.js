@@ -58,7 +58,8 @@ export function ground(s, { bump = 0.5, flat = 3, hills = 10, from = 22, rough =
  * A room to stand in: four walls, a floor and a roof on beams. `doors`/`windows` are cut by side: 0 ahead (−z),
  * 1 right, 2 behind, 3 left; each {side, x, y, w, h}. `roof`: 'beams' | 'palm' | 'open'.
  */
-export function room(s, { w = 6, d = 7, h = 3, col = '#c6a273', floor = '#a98658', holes = [], roof = 'beams', thick = 0.4, at = [0, 0] } = {}) {
+export function room(s, { w = 6, d = 7, h = 3, col = '#c6a273', floor = '#a98658', holes = [], roof = 'beams', thick = 0.4, at = [0, 0], warm = 4 } = {}) {
+  if (warm) s.lamp([at[0] + w * 0.15, h * 0.62, at[1] + d * 0.1], { col: '#ffd8a0', i: warm, r: Math.max(w, d) * 1.15, glow: 0, flick: 0 }); // daylight thrown back by the walls
   s.add(
     (g) => {
       g.at(at[0], 0, at[1]);
