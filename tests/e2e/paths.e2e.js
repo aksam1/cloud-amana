@@ -11,7 +11,7 @@ async function arrive(page, mode, extra = {}) {
 
 test('an exploring reader is taken through three basics before the first story', async ({ page }) => {
   await arrive(page, 'curious');
-  await expect(page.getByText('A one-minute look at where you stand with God.')).toBeVisible();
+  await expect(page.getByText('God offered the Trust to the heavens, the earth and the mountains.')).toBeVisible();
   await page.getByRole('button', { name: 'Start with the basics' }).click();
   await expect(page.getByRole('heading', { name: 'Three things Muslims believe' })).toBeVisible();
   for (const name of ['There is one God', 'He sent messengers', 'The Quran is His word']) await page.getByRole('button', { name }).click();
@@ -22,7 +22,7 @@ test('an exploring reader is taken through three basics before the first story',
 
 test('a Muslim goes straight to the story', async ({ page }) => {
   await arrive(page, 'muslim');
-  await expect(page.getByText('A one-minute look at where you stand with Allah.')).toBeVisible();
+  await expect(page.getByText('Allah offered the Trust to the heavens, the earth and the mountains.')).toBeVisible();
   await expect(page.getByRole('button', { name: /basics/i })).toHaveCount(0);
   await page.getByRole('button', { name: 'Watch the story' }).click();
   await expect(page).toHaveURL(/#\/scene\/heavens/);

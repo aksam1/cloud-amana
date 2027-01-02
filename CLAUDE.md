@@ -233,9 +233,10 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
 
 - **The home page is "Weigh your deeds"** (`Home` in Pyramid.jsx, the owner's design, 2 Jan 2027: "maximize the user
   attention and get them started up in the first 5 seconds", "as smooth and simple as possible"). Its first screen has
-  one thing to do: the headline, "A one-minute look at where you stand with Allah.", one glowing button (`.btn-poster
-  .glow`, `weighNow`: Start, Carry on: n of 10, See your score), and at the foot the disclaimer (only Allah knows
-  anyone's heart) and "Or see the stories". Add nothing else to that screen. Everything else is one scroll down: the
+  one thing to do: the headline, "A one-minute look at your own deeds." (never a look at where anyone stands with
+  Allah: only He knows that), one glowing button (`.btn-poster.glow`, `weighNow`: Start, Carry on: n of 10, See your
+  score), and at the foot the disclaimer (only Allah knows anyone's heart) and "Or see the stories". Add nothing else to
+  that screen. Everything else is one scroll down: the
   story (its button is the guide's next step or "Continue the story", with the line of steps), four doors (`Doors.jsx`),
   "Why it is called Amanah" (the Trust, 33:72, and `TrustVerse`), and Guide, Settings, About, Privacy. The old
   opening, where the Trust's lines took 7 s to arrive, is gone.
