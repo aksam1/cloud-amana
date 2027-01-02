@@ -66,6 +66,13 @@ function ownHands(s) {
   s.ground(() => 0);
   s.sky({ ...SKY.morning, az: 92, el: 32, ambI: 0.85, expo: 0.95 }).look(-4, -18).stand(0, 1.55, 0.9).hear('birds');
   room(s, { w: 5.8, d: 6.2, h: 2.9, holes: [{ side: 1, x: -1.0, y: 0.95, w: 1.1, h: 1.15 }, { side: 2, x: 0, y: 0, w: 1.3, h: 2.1 }] });
+  // what fills the sides of the workshop: clay, water, and pots waiting for the kiln
+  s.add((g) => {
+    for (const [x, z, h] of [[2.45, -0.5, 0.75], [2.5, 0.35, 0.6], [2.4, 1.1, 0.85], [-2.5, 0.5, 0.7], [-2.45, 1.3, 0.55]]) g.stand(x, z, z * 3, 1, (k) => jar(k, { h, r: h * 0.34, col: k.r.pick(['#a4562f', '#b0623a', '#96502e']) }));
+    for (const [x, z] of [[-2.35, -0.5], [-2.5, 2.1]]) g.stand(x, z, 0.4, 1, (k) => basket(k, { r: 0.3, h: 0.34 }));
+    g.col('#6e4a2c').put([-2.72, 1.25, 0.6], 0, 1, (k) => k.box(0.34, 0.05, 2.6)); // a shelf
+    for (let i = 0; i < 6; i++) g.put([-2.7, 1.3, -0.45 + i * 0.42], i, 1, (k) => (i % 2 ? bowl(k, { r: 0.13, h: 0.09, col: '#a9683f' }) : jar(k, { h: 0.3, r: 0.1 })));
+  });
   ground(s, { earth: 'earth', hills: 6, from: 30, bump: 0.04, shape: (x, z, y) => y - 0.16 });
   s.ground((x, z) => (Math.abs(x) < 3.4 && Math.abs(z) < 3.7 ? 0 : -0.14));
   s.add((g) => {
@@ -94,6 +101,13 @@ function carpenter(s) {
   s.ground(() => 0);
   s.sky({ ...SKY.late, az: -86, el: 30, ambI: 0.85, expo: 0.95 }).look(3, -17).stand(0, 1.55, 0.9).hear('birds');
   room(s, { w: 6, d: 6.4, h: 3, col: '#c3a070', holes: [{ side: 3, x: 0.9, y: 0.95, w: 1.2, h: 1.2 }, { side: 2, x: 0, y: 0, w: 1.4, h: 2.2 }] });
+  // along the sides: planks leaning, beams stacked, a chest and a stool already made
+  s.add((g) => {
+    for (let i = 0; i < 6; i++) g.stand(2.78, -0.9 + i * 0.24, 0, 1, (k) => k.push().rz(0.1).col(k.r.pick(['#9a6b3e', '#b58552', '#835931'])).box(0.05, 2.2 - (i % 3) * 0.3, 0.2).pop());
+    for (let i = 0; i < 7; i++) g.stand(2.45 - (i % 3) * 0.24 + (i > 5 ? 0.12 : 0), 1.6, 0, 1, (k) => k.at(0, Math.floor(i / 3) * 0.17, 0).col(k.r.pick(['#8a5f36', '#a5763f'])).box(0.21, 0.16, 1.7, { soft: 0.01 }));
+    g.stand(-2.4, -0.9, 0, 1, (k) => { k.col('#8a5a30').box(0.6, 0.5, 1.0, { soft: 0.015 }); k.col('#a5713d').put([0, 0.5, 0], 0, 1, (q) => q.box(0.66, 0.07, 1.06, { soft: 0.02 })); });
+    g.stand(-2.2, 2.3, 0.3, 1, (k) => { k.col('#a5713d').put([0, 0.44, 0], 0, 1, (q) => q.cyl(0.21, 0.21, 0.05, 12)); for (let i = 0; i < 3; i++) { const a = i * 2.1; k.col('#835931').tube([[Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2], [Math.cos(a) * 0.1, 0.45, Math.sin(a) * 0.1]], 0.022, 6); } });
+  });
   ground(s, { earth: 'earth', hills: 6, from: 30, bump: 0.04, shape: (x, z, y) => y - 0.16 });
   s.ground((x, z) => (Math.abs(x) < 3.4 && Math.abs(z) < 3.7 ? 0 : -0.14));
   s.add((g) => {
@@ -244,6 +258,12 @@ function merchant(s) {
   s.ground(() => 0);
   s.sky({ ...SKY.late, az: 160, el: 30, ambI: 0.9 }).look(0, -15).stand(0, 1.55, 0.9).hear('city');
   room(s, { w: 5.6, d: 5.4, h: 2.9, holes: [{ side: 2, x: 0, y: 0, w: 3.4, h: 2.3 }] });
+  // his stock along both sides: sacks of grain, jars, baskets
+  s.add((g) => {
+    for (const [x, z, o] of [[2.35, -0.3, '#d8b868'], [2.4, 0.4, '#c9a24e'], [2.3, 1.1, '#e6d8b4']]) g.stand(x, z, z, 1.15, (k) => sack(k, { open: o }));
+    for (const [x, z, h] of [[-2.35, -0.4, 0.8], [-2.4, 0.3, 0.65], [-2.3, 0.95, 0.9]]) g.stand(x, z, z * 2, 1, (k) => jar(k, { h, r: h * 0.34, lid: true }));
+    for (const q of [-1, 1]) { g.col('#6e4a2c').put([q * 2.62, 1.35, 0.3], 0, 1, (k) => k.box(0.34, 0.05, 2.3)); for (let i = 0; i < 5; i++) g.put([q * 2.6, 1.4, -0.6 + i * 0.44], i, 1, (k) => (i % 2 ? basket(k, { r: 0.15, h: 0.16 }) : k.col(k.r.pick(['#8c2f22', '#2e5f6c', '#c9a24e'])).box(0.3, 0.2, 0.3, { soft: 0.03 }))); }
+  });
   ground(s, { earth: ['#c8a470', '#ae8856'], hills: 6, from: 50, bump: 0.04, shape: (x, z, y) => y - 0.16 });
   s.ground((x, z) => (Math.abs(x) < 3.4 && Math.abs(z) < 3.7 ? 0 : -0.14));
   s.add((g) => {

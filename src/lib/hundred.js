@@ -8,6 +8,9 @@ export const GROUPS = data.themes.map((t) => ({ ...t, hadith: HUNDRED.filter((h)
 
 export const placeAt = (id) => HUNDRED.findIndex((h) => h.id === id);
 
+/** The place opened last in this visit, so the list comes back to it. Kept in memory only: nothing is stored. */
+export const visit = { last: null };
+
 /**
  * Whose words follow. A Companion's own words are never given as the Prophet's ﷺ; a lead that already says who is
  * speaking needs no line above it.

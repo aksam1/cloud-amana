@@ -1,28 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { go } from '../lib/router.js';
-import { GROUPS, HUNDRED, placeAt } from '../lib/hundred.js';
+import { GROUPS, HUNDRED, placeAt, visit } from '../lib/hundred.js';
 import { picture } from '../lib/hundredPictures.js';
 import { Icon } from './Ornaments.jsx';
 import { Shell } from './Pyramid.jsx';
 import './hundred.css';
-
-const LAST = 'amanah:hadith'; // the last place opened in this visit, so the list comes back to it
-
-const recall = () => {
-  try {
-    return sessionStorage.getItem(LAST);
-  } catch {
-    return null;
-  }
-};
 
 /**
  * #/hadith: a hundred sahih hadith, in ten groups of ten. Each group is one row that slides sideways, so the whole
  * hundred is a short page on a phone. A picture opens its place (HadithPlace.jsx).
  */
 export default function Hundred() {
-  const last = useRef(recall()).current;
-  const on = placeAt(last) > 0 ? last : null;
+  const on = useRef(placeAt(visit.last) > 0 ? visit.last : null).current;
   const spot = useRef(null);
   useEffect(() => {
     if (on) spot.current?.scrollIntoView({ block: 'center', inline: 'center' });

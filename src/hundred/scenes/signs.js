@@ -105,7 +105,9 @@ function sandLines(s) {
   });
   s.from = 14;
   s.reach = 14;
-  s.mark('The human being', [-0.1, 0.12, -2.9]).mark('His term, closing him in', [-1.0, 0.1, -4.25]).mark('His hope', [0.05, 0.12, -6.3]).mark('What befalls him', [1.15, 0.1, -1.75]);
+  // each line is named once it is drawn
+  const once = (from, at) => (t) => (t % P > from && t % P < P - 1.6 ? at : null);
+  s.mark('The human being', once(9, [-0.1, 0.12, -2.9])).mark('His term, closing him in', once(5, [-1.0, 0.1, -4.25])).mark('His hope', once(9.4, [0.05, 0.12, -6.3])).mark('What befalls him', once(13.6, [1.15, 0.1, -1.75]));
 }
 
 function twoValleys(s) {

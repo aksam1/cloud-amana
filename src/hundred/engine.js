@@ -115,7 +115,7 @@ export class Place {
     this.glows.push({ at, col: LINEAR(col), r, i, flick, move });
     return this;
   }
-  /** A few words that hang in the scene, in the hadith's own terms. */
+  /** A few words that hang in the scene, in the hadith's own terms. `at` may be a function of time (null: not now). */
   mark(text, at) {
     this.marks.push({ text, at });
     return this;
@@ -319,6 +319,7 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
   let vp = 0;
   let held = false;
   let touched = false;
+  let age = 0; // how long this place has been on show
   let shift = [0, 0]; // where the middle of the view sits, so a card over the picture never hides what it is about
   let shiftTo = [0, 0];
   let time = 0;
@@ -680,6 +681,7 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
       onMarks(
         place.marks.map((m) => {
           const q = typeof m.at === 'function' ? m.at(time) : m.at;
+          if (!q) return { on: false }; // not in this part of the scene
           const x = VP[0] * q[0] + VP[4] * q[1] + VP[8] * q[2] + VP[12];
           const y = VP[1] * q[0] + VP[5] * q[1] + VP[9] * q[2] + VP[13];
           const w = VP[3] * q[0] + VP[7] * q[1] + VP[11] * q[2] + VP[15];
@@ -701,7 +703,8 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
       const k = Math.exp(-dt * 3.2);
       vy *= k;
       vp *= k;
-      if (!touched && !calm) yaw += dt * 2.1; // a slow turn until a finger takes over, so the reader sees it is all around
+      // until a finger takes over, a slow look from side to side: there is more around, and the hadith's own thing stays in view
+      if (!touched && !calm) yaw = place.view.yaw + 7 * Math.sin((age += dt) * 0.42);
     }
     draw();
     // a phone that cannot keep up gets fewer pixels, never fewer things
@@ -740,6 +743,7 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
       pitch = place.view.pitch;
       vy = vp = 0;
       touched = false;
+      age = 0;
       hour();
     },
     draw(t = null, y = null, p = null) {

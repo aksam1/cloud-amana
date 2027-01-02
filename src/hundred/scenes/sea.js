@@ -365,7 +365,7 @@ function cave(s) {
   s.veil((g) => { for (let i = 0; i < 7; i++) { const a = (i / 7) * 6.28; const e = (a2, r, z) => [Math.cos(a2) * r, 1.25 + Math.sin(a2) * r * (z > -3 ? 0.9 : 1) - (z > -3 ? 0.5 : 0), z]; g.col('#e9edf0', 0).quad(e(a, 1.25, -5), e(a + 0.9, 1.25, -5), e(a + 0.9, 2.1, 1.4), e(a, 2.1, 1.4), null, [0.8, 0.8, 0, 0]); } }, { alpha: 0.11, move: (t, m) => m.colour(1, 1, 1, step(t)) });
   s.drift({ mode: 2, n: 90, pos: [0, 1.4, -2.6], box: [2.6, 2.4, 4], size: 0.01, col: '#ffffff', a: 0.8, add: true, fade: step });
   s.from = 3;
-  s.mark('The rock', (t) => [0.05 + step(t) * 3.7, 1.9, -5.0]).mark('A way out', [0, 1.7, -9]);
+  s.mark('The rock', (t) => [0.05 + step(t) * 3.7, 1.9, -5.0]).mark('A way out', (t) => (step(t) > 0.3 ? [-0.5, 1.9, -9] : null));
 }
 
 export default { ship, foam, finger, sparrow, driftwood, whale, fleet, twoMountains, uhud, cave };

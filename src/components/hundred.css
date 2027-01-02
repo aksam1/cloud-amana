@@ -46,6 +46,18 @@
 }
 .place-tile:hover { border-color: var(--color-gold-hi); }
 
+/* a wide screen shows each group whole, five to a line: nothing to slide with a mouse */
+@media (min-width: 820px) {
+  .place-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .place-tile { width: auto; }
+}
+
 /* ── a place ── */
 .place {
   position: absolute;

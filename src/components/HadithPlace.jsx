@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ambience } from '../lib/audio.js';
-import { HUNDRED, placeAt, source, speaker } from '../lib/hundred.js';
+import { HUNDRED, placeAt, source, speaker, visit } from '../lib/hundred.js';
 import { picture } from '../lib/hundredPictures.js';
 import { go } from '../lib/router.js';
 import { setPref, useStore } from '../lib/store.js';
@@ -59,11 +59,7 @@ function Around({ h, k }) {
   useTitle(h.title);
 
   useEffect(() => {
-    try {
-      sessionStorage.setItem('amanah:hadith', h.id);
-    } catch {
-      /* a private window: the list simply opens at the top */
-    }
+    visit.last = h.id;
   }, [h.id]);
 
   // ── the picture ──
@@ -259,15 +255,18 @@ function settle(list, box, page, clear) {
     if (!el) return;
     const w = (el.w ||= el.offsetWidth);
     const t = (el.h ||= el.offsetHeight);
+    const left = clear.left * W;
     const x = m.x * W;
     let y = m.y * H;
-    const on = m.on && x > clear.left * W + 6 && x < W - 6 && y > clear.top * H + t && y < clear.foot * H - 10;
+    // what stands just past an edge keeps its words at that edge, so the reader knows there is something to turn to
+    const on = m.on && x > left - W * 0.14 && x < W * 1.14 && y > -H * 0.05 && y < clear.foot * H - 10;
     el.style.opacity = on ? 1 : 0;
     if (!on) return;
-    const cx = Math.min(W - w / 2 - 8, Math.max(clear.left * W + w / 2 + 8, x));
+    const cx = Math.min(W - w / 2 - 8, Math.max(left + w / 2 + 8, x));
+    y = Math.max(y, clear.top * H + t + 9);
     for (const u of used) if (Math.abs(u.x - cx) < (u.w + w) / 2 + 6 && Math.abs(u.y - y) < t + 4) y = u.y - t - 5;
     used.push({ x: cx, y, w });
-    el.style.setProperty('--stem', `${x - cx + w / 2}px`);
+    el.style.setProperty('--stem', `${Math.min(w - 10, Math.max(10, x - cx + w / 2))}px`);
     el.style.transform = `translate3d(${cx - w / 2}px, ${y - t - 9}px, 0)`;
   });
 }

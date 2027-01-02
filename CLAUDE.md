@@ -405,6 +405,25 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
   `tests/e2e/warm.js` opens the heavy pages once before the first test, and `expect` waits 15 s: the dev server is
   far slower than the built site, so "Loading" in a failure means the test server, not the app (measure on the build).
 
+## The hundred hadith places (Jan 2027)
+
+- `#/hadith` (`Hundred.jsx`, a door in Explore) lists a hundred sahih hadith in ten groups of ten; `#/hadith/<id>`
+  (`HadithPlace.jsx`) stands the reader in the place one speaks of: a full-screen canvas to drag around in, the words on
+  a card that folds away, Back and Next. The owner asked for it on 2 Jan 2027 ("moving 3D scenes, 360").
+- The words: `src/data/hundred.json`. Sahih al-Bukhari and Sahih Muslim only, each checked against its source; `by` says
+  whether `en` is the Prophet's own words or a Companion telling (`speaker` in `src/lib/hundred.js`), and the two are
+  never mixed up. No scholar has reviewed them, and the wording is a plain retelling.
+- The places: `src/hundred/`, its own small WebGL 2 engine (no three.js, about 50 KB gzipped for a first place), one
+  file per group in `scenes/`, each scene a function on a `Place` (sky, ground, things, water, marks, sound, `look`,
+  `stand`). Compass: 0 is ahead (-z), 90 is right. Keep what the hadith is about within 18 degrees of `look`.
+- **What a place may show**: this world only. No person, prophet or angel, nothing of Allah, Paradise, the Fire or the
+  Last Day; animals drawn simply; no shape that reads as a cross (posts, beams, rugs). A detail the hadith does not give
+  is never named in a mark. The words in a scene (`mark`) are the hadith's own.
+- Keep each place its own (never one scene recoloured) and under 145,000 triangles (`hundred.test.js`).
+- After changing a place, retake its still: `node tools/hundred-stills.mjs <group>-<scene>`. The still is its picture in
+  the list, what shows while it is built, and what stays where WebGL 2 cannot run.
+- The places' files are named `place-*` (vite.config.js) so the service worker does not fetch them on a first visit.
+
 ## The two abodes (Nov 2026)
 
 - `#/abodes` (`Abodes.jsx`, `AbodesDiagram.jsx`, `abodes.css`, data `src/pyramid/abodes.json`, engine
