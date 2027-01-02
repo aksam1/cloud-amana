@@ -182,13 +182,16 @@
         "qadr",
         "prayer"
       ],
-      "line": "Better than a thousand months. Seek it in the odd nights of the last ten: which one is not fixed.",
+      "line": "Better than a thousand months. Seek it in the odd nights of the last ten: which one is not known.",
       "sources": [
         {
           "ref": "97:1-5"
         },
         {
           "hadith": "bukhari-2017"
+        },
+        {
+          "hadith": "bukhari-2023"
         },
         {
           "hadith": "bukhari-1901"

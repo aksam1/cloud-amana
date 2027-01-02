@@ -214,6 +214,21 @@
       "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
     }
   },
+  "bukhari-2023": {
+    "collection": "Sahih al-Bukhari",
+    "number": "2023",
+    "narrator": "Ubadah ibn as-Samit",
+    "context": "The nights he names are in the last ten of Ramadan.",
+    "en": "I came out to tell you of Laylatul Qadr, but so-and-so and so-and-so were quarrelling, and it was taken away. Perhaps that is better for you. So seek it on the ninth, the seventh and the fifth.",
+    "status": "draft",
+    "reviewedBy": null,
+    "grade": "Sahih",
+    "checked": {
+      "on": "2027-01-02",
+      "against": "the Arabic and the English of the hadith-api dataset, which reproduces sunnah.com",
+      "result": "Reference and meaning match. The wording here is a plainer rendering, and some entries give only the part of the hadith that bears on the date."
+    }
+  },
   "bukhari-1901": {
     "collection": "Sahih al-Bukhari",
     "number": "1901",
@@ -624,6 +639,7 @@
     "collection": "Sahih al-Bukhari",
     "number": "1622",
     "narrator": "Abu Hurayrah",
+    "context": "The year is from a chapter title in the same book: “Abu Bakr’s Hajj with the people, in the year nine”.",
     "en": "In the Hajj that the Messenger of Allah ﷺ put Abu Bakr in charge of, before the Farewell Hajj, Abu Bakr sent me on the day of sacrifice, in a group, to announce to the people: No idolater may make the Hajj after this year, and no one may circle the House unclothed.",
     "status": "draft",
     "reviewedBy": null,
