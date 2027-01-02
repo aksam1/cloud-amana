@@ -43,9 +43,11 @@ test('without 3D the still stays, and the words fold, open and lead on', async (
   await expect(page.locator('.place[data-flat]')).toBeAttached();
   await expect(page.locator('.place-still')).toBeVisible();
 
-  // the words open in full, fold away, and come back
-  await page.getByRole('button', { name: 'Read all of it' }).click();
-  await expect(page.getByRole('button', { name: 'Show less' })).toBeVisible();
+  // long words open in full on a phone (a wide screen has room for them), fold away, and come back
+  if (page.viewportSize().width < 800) {
+    await page.getByRole('button', { name: 'Read all of it' }).click();
+    await expect(page.getByRole('button', { name: 'Show less' })).toBeVisible();
+  }
   await page.getByRole('button', { name: 'Hide the words' }).click();
   await expect(page.locator('.place-said')).toBeHidden();
   await page.getByRole('button', { name: 'Show the words' }).click();

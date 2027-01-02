@@ -75,7 +75,6 @@ function Around({ h, k }) {
         v.Place = Place;
         view.current = v;
         document.addEventListener('visibilitychange', show);
-        setMarks([]); // wakes the effect below
       })
       .catch(() => !off && setFlat(true));
     return () => {
@@ -87,8 +86,9 @@ function Around({ h, k }) {
     };
   }, [calm]);
 
-  const ready = useCallback(async () => {
-    while (!view.current) await new Promise((r) => setTimeout(r, 40));
+  // the viewer, once it is there (null when this page has been left, or has no 3D)
+  const ready = useCallback(async (left) => {
+    while (!view.current && !left()) await new Promise((r) => setTimeout(r, 40));
     return view.current;
   }, []);
   useEffect(() => {
@@ -96,9 +96,9 @@ function Around({ h, k }) {
     let off = false;
     setWhole(false);
     (async () => {
-      const [v, file] = await Promise.all([ready(), SCENES[h.theme]()]);
+      const [v, file] = await Promise.all([ready(() => off), SCENES[h.theme]()]);
       await paint();
-      if (off) return;
+      if (off || !v) return;
       const place = new v.Place(7);
       file.default[h.scene](place);
       await paint();
