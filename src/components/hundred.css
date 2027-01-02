@@ -1,0 +1,216 @@
+/* A hundred hadith (#/hadith): the list, and the place page. */
+
+/* ── the list: one sliding row for each group ── */
+.place-row {
+  display: flex;
+  gap: 12px;
+  margin: 8px -20px 0;
+  padding: 4px 20px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 20px;
+  overscroll-behavior-x: contain;
+}
+.place-row > li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.place-tile {
+  position: relative;
+  display: block;
+  width: 148px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgb(226 187 104 / 0.35);
+  background: #1a1512;
+}
+@media (min-width: 640px) {
+  .place-tile { width: 176px; }
+}
+.place-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.place-tile span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 34px 11px 10px;
+  background: linear-gradient(transparent, rgb(8 6 5 / 0.62) 42%, rgb(8 6 5 / 0.88));
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+.place-tile:hover { border-color: var(--color-gold-hi); }
+
+/* ── a place ── */
+.place {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #17120e;
+}
+.place-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.place-view:active { cursor: grabbing; }
+.place-view:focus-visible {
+  outline: 2px solid var(--color-gold-hi);
+  outline-offset: -4px;
+}
+/* the still stands in front until the place is built, then melts into it */
+.place-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  pointer-events: none;
+}
+.place[data-shown] .place-still {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.place:not([data-shown], [data-flat]) .place-still { filter: blur(3px) brightness(0.86); }
+
+.place-marks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.place-marks > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: 210px;
+  padding: 3px 11px 4px;
+  border-radius: 999px;
+  background: rgb(14 11 9 / 0.62);
+  color: #fbf1d8;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.04rem;
+  line-height: 1.15;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: transform;
+}
+.place-marks > span::after {
+  content: '';
+  position: absolute;
+  left: var(--stem, 50%);
+  top: 100%;
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
+  background: rgb(251 241 216 / 0.75);
+}
+
+.place-top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) 12px 0;
+  pointer-events: none;
+}
+.place-top > button { pointer-events: auto; }
+.place-hint {
+  padding: 7px 15px 8px;
+  border-radius: 999px;
+  background: rgb(14 11 9 / 0.55);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.place-card {
+  position: absolute;
+  inset: auto 8px max(8px, env(safe-area-inset-bottom));
+  padding: 4px 8px 10px 16px;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px -8px rgb(0 0 0 / 0.65);
+}
+.place-card .btn-ink:last-child { margin-right: 6px; }
+.place-card .btn-ink.strong {
+  border-color: #3b2a16;
+  background: #3b2a16;
+  color: #f7e8c8;
+}
+.place-card .btn-ink:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.place-fold {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  color: var(--color-ink-soft);
+}
+.place-words {
+  max-height: 23vh;
+  padding-right: 8px;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 1.14rem;
+  line-height: 1.24;
+}
+.place-words > p + p { margin-top: 0.3em; }
+.place-words.more {
+  -webkit-mask-image: linear-gradient(#000 68%, transparent);
+  mask-image: linear-gradient(#000 68%, transparent);
+}
+.place-words.whole {
+  max-height: 52vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.place-said {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.place-more {
+  min-height: 44px;
+  margin: -4px 0 -6px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #6b4312;
+  text-decoration: underline;
+  text-decoration-color: rgb(107 67 18 / 0.4);
+  text-underline-offset: 4px;
+}
+/* a wide screen, or a phone on its side: the card is a column at the left */
+@media (min-width: 820px), (orientation: landscape) and (max-height: 500px) {
+  .place-card {
+    inset: auto auto 18px 18px;
+    width: min(400px, 44vw);
+  }
+  .place-words { max-height: 40vh; }
+  .place-words.whole { max-height: 62vh; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .place-card { inset: auto auto 8px max(8px, env(safe-area-inset-left)); }
+  .place-words { max-height: 34vh; }
+  .place-words.whole { max-height: 44vh; }
+  .place-row { scroll-snap-type: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .place[data-shown] .place-still, .place-marks > span { transition: none; }
+}

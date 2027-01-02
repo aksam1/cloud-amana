@@ -165,7 +165,7 @@ function threeFollow(s) {
   const c = course([[0.5, -3.1], [1.2, -5.4], [2.6, -9], [1.4, -14], [3.6, -21], [2.6, -30]], 80);
   ground(s, { earth: ['#a98d63', '#8f744e'], hills: 9, from: 46, bump: 0.25, green: (x, z) => 0.5 * noise(x * 0.14, z * 0.14), tint: road(c, 0.9, '#c9ad7d') });
   s.sky({ ...SKY.dusk, az: 24, el: 6, cover: 0.5, sunI: 1.7 }).look(2, -11).stand(0, 1.64, 1).hear('wind', 'crickets');
-  const grave = (k, fresh = false) => { k.col(fresh ? '#a5825a' : '#a98e66').put([0, -0.05, 0], 0, [1, 0.5, 2.2], (q) => q.ball(0.42, { n: 14, bump: (a, b, d) => noise(a * 4, d * 4) * 0.12 })); k.put([0, 0, -1.05], 0, 1, (q) => q.col('#8f8370').box(0.3, 0.44, 0.12, { soft: 0.07, taper: 0.85 })); };
+  const grave = (k, fresh = false) => { k.col(fresh ? '#a5825a' : '#a98e66').put([0, -0.15, 0], 0, [1.05, 0.52, 2.1], (q) => q.ball(0.5, { n: 14, bump: (a, b, d) => noise(a * 4, d * 4) * 0.12 })); k.put([0, 0, -1.05], 0, 1, (q) => q.col('#8f8370').box(0.3, 0.44, 0.12, { soft: 0.07, taper: 0.85 })); };
   s.add((g) => {
     g.stand(-0.55, -2.9, 0.5, 1.05, (k) => grave(k.rough(0.06), true));
     for (let i = 0; i < 18; i++) { const x = -7.4 + (i % 6) * 1.9 + (g.r() - 0.5) * 0.4; const z = -4.4 - Math.floor(i / 6) * 3 + (g.r() - 0.5) * 0.4; if (c.near(x, z)[0] < 1.5 || Math.hypot(x + 0.55, z + 2.9) < 1.9) continue; g.stand(x, z, 0.5, 1, (k) => grave(k)); }
@@ -182,10 +182,10 @@ function threeFollow(s) {
   const lamp = (t) => { const q = clamp(((t % 32) - 2) / 26); const k = q * (c.L.length - 1.001); const a = c.L[Math.floor(k)]; return [a[0], s.h(...a) + 1.35, a[1]]; };
   s.lamp([0, 1, 0], { col: '#ffb45a', i: 4, r: 5, glow: 0.7, glowI: 0.5, move: lamp });
   // his deeds stay
-  s.lamp([-0.5, 0.95, -2.35], { col: '#ffe6b0', i: 5, r: 5, glow: 0.85, glowI: 0.7, flick: 0.06 });
+  s.lamp([-0.45, 1.5, -2.1], { col: '#ffe6b0', i: 7, r: 5.5, glow: 0.85, glowI: 0.7, flick: 0.06 });
   s.drift({ mode: 1, n: 34, pos: [-0.55, 0.35, -2.9], box: [0.9, 0.1, 1.5], vel: [0, 0.22, 0], life: 4, size: 0.016, col: '#fff0c4', a: 0.9, add: true, bright: 1.5, wob: 0.2 });
   s.from = 9;
-  s.mark('One stays: his deeds', [-0.55, 1.35, -2.9]).mark('Two go back', (t) => { const p = lamp((t % 32) - 2 > 0 ? t : 2); return [p[0], p[1] + 1.1, p[2]]; });
+  s.mark('One stays: his deeds', [-0.45, 1.95, -2.1]).mark('Two go back', (t) => { const p = lamp((t % 32) - 2 > 0 ? t : 2); return [p[0], p[1] + 1.1, p[2]]; });
 }
 
 function tower(s) {
@@ -216,7 +216,7 @@ function tower(s) {
 function busra(s) {
   ground(s, { earth: ['#7d6a54', '#645342'], hills: 9, from: 60, bump: 0.45 });
   s.sky({ ...SKY.night, az: 3, el: 9, sun: '#ff8a42', tint: '#ff6a24', sunI: 1.3, glow: 1.0, ambI: 0.62, zen: '#0a1230', hor: '#8a3c22', anti: '#151d3a', skyPow: 0.3, cover: 0.5, cLit: '#9a4a30', cShade: '#1a1624', stars: 0.7, expo: 1.2, fog: 0.005, disc: 0 }).look(-3, 1).stand(0, 1.7, 1).hear('wind', 'desert');
-  const herd = [[-1.9, -4.8, 2.5, 0], [1.5, -5.6, 0.7, 0], [4.6, -8, 2.2, 0], [-5.4, -8.2, 0.9, 1], [0.2, -10.5, 1.9, 0], [-9, -5, 1.2, 0], [8.6, -4, 2.4, 1], [6, 3.5, 1, 0], [-6, 4, 2.2, 1]];
+  const herd = [[-2.3, -5.0, 0.45, 0], [2.2, -6.2, 2.75, 0], [5.6, -9, 2.5, 0], [-5.4, -8.2, 0.9, 1], [0.3, -12, 0.5, 0], [-9, -5, 1.2, 0], [8.6, -4, 2.4, 1], [6, 3.5, 1, 0], [-6, 4, 2.2, 1]];
   s.add((g) => {
     herd.forEach(([x, z, a, lie], i) => g.stand(x, z, a, 1, (k) => camel(k, { col: ['#c19a66', '#d4b07c', '#ad8452'][i % 3], lie: !!lie, neck: 0.12, look: (i % 2 ? 1 : -1) * 0.3 })));
     // the old city, its columns and its arches
@@ -231,7 +231,7 @@ function busra(s) {
   s.glow([6, 4, -230], { col: '#ffb45a', r: 34, i: 0.6, flick: 0.3 });
   s.drift({ mode: 1, n: 60, pos: [6, 6, -170], box: [40, 4, 10], vel: [1, 6, 0], life: 9, size: 7, spin: 1.1, shape: 3, col: '#5b2a1a', col2: '#2a1a1a', a: 0.4 });
   s.drift({ mode: 0, n: 60, box: [26, 7, 26], vel: [0.3, 0.2, 0.9], size: 0.014, col: '#ff9a4a', a: 0.8, add: true, bright: 1.5, wob: 0.5 });
-  s.mark('Light from Hijaz', [6, 27, -180]).mark('The necks of the camels', [-1.7, 3.1, -4.8]);
+  s.mark('Light from Hijaz', [6, 27, -180]).mark('The necks of the camels', [-0.7, 3.2, -5.8]);
 }
 
 function meadows(s) {

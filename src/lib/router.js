@@ -10,6 +10,7 @@
 // · #/basics (three things Muslims believe, before the stories, for a reader who is exploring)
 // · #/next (the guide's next step, src/lib/journey.js: passes the reader straight on to it)
 // · #/paths and #/path/:id (paths through the stories)
+// · #/hadith (a hundred sahih hadith, in ten groups) and #/hadith/:id (the place one speaks of, to look around in)
 // · #/sheet/:chapter or #/sheet/:sceneId (contact sheet of every beat, for reviewing compositions)
 import { useEffect, useState } from 'react';
 
@@ -51,6 +52,8 @@ function parse(hash) {
   if (parts[0] === 'next') return { name: 'next', query, key: 'next' };
   if (parts[0] === 'paths') return { name: 'paths', query, key: 'paths' };
   if (parts[0] === 'path' && parts[1]) return { name: 'paths', id: parts[1], query, key: `path:${parts[1]}` };
+  // one key for every place, so Next changes the picture and never fades the whole page
+  if (parts[0] === 'hadith') return parts[1] ? { name: 'place', id: parts[1], query, key: 'place' } : { name: 'hundred', query, key: 'hundred' };
   // an address that leads nowhere says so, instead of quietly showing the start screen
   if (parts.length) return { name: 'missing', query, key: `missing:${path}` };
   return { name: 'pyramid', view: 'home', query, key: 'home' };

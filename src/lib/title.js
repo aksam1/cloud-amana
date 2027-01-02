@@ -29,6 +29,8 @@ const NAMES = {
   about: 'About',
   missing: 'Page not found',
   sheet: 'Contact sheet',
+  hundred: 'A hundred hadith',
+  place: 'A place in a hadith',
 };
 
 // the pages under #/pyramid and #/begin share one route name and differ by view

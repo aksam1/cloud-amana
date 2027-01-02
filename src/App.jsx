@@ -33,6 +33,8 @@ const Abodes = lazyPage(() => import('./components/Abodes.jsx'));
 const Worth = lazyPage(() => import('./components/Worth.jsx'));
 const Guide = lazyPage(() => import('./components/Guide.jsx'));
 const Next = lazyPage(() => import('./components/Next.jsx'));
+const Hundred = lazyPage(() => import('./components/Hundred.jsx'));
+const HadithPlace = lazyPage(() => import('./components/HadithPlace.jsx'));
 
 /** Shown until the calligraphy fonts arrive (capped, so a slow network never blocks the story). */
 function Loader() {
@@ -191,7 +193,7 @@ export default function App() {
   // A scene's sound beds belong to it: leaving for any other page lets them fade (they used to play on
   // under lessons and menus). The map keeps a soft wind of its own, so its Sound switch is heard at once.
   useEffect(() => {
-    if (route.name !== 'scene') ambience.setBeds(route.name === 'map' ? ['wind'] : []);
+    if (route.name !== 'scene' && route.name !== 'place') ambience.setBeds(route.name === 'map' ? ['wind'] : []);
   }, [route.name]);
 
   // The service worker (web build only): it keeps the app on the device, and it never reloads the
@@ -277,6 +279,10 @@ export default function App() {
             <Guide step={route.query.step} />
           ) : route.name === 'next' ? (
             <Next />
+          ) : route.name === 'hundred' ? (
+            <Hundred />
+          ) : route.name === 'place' ? (
+            <HadithPlace id={route.id} />
           ) : route.name === 'about' || route.name === 'missing' ? (
             <About missing={route.name === 'missing'} />
           ) : route.name === 'map' ? (

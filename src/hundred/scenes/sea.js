@@ -325,6 +325,7 @@ function cave(s) {
   // inside; the rock moves off the mouth in three steps
   const mouth = [0, 1.35, -5.2];
   const P = 40;
+  s.still = 20;
   const step = (t) => { const q = t % P; return (smooth(5, 8, q) + smooth(14, 17, q) + smooth(23, 26, q)) * (1 - smooth(P - 2, P - 0.3, q)) / 3; };
   // whether a point of the wall lies in the mouth, as the eye sees it
   const open = (x, y, z) => { const k = 6.4 / Math.max(0.5, 1.2 - z); return z < -1.5 && Math.hypot((x * k) / 1.35, (1.55 + (y - 1.55) * k - 1.15) / 1.3) < 1 ? 1 : 0; };

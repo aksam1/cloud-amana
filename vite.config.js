@@ -45,8 +45,9 @@ function serviceWorker() {
       files.sort();
       const version = createHash('sha1').update(files.join('|')).digest('hex').slice(0, 12);
       // The shell: the page, its script and style, the fonts the first screen needs, the manifest
-      // and the icons. Everything else is kept the first time it is used.
-      const shell = files.filter((f) => /^\/(index\.html|manifest\.webmanifest|seal\.svg|icons\/)/.test(f) || /\/assets\/.*\.(js|css|woff2?)$/.test(f));
+      // and the icons. Everything else is kept the first time it is used: the hundred hadith places too (place-*),
+      // so a first visit never downloads them unasked.
+      const shell = files.filter((f) => /^\/(index\.html|manifest\.webmanifest|seal\.svg|icons\/)/.test(f) || /\/assets\/(?!place-).*\.(js|css|woff2?)$/.test(f));
       const template = readFileSync(TEMPLATE, 'utf8')
         .replace('__CACHE_VERSION__', version)
         .replace('__PRECACHE__', JSON.stringify(shell))
@@ -183,6 +184,14 @@ export default defineConfig({
   // When node_modules is a link to another folder (a shared install), Vite's dev server needs to be
   // told it may serve the fonts from there.
   server: { fs: { allow: [process.cwd(), realpathSync(join(process.cwd(), 'node_modules'))] } },
+  build: {
+    rollupOptions: {
+      output: {
+        // the places of the hundred hadith (src/hundred) carry their own prefix, so the service worker can leave them out
+        chunkFileNames: (chunk) => ((chunk.moduleIds || []).some((id) => id.includes('/src/hundred/')) ? 'assets/place-[name]-[hash].js' : 'assets/[name]-[hash].js'),
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

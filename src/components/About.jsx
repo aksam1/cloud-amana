@@ -76,6 +76,7 @@ export default function About({ missing = false }) {
           <li>Verses are placed from a checked file by their reference, word for word. They are never typed in by hand, and where only part of a verse is shown, an ellipsis (…) marks what was left out.</li>
           <li>Only sayings of the Prophet ﷺ graded sahih (authentic) are used: from the collections of al-Bukhari and Muslim, with one from Abu Dawud.</li>
           <li>Each saying was compared with an English translation of its collection: the reference points to the right hadith, and the wording keeps its meaning. The wording here is a plain retelling, not a published translation. No qualified scholar has reviewed them.</li>
+          <li>The hundred hadith with a place to look around in come from al-Bukhari and Muslim only, chosen and worded the same way. The places are drawn from imagination, and no person, prophet or angel is in them.</li>
           <li>Scenes marked “Quran + sahih hadith” draw on both. Each scene lists its sources, and says which details of the picture are imagined.</li>
         </ul>
       </More>

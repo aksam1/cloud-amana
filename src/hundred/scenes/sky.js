@@ -211,7 +211,7 @@ function twoLights(s) {
   const P = 26;
   const go = (c, o) => (t) => { const q = smooth(0, 1, clamp(((t % P) - 0.5) / 21)) * 0.985; const k = (0.12 + q * 0.88) * (c.L.length - 1.001); const a = c.L[Math.floor(k)]; const b = c.L[Math.floor(k) + 1]; return [mix(a[0], b[0], k % 1), 1.35 + Math.sin(t * 1.3 + o) * 0.06, mix(a[1], b[1], k % 1)]; };
   for (const [c, o] of [[one, 0], [two, 2]]) {
-    s.lamp([0, 1, 0], { col: '#ffe2a6', i: 9, r: 9, glow: 0.95, glowI: 0.9, flick: 0.08, move: go(c, o) });
+    s.lamp([0, 1, 0], { col: '#ffe2a6', i: 5, r: 8, glow: 0.8, glowI: 0.8, flick: 0.08, move: go(c, o) });
     s.drift({ mode: 1, n: 14, pos: [0, 0, 0], box: [0.2, 0.2, 0.2], vel: [0, -0.16, 0], life: 1.6, size: 0.02, col: '#ffe9bd', a: 0.9, add: true, bright: 1.6, spread: 0.3, move: go(c, o) });
   }
   s.from = 4;

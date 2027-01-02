@@ -3,7 +3,7 @@
 // tests start first sit on "Loading" for longer than a test waits, and fail for a reason that is not the app's.
 import { chromium } from '@playwright/test';
 
-const PAGES = ['', '#/story', '#/guide', '#/map', '#/scene/heavens?still', '#/lesson/1/0', '#/abodes', '#/pyramid', '#/worth/quiz/1'];
+const PAGES = ['', '#/story', '#/guide', '#/map', '#/scene/heavens?still', '#/lesson/1/0', '#/abodes', '#/pyramid', '#/worth/quiz/1', '#/hadith', '#/hadith/bukhari-528'];
 
 export default async function warm(config) {
   const { baseURL, launchOptions } = config.projects[0].use;

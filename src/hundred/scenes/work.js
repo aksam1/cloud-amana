@@ -62,6 +62,7 @@ function firewood(s) {
 }
 
 function ownHands(s) {
+  s.still = 12;
   s.ground(() => 0);
   s.sky({ ...SKY.morning, az: 92, el: 32, ambI: 0.85, expo: 0.95 }).look(-4, -18).stand(0, 1.55, 0.9).hear('birds');
   room(s, { w: 5.8, d: 6.2, h: 2.9, holes: [{ side: 1, x: -1.0, y: 0.95, w: 1.1, h: 1.15 }, { side: 2, x: 0, y: 0, w: 1.3, h: 2.1 }] });

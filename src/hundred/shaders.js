@@ -140,7 +140,7 @@ vec3 moonAt(vec3 d,vec3 m,float size,float phase,float cut,inout float cover){
   if(dot(d,m)<0.) return vec3(0.);
   vec3 g=uMoonC*(exp(-max(r-1.,0.)*1.3)*.10+exp(-max(r-1.,0.)*.28)*.045);
   if(cut!=0.){ float e=sin(q.y*7.)*.05+sin(q.y*17.)*.025; if((q.x+e)*cut<0.) return g; }
-  if(cut==0.) g*=mix(.3,1.,smoothstep(.9,1.05,r));
+  if(cut==0.){ float y=smoothstep(.2,.6,phase); g*=(.3+.7*y)*mix(mix(1.,.3,y),1.,smoothstep(.9,1.05,r)); } // a crescent shines less, and nothing shows where its dark side is
   if(r<1.02){ float z=sqrt(max(0.,1.-r*r)); vec3 n=vec3(q,z); float a=phase*3.14159265; vec3 l=vec3(sin(a),.12*sin(a),-cos(a));
     float lit=smoothstep(-.03,.10,dot(n,l)); float e=smoothstep(1.02,.96,r); float dim=smoothstep(.25,.6,phase); // a young moon's dark side is not seen
     float t=texture(uNoise,q*.11+.3).b; vec3 s=uMoonC*(.78+.5*(t-.35)); cover=max(cover,e*max(lit,.55*dim)); return mix(g,s*max(lit,.018),e*max(lit,dim)); }

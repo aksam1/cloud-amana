@@ -53,6 +53,8 @@ export class Place {
     this.sound = [];
     this.ticks = [];
     this.live = false; // moving things cast moving shadows
+    this.from = 0; // the moment the place opens at
+    this.still = null; // the moment of its still picture (tools/hundred-stills.mjs); a few seconds in unless it says
     this.n = 0;
   }
   /** The hour: sky(part of DAY). */
@@ -236,7 +238,7 @@ export const can3d = () => {
 
 /**
  * A viewer on a canvas. `calm` holds everything still (reduced motion). `onMarks(list)` is called each frame with
- * where each mark falls on the screen. Returns { open(place), look, turn, draw, size, stop, start, close }.
+ * where each mark falls on the screen (0 to 1 from the top left). Null when the browser has no WebGL 2.
  */
 export function createViewer(canvas, { calm = false, dpr = null, onMarks = null, onSlow = null, keep = false } = {}) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: keep });
@@ -317,7 +319,8 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
   let vp = 0;
   let held = false;
   let touched = false;
-  let tilt = null; // the phone's own turn, when the reader has asked for it
+  let shift = [0, 0]; // where the middle of the view sits, so a card over the picture never hides what it is about
+  let shiftTo = [0, 0];
   let time = 0;
   let last = 0;
   let raf = 0;
@@ -492,16 +495,14 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
     shadows();
     const asp = W / Hh;
     const fov = ((place.fov ?? (asp < 0.8 ? 76 : asp < 1.3 ? 66 : 58)) * Math.PI) / 180;
-    let dir;
-    let up = [0, 1, 0];
-    if (tilt) {
-      dir = tilt.dir;
-      up = tilt.up;
-    } else dir = dirOf(yaw, clamp(pitch, -84, 84));
+    const dir = dirOf(yaw, clamp(pitch, -84, 84));
     const sway = calm ? 0 : 1;
     const eye = [place.eye[0] + Math.sin(time * 0.31) * 0.015 * sway, place.eye[1] + Math.sin(time * 0.47) * 0.012 * sway, place.eye[2] + Math.cos(time * 0.27) * 0.015 * sway];
-    const view = mat4.look(eye, dir, up);
-    VP = mat4.mul(mat4.persp(fov, asp, 0.06, 900), view);
+    const view = mat4.look(eye, dir, [0, 1, 0]);
+    const lens = mat4.persp(fov, asp, 0.06, 900);
+    lens[8] = -shift[0];
+    lens[9] = -shift[1];
+    VP = mat4.mul(lens, view);
     axes = { right: [view[0], view[4], view[8]], up: [view[1], view[5], view[9]] };
 
     gl.viewport(0, 0, W, Hh);
@@ -692,6 +693,8 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
     const dt = Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
     if (!calm) time += dt;
+    const ease = calm ? 1 : 1 - Math.exp(-dt * 7);
+    shift = [shift[0] + (shiftTo[0] - shift[0]) * ease, shift[1] + (shiftTo[1] - shift[1]) * ease];
     if (!held) {
       yaw += vy * dt;
       pitch = clamp(pitch + vp * dt, -80, 80);
@@ -779,8 +782,10 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
     get triangles() {
       return place ? place.parts.reduce((n, q) => n + q.count / 3, 0) + place.waters.reduce((n, q) => n + q.count / 3, 0) : 0;
     },
-    tilt(t) {
-      tilt = t;
+    /** Move the middle of the view: x and y from -1 to 1, as parts of half the screen. `now` skips the glide. */
+    centre(x, y, now = false) {
+      shiftTo = [x, y];
+      if (now) shift = shiftTo;
     },
     start() {
       if (raf) return;
@@ -800,7 +805,8 @@ export function createViewer(canvas, { calm = false, dpr = null, onMarks = null,
       gl.deleteTexture(noiseTex);
       gl.deleteTexture(shTex);
       gl.deleteFramebuffer(shFb);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      // give the graphics memory back once the page is gone (a canvas still on the page may be opened again)
+      setTimeout(() => !canvas.isConnected && gl.getExtension('WEBGL_lose_context')?.loseContext(), 0);
     },
   };
 }
