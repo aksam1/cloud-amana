@@ -17,7 +17,7 @@ test('the home page and Explore lead to the calendar, which opens on today', asy
   await expect(page).toHaveURL(/#\/calendar$/);
   await expect(page.getByRole('heading', { name: /^Rajab 1448/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: /^Today, 24 Rajab/ })).toContainText('Saturday, January 2, 2027');
-  await expect(page.getByRole('button', { name: /^Ramadan begins in 37 days/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Ramadan begins.*Mon, Feb 8.*in 37 days/ })).toBeVisible();
   await page.goto('/#/explore');
   await page.getByRole('button', { name: /^The Islamic calendar/ }).click();
   await expect(page).toHaveURL(/#\/calendar$/);
@@ -39,20 +39,28 @@ test('Ramadan is one tap away, and the night that may be Laylatul Qadr shows its
   // the way back to today
   await page.getByRole('button', { name: 'Back to today' }).click();
   await expect(page.getByRole('heading', { name: /^Today, 24 Rajab/ })).toBeVisible();
+  // and the same from the middle of the ring
+  await page.getByRole('button', { name: 'Shawwal 1448', exact: true }).click();
+  await page.getByRole('button', { name: 'Go to today' }).click();
+  await expect(page.getByRole('heading', { name: /^Today, 24 Rajab/ })).toBeVisible();
 });
 
-test('lighting the fasts shows the weekly ones, and the Eids as days not to fast', async ({ page }) => {
+test('lighting the fasts shows the weekly ones, and the days not to fast have a light of their own', async ({ page }) => {
   await open(page);
   const lights = page.getByRole('group', { name: 'Light up on the calendar' });
   const monday = page.getByRole('button', { name: /^19 Rajab, Monday/ });
   await expect(monday).not.toHaveClass(/t-fast/);
-  await lights.getByRole('button', { name: 'Fasting' }).click();
+  await lights.getByRole('button', { name: 'Fasting', exact: true }).click();
   await expect(monday).toHaveClass(/t-fast/);
   await expect(page.getByRole('button', { name: /^24 Rajab/ })).toHaveClass(/dim/);
   await page.getByRole('button', { name: 'Shawwal 1448', exact: true }).click();
-  await expect(page.getByRole('button', { name: /^1 Shawwal/ })).toHaveClass(/t-eid/);
+  const eid = page.getByRole('button', { name: /^1 Shawwal/ });
+  await expect(eid).toHaveClass(/dim/);
+  await lights.getByRole('button', { name: 'No fasting' }).click();
+  await expect(eid).toHaveClass(/t-eid/);
+  await expect(eid).not.toHaveClass(/dim/);
   await expect(page.getByText('The Eid prayer comes first. It is not a day to fast.')).toBeVisible();
-  await lights.getByRole('button', { name: 'Fasting' }).click();
+  await lights.getByRole('button', { name: 'No fasting' }).click();
   await expect(page.locator('.cal-d.dim')).toHaveCount(0);
 });
 
@@ -68,7 +76,7 @@ test('the keyboard walks the days, and a masjid a day later is remembered', asyn
   await page.getByRole('button', { name: 'A day later' }).click();
   await page.reload();
   await expect(page.getByRole('heading', { name: /^Today, 23 Rajab/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Ramadan begins in 38 days/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Ramadan begins.*Tue, Feb 9.*in 38 days/ })).toBeVisible();
 });
 
 test('what happened opens its source, goes to its day, and the left-out dates are named', async ({ page }) => {

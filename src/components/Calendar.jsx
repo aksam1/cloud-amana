@@ -84,16 +84,18 @@ export default function Calendar() {
     <Shell here="calendar" stars wide>
       <div className="cal">
         <h1 className="cal-title">The Islamic calendar</h1>
+        <p className="cal-year">It is the year {here.y} after the Hijra (AH)</p>
 
         <div className="cal-top">
           <div className="cal-side">
-            <Ring at={at} day={day} here={here} today={today} onMonth={(m) => toMonth(at.y, m)} onYear={(y) => toMonth(y, at.m)} />
+            <Ring at={at} day={day} here={here} today={today} onMonth={(m) => toMonth(at.y, m)} onYear={(y) => toMonth(y, at.m)} onToday={() => setSel(today)} />
             <button type="button" className="cal-next" onClick={() => show(next[0].day)}>
               <i className={`cal-dot t-${next[0].rule.tone}`} aria-hidden="true" />
               <span>
-                <b>{next[0].rule.next}</b> {inDays(next[0].day - today)}
+                <b>{next[0].rule.next}</b>
+                <small>{whenOf(next[0])}</small>
               </span>
-              <small>{write(next[0].day, 'day')}</small>
+              <strong>{inDays(next[0].due - today, next[0].rule.night)}</strong>
             </button>
           </div>
 
@@ -134,7 +136,7 @@ export default function Calendar() {
             <p className="cal-moved">
               {shift ? `Shown a day ${shift > 0 ? 'later' : 'earlier'}, as you chose.` : 'A date can move by a day with the new moon.'}{' '}
               <button type="button" onClick={() => openMethod()}>
-                {shift ? 'Change' : 'Set yours'}
+                {shift ? 'Change it' : 'Match your masjid'}
               </button>
               {day !== today && (
                 <button type="button" className="cal-today" onClick={() => setSel(today)}>
@@ -162,8 +164,8 @@ export default function Calendar() {
                     </small>
                   </span>
                   <span className="cal-when">
-                    {write(n.day, 'day')}
-                    <small>{inDays(n.day - today)}</small>
+                    {whenOf(n)}
+                    <small>{inDays(n.due - today, n.rule.night)}</small>
                   </span>
                 </button>
               </li>
@@ -195,6 +197,8 @@ function span(at, shift) {
   const to = from + monthDays(at.y, at.m) - 1;
   return `${write(from, 'short')} to ${write(to, 'short')}, ${write(to, 'yearOnly')}`;
 }
+/** "Mon, Feb 8", or for nights the evening they begin: "Sat, Feb 27, sunset". */
+const whenOf = (n) => `${write(n.due, 'day')}${n.rule.night ? ', sunset' : ''}`;
 function openMethod() {
   const el = document.getElementById('cal-method');
   if (!el) return;
@@ -213,7 +217,7 @@ const arc = (r, a, b, back = false) => {
 };
 const wedge = (r1, r2, a, b) => `M${on(r1, a)} L${on(r2, a)} A${r2} ${r2} 0 0 1 ${on(r2, b)} L${on(r1, b)} A${r1} ${r1} 0 0 0 ${on(r1, a)}Z`;
 
-function Ring({ at, day, here, today, onMonth, onYear }) {
+function Ring({ at, day, here, today, onMonth, onYear, onToday }) {
   const total = yearDays(at.y);
   const first = dayOf(at.y, 1, 1);
   const months = useMemo(
@@ -289,7 +293,7 @@ function Ring({ at, day, here, today, onMonth, onYear }) {
             return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} className={t <= nowAt ? 'gone' : ''} />;
           })}
           {lit.map((s) => (
-            <path key={s.id} d={arc(131.5, (s.from + 0.08) / total, (s.from + Math.max(s.days, 1.6) - 0.08) / total)} className={`cal-lit t-${s.tone}`} />
+            <path key={s.id + s.from} d={arc(131.5, (s.from + 0.08) / total, (s.from + (s.id === 'qadr' ? 1 : Math.max(s.days, 1.6)) - 0.08) / total)} className={`cal-lit t-${s.tone}`} />
           ))}
         </g>
 
@@ -313,12 +317,25 @@ function Ring({ at, day, here, today, onMonth, onYear }) {
           <text y="70" className="cal-c3">
             {write(day, 'day')}, {write(day, 'yearOnly')}
           </text>
-          {day === today && (
-            <text y="90" className="cal-c4">
-              Today
-            </text>
-          )}
+          <text y="91" className={`cal-c4 ${day === today ? '' : 'go'}`}>
+            {day === today ? 'Today' : 'Go to today'}
+          </text>
         </g>
+        {day !== today && (
+          <circle
+            r="110"
+            className="cal-home"
+            role="button"
+            tabIndex={0}
+            aria-label="Go to today"
+            onClick={onToday}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return;
+              e.preventDefault();
+              onToday();
+            }}
+          />
+        )}
       </svg>
       {hasYear(at.y - 1) && (
         <button type="button" className="cal-yr back" onClick={() => onYear(at.y - 1)} aria-label={`The year ${at.y - 1}`}>
@@ -433,7 +450,7 @@ function Day({ at, day, today, shift, say }) {
           {eve.id === 'qadr' ? `After sunset the night of ${then.d} Ramadan begins. It may be Laylatul Qadr.` : 'After sunset the nights of Ramadan begin.'}
         </p>
       )}
-      {!items.length && !past.length && !eve && <p className="cal-none">Nothing is set for this day. Its Islamic date changes at sunset.</p>}
+      {!items.length && !past.length && !eve && <p className="cal-none">Nothing is marked on this day.{then && ` ${then.d} ${MONTHS[then.m - 1]} begins at sunset.`}</p>}
     </section>
   );
 }

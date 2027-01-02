@@ -15,11 +15,12 @@ export const absentDays = data.absent;
 /** What the reader can light up on the calendar, in the order of its buttons. */
 export const LIGHTS = [
   { id: 'fasting', label: 'Fasting' },
+  { id: 'nofast', label: 'No fasting' },
   { id: 'prayer', label: 'Prayer' },
   { id: 'qadr', label: 'Laylatul Qadr' },
   { id: 'eid', label: 'Eid' },
   { id: 'hajj', label: 'Hajj' },
-  { id: 'past', label: 'What happened' },
+  { id: 'past', label: 'History' },
 ];
 
 const fromEnd = (d, len) => (d < 0 ? len + 1 + d : d);
@@ -64,7 +65,10 @@ export function look(items, past, light = null) {
   return { tone: lead?.tone || null, strong: !!lead?.strong, soft: !!lead?.window, past: hit, dim: !!light && !lead && !hit };
 }
 
-/** The next great days from a day on: `[{ rule, day, y }]`, soonest first. */
+/**
+ * The next great days from a day on: `[{ rule, day, due, y, m, d }]`, soonest first. `due` is the day to count to:
+ * nights begin at sunset the evening before their day.
+ */
 export function ahead(day, hijri, shift = 0, n = 3) {
   const out = [];
   for (let y = hijri.y; y <= hijri.y + 1 && y <= LAST_YEAR; y++) {
@@ -72,24 +76,27 @@ export function ahead(day, hijri, shift = 0, n = 3) {
     for (const rule of data.days) {
       if (!rule.next) continue;
       const on = dayOf(y, rule.m, fromEnd(rule.d[0], monthDays(y, rule.m)), shift);
-      if (on >= day) out.push({ rule, day: on, y, m: rule.m, d: fromEnd(rule.d[0], monthDays(y, rule.m)) });
+      const due = rule.night ? on - 1 : on;
+      if (due >= day) out.push({ rule, day: on, due, y, m: rule.m, d: fromEnd(rule.d[0], monthDays(y, rule.m)) });
     }
   }
-  return out.sort((a, b) => a.day - b.day).slice(0, n);
+  return out.sort((a, b) => a.due - b.due).slice(0, n);
 }
 
-/** "today", "tomorrow", "in 37 days". */
-export const inDays = (n) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
+/** "today", "tomorrow", "in 37 days"; for a night, "tonight" and "tomorrow night". */
+export const inDays = (n, night = false) => (n === 0 ? (night ? 'tonight' : 'today') : n === 1 ? `tomorrow${night ? ' night' : ''}` : `in ${n} days`);
 
 /** The stretches of the year drawn on the ring: where each begins and how long it is, in days from 1 Muharram. */
 export function stretches(y) {
   const first = dayOf(y, 1, 1);
   const out = [];
   for (const r of data.days) {
-    if (!r.strong || r.id === 'qadr' || r.id === 'lastten') continue;
+    if (!r.strong || r.id === 'lastten') continue;
     const len = monthDays(y, r.m);
     const from = dayOf(y, r.m, fromEnd(r.d[0], len)) - first;
-    out.push({ id: r.id, tone: r.tone, from, days: fromEnd(r.d[1], len) - fromEnd(r.d[0], len) + 1 });
+    const days = fromEnd(r.d[1], len) - fromEnd(r.d[0], len) + 1;
+    if (r.odd) for (let i = 0; i < days; i += 2) out.push({ id: r.id, tone: r.tone, from: from + i, days: 1 });
+    else out.push({ id: r.id, tone: r.tone, from, days });
   }
   return out;
 }

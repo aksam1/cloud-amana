@@ -17,7 +17,7 @@
 .cal .t-fast { --t: #6fc0a3; }
 .cal .t-nofast { --t: #e07a66; }
 .cal .t-qadr { --t: #aab8ff; }
-.cal .t-pray { --t: #aab8ff; }
+.cal .t-pray { --t: #86c5f0; }
 .cal .t-hajj { --t: #dd9a6c; }
 .cal .t-good { --t: #dd9a6c; }
 .cal .t-new,
@@ -33,6 +33,11 @@
   text-align: center;
   color: var(--color-gold-hi);
 }
+.cal-year {
+  margin: 4px 0 0;
+  text-align: center;
+  color: var(--soft);
+}
 .cal-top {
   display: grid;
   gap: 18px;
@@ -45,10 +50,9 @@
 /* ── the ring ── */
 .cal-ring {
   position: relative;
-  width: min(100% + 24px, 400px);
-  margin: 6px auto 0;
-  left: 50%;
-  transform: translateX(-50%);
+  --w: min(100% + 24px, 400px); /* on a phone it runs a little past the text, to the edges of the screen */
+  width: var(--w);
+  margin: 8px calc((100% - var(--w)) / 2) 0;
 }
 .cal-ring > svg {
   display: block;
@@ -142,6 +146,20 @@
   font: italic 500 15px var(--font-body);
   fill: var(--gold);
 }
+.cal-c4.go {
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 205, 134, 0.45);
+  text-underline-offset: 3px;
+}
+.cal-home {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.cal-home:focus-visible {
+  stroke: #f7e0a3;
+  stroke-width: 2.4;
+}
 .cal-yr {
   position: absolute;
   bottom: -2px;
@@ -166,7 +184,7 @@
   align-items: center;
   gap: 10px;
   margin-top: 10px;
-  padding: 8px 16px;
+  padding: 9px 16px 10px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: rgba(8, 9, 18, 0.4);
@@ -174,12 +192,19 @@
   font-size: 1.14rem;
   cursor: pointer;
 }
+.cal-next span { line-height: 1.2; }
 .cal-next b { color: #fff4d2; }
 .cal-next small {
-  margin-left: auto;
-  flex-shrink: 0;
+  display: block;
   font-size: 1rem;
   color: var(--soft);
+}
+.cal-next strong {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--gold);
 }
 .cal-next:hover { border-color: var(--gold); }
 .cal-dot {
@@ -228,8 +253,8 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 7px;
-  padding: 0 13px;
+  gap: 6px;
+  padding: 0 11px;
   border: 1px solid rgba(243, 234, 214, 0.2);
   border-radius: 999px;
   background: rgba(8, 9, 18, 0.35);
@@ -246,7 +271,8 @@
   background: var(--t);
 }
 .cal .l-fasting { --t: #6fc0a3; }
-.cal .l-prayer { --t: #aab8ff; }
+.cal .l-nofast { --t: #e07a66; }
+.cal .l-prayer { --t: #86c5f0; }
 .cal .l-qadr { --t: #aab8ff; }
 .cal .l-eid { --t: #fff0c2; }
 .cal .l-hajj { --t: #dd9a6c; }
@@ -576,16 +602,21 @@
 }
 .cal-absent b { display: block; color: #fff4d2; }
 
-/* wide screens: the ring and the month side by side, the notes under them in the same width */
-@media (min-width: 860px) {
-  .cal-title { text-align: left; }
+/* figures as tall as the capitals: in a calendar an old-style 11 reads as II */
+.cal.cal,
+.cal.cal * { font-variant-numeric: lining-nums; }
+
+/* a phone on its side, and wider: the ring and the month side by side, the notes under them in the same width */
+@media (min-width: 720px) {
+  .cal-title,
+  .cal-year { text-align: left; }
   .cal-top {
-    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-    gap: 34px;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
     margin-top: 14px;
   }
-  .cal-ring { width: 100%; }
+  .cal-ring { --w: 100%; }
   .cal-grid { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

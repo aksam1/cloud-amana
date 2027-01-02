@@ -34,6 +34,7 @@ await scroll(p, '.cal-day'); await p.waitForTimeout(400); await shot(p, '06-qadr
 await p.getByRole('button', { name: 'Shawwal 1448', exact: true }).click(); await p.waitForTimeout(900); await scroll(p, '.cal-main'); await p.waitForTimeout(300); await shot(p, '07-shawwal');
 await p.getByRole('button', { name: 'Dhul-Hijjah 1448', exact: true }).click(); await p.waitForTimeout(900);
 await p.getByRole('button', { name: /^9 Dhul-Hijjah/ }).click(); await scroll(p, '.cal-main'); await p.waitForTimeout(300); await shot(p, '08-hajj');
+await p.getByRole('button', { name: 'No fasting' }).click(); await p.waitForTimeout(400); await shot(p, '08b-no-fasting'); await p.getByRole('button', { name: 'No fasting' }).click();
 await scroll(p, '#cal-ahead'); await p.waitForTimeout(300); await shot(p, '09-ahead');
 await p.getByRole('button', { name: /^Friday, 9 Dhul-Hijjah/ }).click();
 await scroll(p, '#cal-past'); await p.waitForTimeout(300); await shot(p, '10-past');
@@ -45,6 +46,7 @@ await p.goto('http://localhost:5211/#/'); await p.waitForTimeout(1500); await p.
 const long = await page(412, 5200, 1); await shot(long, '14-whole');
 const small = await page(360, 640, 2); await shot(small, '15-small'); await scroll(small, '.cal-main'); await small.waitForTimeout(300); await shot(small, '16-small-month');
 const side = await page(844, 390, 1.5); await shot(side, '17-sideways');
+const pad = await page(768, 1024, 1); await shot(pad, '17b-tablet');
 const desk = await page(1366, 800, 1, '2027-03-01T12:00:00', false); await shot(desk, '18-desktop');
 const qadr = await page(412, 839, 2, '2027-02-27T21:00:00'); await shot(qadr, '19-eve');
 console.log('errors', errors);

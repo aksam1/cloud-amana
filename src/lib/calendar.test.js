@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import ayahs from '../data/ayahs.json';
 import sayings from '../data/calendar-hadith.json';
 import hadith from '../data/hadith.json';
-import { absentDays, ahead, CALENDAR, EVENTS, itemsOn, look, pastIn, pastOn, refsOf, sourceOf, stretches } from './calendar.js';
+import { absentDays, ahead, CALENDAR, EVENTS, inDays, itemsOn, look, pastIn, pastOn, refsOf, sourceOf, stretches } from './calendar.js';
 import { dayOf, hijriOf, monthDays, weekday } from './hijri.js';
 import { sceneById } from './story.js';
 
@@ -108,6 +108,23 @@ describe('the days of the year', () => {
     expect(list[0].day - day).toBe(37);
     expect(ahead(day, hijriOf(day - 1, 0), 1, 1)[0].day).toBe(list[0].day + 1);
     expect(stretches(1448).map((s) => s.id)).toEqual(expect.arrayContaining(['ramadan', 'fitr', 'arafah', 'adha']));
+    expect(stretches(1448).filter((s) => s.id === 'qadr')).toHaveLength(5);
+  });
+
+  it('counts to the evening a night begins, not to the day after it', () => {
+    const day = dayOf(1448, 9, 20);
+    const [first] = ahead(day, hijriOf(day), 0, 1);
+    expect(first).toMatchObject({ day: day + 1, due: day, d: 21 });
+    expect(inDays(first.due - day, first.rule.night)).toBe('tonight');
+    expect(ahead(day + 1, hijriOf(day + 1), 0, 1)[0].rule.id).toBe('fitr');
+  });
+
+  it('lights the days not to fast apart from the days to fast', () => {
+    for (const [m, d] of [[10, 1], [12, 10], [12, 11], [12, 12], [12, 13]]) {
+      expect(look(on(1448, m, d), [], 'nofast').dim, `${m} ${d}`).toBe(false);
+      expect(look(on(1448, m, d), [], 'fasting').dim, `${m} ${d}`).toBe(true);
+    }
+    expect(look(on(1448, 12, 9), [], 'nofast').dim).toBe(true);
   });
 
   it('dates what happened only as far as a source goes', () => {

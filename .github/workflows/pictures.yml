@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium && sudo apt-get install -y -q fonts-noto-core
       - run: VITE_TARGET=web npm run build
       - run: |
           npx vite preview --port 5211 > /tmp/preview.log 2>&1 &

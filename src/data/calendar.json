@@ -72,7 +72,7 @@
       ],
       "tone": "nofast",
       "in": [
-        "fasting"
+        "nofast"
       ],
       "line": "No fasting the day or two before Ramadan, unless it is a fast you already keep.",
       "sources": [
@@ -218,7 +218,7 @@
       "in": [
         "eid",
         "prayer",
-        "fasting"
+        "nofast"
       ],
       "stop": true,
       "next": "Eid al-Fitr",
@@ -380,7 +380,7 @@
       "in": [
         "eid",
         "prayer",
-        "fasting",
+        "nofast",
         "hajj"
       ],
       "stop": true,
@@ -409,7 +409,7 @@
       "tone": "nofast",
       "strong": true,
       "in": [
-        "fasting",
+        "nofast",
         "hajj"
       ],
       "stop": true,
@@ -461,7 +461,7 @@
       "tone": "nofast",
       "quiet": true,
       "in": [
-        "fasting"
+        "nofast"
       ],
       "line": "If you fast it, fast the day before or the day after too.",
       "sources": [
