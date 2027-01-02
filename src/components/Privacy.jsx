@@ -51,7 +51,8 @@ export default function Privacy() {
           <L>Where your guide stands, whether you closed it, and which places in the app you have found.</L>
           <L>
             Your settings: the view you chose, ambient and tap sounds, whether scenes play on their own, whether the
-            captions show, whether places are revealed as you go, which tips you closed, and whether you have taken How
+            captions show, whether places are revealed as you go, whether your
+            calendar runs a day earlier or later, which tips you closed, and whether you have taken How
             Amanah works{IS_WEB ? ' or been asked about installing the app' : ''}
             {USAGE_ON ? ', and whether you share usage counts and have answered about them' : ''}.
           </L>

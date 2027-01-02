@@ -125,7 +125,7 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
   lessons). One row is lit: "You are here" (the guide's step) or, with the guide closed, "Up next" (the story's next
   scene); a quiet second mark says where the story was left or where the guide waits. `journey.test.js` checks that no
   step is missing from the page. `#/explore` (`Explore.jsx`) holds the
-  other doors (map, paths, pyramid, two abodes, guide), none of them a step on the story's path. `#/stories` still
+  other doors (calendar, map, paths, pyramid, two abodes, guide), none of them a step on the story's path. `#/stories` still
   drops the reader straight back into the story where they left it.
 - **The guide: one path through everything, in order** (25 Nov 2026; the owner wanted the whole journey linear, with
   the freedom to close it and resume it). `src/lib/journey.js` holds `STEPS`: the view, How Amanah works, then for each
@@ -237,7 +237,8 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
   Allah: only He knows that), one glowing button (`.btn-poster.glow`, `weighNow`: Start, Carry on: n of 10, See your
   score), and at the foot the disclaimer (only Allah knows anyone's heart) and "Or see the stories". Add nothing else to
   that screen. Everything else is one scroll down: the
-  story (its button is the guide's next step or "Continue the story", with the line of steps), four doors (`Doors.jsx`),
+  story (its button is the guide's next step or "Continue the story", with the line of steps), five doors (`Doors.jsx`,
+  the calendar's the wide one),
   "Why it is called Amanah" (the Trust, 33:72, and `TrustVerse`), and Guide, Settings, About, Privacy. The old
   opening, where the Trust's lines took 7 s to arrive, is gone.
 - **The quiz behind it** (`Worth.jsx`, `src/lib/worth.js`): the first ten questions (`src/data/worth-first.json`) are
@@ -426,6 +427,27 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
   guide and About. Doors out (its footer): the Day of Judgment story (`earth`..`sovereign` with `?back=/abodes`, whose
   last moment says "Back to the two abodes"), the Last Day unit, and the map opened at that stop (`#/map?at=judgment`;
   `?at=<node>` opens any stop's dossier). `tests/e2e/abodes.e2e.js` walks them.
+
+## The Islamic calendar (Jan 2027)
+
+- `#/calendar` (`Calendar.jsx`, `calendar.css`): one chosen day at a time, and everything follows it. The ring of the
+  year (its hand, that day's moon and both dates), the month (a grid, with a light for each kind of day), the day
+  (what it is and what it stands on), then the days ahead, what comes every week and month, and what happened when.
+- **The dates** (`src/lib/hijri.js`) are the Umm al-Qura calendar's: month lengths for 1423 to 1500 AH (2002 to 2077),
+  kept as bits, so the year and the day are right by themselves every year and with no connection. `hijri.test.js`
+  checks them against the browser's own Umm al-Qura calendar. Before its range ends, lengthen the table; never fall
+  back to arithmetic months. A month begins when its moon is seen, so the page says a date can move by a day, and the
+  reader can match their masjid (`prefs.hijriShift`, -1, 0 or 1, on the device only).
+- **What is on them** (`src/data/calendar.json`, read by `src/lib/calendar.js`): a day is marked only if a verse or a
+  sahih hadith gives it (`calendar-hadith.json`, `ayahs.json` by ref). An event is dated only as far as its source
+  goes: a weekday, a month or a year with nothing added. The owner's rule is "if unclear leave it out": the birthday on
+  12 Rabi al-Awwal, 27 Rajab, the middle of Shaʿban and 17 Ramadan are not marked, and the page says so under "Days you
+  may look for". A test keeps them off.
+- Laylatul Qadr is always "it may be", on all five odd nights alike. A night belongs to the day after it, so nights
+  say "from sunset" on the evening before, and the countdown (`due`) goes to that evening.
+- Days when fasting is not allowed (`stop`, the light "No fasting") matter as much as the fasts: no voluntary fast may
+  ever show on the two Eids or 11 to 13 Dhul-Hijjah. `calendar.test.js` walks thirty years of that.
+- Nobody is drawn here, only the moon. Figures are lining ones (`.cal.cal *`): an old-style 11 reads as II.
 
 ## Finding your way: the guide, tips and sounds (Nov 2026)
 

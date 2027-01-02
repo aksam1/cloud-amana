@@ -161,10 +161,11 @@ export default function Calendar() {
                     <b>{n.rule.next}</b>
                     <small>
                       {n.d} {MONTHS[n.m - 1]} {n.y}
+                      {n.rule.night ? ', from sunset' : ''}
                     </small>
                   </span>
                   <span className="cal-when">
-                    {whenOf(n)}
+                    {write(n.due, 'day')}
                     <small>{inDays(n.due - today, n.rule.night)}</small>
                   </span>
                 </button>

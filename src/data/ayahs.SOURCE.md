@@ -34,6 +34,9 @@ API serves it (edition `quran-uthmani`, with pause marks; the basmala the API pu
   lesson on the minor signs). The Arabic was copied from a saved alquran.cloud quran-uthmani response (GitHub mirror
   azabcodes/quran_api) and the English from Tanzil's Sahih International file (GitHub mirror myquranapp/quran-data).
   They have not been re-checked against the API.
+- 14 more ayat were added on 2 January 2027 for the Islamic calendar (2:144, 2:187, 2:189, 2:203, 5:3, 9:36, 10:5, 62:9,
+  97:1-5, 108:2), by the two-mirror method: both Arabic mirrors agree on all 14, and a control of 67 ayat already on
+  file showed no difference. They have not been re-checked against the API.
 - To re-check again: `node scripts/verify-ayahs.mjs` (needs api.alquran.cloud).
 
 118 verse moments show part of an ayah. Their word ranges (`ar`) and matching English were chosen by hand (each
