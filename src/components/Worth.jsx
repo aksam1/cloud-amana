@@ -129,8 +129,8 @@ const WEIGHT = {
 
 /** How long a quick answer shows what it counts before the next question comes. */
 const QUICK_PAUSE = 800;
-// a question reached by answering the one before it takes the keyboard's and a screen reader's place on the page
-let movedOn = false;
+// a question reached from the one before or after it takes the keyboard's and a screen reader's place on the page
+let moved = false;
 
 function Quiz({ say, mode, answers, n, one }) {
   const f = ORDERED[n - 1];
@@ -149,13 +149,18 @@ function Quiz({ say, mode, answers, n, one }) {
   const timer = useRef(0);
   const still = useReducedMotion();
   useEffect(() => {
-    if (movedOn) heading.current?.focus({ preventScroll: true });
-    movedOn = false;
+    if (moved) {
+      heading.current?.focus({ preventScroll: true });
+      // the page stays and only the question changes, so a long answer's scroll goes back to the top
+      heading.current?.closest('.thin-scroll')?.scrollTo(0, 0);
+    }
+    moved = false;
     return () => clearTimeout(timer.current);
   }, []);
   // on to the next question without an answer; with none left among these, to the score
   const on = (given) => {
     clearTimeout(timer.current);
+    moved = true;
     const next = one ? null : nextOpen(given, n, end);
     go(next ? `/worth/quiz/${next}` : Object.keys(given).length ? '/worth/result' : '/');
   };
@@ -168,10 +173,7 @@ function Quiz({ say, mode, answers, n, one }) {
     saveWorthAnswer(f.id, value);
     if (quick) {
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => {
-        movedOn = true;
-        on(given);
-      }, QUICK_PAUSE);
+      timer.current = setTimeout(() => on(given), QUICK_PAUSE);
     } else if (value !== null) requestAnimationFrame(() => why.current?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
   };
   const lines = ORDERED.map((x) => ({ f: x, l: lineFor(x, answers) })).filter((x) => x.l.index !== null);
@@ -203,7 +205,7 @@ function Quiz({ say, mode, answers, n, one }) {
         ))}
       </div>
 
-      <section className="mt-5" id={`q-${f.id}`} aria-labelledby="q-ask">
+      <motion.section className="mt-5" id={`q-${f.id}`} aria-labelledby="q-ask" initial={still ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: 'easeOut' }}>
         <h1 id="q-ask" ref={heading} tabIndex={-1} className="font-display text-[1.45rem] font-semibold leading-snug text-ivory outline-none">
           {say(q.ask)}
         </h1>
@@ -211,7 +213,7 @@ function Quiz({ say, mode, answers, n, one }) {
           {q.options.map((o, i) => {
             const picked = line.index === i;
             return (
-              <button key={i} type="button" aria-pressed={picked} className={answer(picked, VERDICTS[o.verdict].points, line.index !== null)} onClick={() => choose(i)}>
+              <button key={i} type="button" aria-pressed={picked} className={`${answer(picked, VERDICTS[o.verdict].points, line.index !== null)} ${quick ? 'min-h-[58px] text-[1.22rem]' : 'min-h-[48px] text-[1.12rem]'}`} onClick={() => choose(i)}>
                 {say(o.text)}
               </button>
             );
@@ -254,7 +256,7 @@ function Quiz({ say, mode, answers, n, one }) {
             )}
           </motion.div>
         )}
-      </section>
+      </motion.section>
 
       <div className="mt-5 flex items-center justify-between gap-3">
         <button
@@ -262,6 +264,7 @@ function Quiz({ say, mode, answers, n, one }) {
           className="hud-btn"
           onClick={() => {
             clearTimeout(timer.current);
+            moved = true;
             go(one ? '/worth/result' : n > 1 ? `/worth/quiz/${n - 1}` : '/');
           }}
         >
@@ -478,7 +481,7 @@ function How({ say, mode, some }) {
 
 /** An answer's button: once chosen it takes the colour of what it counts, and the others step back. */
 const answer = (on, points, done) =>
-  `min-h-[48px] rounded-xl border px-4 py-2 text-left font-body text-[1.12rem] leading-snug transition-colors ${
+  `rounded-xl border px-4 py-2 text-left font-body leading-snug transition-colors ${
     on
       ? points > 0
         ? 'border-[#9fd89a] bg-[#3f6b2a]/35 text-ivory'

@@ -41,7 +41,8 @@ function parse(hash) {
   if (parts[0] === 'report') return { name: 'report', query, key: 'report' };
   if (parts[0] === 'contact') return { name: 'contact', query, key: `contact:${parts[1] || ''}` };
   if (parts[0] === 'abodes') return { name: 'abodes', query, key: 'abodes' };
-  if (parts[0] === 'worth') return { name: 'worth', sub: parts[1] || null, id: parts[2] || null, query, key: `worth:${parts[1] || ''}:${parts[2] || ''}` };
+  // one key for every question, so moving between them changes the question and never fades the whole page
+  if (parts[0] === 'worth') return { name: 'worth', sub: parts[1] || null, id: parts[2] || null, query, key: parts[1] === 'quiz' ? 'worth:quiz' : `worth:${parts[1] || ''}:${parts[2] || ''}` };
   // how Amanah works, #/guide?step=<id>: one key for every step, so moving between steps never fades the page
   if (parts[0] === 'guide') return { name: 'guide', query, key: 'guide' };
   // story first: #/begin (choose a view, then the way on) and #/begin/next (an old address, passed on to #/next)

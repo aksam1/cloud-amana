@@ -276,6 +276,7 @@ a,
 /* the one thing to press on the home page's first screen, and on a basic score: a warm light breathing around it */
 .btn-poster.glow {
   position: relative;
+  font-size: 1.42rem;
 }
 .btn-poster.glow::before {
   content: '';
