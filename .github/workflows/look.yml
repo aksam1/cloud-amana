@@ -1,24 +1,22 @@
-# Only on this branch: builds the site as Netlify would and keeps the files for a day, so its pages can be looked at
-# before anything goes live.
+# Only on this branch: builds the site, opens its pages at phone size and prints the pictures in the log, so they can
+# be looked at before anything goes live.
 name: Look
 on:
   push:
     branches: [claude/hadith-360]
 jobs:
-  build:
+  look:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+        with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run build
-        env:
-          VITE_TARGET: web
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist/
-          retention-days: 1
+      - run: npx playwright install --with-deps chromium && sudo apt-get install -y -q fonts-noto-core
+      - run: VITE_TARGET=web npm run build
+      - run: |
+          npx vite preview --port 5211 > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5211/ > /dev/null && break; sleep 1; done
+          node tools/look.mjs
+      - if: always()
+        run: for f in pictures/*.jpg; do echo "@@ $(basename $f)"; base64 -w 3000 $f | sed 's/^/@/'; echo "@@ end"; done
