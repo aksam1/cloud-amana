@@ -17,7 +17,7 @@ async function page(w, h, scale, when = '2027-01-02T15:10:00', touch = true) {
   await p.waitForTimeout(1500);
   return p;
 }
-const shot = (p, n, o = {}) => p.screenshot({ path: `pictures/${n}.png`, ...o });
+const shot = (p, n, o = {}) => p.screenshot({ path: `pictures/${n}.jpg`, type: 'jpeg', quality: 82, ...o });
 const scroll = (p, sel, off = 8) => p.evaluate(([s, o]) => { const sc = document.querySelector('.thin-scroll'); const el = document.querySelector(s); sc.scrollTop += el.getBoundingClientRect().top - o; }, [sel, off]);
 
 const p = await page(412, 839, 2);
