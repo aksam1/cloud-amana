@@ -47,7 +47,7 @@ export default function Privacy() {
           </L>
           <L>If you took the placement questions: your path, your answers, the day, and the level they suggested.</L>
           <L>Your private reflections, in your own words, and when you wrote each one.</L>
-          <L>If you used A mirror for your deeds: your answers and the day. They are sent nowhere.</L>
+          <L>If you weighed your deeds: your answers and the day. They are sent nowhere.</L>
           <L>Where your guide stands, whether you closed it, and which places in the app you have found.</L>
           <L>
             Your settings: the view you chose, ambient and tap sounds, whether scenes play on their own, whether the

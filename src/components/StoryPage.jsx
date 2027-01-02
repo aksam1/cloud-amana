@@ -100,7 +100,7 @@ export default function StoryPage() {
         <Icon name="pyramid" className="h-5 w-5 shrink-0 text-gold" />
         <span className="min-w-0 flex-1">
           <span className="block font-display text-[1.05rem] font-semibold text-gold-hi">Other ways in</span>
-          <span className="block font-body text-[1rem] italic leading-snug text-ivory/70">The pyramid, the two abodes, the mirror for your deeds, the map and the paths.</span>
+          <span className="block font-body text-[1rem] italic leading-snug text-ivory/70">The pyramid, the two abodes, the map and the paths.</span>
         </span>
         <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold/80" />
       </a>

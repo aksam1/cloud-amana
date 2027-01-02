@@ -4,11 +4,34 @@
 // pleased with a thing, and taking away only where one says He dislikes, hates, does not like or forbids it. The
 // points are this site's own. What the number is not: God's verdict (53:32: He knows who fears Him).
 import data from '../data/worth.json';
+import start from '../data/worth-first.json';
 
 export const { sections: SECTIONS, factors: FACTORS, verdicts: VERDICTS, start: START } = data;
 
 export const factorById = (id) => FACTORS.find((f) => f.id === id) || null;
 export const factorsIn = (section) => FACTORS.filter((f) => f.section === section);
+
+/**
+ * Every question in the order it is asked: first the ten that make the one-minute set (worth-first.json), then the
+ * rest, how you are with people first, then the heart and worship. Answers are kept by question, so the ten count
+ * toward the thirty and nobody is asked twice.
+ */
+export const FIRST = start.first.length;
+export const ORDERED = [...start.first.map(factorById), ...['character', 'people', 'heart', 'worship'].flatMap(factorsIn).filter((f) => !start.first.includes(f.id))];
+
+/**
+ * The number of the next question without an answer, after number `after` and no further than `end`; null when there
+ * is none, which is when the score is shown.
+ */
+export function nextOpen(answers, after = 0, end = FIRST) {
+  for (let n = after + 1; n <= end; n++) if (picked(ORDERED[n - 1], answers) === null) return n;
+  return null;
+}
+/** Where "carry on" leads from the score: the rest first, then anything skipped among the ten. */
+export const carryOn = (answers) => nextOpen(answers, FIRST, ORDERED.length) ?? nextOpen(answers);
+
+/** The score itself: the points of every answer, added up from nothing. */
+export const scoreOf = (answers) => FACTORS.reduce((t, f) => t + lineFor(f, answers).points, 0);
 
 /** A question as this view words it. The exploring view may reword the ask and the answers, never what they count. */
 export const asked = (f, mode) =>

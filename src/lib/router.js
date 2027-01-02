@@ -1,7 +1,7 @@
-// Hash routes: #/ (the start screen) · #/pyramid (the pyramid: #/pyramid/placement|result|progress, #/unit/:id?step=)
+// Hash routes: #/ (the home page: weigh your deeds, and every door under it) · #/pyramid (the pyramid: #/pyramid/placement|result|progress, #/unit/:id?step=)
 // · #/stories (back into the story where the reader left it) · #/story (the story in order; #/chronicle, the old
 // title page's address, opens it too)
-// · #/timeline (the story of time: every event on one scroll) · #/explore (the other ways in) · #/worth[/quiz/:part | /result | /why/:question | /how] (what are you worth?) · #/map?arrive=&from= · #/scene/:id (?beat=n opens at a moment, &still holds it,
+// · #/timeline (the story of time: every event on one scroll) · #/explore (the other ways in) · #/worth[/quiz/:n | /result | /why/:question | /how] (weigh your deeds; alone it leads home, or to the score) · #/map?arrive=&from= · #/scene/:id (?beat=n opens at a moment, &still holds it,
 // &t=0.5 holds it halfway through its timed motions)
 // · #/lesson/:chapter/:part?then=<route> (the lesson after a part; ?then is where it continues)
 // · #/begin (choose a view; a new visitor then sees how Amanah works, and with the guide closed: where to start)

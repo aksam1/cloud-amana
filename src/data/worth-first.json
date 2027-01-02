@@ -1,0 +1,5 @@
+{
+  "note": "Which questions of worth.json are asked first (#/ and #/worth/quiz/1 to 10): the one-minute set, in order. Chosen to touch every part of the count, and short enough to read: src/lib/worth.test.js keeps them near 220 words. Kept apart from worth.json so the home page can say how far a reader is without loading every question. `total` is how many questions there are in all.",
+  "total": 30,
+  "first": ["truth", "anger", "parents", "helping", "giving", "gratitude", "sincerity", "prayer", "quran", "return"]
+}

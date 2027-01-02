@@ -90,8 +90,8 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
 
 ## The Pyramid of Righteousness (the home page)
 
-- Built from the owner's blueprint (hadith of Jibril: Islam base, Iman middle, Ihsan peak). `#/` is the
-  pyramid. The chronicle's old title page is gone (`Title.jsx` deleted 25 Nov 2026): `#/chronicle` opens the Journey
+- Built from the owner's blueprint (hadith of Jibril: Islam base, Iman middle, Ihsan peak). Its page is
+  `#/pyramid`; `#/` is the home page (see "Weigh your deeds" below). The chronicle's old title page is gone (`Title.jsx` deleted 25 Nov 2026): `#/chronicle` opens the Journey
   page (`#/story`), and the Messengers unit is the chronicle itself. Routes:
   `#/pyramid/placement`, `#/pyramid/result`, `#/pyramid/progress`, `#/unit/<id>?step=`.
 - Data only, no code changes to add content: `src/pyramid/units.json` (levels, units, `chapterUnits` =
@@ -142,14 +142,14 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
   step is done); lessons come back through `?then=/next`. Nothing in the guide opens a page by itself.
 - **The order must be visible, not only followed** (the owner could not see it when only the button changed).
   `Rail.jsx` draws the steps around the reader as one line of light (`stepsAround`: the step just done, the one they
-  are at, lit, and the next; names from `stepName`), on Home under its button, in the guide's card and on How Amanah
-  works' last step. It is a list, never a control: the button beside it does the step and "See every step" opens the
+  are at, lit, and the next; names from `stepName`), on Home under the story's button, in the guide's card and on How
+  Amanah works' last step. It is a list, never a control: the button beside it does the step and "See every step" opens the
   Journey page. The card on the Journey page leaves it out (`Shell guide="plain"`), since the page shows every step.
-- Where the reader meets it, each with its own way to close it: Home's one button (`fromGuide` in Pyramid.jsx; a step
-  left half done keeps "Continue …"), `GuideBar.jsx` on the pages that pass `guide` to `Shell`, on the pyramid and on
+- Where the reader meets it: the story's button on Home (`fromGuide` in Pyramid.jsx; a step left half done keeps
+  "Continue …"; Home does not close it), and, each with its own way to close it, `GuideBar.jsx` on the pages that pass `guide` to `Shell`, on the pyramid and on
   the two abodes (× with an Undo, and "Skip this step"; on the abodes it sits above the diagram), the end of a part in the scene player (`stopAfter`: take it, skip it
   or close it; hands-free play waits), a unit's Done panel, and the pill at the foot of the map (action only on phones).
-  Closed, it is offered back on Home, Journey and a unit's end (`ResumeGuide`), on Begin ("Follow the guide again") and
+  Closed, it is offered back on Journey and a unit's end (`ResumeGuide`), on Begin ("Follow the guide again") and
   by the switch in Settings ("Guide me, one step at a time"). `stopAfter` only speaks for a scene in the guide's own
   part: someone watching elsewhere goes on as the story does.
 - On a phone held upright the chronicle rises clear of the scene player's buttons when they grow (ScenePlayer's
@@ -206,7 +206,7 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
 
 ## Story first, paths and the sky (10 Nov 2026)
 
-- Story first: the start screen's "Begin your journey" goes to `#/begin`, which asks for a view. A newcomer then takes
+- Story first: `#/begin` asks for a view (the home page no longer links it; How Amanah works and the guide do). A newcomer then takes
   How Amanah works (it can be skipped at once, see "Finding your way"), whose last step hands over to the guide's path
   with the story sound switch beside it ("That is all you need", then "Watch the story", `FIRST_STORY` in site.js); anyone
   else following the guide goes straight on to `#/next`. Only with the guide closed does Begin ask "Where would you
@@ -231,18 +231,23 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
 
 ## The look (first impression)
 
-- `#/` is a film poster (`Home` in Pyramid.jsx, rebuilt 23 Nov 2026): stills from the chronicle crossfade slowly
-  behind "Amanah", one line ("The stories of the prophets, told in light.") and one `.btn-poster` button, all set at
-  the foot of the screen. A first visit (nothing seen, learned, placed or begun) opens on the Trust (`Trust`, about 7 s, `HOOK_AT`): four
-  plain lines retelling 33:72 arrive over the first still (heavens, earth and mountains light as named and dim as they
-  refuse; "Humankind took it up." opens in a warm light, no figure), then the title, then the button. Its citation
-  "Quran 33:72" opens `TrustVerse`, the verse itself (Arabic and Sahih English via `virtual:ayah/33:72`). The first
-  tap or key in the first 5.9 s only shows it all (Enter or Space does not also press the button); after that a tap
-  goes through. It plays once per page load, all at once with reduced motion, and never for a returning reader, who
-  gets the calm screen with "Continue the story". Tests pass it with `skipOpening(page)` (`tests/e2e/opening.js`).
+- **The home page is "Weigh your deeds"** (`Home` in Pyramid.jsx, the owner's design, 2 Jan 2027: "maximize the user
+  attention and get them started up in the first 5 seconds", "as smooth and simple as possible"). Its first screen has
+  one thing to do: the headline, "A one-minute look at where you stand with Allah.", one glowing button (`.btn-poster
+  .glow`, `weighNow`: Start, Carry on: n of 10, See your score), and at the foot the disclaimer (only Allah knows
+  anyone's heart) and "Or see the stories". Add nothing else to that screen. Everything else is one scroll down: the
+  story (its button is the guide's next step or "Continue the story", with the line of steps), four doors (`Doors.jsx`),
+  "Why it is called Amanah" (the Trust, 33:72, and `TrustVerse`), and Guide, Settings, About, Privacy. The old
+  opening, where the Trust's lines took 7 s to arrive, is gone.
+- **The quiz behind it** (`Worth.jsx`, `src/lib/worth.js`): the first ten questions (`src/data/worth-first.json`) are
+  the one-minute set, kept near 220 words by a unit test so "one-minute" stays true; one tap each, the next comes by
+  itself (`QUICK_PAUSE`). Then a **basic score** that says it is a small look, and "Carry on: 20 more", where each answer
+  shows its reason and its verse or saying. Answers are kept by question, so nobody answers twice. The score page lists
+  every answer with its reason (`#/worth/why/<id>`) and leads on to the stories, the timeline, the pyramid and
+  Progress, **never to the two abodes** (nothing may link a score to either). It stays a reflection: never say what
+  anyone is worth to God. A visitor with no view chosen reads the Muslim wording there, since the home page says Allah.
 
-- The poster's stills: `POSTER` in Pyramid.jsx (heavens, stars, sea, gourd, each with a "From the story of …"
-  caption under thin progress dashes), files in `src/assets/poster/`: `<id>-p.webp` (800×1000, for a phone held
+- The poster's stills: `POSTER` in Pyramid.jsx (heavens, stars, sea, gourd), files in `src/assets/poster/`: `<id>-p.webp` (800×1000, for a phone held
   upright) and `<id>-l.webp` (1600×900, everything else). They are captured from the scenes themselves, canvas only
   with no captions, the same way as the scene previews (open `#/scene/<id>?beat=<n>&still` in a headless Chrome,
   take the still driver's own jpeg, save it as webp); a new still must keep the art rules (no prophet or figure lit
@@ -251,13 +256,11 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
 - Where the still sits (`.poster` in index.css), so a subject never crosses a line of text: landscape draws it
   135% wide at `object-position: 50% 72%` so the subject stands beside the words; short landscape (`short:`, up to
   500 px tall) keeps it to the right 55% with a fade on its left; portrait is a band at the top, 44% of the screen,
-  pinned by its foot and melting into the night (30% and the wide still under 700 px tall). A first visit holds
-  the first still with a 0.62 dim (`.poster.hush`), and on a phone held upright it does not change at all
-  (`useMedia`), so the Trust's lines stay readable; reduced motion gets `.poster.still` (no fades, no zoom).
+  pinned by its foot and melting into the night (30% and the wide still under 700 px tall). It is part of the
+  first screen and scrolls away with it; reduced motion gets `.poster.still` (no fades, no zoom).
 - Buttons everywhere (`.hud-btn`, `.btn-gold`, `.btn-ink`, `.btn-poster`) are Cormorant 600 in sentence case, never
-  tracked caps. `.btn-poster` is the home page's solid ivory one with an arrow. A returning scene reader sees the
-  chapter, "Scene n of N" and a thin progress bar beside it instead of a sentence; the footer is one quiet row
-  (disclaimer, then Guide, Settings, About and Privacy as plain 44 px buttons; stacked on phones).
+  tracked caps. `.btn-poster` is the home page's solid ivory one with an arrow. Under the first screen a
+  returning scene reader sees the chapter, "scene n of N" and a thin progress bar with the story's button.
 - Before changing any of it, check first visit and returning at 412×839, 375×812, 360×640, 844×390 and 1366×800:
   on phones the disclaimer must clear the tab bar, and a lit subject must never cross a line of text.
 - The pyramid page is `#/pyramid`: one smooth sandstone pyramid at dusk (`Monument.jsx`: gilded courses split
@@ -271,9 +274,8 @@ npm run verses              # turn each beat's pendingVerse into its verse once 
   No decorative Arabic in the UI: no Arabic logo, level, unit, scene or map titles (the data keeps `arabic`).
 - Type: Cinzel only for the headline and stone names; Cormorant Garamond for everything else in sentence
   case. No tracked-caps eyebrows or "A · B" strings in new UI: use an italic Cormorant label or a comma.
-- One main button per visitor state on the home page: the guide's next step while it is on (new: Begin your journey);
-  with the guide closed, Continue … (returning) or the next unit (placed). The view choice is the first step after it,
-  not on the home page.
+- One button on the home page's first screen (the quiz), and one for the story under it: the guide's next step while it
+  is on; with the guide closed, Continue … (returning) or the next unit (placed). The view choice is never asked there.
 - Every page after the start screen shares one header: "Amanah" (home) left, the menu right (`Shell` in
   Pyramid.jsx, `Frame` in Unit.jsx). Progress shows the monument, a card per level (rows open their unit), the
   story-lesson count, and "Your private notes" (the `journal`, hidden until asked, each with an Open link).

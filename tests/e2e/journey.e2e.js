@@ -1,7 +1,6 @@
 // The journeys a real person takes, start to finish. Each test starts from a fresh browser (no saved data).
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { skipOpening } from './opening.js';
 
 async function reflect(page, pick = 2, view = /I'm Muslim/) {
   await page.goto('/#/pyramid/placement'); // the reflection is an offer now (story first), reached from the pyramid or after the first story
@@ -19,41 +18,52 @@ async function reflect(page, pick = 2, view = /I'm Muslim/) {
   await expect(page).toHaveURL(/#\/pyramid\/result$/);
 }
 
-test('a first-time visitor understands the app, reflects, and reaches a lesson that exists', async ({ page }) => {
+test('the first screen has one thing to do, and the rest of the site waits under it', async ({ page }) => {
   await page.goto('/');
-  // a first visit opens on the Trust, the verse the app is named for, with the verse itself one tap away
-  await expect(page.getByRole('region', { name: 'The Trust' })).toContainText('Humankind took it up.');
-  await skipOpening(page);
+  await expect(page.getByRole('heading', { name: 'Weigh your deeds', level: 1 })).toBeInViewport();
+  await expect(page.getByText('A one-minute look at where you stand with Allah.')).toBeInViewport();
+  const start = page.getByRole('button', { name: 'Start', exact: true });
+  await expect(start).toBeInViewport({ ratio: 1 });
+  // the line that stays: whose knowledge this is, on the same screen and never under the phone's menu
+  const only = page.getByText(/only (Allah|God) knows the state of anyone's heart/i);
+  await expect(only).toBeInViewport({ ratio: 1 });
+  const menu = page.getByRole('navigation', { name: 'Main' });
+  if ((page.viewportSize()?.width ?? 1280) < 640) {
+    const [foot, bar] = await Promise.all([only, menu].map((x) => x.evaluate((el) => el.getBoundingClientRect().toJSON())));
+    expect(foot.bottom).toBeLessThanOrEqual(bar.top);
+  }
+  // nothing else asks for the first tap
+  await expect(page.getByRole('button', { name: 'Watch the first story' })).not.toBeInViewport();
+
+  // one quiet way down, to the stories and every other door
+  await page.getByRole('button', { name: 'Or see the stories' }).click();
+  await expect(page.getByRole('button', { name: 'Watch the first story' })).toBeInViewport();
+  for (const [name, to] of [['The story of time', 'timeline'], ['The pyramid', 'pyramid'], ['The two abodes', 'abodes'], ['More ways in', 'explore']]) {
+    await expect(page.getByRole('link', { name: new RegExp(`^${name}`) })).toHaveAttribute('href', `#/${to}`);
+  }
+  await expect(page.getByRole('button', { name: 'Privacy', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: /^The two abodes/ }).click();
+  await expect(page).toHaveURL(/#\/abodes$/);
+  // and the menu's Home leads back to it
+  await menu.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(start).toBeInViewport();
+});
+
+test('a first-time visitor learns what the name means, reflects, and reaches a lesson that exists', async ({ page }) => {
+  await page.goto('/');
+  // the verse the app is named for, with the verse itself one tap away
+  await expect(page.getByRole('region', { name: 'Why it is called Amanah' })).toContainText('Humankind took it up.');
   await page.getByRole('button', { name: 'Quran 33:72' }).click();
   const verse = page.getByRole('dialog', { name: /Quran 33:72/ });
   await expect(verse.locator('p[lang="ar"]')).not.toBeEmpty();
   await expect(verse).toContainText('Indeed, we offered the Trust');
   await page.keyboard.press('Escape');
   await expect(verse).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Amanah' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Watch the first story/ })).toBeInViewport();
-  await expect(page.getByRole('button', { name: 'Privacy', exact: true })).toBeInViewport();
-  await expect(page.getByText(/only (Allah|God) knows the state of anyone's heart/i)).toBeAttached();
   await reflect(page, 2); // "Sometimes" to everything: the case that once led to an empty page
   await expect(page.getByText('Begin your climb at')).toBeVisible();
   await expect(page.getByText(/only (Allah|God) knows/i)).toBeVisible();
   await page.getByRole('button', { name: /^(Begin|Begin the stories)/ }).first().click();
   await expect(page.getByText(/still being written/)).toHaveCount(0);
-});
-
-test.describe('with reduced motion', () => {
-  test.use({ reducedMotion: 'reduce' });
-
-  test('the opening is there whole at once, and the first tap reaches the button', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.hook-done')).toBeAttached();
-    await expect(page.getByRole('region', { name: 'The Trust' })).toContainText('Humankind took it up.');
-    // every line and the title are fully shown, none waiting on an animation
-    const faded = await page.locator('.hook-in').evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
-    expect(faded).toBe(0);
-    await page.getByRole('button', { name: /Watch the first story/ }).click();
-    await expect(page).toHaveURL(/#\/scene\/heavens/);
-  });
 });
 
 test('someone who leaves a unit half way comes back to exactly where they were', async ({ page }) => {
@@ -199,7 +209,7 @@ test('the privacy page explains what is kept, and has a way home', async ({ page
   await expect(page.getByRole('heading', { name: 'Usage counts' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Back home' }).click();
   await expect(page).toHaveURL(/#\/(?:$|[^/])/);
-  await expect(page.getByRole('heading', { name: 'Amanah' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Weigh your deeds' })).toBeVisible();
 });
 
 test('every part of the app has a way home', async ({ page }) => {
@@ -208,7 +218,7 @@ test('every part of the app has a way home', async ({ page }) => {
   await page.getByRole('button', { name: 'Your journey (Esc)' }).click();
   await expect(page.getByRole('heading', { name: 'Your journey', exact: true })).toBeVisible();
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Amanah' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Weigh your deeds' })).toBeVisible();
   // the menu is Home, Journey, Explore, Progress: the pyramid is one of the doors in Explore
   const menu = page.getByRole('navigation', { name: 'Main' });
   await menu.getByRole('link', { name: 'Explore' }).click();
@@ -254,10 +264,9 @@ test('places open as the story reaches them, each says so once, and any of them 
   await expect(page.getByRole('button', { name: /^The pyramid/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open the pyramid now' })).toHaveCount(0);
 
-  // a returning reader's home page is the calm one: no opening, and the way back into the story
+  // a returning reader's home page keeps the way back into the story, under its first screen
   await menu.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.getByRole('button', { name: /Continue the story/ })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'The Trust' })).toHaveCount(0);
 
   // Settings can show every place at once
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -350,7 +359,6 @@ test('a finished lesson offers the next one, and the next one opens', async ({ p
 
 test('the About page says where the words come from and what is stored, and a wrong address says so', async ({ page }) => {
   await page.goto('/');
-  await skipOpening(page);
   await page.getByRole('button', { name: 'About', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'About Amanah' })).toBeVisible();
   // one line per subject; the detail opens when asked for
@@ -378,9 +386,8 @@ test('a verse still waiting for its text shows its reference and a way to read i
 test('story first: a new visitor chooses a view, may skip how Amanah works, then follows one path, with no questions before the first scene', async ({ page }) => {
   test.setTimeout(150000); // it waits for a scene's last moment to play out
   await page.goto('/');
-  await skipOpening(page);
   await expect(page.getByRole('button', { name: 'Guide', exact: true })).toBeVisible();
-  // the home button now plays the first story; the view choice is still at #/begin
+  // the home page never asks for a view; the choice is still at #/begin
   await page.goto('/#/begin');
   await expect(page.getByRole('heading', { name: /how would you like to explore/ })).toBeVisible();
   await page.getByRole('button', { name: /I'm exploring Islam/ }).click();
@@ -425,7 +432,7 @@ test('one story path: Continue picks up the next scene, and the Journey page sho
   await page.goto('/');
   await save({ seen: { heavens: true, jinn: true }, last: 'jinn', prefs });
   await page.reload();
-  // home: one button, and it opens the next scene not yet watched
+  // home: the story's button opens the next scene not yet watched
   await page.getByRole('button', { name: 'Continue the story' }).click();
   await expect(page).toHaveURL(/#\/scene\/khalifah/);
 

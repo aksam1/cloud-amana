@@ -215,6 +215,9 @@ export default function Timeline() {
           >
             Back to your journey
           </a>
+          <button type="button" className="mt-3 inline-flex min-h-[44px] items-center font-body text-[1.05rem] text-gold-hi/90 underline decoration-gold/40 underline-offset-4" onClick={() => go('/worth')}>
+            Weigh your deeds
+          </button>
         </section>
       </div>
     </Shell>

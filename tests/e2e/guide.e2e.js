@@ -2,15 +2,13 @@
 // view, learns by doing (move a practice scene on, open a verse, answer a question, find Journey in the menu), and
 // can skip it from any step; after that it is an offer like any other. Each test starts from a fresh browser.
 import { expect, test } from '@playwright/test';
-import { skipOpening } from './opening.js';
 
 const ringed = (page) => page.locator('nav[aria-label="Main"] li.guide-spot');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 
 async function arrive(page) {
   await page.goto('/#/');
-  await skipOpening(page);
-  await page.goto('/#/begin'); // the home button plays the first story; the view choice is here
+  await page.goto('/#/begin'); // the home page asks for no view; the choice is here
   await page.getByRole('button', { name: /I'm exploring Islam/ }).click();
   await expect(page).toHaveURL(/#\/guide$/);
 }
@@ -108,7 +106,6 @@ test('a newcomer can skip how Amanah works from any step, and find it again late
 
   // the home page keeps it as a plain link (Guide), one tap away
   await page.goto('/#/');
-  await skipOpening(page); // nothing is watched yet, so a fresh load opens on the Trust again
   await page.getByRole('button', { name: 'Guide', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'A story, one moment at a time' })).toBeVisible();
 });

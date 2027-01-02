@@ -2,11 +2,10 @@
 // and pick it up again later from the same step. Each test starts from a fresh browser.
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { skipOpening } from './opening.js';
 
 const PART_ONE = ['heavens', 'jinn', 'khalifah', 'adam', 'refusal', 'banished', 'garden', 'whisper', 'repentance', 'descent'];
 const LESSON = 'The lesson of From Light to the Garden';
-const CLOSED = 'Guide closed. Pick it up again from Home, Journey or Settings.';
+const CLOSED = 'Guide closed. Pick it up again from Journey or Settings.';
 
 const seen = (ids) => Object.fromEntries(ids.map((id) => [id, true]));
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('amanah:v1')));
@@ -28,21 +27,13 @@ async function from(page, state) {
   }).toPass({ timeout: 20_000 });
 }
 
-test('the guide can be closed and picked up again where it was, on home, the Journey page, settings, Begin and the map', async ({ page }) => {
+test('the guide can be closed and picked up again where it was, on the Journey page, settings, Begin and the map', async ({ page }) => {
   await from(page, { seen: seen(PART_ONE), last: 'descent' });
 
-  // home: one button, the guide's next step. Closed, the button is the story's own again and the guide waits
+  // home: the story's button is the guide's next step
   await page.goto('/#/');
   await expect(button(page, 'Take the short lesson')).toBeVisible();
   await expect(railNow(page)).toHaveText('Its lesson');
-  await button(page, 'Close the guide').click();
-  await expect(rail(page)).toHaveCount(0);
-  await expect(button(page, 'Take the short lesson')).toHaveCount(0);
-  await expect(button(page, 'Continue the story')).toBeVisible();
-  await page.reload(); // closed stays closed
-  await button(page, 'Resume the guide').click();
-  await expect(railNow(page)).toHaveText('Its lesson'); // the very step it was left at
-  await expect(page).toHaveURL(/#\/$/); // and picking it up opens nothing by itself
 
   // the Journey page: closed with a way to undo it, and offered back
   await page.goto('/#/story');
@@ -54,8 +45,18 @@ test('the guide can be closed and picked up again where it was, on home, the Jou
   await button(page, 'Undo').click();
   await expect(card.getByRole('heading', { name: LESSON })).toBeVisible();
   await button(card, 'Close the guide').click();
+
+  // closed, home's button is the story's own again, and it stays closed
+  await page.goto('/#/');
+  await expect(button(page, 'Continue the story')).toBeVisible();
+  await expect(rail(page)).toHaveCount(0);
+  await expect(button(page, 'Take the short lesson')).toHaveCount(0);
+  await page.reload();
+  await expect(button(page, 'Continue the story')).toBeVisible();
+  await page.goto('/#/story');
   await button(page, 'Resume the guide').click();
-  await expect(card.getByRole('heading', { name: LESSON })).toBeVisible();
+  await expect(card.getByRole('heading', { name: LESSON })).toBeVisible(); // the very step it was left at
+  await expect(page).toHaveURL(/#\/story$/); // and picking it up opens nothing by itself
 
   // a step passed by moves the guide one step on
   await button(card, 'Skip this step').click();
@@ -144,9 +145,8 @@ function sceneIds() {
 test('home draws the journey as one line: the step just done, the one the reader is at, and the next', async ({ page }) => {
   const names = async () => (await rail(page).getByRole('listitem').allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim());
 
-  // a first visit: the one button plays the first story, so no line of steps sits under it
+  // a first visit: the story's button plays the first story, so no line of steps sits under it
   await page.goto('/#/');
-  await skipOpening(page);
   await expect(page.getByRole('button', { name: /Watch the first story/ })).toBeVisible();
   await expect(rail(page)).toHaveCount(0);
 
@@ -162,8 +162,8 @@ test('home draws the journey as one line: the step just done, the one the reader
   await expect(railNow(page)).toHaveText('Its lesson');
   expect(await names()).toEqual(['From Light to the Garden (done)', 'Its lesson', 'The pyramid']);
 
-  // and every other step is one tap away
-  await button(page, 'See every step').click();
+  // and every other step is one tap away, in the menu
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Journey' }).click();
   await expect(page).toHaveURL(/#\/story$/);
   await expect(page.getByRole('heading', { name: 'Your journey', exact: true })).toBeVisible();
 });

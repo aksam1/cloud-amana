@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-// the verse the app is named for, as the home page's opening tells it (all of ayahs.json is about 280 KB)
+// the verse the app is named for, as the home page tells it (all of ayahs.json is about 280 KB)
 import TRUST from 'virtual:ayah/33:72';
 import { go } from '../lib/router.js';
 import { FIRST_STORY, quranLink } from '../lib/site.js';
@@ -179,7 +179,7 @@ function Verse({ open, onOpen }) {
   );
 }
 
-// One question, as a lesson asks it: the answer is in the verse of the step before (and the home page's opening).
+// One question, as a lesson asks it: the answer is in the verse of the step before (and on the home page).
 const QUESTION = { ask: 'In Quran 33:72, who took on the Trust?', options: ['The mountains', 'Humankind', 'The heavens'], answer: 1 };
 
 function Question({ picked, onPick }) {
@@ -331,7 +331,7 @@ function Start({ up }) {
       </div>
       <CountsChoice />
       <p className="mt-4 font-body text-[1rem] italic text-ivory/55">
-        {step ? 'You can close the guide whenever you like and pick it up again from Home, Journey or Settings.' : 'The guide waits on the home page, in Journey and in Settings.'}
+        {step ? 'You can close the guide whenever you like and pick it up again from Journey or Settings.' : 'The guide waits in Journey and in Settings.'}
       </p>
     </>
   );
@@ -346,7 +346,7 @@ export const PLACES = [
   { id: 'paths', icon: 'list', title: 'Paths', line: 'Other ways through the same stories: the women in them, the creatures, the dreams, the prayers.', where: 'Explore, in the menu.', open: { label: 'Open the paths', to: '/paths' } },
   { id: 'abodes', icon: 'diamond', title: 'The two abodes', line: 'Paradise and the Fire as the Quran describes them. Verses only; no one is ever placed there.', where: "Explore, in the menu, and the map's last stop.", open: { label: 'Open the two abodes', to: '/abodes' } },
   { id: 'progress', icon: 'bars', title: 'Your progress', line: 'What you have watched and learned, as stars in a sky, and your private notes. It stays on this device.', where: 'Progress, in the menu.', open: { label: 'Open Progress', to: '/pyramid/progress' } },
-  { id: 'settings', icon: 'auto', title: 'Settings', line: 'The view, sound and tap sounds, keeping the story for offline, and your data.', where: 'On the home page, under the main button.', open: { label: 'Open Settings', to: '/settings' } },
+  { id: 'settings', icon: 'auto', title: 'Settings', line: 'The view, sound and tap sounds, keeping the story for offline, and your data.', where: 'At the foot of the home page.', open: { label: 'Open Settings', to: '/settings' } },
 ];
 
 /** A place's round seal: an icon from the set, or the two abodes' diamond (one shape above, one below). */

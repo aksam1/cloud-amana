@@ -7,13 +7,13 @@ import { Icon } from './Ornaments.jsx';
 import Rail from './Rail.jsx';
 
 /** Said once, wherever the guide is closed. */
-export const GUIDE_CLOSED = 'Guide closed. Pick it up again from Home, Journey or Settings.';
+export const GUIDE_CLOSED = 'Guide closed. Pick it up again from Journey or Settings.';
 
 /*
  * The guide's next step, on the pages a reader moves between (Journey, Explore, Progress, Paths, the two abodes, the
  * pyramid, the end): what it is, one button that does it, and the quiet choices: pass this step by, see every step,
  * or close the guide. Closing it leaves the guide where it stands (src/lib/journey.js): the reader roams freely, and
- * Home, Journey and Settings offer it back. Nothing here ever opens a page by itself.
+ * Journey and Settings offer it back. Nothing here ever opens a page by itself.
  * `rail` draws the steps around this one; the Journey page, which holds them all below, leaves it out.
  */
 export default function GuideBar({ className = '', rail = true }) {

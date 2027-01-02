@@ -1,7 +1,6 @@
 // The two views are two paths: an exploring reader meets three basics first and is asked quizzes as Muslims tell
 // the stories; a Muslim goes straight to the story. Nothing of either is asked of the other.
 import { expect, test } from '@playwright/test';
-import { skipOpening } from './opening.js';
 
 /** A reader who has chosen a view and been shown how Amanah works, with nothing watched yet. */
 async function arrive(page, mode, extra = {}) {
@@ -12,8 +11,7 @@ async function arrive(page, mode, extra = {}) {
 
 test('an exploring reader is taken through three basics before the first story', async ({ page }) => {
   await arrive(page, 'curious');
-  await skipOpening(page);
-  await expect(page.getByText('The prophets Muslims follow, told in light.')).toBeVisible();
+  await expect(page.getByText('A one-minute look at where you stand with God.')).toBeVisible();
   await page.getByRole('button', { name: 'Start with the basics' }).click();
   await expect(page.getByRole('heading', { name: 'Three things Muslims believe' })).toBeVisible();
   for (const name of ['There is one God', 'He sent messengers', 'The Quran is His word']) await page.getByRole('button', { name }).click();
@@ -24,8 +22,7 @@ test('an exploring reader is taken through three basics before the first story',
 
 test('a Muslim goes straight to the story', async ({ page }) => {
   await arrive(page, 'muslim');
-  await skipOpening(page);
-  await expect(page.getByText('The stories of your prophets, told in light.')).toBeVisible();
+  await expect(page.getByText('A one-minute look at where you stand with Allah.')).toBeVisible();
   await expect(page.getByRole('button', { name: /basics/i })).toHaveCount(0);
   await page.getByRole('button', { name: 'Watch the story' }).click();
   await expect(page).toHaveURL(/#\/scene\/heavens/);
@@ -39,10 +36,10 @@ test('the lesson quiz is framed for the reader who is asked', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Remember' })).toBeVisible();
 });
 
-test('the mirror speaks to each reader in their own terms', async ({ page }) => {
+test('the count speaks to each reader in their own terms', async ({ page }) => {
   await arrive(page, 'curious');
-  await page.goto('/#/worth/quiz/1');
-  await page.locator('#q-truth').getByRole('button', { name: 'The truth', exact: true }).click();
+  await page.goto('/#/worth/quiz/14');
+  await page.locator('#q-tongue').getByRole('button', { name: 'Something good, or nothing', exact: true }).click();
   await expect(page.getByText(/^\+60, Islam says: God is pleased/)).toBeVisible();
   await page.goto('/#/worth/result');
   await expect(page.getByRole('heading', { name: /Your reflection score:\s*60/ })).toBeVisible();

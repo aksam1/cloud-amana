@@ -92,3 +92,24 @@ export function Icon({ name, className = 'h-5 w-5', filled = false }) {
     </svg>
   );
 }
+
+/** A door's round seal (the two abodes keep their diamond: one shape above, one below, as in the guide). */
+export function DoorMark({ icon, dim = false }) {
+  return (
+    <span
+      className={`grid shrink-0 place-items-center rounded-full border ${
+        dim ? 'h-9 w-9 border-gold/20 bg-black/30 text-gold/50' : 'mt-0.5 h-11 w-11 border-gold/45 bg-[radial-gradient(circle,#3c2a12_0%,#120d0a_80%)] text-gold-hi'
+      }`}
+      aria-hidden="true"
+    >
+      {icon === 'diamond' ? (
+        <svg viewBox="-12 -12 24 24" className={dim ? 'h-4 w-4' : 'h-5 w-5'} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M0 -10 L8 0 L0 10 L-8 0 Z" />
+          <path d="M-8 0 H8" />
+        </svg>
+      ) : (
+        <Icon name={icon} className={dim ? 'h-4 w-4' : 'h-5 w-5'} />
+      )}
+    </span>
+  );
+}

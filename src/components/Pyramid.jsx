@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { getState, savePlacement, setPref, useStore } from '../lib/store.js';
+import { savePlacement, setPref, useStore } from '../lib/store.js';
 import { newcomer } from '../lib/discover.js';
 import { ambience } from '../lib/audio.js';
 import { USAGE_ON, track } from '../lib/usage.js';
@@ -15,12 +15,14 @@ import InstallInvite from './InstallInvite.jsx';
 import PyramidArt from './PyramidArt.jsx';
 import PYART from '../lib/pyramidArt.js';
 import HADITH from '../data/hadith.json';
+import START from '../data/worth-first.json';
 import './pyramid.css';
 import Nav from './Nav.jsx';
 import Sky from './Sky.jsx';
-import GuideBar, { EveryStep, ResumeGuide } from './GuideBar.jsx';
+import GuideBar from './GuideBar.jsx';
 import Rail from './Rail.jsx';
-import { aheadOfGuide, closeGuide, guiding, jumpTo, nextStep, partOfScene, resumeGuide, stepCopy, stepHref } from '../lib/journey.js';
+import Doors from './Doors.jsx';
+import { guiding, nextStep, partOfScene, resumeGuide, stepCopy, stepHref } from '../lib/journey.js';
 import posterHeavensP from '../assets/poster/heavens-p.webp';
 import posterHeavensL from '../assets/poster/heavens-l.webp';
 import posterStarsP from '../assets/poster/stars-p.webp';
@@ -110,9 +112,10 @@ function Stars() {
   );
 }
 
-export function Disclaimer({ tone = 'night' }) {
-  // The disclaimer says "God" in the data; the Muslim view reads it as "Allah".
-  const mode = useStore((s) => s.prefs.mode);
+export function Disclaimer({ tone = 'night', view = null }) {
+  // The disclaimer says "God" in the data; the Muslim view reads it as "Allah" (`view`, where a page sets its own).
+  const chosen = useStore((s) => s.prefs.mode);
+  const mode = view || chosen;
   return (
     <p className={`mx-auto mt-6 max-w-[46ch] text-center font-body text-[0.98rem] italic leading-snug ${tone === 'night' ? 'text-ivory/60' : 'text-ink-soft'}`} role="note">
       {inMode(DISCLAIMER, mode)}
@@ -266,10 +269,12 @@ function ThisWeek({ learned }) {
 // ── Landing ───────────────────────────────────────────────
 
 /*
- * The start screen, a film poster: stills from the chronicle itself crossfade slowly behind the name, one line and
- * one button, all set at the foot of the screen. On a phone held upright the still fills the top of the screen and
- * melts into the night, so the words never sit on a lit figure; wider screens get it full bleed, darkened toward
- * the words. The pyramid lives on its own page (#/pyramid).
+ * The home page (the owner's design, 2 Jan 2027: a visitor starts within five seconds). Its first screen is a film
+ * poster with one thing to do: "Weigh your deeds", one line, one button into ten quick questions (Worth.jsx). At its
+ * foot stand the line that only Allah knows anyone's heart and a quiet way down. Everything else the site holds is
+ * under it, one scroll away: the story (the guide's next step, or where the reader left off), the other doors, what
+ * the name means, and the housekeeping. On a phone held upright the still fills the top of the screen and melts into
+ * the night, so the words never sit on a lit figure; wider screens get it full bleed, darkened toward the words.
  */
 function Home() {
   const { mode } = useMode();
@@ -287,207 +292,137 @@ function Home() {
     href: openLesson ? `/lesson/${openLesson.chapter}/${openLesson.key.split(':')[1]}` : '/story',
     note: openLesson ? `${openLesson.title}.` : 'The whole chronicle, from the first light to the Last Day.',
   };
-  // A newcomer's one tap plays the first story (the owner's five-second problem, 30 Dec 2026): the view is asked later,
-  // when a lesson needs it, and opening a scene counts as begun, so the guide's first two steps are done by it.
-  const begin = { label: 'Watch the first story', href: `/scene/${FIRST_STORY}`, note: 'About a minute. Free, private, no account.' };
+  // A newcomer's one tap plays the first story: the view is asked later, when a lesson needs it, and opening a scene
+  // counts as begun, so the guide's first two steps are done by it.
+  const begin = { label: 'Watch the first story', href: `/scene/${FIRST_STORY}`, note: 'The beginning of everything, in about a minute.' };
   const unitCta = resumeUnit && { label: `Continue ${resumeUnit.title}`, href: `/unit/${resume.id}`, note: `You were on ${STEP_NAME[resume.step] || 'the lesson'}.` };
   const storyCta = resume?.kind === 'scene' && { label: 'Continue the story', href: `/scene/${resume.id}`, note: whereInStory(resume), where: resume };
   const cta =
     unitCta ||
     storyCta ||
     (placed ? { label: mode === 'curious' ? 'Keep exploring' : 'Continue your climb', href: unitHref(next), note: unitStatus(next) === 'history' ? 'Next: the stories of the prophets.' : `Next: ${inMode(unitById[next].english, mode).toLowerCase()}.` } : begin);
-  // The guide, while it is on, chooses the one button: its next step, in the journey's order (src/lib/journey.js).
+  // The guide, while it is on, chooses the story's button: its next step, in the journey's order (src/lib/journey.js).
   // Where that step is the very thing the reader left half done, the button keeps saying so ("Continue …").
   const step = guiding(c.state) ? nextStep(c.state) : null;
   const guided = step && fromGuide(step, c.state, { begin, unitCta, storyCta, resume, mode });
   const button = guided || (allWatched && !resumeUnit ? done : cta);
-  // past the first two steps, the guide can be put away from here (and, closed, picked up here again)
-  const settled = step && step.kind !== 'view' && step.kind !== 'tour' && step.kind !== 'basics';
-  const ahead = settled ? aheadOfGuide(c.state) : null;
-  // a first visit (nothing watched, answered or begun) opens on the Trust; a returning reader gets the calm title
-  const first = !placed && !resume && !Object.keys(c.state.seen || {}).length && !any(c.state.learned) && !any(c.state.units) && !any(c.state.drafts);
-  const reduce = useReducedMotion();
-  const [playing, setPlaying] = useState(() => first && !hookPlayed && !reduce);
-  const [verse, setVerse] = useState(false);
-  const finish = useCallback(() => {
-    hookPlayed = true;
-    setPlaying(false);
-  }, []);
-  // While the lines arrive, the first tap or key only shows the whole of them at once (and Enter or Space does
-  // not also press the button, which cannot be seen yet). The menu at the top stays live, and once the title has
-  // begun to appear a tap or key does what it says.
-  const began = useRef(0);
-  const early = () => performance.now() - began.current < HOOK_TITLE * 1000;
-  useEffect(() => {
-    if (!playing) return undefined;
-    began.current = performance.now();
-    const t = setTimeout(finish, HOOK_END * 1000);
-    const key = (e) => {
-      if (early() && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
-      finish();
-    };
-    window.addEventListener('keydown', key, true);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener('keydown', key, true);
-      hookPlayed = true; // left partway: the opening is not played again on this visit
-    };
-  }, [playing, finish]);
-  const skip = (e) => {
-    if (!playing || e.target.closest?.('header')) return;
-    if (!early()) return finish(); // the button can be seen: let the tap through
-    e.preventDefault();
-    e.stopPropagation();
-    finish();
-  };
-  // with the opening, the title and the footer arrive after the last line; without it, they rise as before
-  const late = first ? { className: 'hook-in', style: { '--at': `${HOOK_TITLE}s` } } : {};
   // a reader partway through the chronicle sees where, as a line of progress rather than a sentence
   const where = button.where || null;
   const chapter = where && CHAPTERS.find((ch) => ch.number === where.chapter);
-  // with reduced motion nothing slides or zooms: the page is simply there
-  const rise = reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: first ? 0 : 0.5, duration: first ? 0.01 : 1.1 } };
-  // The stills wait while the Trust is being told; with reduced motion they never change. On a phone held upright the
-  // Trust's lines stand where the still is, so a first visit keeps to the open heavens there (no figure, no arc of
-  // stars to run behind a line of text), which is also what the first line names.
-  const upright = useMedia('(orientation: portrait)');
-  const still = usePoster(!playing && !reduce && !(first && upright));
+
+  const reduce = useReducedMotion();
+  const still = usePoster(!reduce);
+  const [verse, setVerse] = useState(false);
+  const below = useRef(null);
+  // the line names Allah for everyone who has not asked for the exploring view
+  const view = mode || 'muslim';
+  const weigh = weighNow(c.state.worth?.answers);
+  // the first question should open the moment it is asked for: its page is fetched while the visitor reads the line
+  useEffect(() => {
+    const t = setTimeout(() => import('./Worth.jsx').catch(() => {}), 600);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
-    <div className={`relative h-full w-full overflow-hidden bg-[#05060d] ${playing ? '' : 'hook-done'}`} onClickCapture={skip}>
-      <div className={`poster ${first ? 'hush' : ''} ${reduce ? 'still' : ''}`} aria-hidden="true">
-        {POSTER.slice(0, still.warm ? POSTER.length : 1).map((p, i) => (
-          <picture key={p.id} className={`poster-slide ${i === still.at && still.lit ? 'on' : i === still.was ? 'off' : ''}`}>
-            <source media="(orientation: portrait) and (max-aspect-ratio: 2/3) and (min-height: 701px)" srcSet={p.portrait} />
-            <img src={p.wide} alt="" decoding="async" onLoad={i === 0 ? still.onFirst : undefined} />
-          </picture>
-        ))}
-      </div>
-
-      <div className="relative z-10 mx-auto flex h-full max-w-[1240px] flex-col overflow-y-auto px-6 pb-28 pt-5 sm:px-12 sm:pb-7 short:px-8 short:pb-3 short:pt-3">
-        <header className="flex justify-end">
-          <Nav here="home" />
-        </header>
-
-        <div className="mt-auto flex w-full max-w-[34rem] flex-col items-start pt-8 text-left sm:pt-10 short:max-w-[30rem] short:pt-3">
-          {first && <Trust mode={mode} onVerse={() => setVerse(true)} />}
-
-          <motion.main className="w-full" {...rise}>
-            <div className={late.className} style={late.style}>
-              <p className="flex items-center gap-3 font-body text-[1.02rem] italic text-ivory/75 [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] short:hidden tiny:hidden" aria-hidden="true">
-                <span className="flex gap-1.5">
-                  {POSTER.map((p, i) => (
-                    <span key={p.id} className={`h-[2px] rounded-full transition-all duration-700 ${i === still.at ? 'w-6 bg-gold-hi' : 'w-3 bg-ivory/25'}`} />
-                  ))}
-                </span>
-                <span key={still.at} className="poster-caption">
-                  {POSTER[still.at].from}
-                </span>
-              </p>
-              <h1 className="mt-3 font-display text-[clamp(3.4rem,14vw,6.5rem)] font-semibold leading-[0.95] tracking-[0.02em] text-ivory [text-shadow:0_2px_30px_rgba(0,0,0,0.55)] short:mt-0 short:text-[2.6rem] tiny:mt-2 tiny:text-[2.9rem]">
-                Amanah
-              </h1>
-              <p className="mt-3 max-w-[24ch] text-pretty font-body text-[clamp(1.25rem,4.6vw,1.6rem)] leading-snug text-ivory/80 sm:max-w-none short:mt-1 short:text-[1.12rem] tiny:mt-2 tiny:max-w-none tiny:text-[1.08rem]">
-                {mode === 'curious' ? 'The prophets Muslims follow, told in light.' : mode === 'muslim' ? 'The stories of your prophets, told in light.' : 'The stories of the prophets, told in light.'}
-              </p>
-
-              <div className="mt-7 flex flex-col items-start gap-x-6 gap-y-4 sm:flex-row sm:items-center short:mt-3 short:flex-row short:items-center short:gap-y-2 tiny:mt-5">
-                <button type="button" className="btn-poster" onClick={() => go(button.href)} autoFocus>
-                  {button.label}
-                  <Icon name="arrow" className="poster-arrow h-[18px] w-[18px]" />
-                </button>
-
-                {where ? (
-                  <div className="w-full max-w-[260px] font-body">
-                    <div className="flex items-baseline justify-between gap-4 text-[0.98rem] text-ivory/60">
-                      <span className="truncate italic">{chapter ? chapter.title : `Chapter ${where.chapter}`}</span>
-                      <span className="shrink-0 tabular-nums">
-                        Scene {where.n} of {where.of}
-                      </span>
-                    </div>
-                    <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-ivory/15" aria-hidden="true">
-                      <div className="h-full rounded-full bg-gold-hi" style={{ width: `${Math.max(4, ((where.n - 1) / where.of) * 100)}%` }} />
-                    </div>
-                    <p className="mt-2 truncate text-[1.05rem] text-ivory/85 short:hidden tiny:hidden">“{where.title}”</p>
-                  </div>
-                ) : (
-                  <p className="max-w-[30ch] text-pretty font-body text-[1.02rem] italic leading-snug text-ivory/60">{button.note}</p>
-                )}
-              </div>
-              {/* the second door, the worth quiz: the site's quickest thing to try. A first visit, whose Trust lines fill the
-                  screen, has it as the gold link in the footer instead, so the footer (and Privacy) stays in view. */}
-              {!first && (
-              <button type="button" className="hud-btn mt-4 short:mt-2" onClick={() => go('/worth')}>
-                {mode === 'curious' ? 'What does the Quran value?' : 'A mirror for your deeds'}
-              </button>
-              )}
-              {/* the journey as one line: the step just done, this one, the next (the Journey page holds them all). Not while
-                  the one button plays the first story: the line would start at a step the button skips. */}
-              {step && button !== begin && <Rail className="mt-7 max-w-[30rem] [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] short:hidden tiny:mt-5" />}
-              {(step || c.state.journey?.off) && (
-                <div className={`-ml-3 mt-2 flex-wrap ${settled || !step ? 'flex' : 'hidden sm:flex'} gap-x-1 font-body text-[1rem] short:mt-1`}>
-                  {step ? (
-                    <>
-                      {ahead && (
-                        <button type="button" className={QUIET} onClick={() => { jumpTo(ahead); go(stepHref(ahead, getState())); }}>
-                          Or go on from where you left off
-                        </button>
-                      )}
-                      {settled && (
-                        <button type="button" className={QUIET} onClick={closeGuide}>
-                          Close the guide
-                        </button>
-                      )}
-                    </>
-                  ) : (
-                    <ResumeGuide />
-                  )}
-                  <EveryStep />
-                </div>
-              )}
-              {mode === 'curious' && button.href !== '/basics' && (
-                <button type="button" className={`-ml-3 font-body text-[1rem] ${QUIET}`} onClick={() => go('/basics')}>
-                  New to Islam? The three basics
-                </button>
-              )}
-              {mode === 'muslim' && <ThisWeek learned={c.state.learned} />}
-              {!first && <InstallInvite where="home" />}
-            </div>
-          </motion.main>
+    <main className="thin-scroll relative h-full w-full overflow-y-auto overflow-x-hidden bg-[#05060d]">
+      <section className="relative flex min-h-full flex-col" aria-labelledby="weigh">
+        <div className={`poster ${reduce ? 'still' : ''}`} aria-hidden="true">
+          {POSTER.slice(0, still.warm ? POSTER.length : 1).map((p, i) => (
+            <picture key={p.id} className={`poster-slide ${i === still.at && still.lit ? 'on' : i === still.was ? 'off' : ''}`}>
+              <source media="(orientation: portrait) and (max-aspect-ratio: 2/3) and (min-height: 701px)" srcSet={p.portrait} />
+              <img src={p.wide} alt="" decoding="async" onLoad={i === 0 ? still.onFirst : undefined} />
+            </picture>
+          ))}
         </div>
 
-        {/* The quiet foot of the page: what this is (and is not), and the housekeeping. The rest of the site is in the
-            menu. CalOPPA wants a way to the privacy policy on the home page: it is here, the last of them. */}
-        <motion.footer className="pt-8 sm:pt-10 short:pt-2 tiny:pt-4" {...rise}>
-          <div
-            className={`flex flex-col items-start gap-1 border-t border-ivory/10 pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-8 short:flex-row short:items-center short:justify-between short:gap-6 short:pt-1 ${late.className || ''}`}
-            style={late.style}
-          >
-            <div className="-ml-1.5 flex flex-wrap font-body text-[1.02rem] max-sm:w-[calc(100%+0.75rem)] max-sm:justify-between sm:-ml-3 sm:gap-x-1 sm:shrink-0 sm:order-2 short:order-2 tiny:text-[0.98rem]">
-              {[
-                ['Mirror', '/worth'],
-                ['Guide', '/guide'],
-                ['Settings', '/settings'],
-                ['About', '/about'],
-                ['Privacy', '/privacy'],
-              ].map(([name, to]) => (
-                <button
-                  key={name}
-                  type="button"
-                  className={`inline-flex min-h-[44px] items-center rounded-full px-1.5 sm:px-3 transition-colors hover:bg-ivory/5 hover:text-ivory ${to === '/worth' ? 'font-semibold text-gold-hi' : 'text-ivory/65'}`}
-                  onClick={() => go(to)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-            <p className="max-w-[52ch] text-pretty font-body text-[0.9rem] italic leading-snug text-ivory/60 sm:max-w-[60ch] sm:text-ivory/45 tiny:text-[0.84rem] short:text-[0.82rem]">{inMode(DISCLAIMER, mode)}</p>
+        <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col px-6 pb-[calc(68px+env(safe-area-inset-bottom))] pt-[max(8px,env(safe-area-inset-top))] sm:px-12 sm:pb-5 sm:pt-5 short:px-8 short:pb-3 short:pt-3">
+          <header className="flex items-center justify-between gap-6">
+            <span className="inline-flex min-h-[44px] items-center font-display text-[1.35rem] font-semibold tracking-[0.06em] text-gold-hi [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">Amanah</span>
+            <Nav here="home" />
+          </header>
+
+          <div className="mt-auto w-full max-w-[40rem] pt-8 short:pt-2">
+            <h1 id="weigh" className="font-display text-[clamp(2.7rem,12.5vw,5.4rem)] font-semibold leading-[1.02] tracking-[0.01em] text-ivory [text-shadow:0_2px_30px_rgba(0,0,0,0.55)] sm:text-[clamp(3.4rem,7vw,5.4rem)] short:text-[2.5rem]">
+              Weigh your deeds
+            </h1>
+            <p className="mt-3 max-w-[26ch] text-pretty font-body text-[clamp(1.25rem,5vw,1.6rem)] leading-snug text-ivory/85 sm:max-w-none short:mt-1 short:text-[1.15rem]">{inMode('A one-minute look at where you stand with God.', view)}</p>
+            <button type="button" className="btn-poster glow mt-7 w-full justify-center sm:w-auto sm:min-w-[15rem] short:mt-3 tiny:mt-5" onClick={() => go(weigh.to)}>
+              {weigh.label}
+              <Icon name="arrow" className="poster-arrow h-[18px] w-[18px]" />
+            </button>
           </div>
-        </motion.footer>
+
+          <div className="mt-8 flex flex-col items-start gap-1 sm:mt-10 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-8 short:mt-2 short:flex-row-reverse short:items-center short:justify-between tiny:mt-5">
+            <button type="button" className="-ml-3 inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-3 font-body text-[1.05rem] text-ivory/75 transition-colors hover:bg-ivory/5 hover:text-ivory" onClick={() => below.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })}>
+              Or see the stories
+              <Icon name="chevron" className="h-4 w-4" />
+            </button>
+            <p className="max-w-[56ch] text-pretty font-body text-[0.95rem] italic leading-snug text-ivory/60 tiny:text-[0.88rem] short:text-[0.85rem]" role="note">
+              {inMode(DISCLAIMER, view)}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div ref={below} className="relative mx-auto w-full max-w-[680px] scroll-mt-2 px-6 pb-28 pt-8 sm:pb-10 sm:pt-12">
+        <section aria-labelledby="home-stories">
+          <h2 id="home-stories" className={BELOW}>The stories of the prophets</h2>
+          <p className="mt-1 font-body text-[1.12rem] leading-snug text-ivory/80">{where ? `${chapter ? chapter.title : `Chapter ${where.chapter}`}, scene ${where.n} of ${where.of}: “${where.title}”` : button.note}</p>
+          {where && (
+            <div className="mt-3 h-[3px] max-w-[320px] overflow-hidden rounded-full bg-ivory/15" aria-hidden="true">
+              <div className="h-full rounded-full bg-gold-hi" style={{ width: `${Math.max(4, ((where.n - 1) / where.of) * 100)}%` }} />
+            </div>
+          )}
+          <button type="button" className="btn-gold mt-4" onClick={() => go(button.href)}>
+            <Icon name="play" className="h-4 w-4" />
+            {button.label}
+          </button>
+          {/* the journey as one line: the step just done, this one, the next (the Journey page holds them all). Not while
+              the button plays the first story: the line would start at a step the button skips. */}
+          {step && button !== begin && <Rail className="mt-6" />}
+          {mode === 'curious' && button.href !== '/basics' && (
+            <button type="button" className={`-ml-3 mt-2 font-body text-[1.02rem] ${QUIET}`} onClick={() => go('/basics')}>
+              New to Islam? The three basics
+            </button>
+          )}
+          {mode === 'muslim' && <ThisWeek learned={c.state.learned} />}
+        </section>
+
+        <section className="mt-9" aria-labelledby="home-more">
+          <h2 id="home-more" className={BELOW}>More to see</h2>
+          <Doors ids={['timeline', 'pyramid', 'abodes', 'explore']} className="mt-3" />
+        </section>
+
+        <Trust mode={view} onVerse={() => setVerse(true)} />
+        <InstallInvite where="home" />
+
+        {/* The housekeeping. CalOPPA wants a way to the privacy policy on the home page: it is here, the last of them. */}
+        <footer className="mt-9 flex flex-wrap justify-between border-t border-ivory/10 pt-2 font-body text-[1.02rem] sm:justify-start sm:gap-x-3">
+          {[
+            ['Guide', '/guide'],
+            ['Settings', '/settings'],
+            ['About', '/about'],
+            ['Privacy', '/privacy'],
+          ].map(([name, to]) => (
+            <button key={name} type="button" className={QUIET} onClick={() => go(to)}>
+              {name}
+            </button>
+          ))}
+        </footer>
       </div>
       {verse && <TrustVerse onClose={() => setVerse(false)} />}
-    </div>
+    </main>
   );
+}
+const BELOW = 'font-display text-[1.45rem] font-semibold leading-tight text-gold-hi';
+
+/** The first screen's one button: start, pick up among the quick ten, or go to the score. */
+function weighNow(answers) {
+  const given = Object.keys(answers || {}).filter((id) => answers[id] !== null);
+  const quick = START.first.filter((id) => given.includes(id)).length;
+  if (!given.length) return { label: 'Start', to: '/worth/quiz/1' };
+  if (quick && quick < START.first.length && given.length === quick) return { label: `Carry on: ${quick} of ${START.first.length}`, to: '/worth/quiz' };
+  return { label: 'See your score', to: '/worth/result' };
 }
 
 // The poster's stills, captured from the scenes themselves (canvas only, no captions): an upright one for phones,
@@ -528,62 +463,21 @@ function usePoster(turning) {
   return { at, was, lit, warm, onFirst };
 }
 
-/** Whether a media query matches, kept current as the screen turns or resizes. */
-function useMedia(query) {
-  const [on, setOn] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(query).matches);
-  useEffect(() => {
-    const mq = window.matchMedia?.(query);
-    if (!mq) return undefined;
-    const change = () => setOn(mq.matches);
-    change();
-    mq.addEventListener('change', change);
-    return () => mq.removeEventListener('change', change);
-  }, [query]);
-  return on;
-}
-
-// The opening plays once per visit to the site (a page load); coming back to Home shows it whole.
-let hookPlayed = false;
-// when each part arrives, in seconds
-const HOOK_AT = { offered: 0.5, to: 1.5, heavens: 1.9, earth: 2.45, mountains: 3, refused: 3.5, dim: 3.7, took: 4.6, cite: 5.4 };
-const HOOK_TITLE = 5.9;
-const HOOK_END = 7;
-const any = (o) => !!o && typeof o === 'object' && Object.keys(o).length > 0;
-const at = (s) => ({ '--at': `${s}s` });
-
 /**
- * The Trust, in four lines: the verse the app is named for (Quran 33:72), retold plainly over the stars. It is a
- * retelling, and says so by its citation: the button under it opens the verse itself, Arabic and English, from
- * the one checked source (src/data/ayahs.json). Nothing is shown of anyone: only words and light.
+ * What the name means: the Trust, the verse the app is named for (Quran 33:72), retold in four plain lines. It is a
+ * retelling, and says so by its citation: the button under it opens the verse itself, Arabic and English, from the one
+ * checked source (src/data/ayahs.json).
  */
 function Trust({ mode, onVerse }) {
-  const word = (w, t) => (
-    <span className="hook-word" style={{ '--at': `${t}s`, '--off': `${HOOK_AT.dim}s` }}>
-      {w}
-    </span>
-  );
   return (
-    <section aria-label="The Trust" className="mb-7 flex flex-col items-start gap-1.5 text-left font-body text-[clamp(1.25rem,5vw,1.6rem)] leading-snug text-ivory/90 [text-shadow:0_2px_14px_rgba(0,0,0,0.85)] sm:mb-9 short:mb-2 short:flex-row short:flex-wrap short:gap-x-1.5 short:gap-y-0 short:text-[1.02rem] tiny:mb-4 tiny:gap-0.5 tiny:text-[1.1rem]">
-      <p className="hook-in" style={at(HOOK_AT.offered)}>
-        {inMode('God offered the Trust', mode)}
-      </p>
-      <p className="hook-in" style={at(HOOK_AT.to)}>
-        to the {word('heavens', HOOK_AT.heavens)}, the {word('earth', HOOK_AT.earth)} and the {word('mountains', HOOK_AT.mountains)}.
-      </p>
-      <p className="hook-in text-ivory/60" style={at(HOOK_AT.refused)}>
-        They refused to bear it, and feared it.
-      </p>
-      <p className="hook-in relative mt-2 text-gold-hi short:mt-0" style={at(HOOK_AT.took)}>
-        <span className="hook-bloom" style={at(HOOK_AT.took)} aria-hidden="true" />
-        <span className="relative">Humankind took it up.</span>
-      </p>
-      <button
-        type="button"
-        className="hook-in mt-1 inline-flex min-h-[44px] items-center font-body text-[1rem] italic text-ivory/60 underline decoration-gold/30 underline-offset-4 hover:text-ivory short:mt-0 short:min-h-0"
-        style={at(HOOK_AT.cite)}
-        onClick={onVerse}
-        aria-haspopup="dialog"
-      >
+    <section aria-labelledby="home-name" className="mt-9">
+      <h2 id="home-name" className={BELOW}>Why it is called Amanah</h2>
+      <div className="mt-2 font-body text-[1.15rem] leading-snug text-ivory/85">
+        <p>{inMode('God offered the Trust', mode)} to the heavens, the earth and the mountains.</p>
+        <p className="mt-1 text-ivory/65">They refused to bear it, and feared it.</p>
+        <p className="mt-1 text-gold-hi">Humankind took it up.</p>
+      </div>
+      <button type="button" className="mt-1 inline-flex min-h-[44px] items-center font-body text-[1.02rem] italic text-ivory/70 underline decoration-gold/40 underline-offset-4 hover:text-ivory" onClick={onVerse} aria-haspopup="dialog">
         Quran 33:72
       </button>
     </section>
@@ -1098,9 +992,14 @@ function Landing() {
           </div>
         )}
         <Disclaimer />
-        <a href="#/about" className="mt-2 inline-flex min-h-[44px] items-center font-body text-[1.02rem] text-gold-hi/85 underline decoration-gold/40 underline-offset-4">
-          About Amanah: sources and privacy
-        </a>
+        <div className="mt-2 flex flex-wrap justify-center gap-x-6">
+          <a href="#/worth" className="inline-flex min-h-[44px] items-center font-body text-[1.02rem] text-gold-hi/85 underline decoration-gold/40 underline-offset-4">
+            Weigh your deeds
+          </a>
+          <a href="#/about" className="inline-flex min-h-[44px] items-center font-body text-[1.02rem] text-gold-hi/85 underline decoration-gold/40 underline-offset-4">
+            About Amanah: sources and privacy
+          </a>
+        </div>
       </footer>
     </div>
   );

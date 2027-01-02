@@ -15,7 +15,7 @@ test('the app opens with no connection, after the service worker has saved it', 
 
   await page.reload();
   // the home page still renders, from the saved page and script
-  await expect(page.getByRole('heading', { name: 'Amanah' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Weigh your deeds' })).toBeVisible({ timeout: 30_000 });
 
   await context.setOffline(false);
 });

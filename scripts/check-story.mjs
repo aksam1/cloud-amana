@@ -235,6 +235,13 @@ for (const f of worth.factors) {
   (f.facts || []).forEach((x) => worthSource(`${at} facts`, x));
 }
 {
+  // the one-minute set (the home page's): real questions, each once, and the right number in all
+  const { first, total } = JSON.parse(readFileSync(join(root, 'src/data/worth-first.json'), 'utf8'));
+  if (total !== worth.factors.length) errors.push(`src/data/worth-first.json: total is ${total}, worth.json has ${worth.factors.length}`);
+  if (new Set(first).size !== first.length) errors.push('src/data/worth-first.json: a question is listed twice');
+  for (const id of first) if (!worth.factors.some((f) => f.id === id)) errors.push(`src/data/worth-first.json: no question "${id}"`);
+}
+{
   // our own words only: a verse's English is quoted as it is, and is checked against ayahs.json above
   const text = JSON.stringify(worth, (k, v) => (k === 'en' || k === 'note' ? undefined : v));
   // (the Prophet's salawat sign is the one Arabic character allowed)
