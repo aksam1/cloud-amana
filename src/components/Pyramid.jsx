@@ -346,7 +346,7 @@ function Home() {
             <h1 id="weigh" className="font-display text-[clamp(2.7rem,12.5vw,5.4rem)] font-semibold leading-[1.02] tracking-[0.01em] text-ivory [text-shadow:0_2px_30px_rgba(0,0,0,0.55)] sm:text-[clamp(3.4rem,7vw,5.4rem)] short:text-[2.5rem]">
               Weigh your deeds
             </h1>
-            <p className="mt-3 max-w-[26ch] text-pretty font-body text-[clamp(1.25rem,5vw,1.6rem)] leading-snug text-ivory/85 sm:max-w-none short:mt-1 short:text-[1.15rem]">{inMode('A one-minute look at where you stand with God.', view)}</p>
+            <p className="mt-3 text-balance font-body text-[clamp(1.25rem,5vw,1.6rem)] leading-snug text-ivory/85 short:mt-1 short:text-[1.15rem]">A one-minute look at your own deeds.</p>
             <button type="button" className="btn-poster glow mt-7 w-full justify-center sm:w-auto sm:min-w-[15rem] short:mt-3 tiny:mt-5" onClick={() => go(weigh.to)}>
               {weigh.label}
               <Icon name="arrow" className="poster-arrow h-[18px] w-[18px]" />

@@ -21,7 +21,7 @@ async function reflect(page, pick = 2, view = /I'm Muslim/) {
 test('the first screen has one thing to do, and the rest of the site waits under it', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Weigh your deeds', level: 1 })).toBeInViewport();
-  await expect(page.getByText('A one-minute look at where you stand with Allah.')).toBeInViewport();
+  await expect(page.getByText('A one-minute look at your own deeds.')).toBeInViewport();
   const start = page.getByRole('button', { name: 'Start', exact: true });
   await expect(start).toBeInViewport({ ratio: 1 });
   // the line that stays: whose knowledge this is, on the same screen and never under the phone's menu
