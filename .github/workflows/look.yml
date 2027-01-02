@@ -1,0 +1,24 @@
+# Only on this branch: builds the site as Netlify would and keeps the files for a day, so its pages can be looked at
+# before anything goes live.
+name: Look
+on:
+  push:
+    branches: [claude/hadith-360]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_TARGET: web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
